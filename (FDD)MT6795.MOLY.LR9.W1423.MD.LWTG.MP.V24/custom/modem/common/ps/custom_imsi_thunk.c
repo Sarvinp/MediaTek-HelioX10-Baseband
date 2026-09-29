@@ -1,15 +1,10 @@
 /*****************************************************************************
-*  custom_imsi_thunk.c  —  R76 (LINE-ENCODED DIAGNOSTIC)
-*  r75b status: CIMI fired, no crash, still error => lrsp ran but did
-*  not find an imsi-like pattern (or msg null). This build encodes the
-*  diagnostic INTO THE ASSERT LINE NUMBER (visible via /proc/ccci_ex_info
-*  as custom_imsi_thunk.c, LINE):
-*    L~88 : lrsp called with msg != NULL, pattern NOT found in 32B
-*    L~93 : lrsp called, msg == NULL
-*    L~113: CIMI thunk found valid my_imsi (SUCCESS PATH - if you see
-*           this line something else is wrong)
-*  Assert fires ONCE per state change (latched), MD resets, next boot
-*  the OTHER condition may report. Read line from ccci_ex_info.
+*  custom_imsi_thunk.c  —  R77 (CORRECT SIGNATURE — final)
+*  Dispatcher contract decoded from sim_read_cnf_hdlr @0x38d16a:
+*    l4c_smu_read_sim_lrsp(r0=[sp+12] peer, r1=[r4+8] u16 len/param,
+*                           r2=r4+10 DATA PTR, r3=[r4+272] flag)
+*  Read the DATA at r2 for r1 bytes; find IMSI pattern; store to
+*  my_imsi; CIMI thunk serves it.
 *****************************************************************************/
 #include "kal_general_types.h"
 #include "kal_public_api.h"
@@ -39,28 +34,25 @@ static kal_int32 imsi_like(const kal_uint8 *p)
     return (bad <= 1 && good >= 15);
 }
 
-void htc_read_sim_lrsp_impl(void *msg)
+void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
+                            const kal_uint8 *data, kal_uint8 flag)
 {
-    const kal_uint8 *p = (const kal_uint8 *)msg;
-    kal_int32 i, k;
+    kal_int32 i, k, scan;
 
-    if (p == 0)
-    {
-        ASSERT(0);                    /* LINE A: msg == NULL */
+    if (data == 0 || len < 9)
         return;
-    }
+    scan = (len < 40) ? (len - 8) : 32;
 
-    for (i = 0; i < 32; i++)
+    for (i = 0; i <= scan; i++)
     {
-        if (imsi_like(p + i))
+        if (imsi_like(data + i))
         {
             for (k = 0; k < 9; k++)
-                my_imsi[k] = p[i + k];
+                my_imsi[k] = data[i + k];
             my_imsi_valid = 1;
             return;
         }
     }
-    ASSERT(0);                        /* LINE B: no pattern in 32B */
 }
 
 static kal_int32 cache_valid(kal_uint8 *cache)
@@ -82,7 +74,7 @@ void htc_imsi_try_fill(void)
 {
     kal_uint8 cache[8];
     {
-        extern void htc_read_sim_lrsp_impl(void *);
+        extern void htc_read_sim_lrsp_impl(kal_uint32, kal_uint16, const kal_uint8 *, kal_uint8);
         static volatile void *keep = (void *)htc_read_sim_lrsp_impl;
         (void)keep;
     }
