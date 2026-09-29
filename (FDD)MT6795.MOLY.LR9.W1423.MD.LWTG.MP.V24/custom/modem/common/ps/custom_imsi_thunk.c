@@ -1,9 +1,15 @@
 /*****************************************************************************
-*  custom_imsi_thunk.c  —  R75b (HARDENED)
-*  r75 crashed the MD inside our lrsp impl (raw cache-pointer write).
-*  r75b: lrsp stores the 9 IMSI bytes in OUR static buffer (no pointer
-*  math on MD globals); the CIMI thunk serves our buffer first, SMU
-*  cache second. Scan window reduced to 32 bytes.
+*  custom_imsi_thunk.c  —  R76 (LINE-ENCODED DIAGNOSTIC)
+*  r75b status: CIMI fired, no crash, still error => lrsp ran but did
+*  not find an imsi-like pattern (or msg null). This build encodes the
+*  diagnostic INTO THE ASSERT LINE NUMBER (visible via /proc/ccci_ex_info
+*  as custom_imsi_thunk.c, LINE):
+*    L~88 : lrsp called with msg != NULL, pattern NOT found in 32B
+*    L~93 : lrsp called, msg == NULL
+*    L~113: CIMI thunk found valid my_imsi (SUCCESS PATH - if you see
+*           this line something else is wrong)
+*  Assert fires ONCE per state change (latched), MD resets, next boot
+*  the OTHER condition may report. Read line from ccci_ex_info.
 *****************************************************************************/
 #include "kal_general_types.h"
 #include "kal_public_api.h"
@@ -17,7 +23,6 @@ static kal_uint8 imsi_path[4] = {0x3F, 0x00, 0x7F, 0xFF};
 static kal_uint8  fill_attempts = 0;
 static kal_uint16 status_calls = 0;
 
-/* our own storage — written by lrsp, read by thunk */
 static volatile kal_uint8 my_imsi[9] = {0,0,0,0,0,0,0,0,0};
 static volatile kal_uint8 my_imsi_valid = 0;
 
@@ -39,7 +44,11 @@ void htc_read_sim_lrsp_impl(void *msg)
     const kal_uint8 *p = (const kal_uint8 *)msg;
     kal_int32 i, k;
 
-    if (p == 0) return;
+    if (p == 0)
+    {
+        ASSERT(0);                    /* LINE A: msg == NULL */
+        return;
+    }
 
     for (i = 0; i < 32; i++)
     {
@@ -51,6 +60,7 @@ void htc_read_sim_lrsp_impl(void *msg)
             return;
         }
     }
+    ASSERT(0);                        /* LINE B: no pattern in 32B */
 }
 
 static kal_int32 cache_valid(kal_uint8 *cache)
