@@ -1,63 +1,75 @@
 /*****************************************************************************
-*  custom_imsi_thunk.c
-*  R69: CIMI fallback reader (MD-side IMSI fix).
+*  custom_imsi_thunk.c  —  R72 version
+*  Strategy: on each AT+CIMI, first try the SMU cache (ungated path runs
+*  before us in r71 config... in r72 we re-hook the thunk). If empty,
+*  ISSUE an async l4c_smu_read_sim_req for EF_IMSI (file_idx 23) so the
+*  SMU machinery reads the card through the WORKING restricted-access
+*  engine; its completion (l4c_smU read cnf) should populate the SMU
+*  context/cache. The framework retries CIMI every few seconds when it
+*  errors — the retry then reads a filled cache.
 *
-*  rmmi_cimi_hdlr (MD ROM) calls l4c_smu_get_imsi_req(modem_id, buf) which
-*  depends on the SMU security exchange that never completes on this build.
-*  Binary patch (mk_r69.py) redirects that single BL to
-*  htc_cimi_read_imsi_thunk. Call-compatible: r0=modem_id (ignored),
-*  r1=output buffer (caller passes sp+84, ~20 bytes usable).
-*
-*  The handler formats '+CIMI: "%s"' from the string at buf+1
-*  ([r6+28] = buf+1), so we write the ASCII digits at buf+1.
-*  Returns 0 on success (caller passes r0 to rmmi_final_rsp_generator
-*  as status; original path also used l4c-style return).
+*  Args (call-compatible with l4c_smu_get_imsi_req site):
+*    r0 = modem id, r1 = out buffer (ASCII digits, >=20 bytes)
+*  Returns 0 on success with digits written.
 *****************************************************************************/
 #include "kal_general_types.h"
 
-extern kal_int32 sim_read_imsi(kal_uint8 *imsi_struct, kal_uint8 *flag1,
-                               kal_uint8 *flag2, kal_uint8 *flag3);
+extern kal_int32  l4c_smu_read_sim_req(kal_uint8 src_id, kal_uint16 file_idx,
+                                       kal_uint16 para, kal_uint16 length,
+                                       kal_uint8 *path, kal_uint8 access_id);
+extern void       l4csmu_get_imsi(kal_uint8 *dst8);
+
+/* path for USIM EF under ADF: 3F00 + 7FFF (ADF_USIM) — read_sim uses
+   file_idx internally for the final select; path prefix for parents. */
+static kal_uint8 imsi_path[4] = {0x3F, 0x00, 0x7F, 0xFF};
+
+/* one-shot latch: issue the read request only once per boot */
+static kal_uint8 fill_issued = 0;
 
 kal_int32 htc_cimi_read_imsi_thunk(kal_uint32 modem_id, kal_uint8 *out_buf)
 {
-    kal_uint8  imsi_local[24];
-    kal_uint8  f1 = 0, f2 = 0, f3 = 0;
-    kal_int32  ret;
-    kal_int32  i, n;
+    kal_uint8  cache[8];
+    kal_int32  i, n_digits;
     kal_uint8  nib;
-    kal_int32  di;
 
-    for (i = 0; i < 24; i++)
-        imsi_local[i] = 0;
+    l4csmu_get_imsi(cache);   /* memcpy from SMU cache */
 
-    ret = sim_read_imsi(imsi_local, &f1, &f2, &f3);
-    if (ret != 0x0A00)   /* 2560 = SIM_NO_ERROR per disasm return path */
-        return -1;
-
-    /* imsi struct: 5-byte header then 9 raw IMSI bytes (disasm-verified:
-       sim_al_read_binary dest = struct+5, length 9) */
-    /* raw[0]: high nibble = digit count parity (odd/even), low nibble =
-       digit 1. Then digits follow as nibbles. */
-    n = (imsi_local[5] >> 4) & 0x1;   /* 1 => odd number of digits */
-    di = 0;
-    nib = imsi_local[5] & 0xF;
-    if (nib > 9) return -1;
-    out_buf[1 + di++] = (kal_uint8)('0' + nib);
-    for (i = 6; i < 14; i++)
+    /* valid IMSI raw: first byte low nibble 1..9, not all-zero/F */
+    n_digits = 0;
+    if ((cache[0] & 0xF0) != 0xF0 || (cache[0] & 0x0F) > 0)
     {
-        nib = (imsi_local[i] >> 4) & 0xF;
-        if (nib > 9) return -1;
-        out_buf[1 + di++] = (kal_uint8)('0' + nib);
-        nib = imsi_local[i] & 0xF;
-        if (nib > 9) return -1;
-        out_buf[1 + di++] = (kal_uint8)('0' + nib);
+        /* looks populated: decode 8 bytes -> up to 16 digits */
+        kal_uint8 digits[17];
+        kal_int32 di = 0;
+        nib = cache[0] & 0xF;
+        if (nib >= 1 && nib <= 9)
+            digits[di++] = (kal_uint8)('0' + nib);
+        for (i = 1; i < 8 && di < 16; i++)
+        {
+            nib = (cache[i] >> 4) & 0xF;
+            if (nib > 9) break;
+            digits[di++] = (kal_uint8)('0' + nib);
+            nib = cache[i] & 0xF;
+            if (nib > 9) break;
+            digits[di++] = (kal_uint8)('0' + nib);
+        }
+        digits[di] = 0;
+        n_digits = di;
+        if (n_digits >= 15)
+        {
+            for (i = 0; i <= n_digits; i++)
+                out_buf[1 + i] = digits[i];
+            out_buf[0] = ' ';
+            return 0;
+        }
     }
-    /* odd digit count => drop the final padding F nibble handled by count:
-       total nibbles = 1 + 8*2 = 17; if even (n==0) real digits = 16,
-       else 15 -> cut trailing one */
-    if (n == 1)
-        di -= 1;
-    out_buf[1 + di] = 0;
-    out_buf[0] = ' ';   /* placeholder at buf, digits at buf+1 (fmt reads +1) */
-    return 0;
+
+    /* cache empty/invalid: fire the fill request once */
+    if (fill_issued == 0)
+    {
+        fill_issued = 1;
+        l4c_smu_read_sim_req((kal_uint8)modem_id, 23 /*EF_IMSI idx*/,
+                             0 /*para*/, 9 /*len*/, imsi_path, 0);
+    }
+    return -1;   /* framework will retry CIMI; next time cache may be full */
 }
