@@ -277,8 +277,11 @@ custom_rsp_type_enum custom_test_func(custom_cmdLine *commandBuffer_p)
     /* R69: anchor the CIMI thunk (patched-in caller; no static refs) */
     {
         extern int htc_cimi_read_imsi_thunk(unsigned int, unsigned char*);
+        extern void htc_imsi_try_fill(void);
         static volatile const unsigned int keep = (unsigned int)htc_cimi_read_imsi_thunk;
-        (void)keep;
+        extern void htc_read_sim_lrsp_impl(void *);
+        static volatile const unsigned int keep2 = (unsigned int)htc_read_sim_lrsp_impl;
+        (void)keep; (void)keep2;
     }
 
     result = custom_find_cmd_mode(commandBuffer_p);		
