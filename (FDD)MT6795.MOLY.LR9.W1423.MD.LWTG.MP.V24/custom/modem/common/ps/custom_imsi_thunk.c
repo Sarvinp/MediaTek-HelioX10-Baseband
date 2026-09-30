@@ -1,10 +1,11 @@
 /*****************************************************************************
-*  custom_imsi_thunk.c  —  R77 (CORRECT SIGNATURE — final)
-*  Dispatcher contract decoded from sim_read_cnf_hdlr @0x38d16a:
-*    l4c_smu_read_sim_lrsp(r0=[sp+12] peer, r1=[r4+8] u16 len/param,
-*                           r2=r4+10 DATA PTR, r3=[r4+272] flag)
-*  Read the DATA at r2 for r1 bytes; find IMSI pattern; store to
-*  my_imsi; CIMI thunk serves it.
+*  custom_imsi_thunk.c  —  R78 (DIAG on corrected signature; auto next-step)
+*  If r77's CIMI still errors, this build tells us which branch fails:
+*    line A: lrsp called with data == NULL
+*    line B: lrsp called with len < 9
+*    line C: data present but no IMSI pattern found
+*  (line numbers resolvable via grep after build; assert once each)
+*  SUCCESS PATH UNCHANGED from r77.
 *****************************************************************************/
 #include "kal_general_types.h"
 #include "kal_public_api.h"
@@ -20,6 +21,7 @@ static kal_uint16 status_calls = 0;
 
 static volatile kal_uint8 my_imsi[9] = {0,0,0,0,0,0,0,0,0};
 static volatile kal_uint8 my_imsi_valid = 0;
+static kal_uint8  diag_done = 0;
 
 static kal_int32 imsi_like(const kal_uint8 *p)
 {
@@ -39,10 +41,17 @@ void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
 {
     kal_int32 i, k, scan;
 
-    if (data == 0 || len < 9)
+    if (data == 0)
+    {
+        if (!diag_done) { diag_done = 1; ASSERT(0); }   /* A */
         return;
+    }
+    if (len < 9)
+    {
+        if (!diag_done) { diag_done = 1; ASSERT(0); }   /* B */
+        return;
+    }
     scan = (len < 40) ? (len - 8) : 32;
-
     for (i = 0; i <= scan; i++)
     {
         if (imsi_like(data + i))
@@ -53,6 +62,7 @@ void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
             return;
         }
     }
+    if (!diag_done) { diag_done = 1; ASSERT(0); }       /* C */
 }
 
 static kal_int32 cache_valid(kal_uint8 *cache)
