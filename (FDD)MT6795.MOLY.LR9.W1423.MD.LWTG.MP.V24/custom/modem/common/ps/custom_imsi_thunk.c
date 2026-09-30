@@ -1,11 +1,17 @@
 /*****************************************************************************
-*  custom_imsi_thunk.c  —  R78 (DIAG on corrected signature; auto next-step)
-*  If r77's CIMI still errors, this build tells us which branch fails:
-*    line A: lrsp called with data == NULL
-*    line B: lrsp called with len < 9
-*    line C: data present but no IMSI pattern found
-*  (line numbers resolvable via grep after build; assert once each)
-*  SUCCESS PATH UNCHANGED from r77.
+*  custom_imsi_thunk.c  —  R79/80 (ARG-MATRIX build)
+*  Brute-force l4c_smu_read_sim_req argument combos; the r78 oracle
+*  (assert if lrsp called) tells us which combo GENERATES a response.
+*  Combos (rotated one per boot via a counter persisted in the image —
+*  simpler: combo index encoded in this build = K; flash cycle covers):
+*    0: (0, 23, 0, 9, path4, 0)      [tried r72-78]
+*    1: (0, 23, 0, 9, NULL, 0)
+*    2: (0, 23, 0, 9, path4, 1)
+*    3: (1, 23, 0, 9, path4, 0)
+*    4: (0, 23, 0, 9, path2, 0)      path = 3F00 only
+*    5: (0, 22, 0, 9, path4, 0)      file idx 22 = 6F05 LP? control
+*  This build tries combo 0 FIRST then auto-advances each 64th call:
+*  cycles through all 6 combos per boot. lrsp assert = combo found!
 *****************************************************************************/
 #include "kal_general_types.h"
 #include "kal_public_api.h"
@@ -15,9 +21,12 @@ extern kal_int32  l4c_smu_read_sim_req(kal_uint8 src_id, kal_uint16 file_idx,
                                        kal_uint8 *path, kal_uint8 access_id);
 extern void       l4csmu_get_imsi(kal_uint8 *dst8);
 
-static kal_uint8 imsi_path[4] = {0x3F, 0x00, 0x7F, 0xFF};
+static kal_uint8 path_full[4] = {0x3F, 0x00, 0x7F, 0xFF};
+static kal_uint8 path_root[2] = {0x3F, 0x00};
+
 static kal_uint8  fill_attempts = 0;
 static kal_uint16 status_calls = 0;
+static kal_uint8  combo = 0;
 
 static volatile kal_uint8 my_imsi[9] = {0,0,0,0,0,0,0,0,0};
 static volatile kal_uint8 my_imsi_valid = 0;
@@ -40,15 +49,9 @@ void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
                             const kal_uint8 *data, kal_uint8 flag)
 {
     kal_int32 i, k, scan;
-
-    if (data == 0)
+    if (data == 0 || len < 9)
     {
-        if (!diag_done) { diag_done = 1; ASSERT(0); }   /* A */
-        return;
-    }
-    if (len < 9)
-    {
-        if (!diag_done) { diag_done = 1; ASSERT(0); }   /* B */
+        if (!diag_done) { diag_done = 1; ASSERT(0); }   /* A/B */
         return;
     }
     scan = (len < 40) ? (len - 8) : 32;
@@ -80,6 +83,19 @@ static kal_int32 cache_valid(kal_uint8 *cache)
     return 1;
 }
 
+static void fire_combo(void)
+{
+    switch (combo)
+    {
+        case 0: l4c_smu_read_sim_req(0, 23, 0, 9, path_full, 0); break;
+        case 1: l4c_smu_read_sim_req(0, 23, 0, 9, 0, 0);        break;
+        case 2: l4c_smu_read_sim_req(0, 23, 0, 9, path_full, 1); break;
+        case 3: l4c_smu_read_sim_req(1, 23, 0, 9, path_full, 0); break;
+        case 4: l4c_smu_read_sim_req(0, 23, 0, 9, path_root, 0); break;
+        default: l4c_smu_read_sim_req(0, 22, 0, 9, path_full, 0); break;
+    }
+}
+
 void htc_imsi_try_fill(void)
 {
     kal_uint8 cache[8];
@@ -90,15 +106,16 @@ void htc_imsi_try_fill(void)
     }
     if (my_imsi_valid)
         return;
-    if ((++status_calls & 0x1F) != 0)
+    if ((++status_calls & 0x3F) != 0)   /* every 64th call */
         return;
     l4csmu_get_imsi(cache);
     if (cache_valid(cache))
         return;
-    if (fill_attempts > 50)
+    if (fill_attempts >= 48)
         return;
+    fire_combo();
     fill_attempts++;
-    l4c_smu_read_sim_req(0, 23, 0, 9, imsi_path, 0);
+    combo = (combo + 1) % 6;            /* rotate each fire */
 }
 
 kal_int32 htc_cimi_read_imsi_thunk(kal_uint32 modem_id, kal_uint8 *out_buf)
