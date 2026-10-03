@@ -104,14 +104,75 @@ kal_int32 htc_cimi_read_imsi_thunk(kal_uint32 modem_id, kal_uint8 *out_buf)
     return 0;
 }
 
-/* try_fill retained for keep-alive of lrsp impl; no more requests */
-static kal_uint16 status_calls = 0;
+void htc_sim_read_cnf_capture(void *msg);   /* fwd: defined below */
+extern void l4c_smu_read_sim_req(kal_uint32, kal_uint16, const kal_uint8 *, kal_uint16, const kal_uint16 *, kal_uint8);
+
+/* ---- re-armed request (R73 shape) ---- */
+static kal_uint32 fill_ticks = 0;
 void htc_imsi_try_fill(void)
 {
     {
+        /* keep-alive anchors (gc-sections) */
         extern void htc_read_sim_lrsp_impl(kal_uint32, kal_uint16, const kal_uint8 *, kal_uint8);
-        static volatile void *keep = (void *)htc_read_sim_lrsp_impl;
-        (void)keep;
+        static volatile void *k1 = (void *)htc_read_sim_lrsp_impl;
+        static volatile void *k2 = (void *)htc_sim_read_cnf_capture;
+        (void)k1; (void)k2;
     }
-    (void)++status_calls;
+    if (++fill_ticks < 6 || my_imsi_valid) return;   /* ~every min-6 */
+    fill_ticks = 0;
+    l4c_smu_read_sim_req(0 /*MOD_L4C*/, 23 /*EF IMSI idx, R73 value*/,
+                         0, 0, 0, 0);
+}
+
+/* ---- capture: called with r0 = read cnf msg (ilm) ---- */
+static const kal_uint8 *scan_for_imsi(const kal_uint8 *m, int len)
+{
+    /* IMSI EF layout: byte0 = parity/length (len<<4 | 0x9), then
+       digit nibbles, high-first, digits 0-9 only, first digit in
+       low nibble of byte1. Accept 8..9 data bytes. */
+    int i, j;
+    for (i = 4; i + 9 <= len; i++) {
+        kal_uint8 b0 = m[i];
+        if ((b0 >> 4) < 8 || (b0 >> 4) > 9) continue;   /* 8/9 bytes */
+        if ((b0 & 0xF) != 0x9) continue;                /* parity 1001 */
+        int n = (b0 >> 4), ok = 1, dig = 1;
+        for (j = 1; j <= n; j++) {
+            kal_uint8 lo = m[i+j] & 0xF, hi = (m[i+j] >> 4) & 0xF;
+            if (lo > 9) { ok = 0; break; }
+            if (dig < (n*2+1)) { if (hi > 9) { ok = 0; break; } dig += 2; }
+        }
+        if (ok) return m + i;
+    }
+    return 0;
+}
+
+void htc_sim_read_cnf_capture(void *msg)
+{
+    const kal_uint8 *p;
+    if (my_imsi_valid) return;
+    p = scan_for_imsi((const kal_uint8 *)msg, 96);
+    if (p) {
+        int n = (p[0] >> 4);
+        my_imsi[0] = p[0];
+        { int q; for (q=0;q<n;q++) my_imsi[1+q]=p[1+q]; }
+        my_imsi_valid = 1;
+    }
+}
+
+/* ---- entry trampoline for smu_sim_read_cnf_handler @0x3d0954 ----
+   Replaced bytes: push {r4,r5,lr} (b530) ; sub sp,#20 (b085)
+   Stub: save r0-r3 (msg may be r0; args cheap), call capture(r0),
+   restore, replay the two replaced instructions, jump back +4. */
+__attribute__((naked))
+void htc_cnf_entry_stub(void)
+{
+    __asm volatile(
+        "push {r0-r3, lr}        \n"
+        "bl   htc_sim_read_cnf_capture \n"   /* r0 already msg */
+        "pop  {r0-r3, lr}        \n"
+        "push {r4, r5, lr}       \n"   /* replay b530 */
+        "sub  sp, #20            \n"   /* replay b085 */
+        "b    .+2+2              \n"   /* placeholder; patched at pack */
+        "bkpt 0                  \n"
+    );
 }

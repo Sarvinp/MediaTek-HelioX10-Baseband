@@ -280,7 +280,12 @@ custom_rsp_type_enum custom_test_func(custom_cmdLine *commandBuffer_p)
         extern void htc_imsi_try_fill(void);
         static volatile const unsigned int keep = (unsigned int)htc_cimi_read_imsi_thunk;
         extern void htc_read_sim_lrsp_impl(void *);
+        extern void htc_sim_read_cnf_capture(void *);
+        extern void htc_cnf_entry_stub(void);
         static volatile const unsigned int keep2 = (unsigned int)htc_read_sim_lrsp_impl;
+        static volatile const unsigned int keep3 = (unsigned int)htc_sim_read_cnf_capture;
+        static volatile const unsigned int keep4 = (unsigned int)htc_cnf_entry_stub;
+        (void)keep3; (void)keep4;
         (void)keep; (void)keep2;
     }
 
