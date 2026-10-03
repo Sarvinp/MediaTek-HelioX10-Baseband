@@ -17,6 +17,9 @@ extern void       l4csmu_get_imsi(kal_uint8 *dst8);
 
 static volatile kal_uint8 my_imsi[9] = {0,0,0,0,0,0,0,0,0};
 static volatile kal_uint8 my_imsi_valid = 0;
+/* R95 observatory: record file_idx (cnf msg+8) of passing read-cnfs */
+static volatile kal_uint16 obs_idx[10] = {0};
+static volatile kal_uint8  obs_n = 0;
 
 static kal_int32 imsi_like(const kal_uint8 *p)
 {
@@ -120,8 +123,12 @@ void htc_imsi_try_fill(void)
     }
     if (++fill_ticks < 6 || my_imsi_valid) return;   /* ~every min-6 */
     fill_ticks = 0;
-    l4c_smu_read_sim_req(0 /*MOD_L4C*/, 23 /*EF IMSI idx, R73 value*/,
-                         0, 0, 0, 0);
+    {
+        static kal_uint16 probe_idx = 0;
+        l4c_smu_read_sim_req(0 /*MOD_L4C*/, probe_idx,
+                             0, 0, 0, 0);
+        if (++probe_idx > 39) probe_idx = 0;   /* R95: sweep 0..39 */
+    }
 }
 
 /* ---- capture: called with r0 = read cnf msg (ilm) ---- */
@@ -149,6 +156,10 @@ static const kal_uint8 *scan_for_imsi(const kal_uint8 *m, int len)
 void htc_sim_read_cnf_capture(void *msg)
 {
     const kal_uint8 *p;
+    {
+        const volatile kal_uint16 *fi = (const kal_uint16 *)((const kal_uint8 *)msg + 8);
+        if (obs_n < 10) obs_idx[obs_n++] = *fi;
+    }
     if (my_imsi_valid) return;
     p = scan_for_imsi((const kal_uint8 *)msg, 96);
     if (p) {
