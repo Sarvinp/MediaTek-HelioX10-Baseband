@@ -108,6 +108,8 @@ kal_int32 htc_cimi_read_imsi_thunk(kal_uint32 modem_id, kal_uint8 *out_buf)
 }
 
 void htc_sim_read_cnf_capture(void *msg);   /* fwd: defined below */
+extern void *construct_int_local_para(kal_uint16, kal_uint32, const kal_char *, kal_uint32);
+extern void phb_send_ilm(kal_uint8, kal_uint16, void *, kal_uint8);
 extern void l4c_smu_read_sim_req(kal_uint32, kal_uint16, const kal_uint8 *, kal_uint16, const kal_uint16 *, kal_uint8);
 
 /* ---- re-armed request (R73 shape) ---- */
@@ -121,13 +123,22 @@ void htc_imsi_try_fill(void)
         static volatile void *k2 = (void *)htc_sim_read_cnf_capture;
         (void)k1; (void)k2;
     }
-    if (++fill_ticks < 6 || my_imsi_valid) return;   /* ~every min-6 */
-    fill_ticks = 0;
+    if (my_imsi_valid) return;
+    if (++fill_ticks < 60) return;    /* once ~6min: single-shot */
     {
-        static kal_uint16 probe_idx = 0;
-        l4c_smu_read_sim_req(0 /*MOD_L4C*/, probe_idx,
-                             0, 0, 0, 0);
-        if (++probe_idx > 39) probe_idx = 0;   /* R95: sweep 0..39 */
+        kal_uint8 *m;
+        if (fill_ticks > 61) return;  /* fire exactly once */
+        m = (kal_uint8 *)construct_int_local_para(20, 1,
+             0xF700009c, 0xf32abc98);
+        if (!m) return;
+        m[4] = 0x07; m[5] = 0x6f;          /* file_id 0x6F07 LE */
+        m[6] = 0; m[7] = 0;                /* index 0 */
+        m[8] = 9;  m[9] = 0;               /* size 9 */
+        m[10] = 0;
+        m[11] = 0x3f; m[12] = 0x00;        /* path 3F00 7F20 */
+        m[13] = 0x7f; m[14] = 0x20;
+        m[15] = 0;   m[16] = 0;
+        phb_send_ilm(0x66, 0x4bf, m, 0);
     }
 }
 
