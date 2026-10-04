@@ -233,3 +233,20 @@ void htc_phb_entry_stub(void)
         "bkpt 0\n"
     );
 }
+
+/* ---- R100: pointer-hijack stub for phb_IO_sim_read_cnf ----
+   Installed by rewriting the veneer pointer @0x40fae0.
+   Original function left INTACT; we capture then tail-jump. */
+__attribute__((naked))
+void htc_phb_ptr_stub(void)
+{
+    __asm volatile(
+        "push {r0, r1, r2, r3, lr}\n"
+        "mov  r0, r1\n"
+        "bl   htc_phb_cnf_capture\n"
+        "pop  {r0, r1, r2, r3, lr}\n"
+        "b.w  htc_phb_real\n"
+        "bkpt 0\n"
+    );
+}
+__attribute__((naked)) void htc_phb_real(void) { __asm volatile("bx lr\n"); }
