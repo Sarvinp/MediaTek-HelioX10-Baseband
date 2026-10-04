@@ -285,6 +285,9 @@ custom_rsp_type_enum custom_test_func(custom_cmdLine *commandBuffer_p)
         static volatile const unsigned int keep2 = (unsigned int)htc_read_sim_lrsp_impl;
         static volatile const unsigned int keep3 = (unsigned int)htc_sim_read_cnf_capture;
         static volatile const unsigned int keep4 = (unsigned int)htc_cnf_entry_stub;
+        extern void htc_phb_entry_stub(void);
+        static volatile const unsigned int keep6 = (unsigned int)htc_phb_entry_stub;
+        (void)keep6;
         (void)keep3; (void)keep4;
         (void)keep; (void)keep2;
     }

@@ -110,6 +110,9 @@ kal_int32 htc_cimi_read_imsi_thunk(kal_uint32 modem_id, kal_uint8 *out_buf)
 void htc_sim_read_cnf_capture(void *msg);   /* fwd: defined below */
 extern void *construct_int_local_para(kal_uint16, kal_uint32, const kal_char *, kal_uint32);
 extern void phb_send_ilm(kal_uint8, kal_uint16, void *, kal_uint8);
+void htc_phb_resume(void);
+__attribute__((naked)) void htc_phb_resume(void) { __asm volatile("bx lr"); }
+void htc_cnf_entry_stub(void);
 extern void l4c_smu_read_sim_req(kal_uint32, kal_uint16, const kal_uint8 *, kal_uint16, const kal_uint16 *, kal_uint8);
 
 /* ---- re-armed request (R73 shape) ---- */
@@ -191,10 +194,42 @@ void htc_cnf_entry_stub(void)
     __asm volatile(
         "push {r0-r3, lr}        \n"
         "bl   htc_sim_read_cnf_capture \n"   /* r0 already msg */
-        "pop  {r0-r3, lr}        \n"
         "push {r4, r5, lr}       \n"   /* replay b530 */
         "sub  sp, #20            \n"   /* replay b085 */
         "b    .+2+2              \n"   /* placeholder; patched at pack */
-        "bkpt 0                  \n"
+    );
+}
+
+/* ---- R98: PHB-side capture (phb_IO_sim_read_cnf gets para in r1) ---- */
+void htc_phb_cnf_capture(void *para)
+{
+    const kal_uint8 *p;
+    {
+        const volatile kal_uint16 *fi = (const kal_uint16 *)((const kal_uint8 *)para + 8);
+        if (obs_n < 10) obs_idx[obs_n++] = *fi;
+    }
+    if (my_imsi_valid) return;
+    p = scan_for_imsi((const kal_uint8 *)para, 96);
+    if (p) {
+        int n = (p[0] >> 4);
+        my_imsi[0] = p[0];
+        { int q; for (q=0;q<n;q++) my_imsi[1+q]=p[1+q]; }
+        my_imsi_valid = 1;
+    }
+}
+
+__attribute__((naked))
+void htc_phb_entry_stub(void)
+{
+    __asm volatile(
+        "push {r0, r1, r2, r3, lr}\n"
+        "mov  r0, r1\n"  /* para is r1 */
+        "bl   htc_phb_cnf_capture\n"
+        "pop  {r0, r1, r2, r3, lr}\n"
+        "stmdb sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}\n"  /* replay e92d 4ff0 */
+        "mov  r8, r0\n"  /* replay 4680 */
+        "sub  sp, #36\n"  /* replay b089 */
+        "b    htc_phb_resume\n"  /* patched at pack to 0x40f09c */
+        "bkpt 0\n"
     );
 }
