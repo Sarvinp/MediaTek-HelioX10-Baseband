@@ -171,6 +171,8 @@ static const kal_uint8 *scan_for_imsi(const kal_uint8 *m, int len)
 void htc_sim_read_cnf_capture(void *msg)
 {
     const kal_uint8 *p;
+    /* R105: defensive — only touch plausible RAM pointers */
+    if ((kal_uint32)msg <= 0x1000 || (kal_uint32)msg >= 0x800000) return;
     {
         const volatile kal_uint16 *fi = (const kal_uint16 *)((const kal_uint8 *)msg + 8);
         if (obs_n < 10) obs_idx[obs_n++] = *fi;
@@ -205,6 +207,7 @@ void htc_cnf_entry_stub(void)
 void htc_phb_cnf_capture(void *para)
 {
     const kal_uint8 *p;
+    if ((kal_uint32)para <= 0x1000 || (kal_uint32)para >= 0x800000) return;
     {
         const volatile kal_uint16 *fi = (const kal_uint16 *)((const kal_uint8 *)para + 8);
         if (obs_n < 10) obs_idx[obs_n++] = *fi;
