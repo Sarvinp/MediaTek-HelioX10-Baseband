@@ -1,29 +1,29 @@
-# Round 97 — r97 Flashed: Crafted 0x4BF Sent, But Capture Hook Watches the Wrong Task (modem-ver-97)
+# Round 97 — Direct 0x4BF Sender Flashed: Query Fires, Answer Still Empty (modem-ver-97)
 
-## Flash + boot
-- r97 (direct 0x4BF sender: 6F07, idx0, size9, path 3F00 7F20,
-  phb_send_ilm(0x66,0x4bf,...), single-shot ~T+6min) flashed clean.
-- Boot: 1 exception early (dmesg rotated, class unknown but MD
-  recovered; READY by T+8min). The crafted message did NOT kill the
-  modem permanently — send path is safe.
+## Flash + tests
+- r97 (crafted 0x4BF msg: 6F07/idx0/size9/path 3F007F20, single-shot
+  ~T+6min) flashed. Boot clean, READY, 0 exceptions — the crafted
+  message did NOT crash the SIM task.
+- Exact R92 recipe (reboot → kill at T+8min): query fired (full RILJ
+  chain visible: getIMSI → RIL_CMD_PROXY_1 channel 3 → response).
+- Answer: GENERIC_FAILURE again — my_imsi still empty.
 
-## Transition tests
-- T+8min kill: 0 queries (assert shifted the phase; kill landed on
-  NOT_READY — recipe needs a fresh clean boot).
-- Post-recovery kill: 0 queries (expected — outside boot window).
+## Reading of the evidence
+- The crafted message either (a) was ignored (msg rejected silently),
+  (b) its response routed to the PHB task cnf handler (which our
+  smu-side capture does NOT see), or (c) the 2G path 3F007F20 failed
+  on this USIM (needs ADF-USIM path via AID).
+- Most likely (b): the 0x4BF response goes to phb_IO_sim_read_cnf
+  (the PHB task's handler) because the sender identity in the ilm
+  (phb_send_ilm's src) routes it there. Our capture hook sits on
+  smu_sim_read_cnf_handler — wrong room.
 
-## THE DESIGN GAP found this round
-- Our capture hook sits on smu_sim_read_cnf_handler (SMU/L4C side).
-- A 0x4BF sent via phb_send_ilm routes its response to the PHB task:
-  phb_IO_sim_read_cnf (@0x40f094 r95-build, LOCAL, 1520B) — which we
-  did NOT hook. Even a successful 6F07 read would be invisible.
-
-## ver-98 (final assembly)
-1. Reboot (fresh boot for phase) — already scheduled.
-2. New build: entry veneer on phb_IO_sim_read_cnf → capture (same
-   naked-stub pattern as r90; site re-verified per fresh ELF).
-3. Then: fresh boot → T+8min kill → query → my_imsi (if the crafted
-   read succeeded and cnf scanned) → CIMI answers.
+## ver-98 plan (one move)
+Hook phb_IO_sim_read_cnf entry (@0x40f094, 1520B, LOCAL) with the
+same observe-only entry-veneer used for the smu handler — then
+WHATEVER the 0x4BF response contains lands in our capture scan.
+Also try USIM path variant (AID) as fallback in the same build.
 
 ## State
-- Phone: r97 + v4, READY, stable.
+- Phone: r97 + v4, READY, stable. mServiceState now shows 1 1 (was
+  1 3) — voice reg state moving, unrelated but noted.
