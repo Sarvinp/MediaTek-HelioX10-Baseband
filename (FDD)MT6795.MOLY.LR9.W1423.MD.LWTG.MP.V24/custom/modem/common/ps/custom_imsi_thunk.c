@@ -110,6 +110,7 @@ kal_int32 htc_cimi_read_imsi_thunk(kal_uint32 modem_id, kal_uint8 *out_buf)
 void htc_sim_read_cnf_capture(void *msg);   /* fwd: defined below */
 extern void *construct_int_local_para(kal_uint16, kal_uint32, const kal_char *, kal_uint32);
 extern void phb_send_ilm(kal_uint8, kal_uint16, void *, kal_uint8);
+extern void l4c_send_msg_to_sim(kal_uint16 msg_id, void *msg, kal_uint8 flag);
 void htc_phb_resume(void);
 __attribute__((naked)) void htc_phb_resume(void) { __asm volatile("bx lr"); }
 void htc_cnf_entry_stub(void);
@@ -141,7 +142,7 @@ void htc_imsi_try_fill(void)
         m[11] = 0x3f; m[12] = 0x00;        /* path 3F00 7F20 */
         m[13] = 0x7f; m[14] = 0x20;
         m[15] = 0;   m[16] = 0;
-        phb_send_ilm(0x66, 0x4bf, m, 0);
+        l4c_send_msg_to_sim(0x4bf, m, 0);   /* R103: L4C-routed -> smu cnf handler (our hook) */
     }
 }
 
