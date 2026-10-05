@@ -179,7 +179,7 @@ void htc_imsi_try_fill(void)
         m[15] = 0;   m[16] = 0;
         /* R111: use the driver's OWN index for 6F07 (usim_ef_info
            entry 14) over the SAFE tested request path */
-        l4c_smu_read_sim_req(0, 14, 0, 0, 0, 0);
+        l4c_smu_read_sim_req(0, 15, 0, 0, 0, 0);   /* R120: 15=6F07 (14=6F05 off-by-one) */
         (void)m;
     }
 }
