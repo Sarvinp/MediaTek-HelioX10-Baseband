@@ -45,9 +45,11 @@ void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
         static volatile kal_uint8 r114_seq = 0;
         kal_uint32 ex1 = 0, ex2 = 0, ex3 = 0;
         const volatile kal_uint8 *p = (const volatile kal_uint8 *)data;
+        /* R121: RAM-range guard — some cnf deliveries pass IO-range
+           ptrs (e.g. 0x4000115); deref aborts. Skip those silently. */
+        if ((kal_uint32)data < 0x100c || (kal_uint32)data >= 0x800000) return;
         /* R117: header window = 12 bytes BEFORE data (local_para
            header incl. result field). */
-        if ((kal_uint32)data < 0x100c || (kal_uint32)data >= 0x800000) return;
         p = p - 12;
         kal_uint32 base = (kal_uint32)r114_seq * 12;
         kal_uint8 k;
