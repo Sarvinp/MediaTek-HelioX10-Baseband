@@ -38,6 +38,29 @@ static kal_int32 imsi_like(const kal_uint8 *p)
 void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
                             const kal_uint8 *data, kal_uint8 flag)
 {
+    /* R114: dump first 12 bytes of the response para (one boot per
+       12 bytes via kal_assert_fail_dump ex1/ex2/ex3). Sequence
+       counter picks which 12-byte window to report. */
+    {
+        static volatile kal_uint8 r114_seq = 0;
+        kal_uint32 ex1 = 0, ex2 = 0, ex3 = 0;
+        const volatile kal_uint8 *p = (const volatile kal_uint8 *)peer;
+        kal_uint32 base = (kal_uint32)r114_seq * 12;
+        kal_uint8 k;
+        for (k = 0; k < 12; k++) {
+            kal_uint32 byte = (base + k < 64) ? p[base + k] : 0xEE;
+            if (k < 4) ex1 |= byte << (24 - k * 8);
+            else if (k < 8) ex2 |= byte << (24 - (k - 4) * 8);
+            else ex3 |= byte << (24 - (k - 8) * 8);
+        }
+        r114_seq++;
+        if (r114_seq > 5) r114_seq = 5;   /* stop advancing; keep
+            dumping last window until reset */
+        {
+            
+            kal_assert_fail_dump("R114_DUMP", "custom_imsi_thunk.c", 0x1144, ex1, ex2, ex3, 0);
+        }
+    }
     kal_int32 i, k, scan;
     static volatile kal_uint8 fired = 0;
     if (data == 0 || len < 9)
