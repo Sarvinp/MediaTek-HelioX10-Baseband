@@ -181,8 +181,13 @@ void htc_imsi_try_fill(void)
         m[15] = 0;   m[16] = 0;
         /* R111: use the driver's OWN index for 6F07 (usim_ef_info
            entry 14) over the SAFE tested request path */
-        /* R122: real args — zeroed para/path left context NULL in
-           the response, crashing the cnf handler (r105/117/121). */
+        /* R124: STEP 1 - establish file-info context by calling the
+           DEAD legacy fn sim_get_ps_info (0 BL/0 ptr refs in build).
+           STEP 2 - then the index-15 read has context. */
+        {
+            extern void sim_get_ps_info(kal_uint32 a, kal_uint32 b);
+            sim_get_ps_info(0, 0);
+        }
         {
             static kal_uint16 r122_path[4] = {0x7f20, 0x6f07, 0, 0};
             static kal_uint8  r122_para[16];
