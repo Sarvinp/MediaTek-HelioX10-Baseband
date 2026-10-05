@@ -38,6 +38,14 @@ static kal_int32 imsi_like(const kal_uint8 *p)
 void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
                             const kal_uint8 *data, kal_uint8 flag)
 {
+    /* R113 M3: lrsp impl invoked (one-shot) */
+    {
+        static volatile kal_uint8 r113_m3_fired = 0;
+        if (!r113_m3_fired) {
+            r113_m3_fired = 1;
+            kal_assert_fail_line("R113M3_LRSP_IMPL_RAN", "custom_imsi_thunk.c", 0x1133);
+        }
+    }
     kal_int32 i, k, scan;
     static volatile kal_uint8 fired = 0;
     if (data == 0 || len < 9)

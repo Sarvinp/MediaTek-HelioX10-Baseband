@@ -38,19 +38,31 @@ static kal_int32 imsi_like(const kal_uint8 *p)
 void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
                             const kal_uint8 *data, kal_uint8 flag)
 {
+    /* R113 M3: lrsp impl invoked (one-shot) */
+    {
+        static volatile kal_uint8 r113_m3_fired = 0;
+        if (!r113_m3_fired) {
+            r113_m3_fired = 1;
+            kal_assert_fail_line("R113M3_LRSP_IMPL_RAN", "custom_imsi_thunk.c", 0x1133);
+        }
+    }
     kal_int32 i, k, scan;
-    static volatile kal_uint8 m3 = 0, m4 = 0;
-    if (!m3) { m3 = 1; kal_assert_fail_line("R113M3_LRSP_CALLED", "custom_imsi_thunk.c", 0x1131); }
-    if (data != 0 && len >= 9 && !m4) { m4 = 1; kal_assert_fail_line("R113M4_LRSP_DATA", "custom_imsi_thunk.c", 0x1142); }
-    if (data == 0 || len < 9) return;
+    static volatile kal_uint8 fired = 0;
+    if (data == 0 || len < 9)
+    {
+        if (!fired) { fired = 1; kal_assert_fail_line("R114_OUT", "custom_imsi_thunk.c", 0x1100); }  /* no data */
+        return;
+    }
     scan = (len < 40) ? (len - 8) : 32;
     for (i = 0; i <= scan; i++)
         if (imsi_like(data + i))
         {
             for (k = 0; k < 9; k++) my_imsi[k] = data[i + k];
             my_imsi_valid = 1;
+            if (!fired) { fired = 1; kal_assert_fail_line("R114_OUT", "custom_imsi_thunk.c", 0x1143); }  /* MATCHED */
             return;
         }
+    if (!fired) { fired = 1; kal_assert_fail_line("R114_OUT", "custom_imsi_thunk.c", 0x1142); }  /* data, no match */
 }
 
 static kal_int32 cache_valid(kal_uint8 *c)
