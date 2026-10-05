@@ -181,7 +181,13 @@ void htc_imsi_try_fill(void)
         m[15] = 0;   m[16] = 0;
         /* R111: use the driver's OWN index for 6F07 (usim_ef_info
            entry 14) over the SAFE tested request path */
-        l4c_smu_read_sim_req(0, 15, 0, 0, 0, 0);   /* R120: 15=6F07 (14=6F05 off-by-one) */
+        /* R122: real args — zeroed para/path left context NULL in
+           the response, crashing the cnf handler (r105/117/121). */
+        {
+            static kal_uint16 r122_path[4] = {0x7f20, 0x6f07, 0, 0};
+            static kal_uint8  r122_para[16];
+            l4c_smu_read_sim_req(0, 15, r122_para, 16, r122_path, 0);
+        }
         (void)m;
     }
 }
