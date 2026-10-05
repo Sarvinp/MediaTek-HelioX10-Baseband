@@ -44,7 +44,7 @@ void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
     {
         static volatile kal_uint8 r114_seq = 0;
         kal_uint32 ex1 = 0, ex2 = 0, ex3 = 0;
-        const volatile kal_uint8 *p = (const volatile kal_uint8 *)peer;
+        const volatile kal_uint8 *p = (const volatile kal_uint8 *)data;   /* R115: arg3 = response buffer */
         kal_uint32 base = (kal_uint32)r114_seq * 12;
         kal_uint8 k;
         for (k = 0; k < 12; k++) {
