@@ -114,6 +114,7 @@ extern void l4c_send_msg_to_sim(kal_uint16 msg_id, void *msg, kal_uint8 flag);
 void htc_phb_resume(void);
 __attribute__((naked)) void htc_phb_resume(void) { __asm volatile("bx lr"); }
 void htc_cnf_entry_stub(void);
+extern void kal_assert_fail_line(char* expr, char* file, kal_uint32 line);
 extern void l4c_smu_read_sim_req(kal_uint32, kal_uint16, const kal_uint8 *, kal_uint16, const kal_uint16 *, kal_uint8);
 
 /* ---- re-armed request (R73 shape) ---- */
@@ -149,6 +150,14 @@ void htc_imsi_try_fill(void)
     }
 }
 
+
+/* ---- R112 observability: one-shot asserts (dmesg markers) ----
+   M1: capture invoked. M2: scan matched.
+   kal_assert signature per kal_public_api.h usage in tree. */
+static volatile kal_uint8 r112_m1_fired = 0;
+static volatile kal_uint8 r112_m2_fired = 0;
+void htc_sim_read_cnf_capture(void *msg);
+
 /* ---- capture: called with r0 = read cnf msg (ilm) ---- */
 static const kal_uint8 *scan_for_imsi(const kal_uint8 *m, int len)
 {
@@ -176,6 +185,10 @@ void htc_sim_read_cnf_capture(void *msg)
     const kal_uint8 *p;
     /* R105: defensive — only touch plausible RAM pointers */
     if ((kal_uint32)msg <= 0x1000 || (kal_uint32)msg >= 0x800000) return;
+    if (!r112_m1_fired) {
+        r112_m1_fired = 1;
+        kal_assert_fail_line("R112M1_CAPTURE_RAN", "custom_imsi_thunk.c", 0x1111);   /* M1 */
+    }
     {
         const volatile kal_uint16 *fi = (const kal_uint16 *)((const kal_uint8 *)msg + 8);
         if (obs_n < 10) obs_idx[obs_n++] = *fi;
@@ -187,6 +200,10 @@ void htc_sim_read_cnf_capture(void *msg)
         my_imsi[0] = p[0];
         { int q; for (q=0;q<n;q++) my_imsi[1+q]=p[1+q]; }
         my_imsi_valid = 1;
+        if (!r112_m2_fired) {
+            r112_m2_fired = 1;
+            kal_assert_fail_line("R112M2_IMSI_MATCHED", "custom_imsi_thunk.c", 0x1122);   /* M2 */
+        }
     }
 }
 
