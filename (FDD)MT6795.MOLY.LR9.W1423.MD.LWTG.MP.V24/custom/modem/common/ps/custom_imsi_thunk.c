@@ -142,7 +142,10 @@ void htc_imsi_try_fill(void)
         m[11] = 0x3f; m[12] = 0x00;        /* path 3F00 7F20 */
         m[13] = 0x7f; m[14] = 0x20;
         m[15] = 0;   m[16] = 0;
-        (void)m;   /* R110: sender reverted to no-op (isolated registry test) */
+        /* R111: use the driver's OWN index for 6F07 (usim_ef_info
+           entry 14) over the SAFE tested request path */
+        l4c_smu_read_sim_req(0, 14, 0, 0, 0, 0);
+        (void)m;
     }
 }
 
