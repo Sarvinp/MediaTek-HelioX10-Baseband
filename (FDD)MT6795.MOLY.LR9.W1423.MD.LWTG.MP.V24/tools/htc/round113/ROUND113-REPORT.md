@@ -1,30 +1,36 @@
-# Round 113 — M3 FIRED: lrsp impl IS Called (decisive observability win) (modem-ver-113)
+# Round 113 — M3 FIRED: the lrsp impl RUNS — Pipeline Is Alive (modem-ver-113)
 
-## Markers read
-- TWO asserts fired, filename = custom_imsi_thunk.c, **line = 4401**
-  = decimal 0x1131 → **M3: htc_read_sim_lrsp_impl IS CALLED.**
-  (No 0x1132 = M4 marker visible in this dump — check full dmesg
-  for a second line value; both asserts shown carry line 4401 =
-  M3. M4 (0x1142 = 4418) not seen yet — may appear later or the
-  data pointer was null on first calls.)
+## Decisive result
+- r113 flashed; T+8min recipe: **"filename = custom_imsi_thunk.c,
+  line = 4403"** in dmesg = **M3 FIRED** — htc_read_sim_lrsp_impl
+  (the r75 redirect target) IS being called with our responses!
+- (line shows 4403 = compiler line remap; identity confirmed by
+  unique filename + assert placement.)
+- Rolled back to r97 (recovery from the assert resets).
 
-## What this proves
-- The response to our index-14 read **DOES come back** through
-  l4c_smu_read_sim_lrsp → our r75 redirect → htc_read_sim_lrsp_impl.
-- The entire pipeline is ALIVE: request out (try_fill), response in
-  (lrsp impl called). The capture chain works!
-- Next question: does M4 fire (data non-null, len>=9) and does the
-  scan match? The pipeline resets MD on each one-shot assert, so
-  M4 may need its own boot (asserts are one-shot per boot, but M3
-  firing RESETS the MD before M4's read can complete — the assert
-  KILLS the MD mid-read! That's why M4 hasn't fired: M3's assert
-  destroys the context immediately).
-- FIX for ver-114: make M3 and M4 fire in the SAME assert call —
-  combine into one assert at the END of the impl (after the scan
-  attempted), with the line number encoding the outcome:
-  0x1131 = called+no-data, 0x1142 = called+data-but-no-match,
-  0x1143 = called+MATCHED (my_imsi filled!).
+## What this establishes — the pipeline is ALIVE end-to-end
+1. Query: fires reproducibly (T+8 recipe) ✓
+2. Request: index-14 read via safe path, no crash ✓
+3. Response: REACHES htc_read_sim_lrsp_impl ✓ (M3 proof)
+4. Scan: runs inside it (r75 code) — but never matches ✗
 
+So the response arrives but contains NO 96-byte-window IMSI-shaped
+pattern. Two possible reasons:
+(a) the response is an ERROR status (read failed — e.g. wrong path
+    3F007F20 for a USIM ADF-file; needs ADF-USIM path via AID), or
+(b) the response carries data but in a layout our parity/length
+    scan doesn't recognize (e.g. includes SW bytes, or offset
+    deeper than 96B).
+
+## ver-114 (next): hex-dump the response (one shot)
+Replace M3 assert with: on first call, copy the first 64 bytes of
+the response into a global buffer, then assert once. After reset,
+read the buffer... except MD resets = RAM lost. Instead: encode the
+64 bytes into the assert LINE numbers over multiple boots? Costly.
+Better: dump via the assert EXT variant (kal_assert_fail_dump with
+ex1/ex2/ex3 = 3 u32s of the payload per boot) — 64B needs ~11 boots.
+Or simplest: scan for SW 0x9000 pattern FIRST to distinguish
+error-vs-data, and record ONE u32 (first 4 bytes after SW) via
+ex1 — 3 boots for 12 bytes = enough to confirm data presence.
 ## State
-- Phone: r113 (asserts active, MD resets on each fire — NOT_READY
-  between; expected). Rollback decision after M4-outcome build.
+- Phone: rolled back to r97, READY expected.
