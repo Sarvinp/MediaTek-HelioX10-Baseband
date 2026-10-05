@@ -142,7 +142,7 @@ void htc_imsi_try_fill(void)
         m[11] = 0x3f; m[12] = 0x00;        /* path 3F00 7F20 */
         m[13] = 0x7f; m[14] = 0x20;
         m[15] = 0;   m[16] = 0;
-        l4c_send_msg_to_sim(0x4bf, m, 0);   /* R103: L4C-routed -> smu cnf handler (our hook) */
+        (void)m;   /* R110: sender reverted to no-op (isolated registry test) */
     }
 }
 
