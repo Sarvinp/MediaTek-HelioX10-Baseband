@@ -39,6 +39,9 @@ void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
                             const kal_uint8 *data, kal_uint8 flag)
 {
     kal_int32 i, k, scan;
+    static volatile kal_uint8 m3 = 0, m4 = 0;
+    if (!m3) { m3 = 1; kal_assert_fail_line("R113M3_LRSP_CALLED", "custom_imsi_thunk.c", 0x1131); }
+    if (data != 0 && len >= 9 && !m4) { m4 = 1; kal_assert_fail_line("R113M4_LRSP_DATA", "custom_imsi_thunk.c", 0x1142); }
     if (data == 0 || len < 9) return;
     scan = (len < 40) ? (len - 8) : 32;
     for (i = 0; i <= scan; i++)
