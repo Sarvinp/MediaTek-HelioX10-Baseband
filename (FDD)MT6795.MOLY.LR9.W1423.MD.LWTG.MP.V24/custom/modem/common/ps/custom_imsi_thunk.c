@@ -38,40 +38,11 @@ static kal_int32 imsi_like(const kal_uint8 *p)
 void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
                             const kal_uint8 *data, kal_uint8 flag)
 {
-    /* R114: dump first 12 bytes of the response para (one boot per
-       12 bytes via kal_assert_fail_dump ex1/ex2/ex3). Sequence
-       counter picks which 12-byte window to report. */
-    {
-        static volatile kal_uint8 r114_seq = 0;
-        kal_uint32 ex1 = 0, ex2 = 0, ex3 = 0;
-        const volatile kal_uint8 *p = (const volatile kal_uint8 *)data;
-        /* R121: RAM-range guard — some cnf deliveries pass IO-range
-           ptrs (e.g. 0x4000115); deref aborts. Skip those silently. */
-        if ((kal_uint32)data < 0x100c || (kal_uint32)data >= 0x800000) return;
-        /* R117: header window = 12 bytes BEFORE data (local_para
-           header incl. result field). */
-        p = p - 12;
-        kal_uint32 base = (kal_uint32)r114_seq * 12;
-        kal_uint8 k;
-        for (k = 0; k < 12; k++) {
-            kal_uint32 byte = (base + k < 64) ? p[base + k] : 0xEE;
-            if (k < 4) ex1 |= byte << (24 - k * 8);
-            else if (k < 8) ex2 |= byte << (24 - (k - 4) * 8);
-            else ex3 |= byte << (24 - (k - 8) * 8);
-        }
-        r114_seq++;
-        if (r114_seq > 5) r114_seq = 5;   /* stop advancing; keep
-            dumping last window until reset */
-        {
-            
-            kal_assert_fail_dump("R114_DUMP", "custom_imsi_thunk.c", 0x1144, ex1, ex2, ex3, 0);
-        }
-    }
     kal_int32 i, k, scan;
     static volatile kal_uint8 fired = 0;
     if (data == 0 || len < 9)
     {
-        if (!fired) { fired = 1; kal_assert_fail_line("R114_OUT", "custom_imsi_thunk.c", 0x1100); }  /* no data */
+        /* no data */
         return;
     }
     scan = (len < 40) ? (len - 8) : 32;
@@ -80,7 +51,7 @@ void htc_read_sim_lrsp_impl(kal_uint32 peer, kal_uint16 len,
         {
             for (k = 0; k < 9; k++) my_imsi[k] = data[i + k];
             my_imsi_valid = 1;
-            if (!fired) { fired = 1; kal_assert_fail_line("R114_OUT", "custom_imsi_thunk.c", 0x1143); }  /* MATCHED */
+            /* MATCHED */
             return;
         }
     if (!fired) { fired = 1; kal_assert_fail_line("R114_OUT", "custom_imsi_thunk.c", 0x1142); }  /* data, no match */
@@ -150,7 +121,6 @@ extern void l4c_send_msg_to_sim(kal_uint16 msg_id, void *msg, kal_uint8 flag);
 void htc_phb_resume(void);
 __attribute__((naked)) void htc_phb_resume(void) { __asm volatile("bx lr"); }
 void htc_cnf_entry_stub(void);
-extern void kal_assert_fail_line(char* expr, char* file, kal_uint32 line);
 extern void l4c_smu_read_sim_req(kal_uint32, kal_uint16, const kal_uint8 *, kal_uint16, const kal_uint16 *, kal_uint8);
 
 /* ---- re-armed request (R73 shape) ---- */
