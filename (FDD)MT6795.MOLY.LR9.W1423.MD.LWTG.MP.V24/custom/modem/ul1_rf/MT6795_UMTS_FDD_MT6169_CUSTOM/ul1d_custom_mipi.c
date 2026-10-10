@@ -78,34 +78,32 @@ UL1_MIPI_DATA_TABLE_T UMTS_MIPI_SLEEP_CW[MIPI_MAX_SLEEP_IMM_BSI_CW_NUM] =
    {UMTS_MIPI_END, 0, 0, 0,{0,0}}
 };
 
-UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBandNone[UL1_MIPI_RX_EVENT_NUM] = 
+UMTS_MIPI_RX_EVENT_UMTSBandNone[UL1_MIPI_RX_EVENT_NUM] = 
 {
-	 /* No.     elm type , data idx       , evt_type       , evt_offset     */
-   /*                    { start, stop },                  ( us )         */
-   { /* 0  */ MIPI_NULL ,{ 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 1  */ MIPI_NULL ,{ 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 2  */ MIPI_NULL ,{ 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 3  */ MIPI_NULL ,{ 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 4  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 5  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 6  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 7  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 8  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 9  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 10 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 11 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 12 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 13 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 14 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 15 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 16 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 17 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 18 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 19 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 20 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 21 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 22 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 23 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_ASM,  { 0    , 1    }, MIPI_TRX_ON,  260     },
+   { MIPI_PA,   { 2    , 3    }, MIPI_TRX_ON,  312     },
+   { MIPI_ANT,  { 4    , 7    }, MIPI_TRX_ON,  520     },
+   { MIPI_ASM,  { 8    , 9    }, MIPI_TRX_OFF, 130     },
+   { MIPI_PA,   { 10   , 11   }, MIPI_TRX_OFF, 520     },
+   { MIPI_ANT,  { 12   , 12   }, MIPI_TRX_OFF, 390     },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
 };
 
 
@@ -554,13 +552,13 @@ UL1_MIPI_DATA_SUBBAND_TABLE_T* UMTS_MIPI_RX_DATA_TABLE[] =
    M_UMTS_RX_DATA(RX_LOWBAND2_INDICATOR),    /*RX_LOWBAND2_INDICATOR*/ 
 };
 
-UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_TX_EVENT_UMTSBandNone[UL1_MIPI_TX_EVENT_NUM] = 
+UMTS_MIPI_TX_EVENT_UMTSBandNone[UL1_MIPI_TX_EVENT_NUM] = 
 {
 	 /* No.     elm type , data idx       , evt_type       , evt_offset     */
    /*                     { start, stop },                  ( us )         */
-   { /* 0  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 1  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
-   { /* 2  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
+   { /* 0  */ MIPI_PA,   { 0    , 0   }, MIPI_TRX_ON,     US2CHIPCNT(200)  },
+   { /* 1  */ MIPI_PA,   { 1    , 4   }, MIPI_TRX_OFF,    US2CHIPCNT(10)  },
+   { /* 2  */ MIPI_ASM,  { 5    , 6    }, MIPI_TRX_ON,     US2CHIPCNT(200) },
    { /* 3  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
    { /* 4  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
    { /* 5  */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
