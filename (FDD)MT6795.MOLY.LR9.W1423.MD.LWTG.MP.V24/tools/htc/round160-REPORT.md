@@ -34,14 +34,32 @@
 - mml1:387 assert loop (8s cadence), SIM NOT_READY, RSSI 99.
 - No data aborts / undefines with ephy-only nops. SAFE.
 
+## Bisect results (r160)
+- b1 = ephy-nops + {697032, 6903da, 6a0eaa}: CLEAN boot, only
+  mml1:387 remains (those three sites ≠ the 387 emitter).
+- b2 = b1 + 4776aa(10B): UNDEFINE → the 4776aa nop breaks
+  r160 (code around the EE reporter changed with the BandNone
+  :=Band1 edit — it sits in the custom lib).
+- full_stack = b2 + 2354c4: UNDEFINE (same culprit).
+- 2354c4 untested alone; dropped for now.
+
+## FINAL r160 = r160_final.img (= b1, sha 897e9187)
+Stable boot (boot_completed=1), only the mml1_rf_mipi.c:387
+8s assert loop; SIM NOT_READY; no crashes. DSP table fix
+(BandNone:=Band1) still unvalidated — the 387 loop keeps
+resetting MD before the DSP walk matters.
+
 ## Next
-- Port the remaining r97 nops into the r160 build at their
-  TRUE r160 addresses by re-deriving each from disassembly
-  (not context match): the 387-emitter caller set + 529 pair.
-  The 387 assert reappearing actually HELPS: its emitter is
-  findable in the fresh image the same way as before (veneer
-  call to 0x3fb... stubs).
-- Then re-test the DSP behavior with BandNone:=Band1 tables
-  (this round's source change is still unvalidated because
-  asserts mask it — the DSP walk needs a boot WITHOUT the
-  assert loop resetting MD every 8s).
+1. Find the TRUE 387 emitter in r160 by disasm: the assert
+   text comes from the EE; in r97 the defeat was 4776aa(10B).
+   In r160 the EE reporter moved — locate it via the 'movw
+   #501' pattern (r97@4776aa) → found at 0x4776aa but the
+   surrounding fn changed; disasm the whole fn and find WHICH
+   10 bytes to nop now (probably a different sub-block).
+2. With 387 dead, the DSP walk re-test becomes possible.
+3. Only then evaluate BandNone:=Band1 effect + CIMI.
+
+## Artifacts
+- modem-ver-160/: ROUND160-REPORT.md, r160_final.img (SAFE on
+  phone), b1/b2/full_stack intermediates, derive scripts.
+- Server commit: 158f6d4 (+ bisect amendments).
