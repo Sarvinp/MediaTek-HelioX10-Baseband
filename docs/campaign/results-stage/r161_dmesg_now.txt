@@ -1,0 +1,1430 @@
+<7>[ 1655.935543]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1655.935559] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 80 345000e 0) rxq=1 len=128
+<7>[ 1655.935568] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1655.935581] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1655.935595] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fd7e00, size=3584
+<7>[ 1655.935607] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1655.935638] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1655.935653] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdc600
+<7>[ 1655.935665] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdc600, policy=1, len=3648
+<7>[ 1655.935674]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1655.936429] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 76 of 76
+<7>[ 1655.936466]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=76
+<7>[ 1655.936474]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1655.936487] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4000, size=76
+<7>[ 1655.936497] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4000, len=1600
+<7>[ 1655.936513]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1655.936528]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4000
+<7>[ 1655.936541]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4000, policy=0, len=1600
+<7>[ 1655.936548]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1655.936563]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1655.936601] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(7f02/0) L3(0/0)!
+<7>[ 1655.936626]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 4c 487000f 0) txq=1 len=76
+<7>[ 1655.936643] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4000, policy=1, len=1600
+<7>[ 1655.937479]-(0)[0:swapper/0][ccci1/mcd]MD CCIF IRQ 0x20
+<7>[ 1655.937492]-(0)[0:swapper/0][ccci1/mcd]CLDMA IRQ!
+<7>[ 1655.937531] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(7f00/2) L3(0/0)!
+<7>[ 1655.937585]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1655.937593]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1655.937606] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 80 346000e 0) rxq=1 len=128
+<7>[ 1655.937615] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1655.937627] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1655.937641] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fc5400, size=3584
+<7>[ 1655.937653] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1655.937684] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1655.937698] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdfd00
+<7>[ 1655.937711] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdfd00, policy=1, len=3648
+<7>[ 1655.937719]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1655.938476] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 76 of 76
+<7>[ 1655.938514]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=76
+<7>[ 1655.938522]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1655.938536] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4100, size=76
+<7>[ 1655.938547] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4100, len=1600
+<7>[ 1655.938563]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1655.938579]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4100
+<7>[ 1655.938592]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4100, policy=0, len=1600
+<7>[ 1655.938599]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1655.938614]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1655.938654] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(7f02/0) L3(0/0)!
+<7>[ 1655.938678]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 4c 488000f 0) txq=1 len=76
+<7>[ 1655.938695] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4100, policy=1, len=1600
+<7>[ 1655.939531]-(0)[0:swapper/0][ccci1/mcd]MD CCIF IRQ 0x20
+<7>[ 1655.939544]-(0)[0:swapper/0][ccci1/mcd]CLDMA IRQ!
+<7>[ 1655.939583] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(7f00/2) L3(0/0)!
+<7>[ 1655.939637]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1655.939645]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1655.939659] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 80 347000e 0) rxq=1 len=128
+<7>[ 1655.939668] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1655.939681] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1655.939695] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fd7b00, size=3584
+<7>[ 1655.939707] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1655.939737] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1655.939751] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc0705b8400
+<7>[ 1655.939764] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc0705b8400, policy=1, len=3648
+<7>[ 1655.939772]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1655.941129] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 76 of 76
+<7>[ 1655.941176]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=76
+<7>[ 1655.941185]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1655.941198] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4200, size=76
+<7>[ 1655.941208] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4200, len=1600
+<7>[ 1655.941224]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1655.941240]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4200
+<7>[ 1655.941252]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4200, policy=0, len=1600
+<7>[ 1655.941260]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1655.941278]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1655.941320] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(7f02/0) L3(0/0)!
+<7>[ 1655.941346]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 4c 489000f 0) txq=1 len=76
+<7>[ 1655.941365] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4200, policy=1, len=1600
+<7>[ 1655.941597]-(0)[0:swapper/0][ccci1/mcd]MD CCIF IRQ 0x20
+<7>[ 1655.941616]-(0)[0:swapper/0][ccci1/mcd]CLDMA IRQ!
+<7>[ 1655.941655] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(7f00/2) L3(0/0)!
+<7>[ 1655.941716]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1655.941724]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1655.941737] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 80 348000e 0) rxq=1 len=128
+<7>[ 1655.941746] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1655.941761] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1655.941775] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdfa00, size=3584
+<7>[ 1655.941787] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1655.941818] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1655.941832] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fded00
+<7>[ 1655.941845] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fded00, policy=1, len=3648
+<7>[ 1655.941853]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1655.942619] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 540 of 540
+<7>[ 1655.942657]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=540
+<7>[ 1655.942665]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1655.942680] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4300, size=540
+<7>[ 1655.942690] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4300, len=1600
+<7>[ 1655.942707]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1655.942723]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4300
+<7>[ 1655.942735]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4300, policy=0, len=1600
+<7>[ 1655.942743]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1655.942767]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1655.942806] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(7f02/0) L3(0/0)!
+<7>[ 1655.942835]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 21c 48a000f 0) txq=1 len=540
+<7>[ 1655.942853] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4300, policy=1, len=1600
+<7>[ 1655.943668]-(0)[0:swapper/0][ccci1/mcd]MD CCIF IRQ 0x20
+<7>[ 1655.943682]-(0)[0:swapper/0][ccci1/mcd]CLDMA IRQ!
+<7>[ 1655.943721] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(7f00/2) L3(0/0)!
+<7>[ 1655.943775]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1655.943783]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1655.943796] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 80 349000e 0) rxq=1 len=128
+<7>[ 1655.943805] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1655.943818] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1655.943833] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdb800, size=3584
+<7>[ 1655.943844] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1655.943876] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1655.943891] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe3600
+<7>[ 1655.943903] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe3600, policy=1, len=3648
+<7>[ 1655.943912]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1655.944681] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 380 of 380
+<7>[ 1655.944717]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=380
+<7>[ 1655.944725]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1655.944738] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4400, size=380
+<7>[ 1655.944748] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4400, len=1600
+<7>[ 1655.944765]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1655.944781]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4400
+<7>[ 1655.944793]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4400, policy=0, len=1600
+<7>[ 1655.944801]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1655.944821]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1655.944860] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(7f02/0) L3(0/0)!
+<7>[ 1655.944889]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 17c 48b000f 0) txq=1 len=380
+<7>[ 1655.944906] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4400, policy=1, len=1600
+<7>[ 1655.946910]-(0)[0:swapper/0][ccci1/mcd]MD CCIF IRQ 0x2
+<5>[ 1655.946919]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 0
+<5>[ 1655.946932]-(0)[0:swapper/0][ccci1/mcd]Disable WDT at exception enter.
+<5>[ 1655.946953]-(0)[0:swapper/0][ccci1/ken]MD exception logical 3->1
+<5>[ 1655.946967]-(0)[0:swapper/0][ccci1/plat]dbgapb_base value=0x0
+<5>[ 1655.947007]-(0)[0:swapper/0][ccci1/mcd]cldma_stop_for_ee from md_cd_ccif_isr
+<7>[ 1655.948102]-(0)[0:swapper/0][ccci1/mcd]MD CCIF IRQ 0xC
+<5>[ 1655.948111]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 2
+<5>[ 1655.948121]-(0)[0:swapper/0][ccci1/ken]MD exception logical 1->2
+<5>[ 1655.948132]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 3
+<5>[ 1655.993487] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 1656.009831] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 1656.998679] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 1657.000336] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 1657.000362] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 1657.000382] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 8845538, period 1143060923, req_cnt=5 
+<6>[ 1657.000403] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=4133290 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 1657.000423] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=7680 kB/s, size: 61440 bytes, time:8 ms
+<6>[ 1657.000443] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 1657.000478] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00398:00002:00008192:00000:00000000}{06191:00001:00004096:00000:00000000}{00949:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[ 1657.000500] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:833104)(FD:52)(ND:66384)(WB:0)(NW:65932)
+<3>[ 1657.939823] (0)[7040:kworker/0:2]aee_kernel_dal_api : </home/aa/Project/HIMARUHL_Asia_TW_L50_CRC_Sense70_Stable_464157/kernel-3.10/drivers/misc/mediatek/eccci/modem_cldma.c:1236> Modem exception dump start, please wait up to 5 minutes.
+<3>[ 1657.939823] 
+<5>[ 1657.939859] (0)[7040:kworker/0:2]DAL not allowed (mode 4)
+<5>[ 1657.939891] (0)[7040:kworker/0:2][ccci1/mcd]cldma_stop from process_one_work
+<5>[ 1657.939936] (0)[7040:kworker/0:2][ccci1/mcd]send clearq_ack to MD
+<7>[ 1657.939996]-(0)[0:swapper/0][ccci1/mcd]MD CCIF IRQ 0x10
+<5>[ 1657.940008]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 5
+<5>[ 1657.940048] (0)[7040:kworker/0:2][ccci1/mcd]cldma_reset from process_one_work
+<5>[ 1657.940069] (0)[7040:kworker/0:2][ccci1/mcd]cldma_stop from process_one_work
+<5>[ 1657.941877]-(0)[7040:kworker/0:2][ccci1/ken]MD exception logical 2->3
+<5>[ 1657.941901] (0)[7040:kworker/0:2][ccci1/mcd]cldma_start from process_one_work
+<7>[ 1657.941950]-(0)[7040:kworker/0:2][ccci1/mcd]CLDMA IRQ!
+<7>[ 1657.942023] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(100/1) L3(0/0)!
+<7>[ 1657.942139]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1657.942152]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1657.942174] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (5745444d 4 80000000 45584350) rxq=0 len=16
+<7>[ 1657.942190]-(0)[1444:kworker/u17:3][ccci1/ipc]recv on ccci_ctrl, len=0
+<7>[ 1657.942221] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1657.942244] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdd100, size=3584
+<7>[ 1657.942261] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq0 collected, result=0, count=1
+<7>[ 1657.942311] (0)[98:ccci_ctrl][ccci1/ken]read on ccci_ctrl
+<5>[ 1657.942325] (0)[98:ccci_ctrl][ccci1/ken]control message 0x4,0x45584350
+<5>[ 1657.942342] (0)[98:ccci_ctrl][ccci1/plat]dbgapb_base value=0x0
+<7>[ 1657.942396]-(0)[98:ccci_ctrl][ccci0/bfm]ccci_send_virtual_md_msg alloc req=ffffffc00116e698, i=1861 size=16
+<7>[ 1657.942407]-(0)[98:ccci_ctrl][ccci0/bfm]pool count-=714
+<7>[ 1657.942425] (0)[98:ccci_ctrl][ccci0/bfm]ccci_alloc_req alloc skb ffffffc0705cbe00, size=16
+<7>[ 1657.942440] (0)[98:ccci_ctrl][ccci0/bfm]alloc ok, req=ffffffc00116e698 skb=ffffffc0705cbe00, len=128
+<7>[ 1657.942456] (0)[98:ccci_ctrl][ccci1/chr]recv on ccci_monitor, len=0
+<7>[ 1657.942519]-(0)[98:ccci_ctrl][ccci0/bfm]ccci_send_msg_to_md alloc req=ffffffc00116e6d0, i=1862 size=16
+<7>[ 1657.942530]-(0)[98:ccci_ctrl][ccci0/bfm]pool count-=713
+<7>[ 1657.942547] (0)[98:ccci_ctrl][ccci0/bfm]ccci_alloc_req alloc skb ffffffc0705cbd00, size=16
+<7>[ 1657.942562] (0)[98:ccci_ctrl][ccci0/bfm]alloc ok, req=ffffffc00116e6d0 skb=ffffffc0705cbd00, len=128
+<7>[ 1657.942583]-(0)[98:ccci_ctrl][ccci1/mcd]get a Tx req on q0 free=16
+<7>[ 1657.942608]-(0)[98:ccci_ctrl][ccci0/bfm]md_cd_send_request free req=ffffffc00116e6d0, policy=0, skb=ffffffc0705cbd00
+<7>[ 1657.942627]-(0)[98:ccci_ctrl][ccci0/bfm]ccci_free_req free skb ffffffc0705cbd00, policy=0, len=128
+<7>[ 1657.942639]-(0)[98:ccci_ctrl][ccci0/bfm]pool count+=714
+<7>[ 1657.942658]-(0)[98:ccci_ctrl][ccci1/mcd]CLDMA IRQ!
+<7>[ 1657.942706] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(101/1) L3(0/0)!
+<7>[ 1657.942746]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (ffffffff 4 80000001 45584350) txq=0 len=16
+<7>[ 1657.942771] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc0705cbd00, policy=1, len=128
+<7>[ 1657.942825]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e6d0, i=1862 size=-1
+<7>[ 1657.942837]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=713
+<7>[ 1657.942854] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (5745444d 6 80010000 45524543) rxq=0 len=528
+<7>[ 1657.942867]-(0)[6203:kworker/u17:1][ccci1/ipc]recv on ccci_ctrl, len=0
+<7>[ 1657.942878] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1657.942897] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe1c00, size=3584
+<7>[ 1657.942912] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq0 collected, result=0, count=1
+<7>[ 1657.942949] (0)[399:ccci_mdinit][ccci1/chr]read on ccci_monitor for 16
+<7>[ 1657.942970] (0)[399:ccci_mdinit][ccci0/bfm]dev_char_read free req=ffffffc00116e698, policy=1, skb=ffffffc0705cbe00
+<7>[ 1657.942988] (0)[399:ccci_mdinit][ccci0/bfm]ccci_free_req free skb ffffffc0705cbe00, policy=1, len=128
+<7>[ 1657.942999]-(0)[399:ccci_mdinit][ccci0/bfm]pool count+=714
+<7>[ 1657.943256] (0)[98:ccci_ctrl][ccci0/bfm]port_kernel_thread free req=ffffffc00116e660, policy=1, skb=ffffffc070fdab00
+<7>[ 1657.943275] (0)[98:ccci_ctrl][ccci0/bfm]ccci_free_req free skb ffffffc070fdab00, policy=1, len=3648
+<7>[ 1657.943287]-(0)[98:ccci_ctrl][ccci0/bfm]pool count+=715
+<7>[ 1657.943298] (0)[98:ccci_ctrl][ccci1/ken]read on ccci_ctrl
+<5>[ 1657.943309] (0)[98:ccci_ctrl][ccci1/ken]control message 0x6,0x45524543
+<7>[ 1657.943337] (0)[98:ccci_ctrl][ccci0/bfm]port_kernel_thread free req=ffffffc00116e6d0, policy=1, skb=ffffffc0705b9b00
+<7>[ 1657.943354] (0)[98:ccci_ctrl][ccci0/bfm]ccci_free_req free skb ffffffc0705b9b00, policy=1, len=3648
+<7>[ 1657.943366]-(0)[98:ccci_ctrl][ccci0/bfm]pool count+=716
+<5>[ 1657.949818] (0)[0:swapper/0][ccci1/ken]MD exception timer 1:disable tracing
+<5>[ 1657.949836] (0)[0:swapper/0][ccci1/ken]MD exception timer 1! ee=23d
+<7>[ 1657.949851] (0)[0:swapper/0][ccci1/ken]Recv SWINT & MD_EX & MD_EX_REC_OK
+<5>[ 1657.949863] (0)[0:swapper/0][ccci1/ken]Dump MD EX log disabled
+<5>[ 1658.003951] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 1658.020021] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 1658.089867] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[ 1658.270233] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4986924, period 1269888539, req_cnt=3 
+<6>[ 1658.270267] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=553048 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 1658.270288] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8192 kB/s, size: 32768 bytes, time:4 ms
+<6>[ 1658.270308] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 1658.270338] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}{00920:00001:00004096:00000:00000000}{00916:00002:00008192:00000:00000000}
+<6>[ 1658.270359] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:833112)(FD:8)(ND:66412)(WB:64)(NW:65940)
+<7>[ 1658.589861]-(0)[0:swapper/0][Power/swap] dpidle_cnt[0]=0, rgidle_cnt[0]=448895
+<7>[ 1658.589885]-(0)[0:swapper/0][Power/swap] dpidle_cnt[1]=0, rgidle_cnt[1]=275579
+<7>[ 1658.589899]-(0)[0:swapper/0][Power/swap] dpidle_cnt[2]=0, rgidle_cnt[2]=40799
+<7>[ 1658.589913]-(0)[0:swapper/0][Power/swap] dpidle_cnt[3]=0, rgidle_cnt[3]=18499
+<7>[ 1658.589926]-(0)[0:swapper/0][Power/swap] dpidle_cnt[4]=0, rgidle_cnt[4]=12927
+<7>[ 1658.589939]-(0)[0:swapper/0][Power/swap] dpidle_cnt[5]=0, rgidle_cnt[5]=11273
+<7>[ 1658.589952]-(0)[0:swapper/0][Power/swap] dpidle_cnt[6]=0, rgidle_cnt[6]=8505
+<7>[ 1658.589965]-(0)[0:swapper/0][Power/swap] dpidle_cnt[7]=0, rgidle_cnt[7]=4730
+<7>[ 1658.589979]-(0)[0:swapper/0][Power/swap] [0]dpidle_block_cnt[by_cpu]=6922
+<7>[ 1658.589991]-(0)[0:swapper/0][Power/swap] [1]dpidle_block_cnt[by_clk]=1288
+<7>[ 1658.590003]-(0)[0:swapper/0][Power/swap] [2]dpidle_block_cnt[by_tmr]=0
+<7>[ 1658.590015]-(0)[0:swapper/0][Power/swap] [3]dpidle_block_cnt[by_oth]=0
+<7>[ 1658.590028]-(0)[0:swapper/0][Power/swap] [4]dpidle_block_cnt[by_vtg]=0
+<7>[ 1658.590045]-(0)[0:swapper/0][Power/swap] [00]dpidle_condition_mask[CG_PERI ]=0x2ff61ffd		dpidle_block_mask[CG_PERI ]=0x00000400
+<7>[ 1658.590061]-(0)[0:swapper/0][Power/swap] [01]dpidle_condition_mask[CG_INFRA]=0x0000a080		dpidle_block_mask[CG_INFRA]=0x00000000
+<7>[ 1658.590076]-(0)[0:swapper/0][Power/swap] [02]dpidle_condition_mask[CG_DISP0]=0xffffffff		dpidle_block_mask[CG_DISP0]=0x00000000
+<7>[ 1658.590092]-(0)[0:swapper/0][Power/swap] [03]dpidle_condition_mask[CG_DISP1]=0x000003ff		dpidle_block_mask[CG_DISP1]=0x00000000
+<7>[ 1658.590107]-(0)[0:swapper/0][Power/swap] [04]dpidle_condition_mask[CG_IMAGE]=0x00000be1		dpidle_block_mask[CG_IMAGE]=0x00000000
+<7>[ 1658.590122]-(0)[0:swapper/0][Power/swap] [05]dpidle_condition_mask[CG_MFG  ]=0x0000000f		dpidle_block_mask[CG_MFG  ]=0x00000000
+<7>[ 1658.590137]-(0)[0:swapper/0][Power/swap] [06]dpidle_condition_mask[CG_AUDIO]=0x00000000		dpidle_block_mask[CG_AUDIO]=0x00000000
+<7>[ 1658.590153]-(0)[0:swapper/0][Power/swap] [07]dpidle_condition_mask[CG_VDEC0]=0x00000001		dpidle_block_mask[CG_VDEC0]=0x00000000
+<7>[ 1658.590168]-(0)[0:swapper/0][Power/swap] [08]dpidle_condition_mask[CG_VDEC1]=0x00000001		dpidle_block_mask[CG_VDEC1]=0x00000000
+<7>[ 1658.590183]-(0)[0:swapper/0][Power/swap] [09]dpidle_condition_mask[CG_MJC  ]=0x0000000f		dpidle_block_mask[CG_MJC  ]=0x00000000
+<7>[ 1658.590199]-(0)[0:swapper/0][Power/swap] [10]dpidle_condition_mask[CG_VENC ]=0x00001111		dpidle_block_mask[CG_VENC ]=0x00000000
+<5>[ 1658.696651] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 1658.699421] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4829 AUX_VCHRIN_AP=4781
+<5>[ 1658.701385] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 1658.701821] (0)[173:bat_thread_kthr][FGADC] Curr:+466, CC:26, TCC: 24, *(rtc)100
+<5>[ 1658.701821] 		 Volt:4375, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 1658.701821] 		 SOC_by_c:86,100,2738, Caging:2738,0,-8,0,0,1000,4401,1000
+<5>[ 1658.701821] 		 D0:14, D1:14,100,103, BattID:0
+<5>[ 1658.701848] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 1658.702111] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4829),AvgT=(32),T=(32),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4375),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 1658.705753] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 1658.706043] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 1658.706073] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 1658.706201] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 1658.706459] (0)[173:bat_thread_kthr]htc_battery_limited_power = 32 degC+++
+<5>[ 1658.706473] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 1658.707374] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 1658.709152] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=32.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 1658.709177] (0)[385:healthd]healthd: send_already = 0
+<7>[ 1658.719943] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 1658.789819] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 1659.009153] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 1659.992245] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[ 1659.992330] (0)[1152:tx_thread][wlan] [13] TRANSITION: [0] -> [2]
+<6>[ 1659.992361] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[39] to CMD Q
+<6>[ 1659.992402] (0)[1152:tx_thread][wlan] [19] TRANSITION: [0] -> [1]
+<6>[ 1659.992423] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x03] SEQ[40] to CMD Q
+<6>[ 1659.992476] (0)[1153:hif_thread][wlan] DRIVER OWN
+<6>[ 1659.994104] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<7>[ 1660.009881] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 1660.010235] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[39] SET[1] LEN[20]
+<6>[ 1660.010413] (0)[1153:hif_thread][wlan] TX CMD: ID[0x03] SEQ[40] SET[1] LEN[388]
+<5>[ 1660.049939] (0)[174:mtk charger_hv_][chr_plug_out_sw_detect]1 Reg[0x8d36]=0x1800
+<7>[ 1660.069807] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[ 1660.230117]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 1660.230173] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 1660.230194] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<5>[ 1660.579902] (0)[174:mtk charger_hv_][0x805e]=0x1bc6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef8a,[0x807a]=0x4
+<6>[ 1660.611926] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 7670306, period 2341677231, req_cnt=11 
+<6>[ 1660.611965] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=3920538 sectors offset, req_cnt=11, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 1660.611986] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6436 kB/s, size: 45056 bytes, time:7 ms
+<6>[ 1660.612006] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 1660.612040] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00949:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}{06191:00001:00004096:00000:00000000}{00916:00002:00008192:00000:00000000}
+<6>[ 1660.612063] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:833116)(FD:32)(ND:66420)(WB:0)(NW:65988)
+<7>[ 1660.640024] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 1661.146141]-(0)[7865:main][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.146254] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(300/2) L3(0/0)!
+<7>[ 1661.146385]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.146394]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.146412] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 18 8000000e 0) rxq=1 len=24
+<7>[ 1661.146424] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.146451] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.146467] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fde700, size=3584
+<7>[ 1661.146481] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.146529] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.146547] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdf700
+<7>[ 1661.146562] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdf700, policy=1, len=3648
+<7>[ 1661.146572]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.146726] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.146774]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.146782]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.146795] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4500, size=32
+<7>[ 1661.146805] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4500, len=1600
+<7>[ 1661.146823]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.146840]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4500
+<7>[ 1661.146853]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4500, policy=0, len=1600
+<7>[ 1661.146860]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.146877]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.146919] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/0) L3(0/0)!
+<7>[ 1661.146937]-(0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.146961]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 f 0) txq=1 len=32
+<7>[ 1661.146984] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4500, policy=1, len=1600
+<7>[ 1661.147016] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(300/2) L3(0/0)!
+<7>[ 1661.147054]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.147061]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.147074] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 18 8001000e 0) rxq=1 len=24
+<7>[ 1661.147082] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.147090] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.147104] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc0705ba300, size=3584
+<7>[ 1661.147114] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.147550] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.147565] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdcb00
+<7>[ 1661.147578] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdcb00, policy=1, len=3648
+<7>[ 1661.147586]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.147658] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 24 of 24
+<7>[ 1661.147688]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=24
+<7>[ 1661.147696]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.147708] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4600, size=24
+<7>[ 1661.147719] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4600, len=1600
+<7>[ 1661.147734]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.147748]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4600
+<7>[ 1661.147761]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4600, policy=0, len=1600
+<7>[ 1661.147768]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.147782]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.147819] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/0) L3(0/0)!
+<7>[ 1661.147843]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 18 1000f 0) txq=1 len=24
+<7>[ 1661.147862] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4600, policy=1, len=1600
+<7>[ 1661.147943]-(0)[917:logcat][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.147980] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(300/2) L3(0/0)!
+<7>[ 1661.148020]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.148028]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.148040] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 5c 8002000e 0) rxq=1 len=92
+<7>[ 1661.148049] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.148057] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.148070] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdec00, size=3584
+<7>[ 1661.148081] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.148341] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.148357] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdd800
+<7>[ 1661.148370] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdd800, policy=1, len=3648
+<7>[ 1661.148378]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.148576] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.148608]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.148616]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.148628] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4700, size=32
+<7>[ 1661.148639] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4700, len=1600
+<7>[ 1661.148654]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.148668]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4700
+<7>[ 1661.148681]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4700, policy=0, len=1600
+<7>[ 1661.148688]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.148702]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.148742] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.148769]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 20 2000f 0) txq=1 len=32
+<7>[ 1661.148786] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4700, policy=1, len=1600
+<7>[ 1661.148827]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.148835]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.148847] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 20 8003000e 0) rxq=1 len=32
+<7>[ 1661.148857] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.148865] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.148878] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc0705b8900, size=3584
+<7>[ 1661.148889] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.149153] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.149168] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdb100
+<7>[ 1661.149181] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdb100, policy=1, len=3648
+<7>[ 1661.149189]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.149258] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.149288]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.149296]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.149308] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4800, size=40
+<7>[ 1661.149318] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4800, len=1600
+<7>[ 1661.149333]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.149348]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4800
+<7>[ 1661.149360]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4800, policy=0, len=1600
+<7>[ 1661.149368]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.149380]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.149419] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.149445]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 28 3000f 0) txq=1 len=40
+<7>[ 1661.149461] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4800, policy=1, len=1600
+<7>[ 1661.149501]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.149508]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.149520] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 30 8004000e 0) rxq=1 len=48
+<7>[ 1661.149528] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.149537] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.149550] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe3700, size=3584
+<7>[ 1661.149560] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.149888] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.149903] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe0200
+<7>[ 1661.149916] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe0200, policy=1, len=3648
+<7>[ 1661.149924]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.149989] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.150019]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.150026]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.150040] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4900, size=32
+<7>[ 1661.150050] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4900, len=1600
+<7>[ 1661.150066]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.150080]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4900
+<7>[ 1661.150092]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4900, policy=0, len=1600
+<7>[ 1661.150100]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.150113]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.150153] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.150179]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 20 4000f 0) txq=1 len=32
+<7>[ 1661.150195] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4900, policy=1, len=1600
+<7>[ 1661.150234]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.150242]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.150254] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 28 8005000e 0) rxq=1 len=40
+<7>[ 1661.150263] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.150275] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.150288] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe0b00, size=3584
+<7>[ 1661.150299] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.151099] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.151115] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fde000
+<7>[ 1661.151128] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fde000, policy=1, len=3648
+<7>[ 1661.151136]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.151208] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 48 of 48
+<7>[ 1661.151241]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=48
+<7>[ 1661.151249]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.151261] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4a00, size=48
+<7>[ 1661.151271] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4a00, len=1600
+<7>[ 1661.151286]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.151300]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4a00
+<7>[ 1661.151312]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4a00, policy=0, len=1600
+<7>[ 1661.151320]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.151334]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.151374] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.151401]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 30 5000f 0) txq=1 len=48
+<7>[ 1661.151418] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4a00, policy=1, len=1600
+<7>[ 1661.151460]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.151468]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.151480] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 20 8006000e 0) rxq=1 len=32
+<7>[ 1661.151489] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.151497] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.151510] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc0705b8d00, size=3584
+<7>[ 1661.151521] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.151774] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.151789] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdbc00
+<7>[ 1661.151801] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdbc00, policy=1, len=3648
+<7>[ 1661.151810]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.151888] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.151919]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.151927]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.151939] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4b00, size=32
+<7>[ 1661.151949] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4b00, len=1600
+<7>[ 1661.151964]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.151978]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4b00
+<7>[ 1661.151991]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4b00, policy=0, len=1600
+<7>[ 1661.151998]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.152011]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.152050] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.152076]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 20 6000f 0) txq=1 len=32
+<7>[ 1661.152092] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4b00, policy=1, len=1600
+<7>[ 1661.152132]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.152139]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.152154] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 5c 8007000e 0) rxq=1 len=92
+<7>[ 1661.152162] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.152171] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.152184] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fda500, size=3584
+<7>[ 1661.152195] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.152441] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.152456] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe1b00
+<7>[ 1661.152469] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe1b00, policy=1, len=3648
+<7>[ 1661.152477]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.152593] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.152625]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.152633]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.152645] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4c00, size=32
+<7>[ 1661.152656] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4c00, len=1600
+<7>[ 1661.152671]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.152686]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4c00
+<7>[ 1661.152698]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4c00, policy=0, len=1600
+<7>[ 1661.152705]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.152722]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.152763] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.152794]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 7000f 0) txq=1 len=32
+<7>[ 1661.152809] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4c00, policy=1, len=1600
+<7>[ 1661.152854]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.152862]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.152875] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 20 8008000e 0) rxq=1 len=32
+<7>[ 1661.152884] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.152892] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.152906] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc0705b9d00, size=3584
+<7>[ 1661.152917] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.153177] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.153193] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fd7900
+<7>[ 1661.153205] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fd7900, policy=1, len=3648
+<7>[ 1661.153213]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.153279] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.153310]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.153318]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.153330] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4d00, size=40
+<7>[ 1661.153340] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4d00, len=1600
+<7>[ 1661.153355]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.153370]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4d00
+<7>[ 1661.153383]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4d00, policy=0, len=1600
+<7>[ 1661.153390]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.153404]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.153442] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.153468]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 28 8000f 0) txq=1 len=40
+<7>[ 1661.153483] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4d00, policy=1, len=1600
+<7>[ 1661.153523]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.153531]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.153543] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 30 8009000e 0) rxq=1 len=48
+<7>[ 1661.153551] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.153560] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.153573] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe2900, size=3584
+<7>[ 1661.153584] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.153839] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.153854] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fda900
+<7>[ 1661.153866] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fda900, policy=1, len=3648
+<7>[ 1661.153875]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.153939] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.153968]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.153975]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.153987] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4e00, size=32
+<7>[ 1661.153998] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4e00, len=1600
+<7>[ 1661.154013]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.154027]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4e00
+<7>[ 1661.154040]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4e00, policy=0, len=1600
+<7>[ 1661.154047]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.154060]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.154099] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.154126]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 9000f 0) txq=1 len=32
+<7>[ 1661.154141] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4e00, policy=1, len=1600
+<7>[ 1661.154180]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.154188]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.154200] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 28 800a000e 0) rxq=1 len=40
+<7>[ 1661.154209] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.154217] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.154230] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe3800, size=3584
+<7>[ 1661.154241] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.154491] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.154506] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fd7e00
+<7>[ 1661.154519] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fd7e00, policy=1, len=3648
+<7>[ 1661.154527]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.154590] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 48 of 48
+<7>[ 1661.154619]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=48
+<7>[ 1661.154627]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.154640] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b4f00, size=48
+<7>[ 1661.154650] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b4f00, len=1600
+<7>[ 1661.154665]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.154680]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b4f00
+<7>[ 1661.154692]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b4f00, policy=0, len=1600
+<7>[ 1661.154700]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.154718]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.154756] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.154786]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 30 a000f 0) txq=1 len=48
+<7>[ 1661.154801] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b4f00, policy=1, len=1600
+<7>[ 1661.154844]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.154853]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.154865] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 20 800b000e 0) rxq=1 len=32
+<7>[ 1661.154873] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.154882] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.154895] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc0705b8700, size=3584
+<7>[ 1661.154906] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.155160] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.155175] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fc5400
+<7>[ 1661.155188] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fc5400, policy=1, len=3648
+<7>[ 1661.155196]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.155267] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.155297]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.155305]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.155317] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5000, size=32
+<7>[ 1661.155327] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5000, len=1600
+<7>[ 1661.155342]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.155356]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5000
+<7>[ 1661.155369]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5000, policy=0, len=1600
+<7>[ 1661.155376]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.155389]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.155428] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.155454]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 b000f 0) txq=1 len=32
+<7>[ 1661.155469] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5000, policy=1, len=1600
+<7>[ 1661.155508]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.155516]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.155528] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 5c 800c000e 0) rxq=1 len=92
+<7>[ 1661.155536] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.155544] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.155558] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fd8000, size=3584
+<7>[ 1661.155569] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.155821] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.155836] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fd7b00
+<7>[ 1661.155849] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fd7b00, policy=1, len=3648
+<7>[ 1661.155857]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.155958] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.155989]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.155996]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.156009] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5100, size=32
+<7>[ 1661.156019] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5100, len=1600
+<7>[ 1661.156034]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.156048]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5100
+<7>[ 1661.156060]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5100, policy=0, len=1600
+<7>[ 1661.156068]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.156080]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.156120] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.156146]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 20 c000f 0) txq=1 len=32
+<7>[ 1661.156161] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5100, policy=1, len=1600
+<7>[ 1661.156200]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.156208]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.156220] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 20 800d000e 0) rxq=1 len=32
+<7>[ 1661.156228] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.156237] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.156250] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fd7d00, size=3584
+<7>[ 1661.156261] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.156514] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.156529] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdfa00
+<7>[ 1661.156542] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdfa00, policy=1, len=3648
+<7>[ 1661.156550]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.156611] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.156641]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.156649]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.156661] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5200, size=40
+<7>[ 1661.156671] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5200, len=1600
+<7>[ 1661.156686]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.156700]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5200
+<7>[ 1661.156712]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5200, policy=0, len=1600
+<7>[ 1661.156720]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.156734]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.156773] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.156799]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 28 d000f 0) txq=1 len=40
+<7>[ 1661.156814] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5200, policy=1, len=1600
+<7>[ 1661.156854]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.156862]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.156876] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 30 800e000e 0) rxq=1 len=48
+<7>[ 1661.156884] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.156893] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.156906] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdee00, size=3584
+<7>[ 1661.156917] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.157227] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.157243] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdb800
+<7>[ 1661.157255] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdb800, policy=1, len=3648
+<7>[ 1661.157263]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.157327] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.157356]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.157364]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.157378] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5300, size=32
+<7>[ 1661.157388] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5300, len=1600
+<7>[ 1661.157404]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.157418]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5300
+<7>[ 1661.157430]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5300, policy=0, len=1600
+<7>[ 1661.157438]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.157455]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.157494] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.157523]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 20 e000f 0) txq=1 len=32
+<7>[ 1661.157539] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5300, policy=1, len=1600
+<7>[ 1661.157583]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.157591]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.157603] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 28 800f000e 0) rxq=1 len=40
+<7>[ 1661.157611] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.157620] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.157633] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe2400, size=3584
+<7>[ 1661.157644] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.158020] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.158035] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe0100
+<7>[ 1661.158048] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe0100, policy=1, len=3648
+<7>[ 1661.158057]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.158275] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 48 of 48
+<7>[ 1661.158307]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=48
+<7>[ 1661.158315]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.158328] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5400, size=48
+<7>[ 1661.158338] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5400, len=1600
+<7>[ 1661.158353]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.158369]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5400
+<7>[ 1661.158381]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5400, policy=0, len=1600
+<7>[ 1661.158388]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.158406]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.158443] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.158473]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 30 f000f 0) txq=1 len=48
+<7>[ 1661.158489] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5400, policy=1, len=1600
+<7>[ 1661.158534]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.158542]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.158557] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 20 8010000e 0) rxq=1 len=32
+<7>[ 1661.158566] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.158574] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.158588] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fd8100, size=3584
+<7>[ 1661.158598] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.158803] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.158818] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fde700
+<7>[ 1661.158830] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fde700, policy=1, len=3648
+<7>[ 1661.158838]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.159124] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.159157]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.159165]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.159177] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5500, size=32
+<7>[ 1661.159187] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5500, len=1600
+<7>[ 1661.159202]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.159217]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5500
+<7>[ 1661.159229]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5500, policy=0, len=1600
+<7>[ 1661.159236]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.159250]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.159290] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.159316]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 20 10000f 0) txq=1 len=32
+<7>[ 1661.159331] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5500, policy=1, len=1600
+<7>[ 1661.159373]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.159380]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.159393] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 5c 8011000e 0) rxq=1 len=92
+<7>[ 1661.159402] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.159410] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.159423] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe3200, size=3584
+<7>[ 1661.159434] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.159573] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.159588] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc0705ba300
+<7>[ 1661.159601] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc0705ba300, policy=1, len=3648
+<7>[ 1661.159609]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.161009] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.161059]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.161067]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.161079] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5600, size=32
+<7>[ 1661.161089] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5600, len=1600
+<7>[ 1661.161106]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.161121]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5600
+<7>[ 1661.161133]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5600, policy=0, len=1600
+<7>[ 1661.161141]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.161158]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.161200] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.161231]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 11000f 0) txq=1 len=32
+<7>[ 1661.161247] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5600, policy=1, len=1600
+<7>[ 1661.161295]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.161302]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.161315] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 20 8012000e 0) rxq=1 len=32
+<7>[ 1661.161324] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.161340] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.161353] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fd7800, size=3584
+<7>[ 1661.161365] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.161529] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.161544] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdec00
+<7>[ 1661.161557] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdec00, policy=1, len=3648
+<7>[ 1661.161565]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.161855] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.161889]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.161897]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.161909] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5700, size=40
+<7>[ 1661.161919] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5700, len=1600
+<7>[ 1661.161935]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.161950]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5700
+<7>[ 1661.161962]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5700, policy=0, len=1600
+<7>[ 1661.161969]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.161987]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.162026] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.162057]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 28 12000f 0) txq=1 len=40
+<7>[ 1661.162073] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5700, policy=1, len=1600
+<7>[ 1661.162120]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.162128]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.162140] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 30 8013000e 0) rxq=1 len=48
+<7>[ 1661.162149] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.162157] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.162170] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe0d00, size=3584
+<7>[ 1661.162182] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.164043] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.164075] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc0705b8900
+<7>[ 1661.164089] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc0705b8900, policy=1, len=3648
+<7>[ 1661.164099]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.164588] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.164682]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.164690]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.164708] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5800, size=32
+<7>[ 1661.164718] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5800, len=1600
+<7>[ 1661.164741]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.164759]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5800
+<7>[ 1661.164772]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5800, policy=0, len=1600
+<7>[ 1661.164780]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.164810]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.164872] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.164910]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 13000f 0) txq=1 len=32
+<7>[ 1661.164933] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5800, policy=1, len=1600
+<7>[ 1661.164994]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.165002]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.165015] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 28 8014000e 0) rxq=1 len=40
+<7>[ 1661.165026] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.165037] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.165051] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdf900, size=3584
+<7>[ 1661.165062] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.165226] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.165242] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe3700
+<7>[ 1661.165255] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe3700, policy=1, len=3648
+<7>[ 1661.165263]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.165560] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 48 of 48
+<7>[ 1661.165596]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=48
+<7>[ 1661.165604]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.165616] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5900, size=48
+<7>[ 1661.165626] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5900, len=1600
+<7>[ 1661.165642]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.165657]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5900
+<7>[ 1661.165669]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5900, policy=0, len=1600
+<7>[ 1661.165677]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.165694]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.165734] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.165760]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 30 14000f 0) txq=1 len=48
+<7>[ 1661.165776] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5900, policy=1, len=1600
+<7>[ 1661.165816]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.165824]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.165837] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 20 8015000e 0) rxq=1 len=32
+<7>[ 1661.165846] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.165855] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.165868] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe0800, size=3584
+<7>[ 1661.165879] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.166023] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.166037] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe0b00
+<7>[ 1661.166050] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe0b00, policy=1, len=3648
+<7>[ 1661.166058]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.166356] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.166387]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.166395]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.166408] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5a00, size=32
+<7>[ 1661.166418] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5a00, len=1600
+<7>[ 1661.166434]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.166448]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5a00
+<7>[ 1661.166460]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5a00, policy=0, len=1600
+<7>[ 1661.166468]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.166487]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.166525] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.166555]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 15000f 0) txq=1 len=32
+<7>[ 1661.166570] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5a00, policy=1, len=1600
+<7>[ 1661.166615]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.166623]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.166636] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 5c 8016000e 0) rxq=1 len=92
+<7>[ 1661.166644] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.166652] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.166665] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdba00, size=3584
+<7>[ 1661.166676] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.166818] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.166833] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc0705b8d00
+<7>[ 1661.166846] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc0705b8d00, policy=1, len=3648
+<7>[ 1661.166854]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.167204] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.167237]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.167245]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.167258] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5b00, size=32
+<7>[ 1661.167268] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5b00, len=1600
+<7>[ 1661.167284]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.167299]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5b00
+<7>[ 1661.167311]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5b00, policy=0, len=1600
+<7>[ 1661.167318]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.167337]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.167377] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.167407]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 20 16000f 0) txq=1 len=32
+<7>[ 1661.167423] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5b00, policy=1, len=1600
+<7>[ 1661.167469]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.167477]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.167490] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 20 8017000e 0) rxq=1 len=32
+<7>[ 1661.167499] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.167508] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.167521] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc0705b8300, size=3584
+<7>[ 1661.167532] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.167673] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.167688] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fda500
+<7>[ 1661.167701] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fda500, policy=1, len=3648
+<7>[ 1661.167709]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.167995] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.168028]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.168036]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.168048] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5c00, size=40
+<7>[ 1661.168059] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5c00, len=1600
+<7>[ 1661.168074]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.168088]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5c00
+<7>[ 1661.168100]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5c00, policy=0, len=1600
+<7>[ 1661.168108]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.168125]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.168164] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.168195]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 28 17000f 0) txq=1 len=40
+<7>[ 1661.168211] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5c00, policy=1, len=1600
+<7>[ 1661.168257]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.168265]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.168277] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 30 8018000e 0) rxq=1 len=48
+<7>[ 1661.168286] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.168294] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.168307] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fda800, size=3584
+<7>[ 1661.168318] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.168457] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.168471] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc0705b9d00
+<7>[ 1661.168483] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc0705b9d00, policy=1, len=3648
+<7>[ 1661.168492]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.168778] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.168810]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.168818]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.168830] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5d00, size=32
+<7>[ 1661.168840] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5d00, len=1600
+<7>[ 1661.168855]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.168870]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5d00
+<7>[ 1661.168883]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5d00, policy=0, len=1600
+<7>[ 1661.168890]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.168904]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.168942] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.168967]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 20 18000f 0) txq=1 len=32
+<7>[ 1661.168983] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5d00, policy=1, len=1600
+<7>[ 1661.169026]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.169034]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.169047] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 28 8019000e 0) rxq=1 len=40
+<7>[ 1661.169055] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.169064] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.169077] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdc700, size=3584
+<7>[ 1661.169088] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.169236] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.169251] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe2900
+<7>[ 1661.169263] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe2900, policy=1, len=3648
+<7>[ 1661.169272]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.169554] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 48 of 48
+<7>[ 1661.169586]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=48
+<7>[ 1661.169593]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.169606] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5e00, size=48
+<7>[ 1661.169616] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5e00, len=1600
+<7>[ 1661.169631]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.169646]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5e00
+<7>[ 1661.169658]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5e00, policy=0, len=1600
+<7>[ 1661.169666]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.169684]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.169722] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.169753]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 30 19000f 0) txq=1 len=48
+<7>[ 1661.169768] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5e00, policy=1, len=1600
+<7>[ 1661.169936]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.169944]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.169957] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 20 801a000e 0) rxq=1 len=32
+<7>[ 1661.169965] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.169979] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.169992] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc0705b8f00, size=3584
+<7>[ 1661.170003] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.171040] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.171058] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe3800
+<7>[ 1661.171071] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe3800, policy=1, len=3648
+<7>[ 1661.171079]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.171383] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.171423]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.171431]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.171443] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b5f00, size=32
+<7>[ 1661.171453] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b5f00, len=1600
+<7>[ 1661.171469]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.171484]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b5f00
+<7>[ 1661.171497]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b5f00, policy=0, len=1600
+<7>[ 1661.171504]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.171524]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.171568] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.171596]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 20 1a000f 0) txq=1 len=32
+<7>[ 1661.171613] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b5f00, policy=1, len=1600
+<7>[ 1661.171659]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.171667]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.171680] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 5c 801b000e 0) rxq=1 len=92
+<7>[ 1661.171689] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.171698] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.171711] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdff00, size=3584
+<7>[ 1661.171722] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.171867] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.171882] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc0705b8700
+<7>[ 1661.171894] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc0705b8700, policy=1, len=3648
+<7>[ 1661.171902]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.172255] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.172289]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.172297]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.172310] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6000, size=32
+<7>[ 1661.172320] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6000, len=1600
+<7>[ 1661.172335]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.172350]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6000
+<7>[ 1661.172362]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6000, policy=0, len=1600
+<7>[ 1661.172370]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.172386]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.172424] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.172450]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 1b000f 0) txq=1 len=32
+<7>[ 1661.172466] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6000, policy=1, len=1600
+<7>[ 1661.172508]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.172516]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.172529] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 20 801c000e 0) rxq=1 len=32
+<7>[ 1661.172537] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.172546] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.172560] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc0705b9a00, size=3584
+<7>[ 1661.172571] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.172716] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.172732] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fd8000
+<7>[ 1661.172744] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fd8000, policy=1, len=3648
+<7>[ 1661.172753]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.173043] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.173076]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.173084]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.173096] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6100, size=40
+<7>[ 1661.173106] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6100, len=1600
+<7>[ 1661.173121]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.173136]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6100
+<7>[ 1661.173148]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6100, policy=0, len=1600
+<7>[ 1661.173156]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.173171]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.173209] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.173235]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 28 1c000f 0) txq=1 len=40
+<7>[ 1661.173251] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6100, policy=1, len=1600
+<7>[ 1661.173293]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.173301]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.173313] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 30 801d000e 0) rxq=1 len=48
+<7>[ 1661.173322] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.173330] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.173343] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe1000, size=3584
+<7>[ 1661.173354] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.173500] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.173514] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fd7d00
+<7>[ 1661.173527] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fd7d00, policy=1, len=3648
+<7>[ 1661.173535]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.173824] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.173857]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.173865]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.173877] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6200, size=32
+<7>[ 1661.173887] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6200, len=1600
+<7>[ 1661.173903]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.173917]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6200
+<7>[ 1661.173929]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6200, policy=0, len=1600
+<7>[ 1661.173937]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.173951]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.173989] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/0) L3(0/0)!
+<7>[ 1661.174013]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 1d000f 0) txq=1 len=32
+<7>[ 1661.174028] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6200, policy=1, len=1600
+<7>[ 1661.174116]-(0)[917:logcat][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.174153] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(300/2) L3(0/0)!
+<7>[ 1661.174201]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.174210]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.174222] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 22c 801e000e 0) rxq=1 len=556
+<7>[ 1661.174231] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.174240] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.174253] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe0900, size=3584
+<7>[ 1661.174264] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.175356] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.175380] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdee00
+<7>[ 1661.175394] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdee00, policy=1, len=3648
+<7>[ 1661.175403]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.175910] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.175981]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.175989]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.176005] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6300, size=40
+<7>[ 1661.176015] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6300, len=1600
+<7>[ 1661.176036]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.176054]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6300
+<7>[ 1661.176067]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6300, policy=0, len=1600
+<7>[ 1661.176075]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.176102]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.176160] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.176197]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 28 1e000f 0) txq=1 len=40
+<7>[ 1661.176218] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6300, policy=1, len=1600
+<7>[ 1661.176273]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.176282]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.176295] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 30 801f000e 0) rxq=1 len=48
+<7>[ 1661.176305] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.176315] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.176329] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdd400, size=3584
+<7>[ 1661.176340] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.176497] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.176512] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe2400
+<7>[ 1661.176525] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe2400, policy=1, len=3648
+<7>[ 1661.176533]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.176845] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.176883]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.176891]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.176904] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6400, size=40
+<7>[ 1661.176914] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6400, len=1600
+<7>[ 1661.176929]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.176943]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6400
+<7>[ 1661.176955]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6400, policy=0, len=1600
+<7>[ 1661.176963]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.176982]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.177023] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.177054]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 28 1f000f 0) txq=1 len=40
+<7>[ 1661.177070] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6400, policy=1, len=1600
+<7>[ 1661.177117]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.177125]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.177137] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 20 8020000e 0) rxq=1 len=32
+<7>[ 1661.177145] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.177154] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.177167] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc0705b8e00, size=3584
+<7>[ 1661.177178] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.177322] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.177337] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fd8100
+<7>[ 1661.177349] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fd8100, policy=1, len=3648
+<7>[ 1661.177357]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<6>[ 1661.184495] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3725000, period 572585154, req_cnt=6 
+<6>[ 1661.184527] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=951075 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 1661.184543] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=8192 kB/s, size: 24576 bytes, time:3 ms
+<6>[ 1661.184558] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:1 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 1661.184581] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {07849:00000:00000000:00006:00024576}{00944:00000:00000000:00001:00004096}{00916:00000:00000000:00001:00004096}
+<6>[ 1661.184597] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:833148)(FD:40)(ND:66428)(WB:0)(NW:65988)
+<7>[ 1661.191415] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.191538]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.191547]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.191563] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6500, size=32
+<7>[ 1661.191575] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6500, len=1600
+<7>[ 1661.191596]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.191616]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6500
+<7>[ 1661.191630]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6500, policy=0, len=1600
+<7>[ 1661.191638]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.191689]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.191740] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/0) L3(0/0)!
+<7>[ 1661.191772]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 20000f 0) txq=1 len=32
+<7>[ 1661.191798] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6500, policy=1, len=1600
+<7>[ 1661.192078]-(0)[917:logcat][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.192116] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(300/2) L3(0/0)!
+<7>[ 1661.192184]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.192192]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.192206] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 5c 8021000e 0) rxq=1 len=92
+<7>[ 1661.192216] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.192233] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.192247] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe2c00, size=3584
+<7>[ 1661.192260] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.192451] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.192468] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe3200
+<7>[ 1661.192481] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe3200, policy=1, len=3648
+<7>[ 1661.192489]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.192644] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.192688]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.192696]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.192708] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6600, size=32
+<7>[ 1661.192718] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6600, len=1600
+<7>[ 1661.192733]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.192748]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6600
+<7>[ 1661.192760]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6600, policy=0, len=1600
+<7>[ 1661.192768]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.192783]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.192822] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.192849]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 20 21000f 0) txq=1 len=32
+<7>[ 1661.192870] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6600, policy=1, len=1600
+<7>[ 1661.192910]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.192918]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.192930] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 20 8022000e 0) rxq=1 len=32
+<7>[ 1661.192939] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.192948] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.192961] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fdad00, size=3584
+<7>[ 1661.192972] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.193244] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.193259] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fd7800
+<7>[ 1661.193272] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fd7800, policy=1, len=3648
+<7>[ 1661.193280]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.193350] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.193380]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.193388]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.193400] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6700, size=40
+<7>[ 1661.193409] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6700, len=1600
+<7>[ 1661.193424]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.193439]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6700
+<7>[ 1661.193451]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6700, policy=0, len=1600
+<7>[ 1661.193459]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.193472]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.193510] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/0) L3(0/0)!
+<7>[ 1661.193533]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 28 22000f 0) txq=1 len=40
+<7>[ 1661.193549] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6700, policy=1, len=1600
+<7>[ 1661.193641]-(0)[917:logcat][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.193679] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(300/2) L3(0/0)!
+<7>[ 1661.193721]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.193729]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.193742] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (80000000 d94 8023000e 0) rxq=1 len=3476
+<7>[ 1661.193751] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.193759] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.193773] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe2700, size=3584
+<7>[ 1661.193803]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e698, i=1861 size=-1
+<7>[ 1661.193811]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=714
+<7>[ 1661.193823] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 434 8024000e 0) rxq=1 len=1076
+<7>[ 1661.193831] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=1
+<7>[ 1661.193839] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.193852] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fd7c00, size=3584
+<7>[ 1661.193863] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=2
+<7>[ 1661.194077] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.194095] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe0d00
+<7>[ 1661.194108] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe0d00, policy=1, len=3648
+<7>[ 1661.194116]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=715
+<7>[ 1661.194171] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.194187] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e698, policy=1, skb=ffffffc070fdf900
+<7>[ 1661.194199] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdf900, policy=1, len=3648
+<7>[ 1661.194207]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.194363] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.194394]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.194401]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.194414] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6800, size=40
+<7>[ 1661.194424] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6800, len=1600
+<7>[ 1661.194439]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.194455]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6800
+<7>[ 1661.194467]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6800, policy=0, len=1600
+<7>[ 1661.194475]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.194488]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.194528] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.194553]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 28 23000f 0) txq=1 len=40
+<7>[ 1661.194570] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6800, policy=1, len=1600
+<7>[ 1661.194609]-(0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.194617]-(0)[6203:kworker/u17:1][ccci0/bfm]pool count-=715
+<7>[ 1661.194630] (0)[6203:kworker/u17:1][ccci1/mcd]recv Rx msg (0 30 8025000e 0) rxq=1 len=48
+<7>[ 1661.194638] (0)[6203:kworker/u17:1][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.194647] (0)[6203:kworker/u17:1][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.194660] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_rx_collect alloc skb ffffffc0705b9f00, size=3584
+<7>[ 1661.194671] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.195013] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.195027] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fe0800
+<7>[ 1661.195040] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fe0800, policy=1, len=3648
+<7>[ 1661.195048]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.195121] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 40 of 40
+<7>[ 1661.195151]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=40
+<7>[ 1661.195159]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.195171] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6900, size=40
+<7>[ 1661.195181] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6900, len=1600
+<7>[ 1661.195197]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.195211]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6900
+<7>[ 1661.195223]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6900, policy=0, len=1600
+<7>[ 1661.195231]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.195250]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.195290] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(302/2) L3(0/0)!
+<7>[ 1661.195319]-(0)[1444:kworker/u17:3][ccci1/mcd]harvest Tx msg (0 28 24000f 0) txq=1 len=40
+<7>[ 1661.195335] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6900, policy=1, len=1600
+<7>[ 1661.195380]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.195388]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.195400] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (0 20 8026000e 0) rxq=1 len=32
+<7>[ 1661.195409] (0)[1444:kworker/u17:3][ccci1/chr]recv on ccci_fs, len=0
+<7>[ 1661.195418] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.195431] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fe3000, size=3584
+<7>[ 1661.195442] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq1 collected, result=0, count=1
+<7>[ 1661.195697] (0)[7844:ccci_fsd][ccci1/chr]read on ccci_fs for 3476
+<7>[ 1661.195711] (0)[7844:ccci_fsd][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc070fdba00
+<7>[ 1661.195724] (0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc070fdba00, policy=1, len=3648
+<7>[ 1661.195732]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.198308] (0)[7844:ccci_fsd][ccci1/chr]write on ccci_fs for 32 of 32
+<7>[ 1661.198405]-(0)[7844:ccci_fsd][ccci0/bfm]dev_char_write alloc req=ffffffc00116e660, i=1860 size=32
+<7>[ 1661.198413]-(0)[7844:ccci_fsd][ccci0/bfm]pool count-=715
+<7>[ 1661.198427] (0)[7844:ccci_fsd][ccci0/bfm]ccci_alloc_req alloc skb ffffffc06f8b6a00, size=32
+<7>[ 1661.198438] (0)[7844:ccci_fsd][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc06f8b6a00, len=1600
+<7>[ 1661.198457]-(0)[7844:ccci_fsd][ccci1/mcd]get a Tx req on q1 free=16
+<7>[ 1661.198475]-(0)[7844:ccci_fsd][ccci0/bfm]md_cd_send_request free req=ffffffc00116e660, policy=0, skb=ffffffc06f8b6a00
+<7>[ 1661.198487]-(0)[7844:ccci_fsd][ccci0/bfm]ccci_free_req free skb ffffffc06f8b6a00, policy=0, len=1600
+<7>[ 1661.198495]-(0)[7844:ccci_fsd][ccci0/bfm]pool count+=716
+<7>[ 1661.198515]-(0)[7844:ccci_fsd][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.198563] (0)[6203:kworker/u17:1][ccci1/mcd]CLDMA IRQ L2(302/0) L3(0/0)!
+<7>[ 1661.198596]-(0)[6203:kworker/u17:1][ccci1/mcd]harvest Tx msg (0 20 25000f 0) txq=1 len=32
+<7>[ 1661.198617] (0)[6203:kworker/u17:1][ccci0/bfm]cldma_tx_collect.isra.9 free skb ffffffc06f8b6a00, policy=1, len=1600
+<7>[ 1661.202925]-(0)[7851:main][ccci1/mcd]CLDMA IRQ!
+<7>[ 1661.202999] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA IRQ L2(300/1) L3(0/0)!
+<7>[ 1661.203131]-(0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc req=ffffffc00116e660, i=1860 size=-1
+<7>[ 1661.203140]-(0)[1444:kworker/u17:3][ccci0/bfm]pool count-=715
+<7>[ 1661.203159] (0)[1444:kworker/u17:3][ccci1/mcd]recv Rx msg (ffffffff 8 80020000 0) rxq=0 len=16
+<7>[ 1661.203170]-(0)[1444:kworker/u17:3][ccci1/ipc]recv on ccci_ctrl, len=0
+<7>[ 1661.203196] (0)[1444:kworker/u17:3][ccci1/mcd]Rx port recv req ret=0
+<7>[ 1661.203212] (0)[1444:kworker/u17:3][ccci0/bfm]cldma_rx_collect alloc skb ffffffc070fddb00, size=3584
+<7>[ 1661.203228] (0)[1444:kworker/u17:3][ccci1/mcd]CLDMA Rxq0 collected, result=0, count=1
+<7>[ 1661.203269] (0)[98:ccci_ctrl][ccci1/ken]read on ccci_ctrl
+<5>[ 1661.203277] (0)[98:ccci_ctrl][ccci1/ken]control message 0x8,0x0
+<7>[ 1661.203303] (0)[98:ccci_ctrl][ccci0/bfm]port_kernel_thread free req=ffffffc00116e660, policy=1, skb=ffffffc0705b9300
+<7>[ 1661.203318] (0)[98:ccci_ctrl][ccci0/bfm]ccci_free_req free skb ffffffc0705b9300, policy=1, len=3648
+<7>[ 1661.203327]-(0)[98:ccci_ctrl][ccci0/bfm]pool count+=716
+<7>[ 1661.204459]-(0)[7851:main][7851:main] sig 17 to [317:magiskd] stat=S
+<7>[ 1661.207304]-(0)[7868:magiskd][7868:magiskd] sig 17 to [317:magiskd] stat=S
+<5>[ 1661.209905] (0)[7869:app_process][ccci1/ken]MD exception timer 2! ee=23f
+<5>[ 1661.209950] (0)[7869:app_process][ccci1/ken]Sync:20261013 11:50:25.694213(15:20:25.694213(TZone))
+<5>[ 1661.209962] (0)[7869:app_process][ccci1/ken]exception type(5):ASSERT
+<5>[ 1661.209973] (0)[7869:app_process][ccci1/ken]filename = wrevent_mipi.c
+<5>[ 1661.209983] (0)[7869:app_process][ccci1/ken]line = 529
+<5>[ 1661.209994] (0)[7869:app_process][ccci1/ken]para0 = 0, para1 = 0, para2 = 0
+<5>[ 1661.210014] (0)[7869:app_process][ccci1/ken]ELM_status: de
+<5>[ 1661.210024] (0)[7869:app_process][ccci1/ken]Dump MD EX log disabled
+<5>[ 1661.210033] (0)[7869:app_process][ccci1/ken]Dump MD image memory
+<6>[ 1661.210046] (0)[7869:app_process][CCCI1-DUMP]Base: ffffff800079e000
+<6>[ 1661.210062] (0)[7869:app_process][CCCI1-DUMP]000: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+<6>[ 1661.210076] (0)[7869:app_process][CCCI1-DUMP]010: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+<6>[ 1661.210090] (0)[7869:app_process][CCCI1-DUMP]020: 00002A89 005172B3 005172CF 005172F7
+<6>[ 1661.210103] (0)[7869:app_process][CCCI1-DUMP]030: 00517315 00000000 700309F0 0010634C
+<6>[ 1661.210117] (0)[7869:app_process][CCCI1-DUMP]040: 4605B570 4F1DEE19 42662000 EE19E019
+<6>[ 1661.210132] (0)[7869:app_process][CCCI1-DUMP]050: 42A00F1D EBC4BF2C 18300000 FF22F0E1
+<6>[ 1661.210146] (0)[7869:app_process][CCCI1-DUMP]060: E9D3A309 F2892300 A309F0E7 2300E9D3
+<6>[ 1661.210161] (0)[7869:app_process][CCCI1-DUMP]070: FDDCF0E1 E9D3A308 F2892300 F289F207
+<6>[ 1661.210175] (0)[7869:app_process][CCCI1-DUMP]080: 42A8F6F9 BD70D3E3 A99C22E0 3FF8C48E
+<6>[ 1661.210189] (0)[7869:app_process][CCCI1-DUMP]090: A99C22E0 3FE8C48E 00000000 408F4000
+<6>[ 1661.210203] (0)[7869:app_process][CCCI1-DUMP]0A0: 41F0E92D 4A424617 460C4606 B9336813
+<6>[ 1661.210216] (0)[7869:app_process][CCCI1-DUMP]0B0: 06D84B40 F023BF1C 3320031F 4B3E6013
+<6>[ 1661.210231] (0)[7869:app_process][CCCI1-DUMP]0C0: 681B6815 F014B9D3 F025011F D0034570
+<6>[ 1661.210245] (0)[7869:app_process][CCCI1-DUMP]0D0: 001FF024 E0013110 21104620 F021311F
+<6>[ 1661.210259] (0)[7869:app_process][CCCI1-DUMP]0E0: F002011F F004FE13 F1B34370 D1054F70
+<6>[ 1661.210272] (0)[7869:app_process][CCCI1-DUMP]0F0: 4470F024 21014620 FF92F102 22102100
+<5>[ 1661.210282] (0)[7869:app_process][ccci1/ken]Dump MD layout struct
+<6>[ 1661.210292] (0)[7869:app_process][CCCI1-DUMP]Base: ffffffc0700bb630
+<6>[ 1661.210305] (0)[7869:app_process][CCCI1-DUMP]000: 0079E000 FFFFFF80 B2000000 00000000
+<6>[ 1661.210318] (0)[7869:app_process][CCCI1-DUMP]010: 08000000 00000000 00000000 00000000
+<6>[ 1661.210330] (0)[7869:app_process][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<6>[ 1661.210343] (0)[7869:app_process][CCCI1-DUMP]030: 00800000 FFFFFF80 BA000000 00000000
+<6>[ 1661.210356] (0)[7869:app_process][CCCI1-DUMP]040: 00200000 7A000000 00000000 00000000
+<5>[ 1661.210372] (0)[7869:app_process]aed_md_exception_api
+<5>[ 1661.210387] (0)[7869:app_process]external_exception : [modem] log ptr ffffff8000800800 size 2048, phy ptr           (null) size 0
+<5>[ 1661.210398] (0)[7869:app_process]aed_md_exception_api out
+<5>[ 1661.210408]-(0)[7869:app_process][ccci1/ken]Enable WDT at exception exit.
+<5>[ 1661.234249]-(0)[7869:app_process][ccci1/mcd]MD WDT IRQ
+<5>[ 1661.234282]-(0)[7869:app_process][ccci1/mcd]Disable ccif irq in WDT isr_func
+<5>[ 1661.234344] (0)[7040:kworker/0:2][ccci1/mcd]Dump MD RGU registers
+<6>[ 1661.234366] (0)[7040:kworker/0:2][CCCI1-DUMP]Base: ffffff800076e000
+<6>[ 1661.234382] (0)[7040:kworker/0:2][CCCI1-DUMP]000: 0000000D 00000020 00000000 00008000
+<6>[ 1661.234396] (0)[7040:kworker/0:2][CCCI1-DUMP]010: 00000000 00000000 00000FFF 00000000
+<6>[ 1661.234410] (0)[7040:kworker/0:2][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<5>[ 1661.234433] (0)[7040:kworker/0:2][ccci1/mcd]CLDMA modem is resetting
+<5>[ 1661.234476] (0)[7040:kworker/0:2][ccci1/mcd]cldma_stop from md_cd_wdt_work
+<5>[ 1661.237225] (0)[7040:kworker/0:2][ccci1/mcd]reset MD after WDT 0
+<7>[ 1661.237279]-(0)[7040:kworker/0:2][ccci0/bfm]ccci_send_virtual_md_msg alloc req=ffffffc00116e660, i=1860 size=16
+<7>[ 1661.237287]-(0)[7040:kworker/0:2][ccci0/bfm]pool count-=715
+<7>[ 1661.237303] (0)[7040:kworker/0:2][ccci0/bfm]ccci_alloc_req alloc skb ffffffc0705cc000, size=16
+<7>[ 1661.237314] (0)[7040:kworker/0:2][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc0705cc000, len=128
+<7>[ 1661.237327] (0)[7040:kworker/0:2][ccci1/chr]recv on ccci_monitor, len=0
+<7>[ 1661.237364] (0)[399:ccci_mdinit][ccci1/chr]read on ccci_monitor for 16
+<7>[ 1661.237383] (0)[399:ccci_mdinit][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc0705cc000
+<7>[ 1661.237396] (0)[399:ccci_mdinit][ccci0/bfm]ccci_free_req free skb ffffffc0705cc000, policy=1, len=128
+<7>[ 1661.237406]-(0)[399:ccci_mdinit][ccci0/bfm]pool count+=716
+<5>[ 1661.237550] (0)[399:ccci_mdinit][ccci1/chr]stop MD ioctl called by ccci_mdinit
+<5>[ 1661.237563] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off, timeout=0
+<5>[ 1661.237602] (0)[399:ccci_mdinit][ccci1/mcd]clock buffer, GPIO mode
+<5>[ 1661.237624] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off done, 1
+<7>[ 1661.238430] (0)[7847:mdl_ctrl_reader][ccci1/chr]poll on ccci_md_log_ctrl
+<5>[ 1661.238443] (0)[7847:mdl_ctrl_reader][ccci1/chr]poll error for MD logger at state 1,mask=268
+<14>[ 1661.239053] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop ril-daemon-mtk
+<14>[ 1661.239169] (0)[1:init]init: PropSet [init.svc.ril-daemon-mtk:stopped] Start>>
+<14>[ 1661.239489] (0)[1:init]init: PropSet [init.svc.ril-daemon-mtk:stopped] Done
+<14>[ 1661.240790] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop ccci_fsd
+<13>[ 1661.240859] (0)[1:init]init: service 'ccci_fsd' is being killed
+<7>[ 1661.240891]-(0)[1:init][1:init] sig 9 to [7844:ccci_fsd] stat=S
+<14>[ 1661.240923] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Start>>
+<14>[ 1661.241179] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Done
+<5>[ 1661.241844] (0)[7844:ccci_fsd][ccci1/chr]port ccci_fs close rx_len=0 empty=1
+<7>[ 1661.241904]-(0)[7844:ccci_fsd][7844:ccci_fsd] sig 17 to [1:init] stat=S
+<14>[ 1661.242643] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop gsm0710muxd
+<13>[ 1661.242699] (0)[1:init]init: service 'gsm0710muxd' is being killed
+<7>[ 1661.242721]-(0)[1:init][1:init] sig 9 to [7846:gsm0710muxd] stat=S
+<14>[ 1661.242746] (0)[1:init]init: PropSet [init.svc.gsm0710muxd:stopping] Start>>
+<14>[ 1661.243008] (0)[1:init]init: PropSet [init.svc.gsm0710muxd:stopping] Done
+<14>[ 1661.243338] (0)[1:init]init: waitpid returned pid 7844, status = 00000009
+<13>[ 1661.243360] (0)[1:init]init: process 'ccci_fsd', pid 7844 exited
+<14>[ 1661.243378] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Start>>
+<14>[ 1661.243495] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Done
+<7>[ 1661.243586] (0)[7846:gsm0710muxd][ccci1/chr]poll on ttyC0
+<5>[ 1661.243971] (0)[7846:gsm0710muxd][ccci1/chr]port ttyC0 close rx_len=0 empty=1
+<7>[ 1661.244029]-(0)[7846:gsm0710muxd][7846:gsm0710muxd] sig 17 to [1:init] stat=S
+<14>[ 1661.244255] (0)[1:init]init: waitpid returned pid 7846, status = 00000009
+<13>[ 1661.244275] (0)[1:init]init: process 'gsm0710muxd', pid 7846 exited
+<14>[ 1661.244293] (0)[1:init]init: PropSet [init.svc.gsm0710muxd:stopped] Start>>
+<14>[ 1661.244398] (0)[1:init]init: PropSet [init.svc.gsm0710muxd:stopped] Done
+<6>[ 1661.532966]-(1)[0:swapper/1]CPU1: Booted secondary processor
+<7>[ 1661.533412] (0)[75:hps_main]wdk: [wdk]bind kicker thread[205] to cpu[1]
+<4>[ 1661.533464] (0)[75:hps_main]wdk: [WDK]cpu 1 plug on kick wdt
+<7>[ 1661.533747] (0)[75:hps_main][HPS] (0080)(2)action end(100)(149)(0)(1) (8)(8)(8)(8)(1) (3)(1) (200)(20)(0) (0)(0)(0) (0)(149)(20)(0)(149)
+<14>[ 1661.545793] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop emdlogger1
+<13>[ 1661.545890] (0)[1:init]init: service 'emdlogger1' is being killed
+<7>[ 1661.545920]-(0)[1:init][1:init] sig 9 to [7845:emdlogger1] stat=S
+<14>[ 1661.545963] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Start>>
+<14>[ 1661.546297] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Done
+<5>[ 1661.547335] (0)[7848:socket_monitor][ccci1/chr]port ccci_md_log_ctrl close rx_len=0 empty=1
+<5>[ 1661.547359] (0)[7848:socket_monitor][ccci1/chr]ready to reset MD in normal mode
+<7>[ 1661.547482]-(0)[7848:socket_monitor][ccci0/bfm]ccci_send_virtual_md_msg alloc req=ffffffc00116e660, i=1860 size=16
+<7>[ 1661.547492]-(0)[7848:socket_monitor][ccci0/bfm]pool count-=715
+<7>[ 1661.547507] (0)[7848:socket_monitor][ccci0/bfm]ccci_alloc_req alloc skb ffffffc0705cbf00, size=16
+<7>[ 1661.547518] (0)[7848:socket_monitor][ccci0/bfm]alloc ok, req=ffffffc00116e660 skb=ffffffc0705cbf00, len=128
+<7>[ 1661.547532] (0)[7848:socket_monitor][ccci1/chr]recv on ccci_monitor, len=0
+<7>[ 1661.547681]-(0)[7848:socket_monitor][7848:socket_monitor] sig 17 to [1:init] stat=S
+<14>[ 1661.548408] (0)[1:init]init: waitpid returned pid 7845, status = 00000009
+<13>[ 1661.548444] (0)[1:init]init: process 'emdlogger1', pid 7845 exited
+<14>[ 1661.548466] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Start>>
+<14>[ 1661.548790] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Done
+<5>[ 1661.585187] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 1661.648349] (1)[399:ccci_mdinit][ccci1/chr]read on ccci_monitor for 16
+<7>[ 1661.648395] (1)[399:ccci_mdinit][ccci0/bfm]dev_char_read free req=ffffffc00116e660, policy=1, skb=ffffffc0705cbf00
+<7>[ 1661.648412] (1)[399:ccci_mdinit][ccci0/bfm]ccci_free_req free skb ffffffc0705cbf00, policy=1, len=128
+<7>[ 1661.648423]-(1)[399:ccci_mdinit][ccci0/bfm]pool count+=716
+<14>[ 1661.649035] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 set ril.active.md=5
+<14>[ 1661.649068] (0)[1:init]init: PropSet [ril.active.md:5] Start>>
+<14>[ 1661.649418] (0)[1:init]init: PropSet [ril.active.md:5] Done
+<14>[ 1661.650284] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.start ccci_fsd
+<14>[ 1661.650466] (0)[1:init]init: computing context for service '/system/bin/ccci_fsd'
+<13>[ 1661.650832] (0)[1:init]init: starting 'ccci_fsd'
+<14>[ 1661.651209] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Start>>
+<14>[ 1661.651535] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Done
+<5>[ 1661.657293] (0)[7883:ccci_fsd][ccci1/chr]port ccci_fs open with flag 20002 by ccci_fsd
+<7>[ 1661.736681] (0)[415:pnpmgr][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 0
+<5>[ 1661.739845] (0)[415:pnpmgr][Power/GPU_DVFS] disable GPU DVFS: g_gpufreq_dvfs_disable_count = 1
+<5>[ 1661.749967] (0)[399:ccci_mdinit][ccci1/chr]start MD ioctl called by ccci_mdinit
+<5>[ 1661.749990] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is starting
+<5>[ 1661.749998] (0)[399:ccci_mdinit][ccci1/plat]Clear MD region protect...
+<5>[ 1661.750006] (0)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD ROM region<4>
+<5>[ 1661.750018] (0)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD R/W region<5>
+<3>[ 1661.750034] (0)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n
+<3>[ 1661.750041] (0)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n_E1
+<5>[ 1661.750049] (0)[399:ccci_mdinit][ccci1/util]Find img @CIP
+<5>[ 1661.750056] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<5>[ 1661.750106] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n_E1.img
+<5>[ 1661.750119] (0)[399:ccci_mdinit][ccci1/util]try to open modem.img
+<5>[ 1661.750130] (0)[399:ccci_mdinit][ccci1/util]Find img @default
+<5>[ 1661.750137] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<7>[ 1661.750194] (0)[399:ccci_mdinit][ccci0/util]sec_open fd = (1)!
+<7>[ 1661.750202] (0)[399:ccci_mdinit][ccci0/util]sec_open file ptr = (ffffffc0164df900)!
+<5>[ 1661.750207] (0)[399:ccci_mdinit][ccci1/util]open /etc/firmware/modem_1_lwg_n.img OK
+<6>[ 1661.750262] (0)[399:ccci_mdinit][SFMT_V4] read size '0' != '148'
+<6>[ 1661.750281] (0)[399:ccci_mdinit][SEC_CCCI] file '/etc/firmware/modem_1_lwg_n.img' verify failed
+<5>[ 1661.750289] (0)[399:ccci_mdinit][ccci1/util]sign check ret value 0x40, 0x40!
+<5>[ 1661.750297] (0)[399:ccci_mdinit][ccci1/util]sign check success(0x40, 0x40)!
+<5>[ 1661.750305] (0)[399:ccci_mdinit][ccci1/util]signature_check offset:64, tail:0
+<6>[ 1661.750314] (0)[399:ccci_mdinit][CFMT_CORE] magic number is wrong
+<5>[ 1661.750322] (0)[399:ccci_mdinit][ccci1/util]Not cipher image
+<7>[ 1661.758780] (1)[6191:kworker/u16:1]binder: binder_flush: 7869 woke 2 threads
+<7>[ 1661.761669]-(0)[5487:opjohnwu.magisk][5487:opjohnwu.magisk] sig 11 to [5487:opjohnwu.magisk] stat=R
+<7>[ 1661.762229]-(1)[7869:main][7869:main] sig 3 to [7877:Signal Catcher] stat=S
+<5>[ 1661.770329] (1)[399:ccci_mdinit][ccci1/util]/etc/firmware/modem_1_lwg_n.img, image size=0x893d50, read size:8994128, tail:0
+<5>[ 1661.770393] (1)[399:ccci_mdinit][ccci1/util]MD image header size = 284
+<5>[ 1661.770462] (1)[399:ccci_mdinit][ccci1/util]**********************MD image check V3 284***************************
+<5>[ 1661.770472] (1)[399:ccci_mdinit][ccci1/util][Debug]head->header_verno=[3], head->mem_size=[66060288], md_size=[134217728]
+<5>[ 1661.770482] (1)[399:ccci_mdinit][ccci1/util][Warning]md size in md header isn't sync to DFO setting: (03f00000, 08000000)
+<5>[ 1661.770490] (1)[399:ccci_mdinit][ccci1/util]Modem header check OK!
+<5>[ 1661.770497] (1)[399:ccci_mdinit][ccci1/util](MD)[type]=lwg, (AP)[type]=lwg
+<5>[ 1661.770504] (1)[399:ccci_mdinit][ccci1/util](MD)[plat]=MT6795_S00, (AP)[plat]=MT6795E1
+<5>[ 1661.770512] (1)[399:ccci_mdinit][ccci1/util](MD)[size]=3f00000, (AP)[size]=8000000
+<5>[ 1661.770519] (1)[399:ccci_mdinit][ccci1/util](MD)[img_size]=893b50, (AP)[img_size]=893b50
+<5>[ 1661.770526] (1)[399:ccci_mdinit][ccci1/util]DSP image offset=cdcdcdaa size=0
+<5>[ 1661.770533] (1)[399:ccci_mdinit][ccci1/util]DSP on EMI disabled
+<5>[ 1661.770539] (1)[399:ccci_mdinit][ccci1/util](MD)[build_ver]=, [build_time]=2026/10/10 11:57
+<5>[ 1661.770547] (1)[399:ccci_mdinit][ccci1/util](MD)[product_ver]=Release
+<5>[ 1661.770554] (1)[399:ccci_mdinit][ccci1/util]**********************MD image check V3***************************
+<5>[ 1661.770566] (1)[399:ccci_mdinit][ccci1/util]Load /etc/firmware/modem_1_lwg_n.img (size=0x893d50) to 0x0x00000000b2000000
+<7>[ 1661.770575] (1)[399:ccci_mdinit][ccci0/util]sec_close (1)!
+<5>[ 1661.772810] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD ROM region<4:b2000000:b289ffff> b64
+<5>[ 1661.772832] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD R/W region<5:b28a0000:b9ffffff> b45
+<5>[ 1661.772845] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD Share region<6:ba000000:ba1fffff> b40
+<5>[ 1661.772856] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 160
+<5>[ 1661.772871] (1)[399:ccci_mdinit][ccci1/mcd]clock buffer, BSI mode
+<5>[ 1661.772891] (1)[399:ccci_mdinit][ccci1/mcd]Call start md_power_on()
+<5>[ 1661.772924] (1)[399:ccci_mdinit][ccci1/mcd]Call end md_power_on() ret=0
+<5>[ 1661.772935] (1)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[ 1661.772947] (1)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[ 1661.772954] (1)[399:ccci_mdinit][ccci1/mcd]set MD boot slave
+<5>[ 1661.772973] (1)[399:ccci_mdinit][ccci1/mcd]enable ccif irq1
+<5>[ 1661.772983] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is still off, retry=5
+<7>[ 1661.804337]-(0)[7887:magiskd][7887:magiskd] sig 17 to [317:magiskd] stat=S
+<7>[ 1661.811839]-(0)[7888:magisk][7888:magisk] sig 17 to [6173:libbusybox.so] stat=S

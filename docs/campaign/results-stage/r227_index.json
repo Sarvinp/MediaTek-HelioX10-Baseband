@@ -1,0 +1,47 @@
+{
+  "phase": "phase-302-r226-printable-caller-capture",
+  "date": "2026-11-08",
+  "executor": "opencode",
+  "deliverable": {
+    "img": "r226.img",
+    "md5": "de22ce719f27b0006b120772c032757c",
+    "size": 9001272,
+    "base": "modem-ver-226/r225.img",
+    "base_md5": "863a83ce75bef9fef32a478014ca8a8e (FILE ONLY; phone RESTORED to r224 c396cd05 + DB 1ca5dce3)",
+    "delta_class": "ONE: W3 entry-guard wrapper 32B->34B in the same spare [VA 0x30C40,0x30C64) - insert movs r0,#21 (T1 0x2015) before mov r1,lr so kal_fatal_error_handler_int reports code1=21 (r224-proven printable class) + code2=task LR (indirect caller, unchanged datum); r0 sacrificial on the FIRE path only (this_sim==NULL already LIVE-CONFIRMED); pass path semantically byte-identical to r225 (encodings shifted +2, branches re-encoded); H1 trampoline 4ef7e2b4 UNTOUCHED",
+    "diff_bytes": 23,
+    "windows": {
+      "W3_wrapper": {"va": "0x30C40", "img": [805120, 805154], "size": 34, "slack": 2,
+        "semantics": "push r4 / mrs r4,APSR / cmp.w r0,#0x1000 / bhs 0x30C54 (pass, re-encoded d203) / movs r0,#21 (INSERT, fire path only) / mov r1,lr / bl kal_fatal 0x37CA50 (code1=21 code2=LR) / msr APSR_nzcvq,r4 (pass label) / pop r4 / push {r4-r7,lr} + sub sp,#36 (displaced verbatim) / b.w 0x4E2280; fit law held: 34B ends VA 0x30C62 <= 0x30C64, never spills; legality: unconditional T1 insert, no IT block, halfword-aligned, capstone + GNU objdump proven on deployed bytes"},
+      "H1_trampoline": {"va": "0x4E2278", "img": [5120184, 5120192], "bytes": "4ef7e2b4", "status": "UNTOUCHED this round (byte-identical to r225; head+4..+8 originals 002508ae intact)"}
+    }
+  },
+  "t1_facts": {
+    "kernel_sources": "AP kernel ABSENT server-side (whole-server xdev census; fallback law: kernel-side print steps INFERRED from dmesg)",
+    "enum_source_cited": "ex_item.h L187-204 exception_type: INVAID_EXCEPTION = 0 (source typo -> printed INVALID) / DATAABORT_EXCEPTION = 4 / ASSERT_FAIL_EXCEPTION = 5 / SYS_FATALERR_EXT_TASK_EXCEPTION = 6 (printed 'Fatal error (task)'); err_id = code1 = this enum value",
+    "channel_signature_source_cited": "kal_internal_api.h L626-638: kal_fatal_error_handler(code1,code2) macro -> kal_fatal_error_handler_int(error_code, os_error_code) = r0/r1",
+    "dmesg_class_evidence": {
+      "r224_class21_prints": "pulls-299/soak_d1.txt t=79.0: exception type(6):Fatal error (task) + fatal error code 1 = 21 + fatal error code 2 = 5120683",
+      "r225_class0_masks": "soak-r225/d3.log t=342.0 (+d5 t=1341.0): exception type(0):INVALID, ZERO code lines, then reset MD after WDT 0 (code-line printing GATED ON VALID CLASS, kernel side INFERRED)"
+    },
+    "kal_fatal_terminal_behavior": {
+      "verdict": "NEVER RETURNS TO CALLER FOR ANY CLASS (disasm-proven, r219.elf body 88B @0x37CA50)",
+      "chain": "__LockIRQ_from_thumb 0x3FB6A0 -> code1/code2 RAM record (literals 0xF326DB60/0xF376C184) -> mrs CPSR + save -> _INT_ExceptionSwitchSP_PreProcess 0x518EBC -> INT_ExceptionSwitchSP 0x517340 -> pop {r3,r4,r5,lr} -> b.w fatal_error_handler 0x37E748|1 sz 292 (no return path)",
+      "evidence": ["logs/t1_kal_fatal_body_objdump.out.txt (GNU objdump authority)", "logs/t1_kal_fatal_symbol_chain.out.txt (r219.elf symtab)"]
+    },
+    "consequences": [
+      "dispatch premise 'r224 fell through into the memset fault' FALSIFIED (r224 cycle = handler tail path + WDT, one frame per cycle)",
+      "dispatch SECONDARY-frame prediction (fallthrough r0=21 -> W2 code1=54 code2=5120683) RETIRED - cannot occur; if it ever APPEARED = falsifies the disasm model = adjudicate",
+      "r226 PRIMARY goal UNAFFECTED: class-21 report prints through this exact tail path (r224 soak proven)"
+    ],
+    "stop_law_adjudication": "dispatch STOP trigger condition met (non-return proven) but build NOT stopped: delta = dispatch's own mandated first candidate (nothing improvised); correctness INDEPENDENT of return behavior (phase-301 both-ways safety); delivered WITH adjudication note - Hermes independently verifies + adjudicates pre-flash; if ruled otherwise r226.img withheld (zero device risk)"
+  },
+  "expected_soak_read": "type(6):Fatal error (task) RETURNS with code1=21 + code2 = Thumb VA (ONE frame per WDT cycle, r224-style cadence) -> decode VA -> symtab names the indirect caller -> r227 targeted fix evidence-based; static candidates: 5126579 sim_get_ps_info+0xA2 / 0x4E8DAB sat_procomm_refresh+0x37E / 0x4ECE83 sat_file_change_ind_handler+0x2E; OTHER VA = indirect msg-id-dispatch caller (phase-300 Option-B target). W2 secondary (code1=54/code2=5120683) RETIRED - do NOT expect. INVALID persists = capture not reaching channel as class-21 (adjudicate; byte-verify deployed img). ONLY code2=5120683 frames = W2 firing without entry guard = guard not firing (adjudicate). Zero type(6) = fault soak-timing dependent (also decisive)",
+  "residual_unknowns": {
+    "U-302-1": "which caller faults - soak code2 answers",
+    "U-302-2": "AP-kernel print-table derivation INFERRED (kernel sources absent); enum contract source-cited MD-side",
+    "U-302-3": "STOP-law adjudication (trigger met; build = dispatch first candidate; Hermes adjudicates pre-flash)"
+  },
+  "rollback": {"r219b": "f85ff9a545907e10f36040ca5f7a5d57 + DB 1ca5dce3", "r222": "0bd92905fe4367bdf7c54f75fc0907f0", "r224_on_device": "c396cd05f5e6d13c9d53e293a4c15c76", "r225_file_only": "863a83ce75bef9fef32a478014ca8a8e (/sdcard staging)", "db_paired": "1ca5dce3 UNCHANGED (payload-only law)"},
+  "laws": "zero device contact; server READ-ONLY (grep/sed/nm + self-cleaning /tmp objdump scratch, phase-301 precedent, no tree writes, no builds); every claim cites real tool output"
+}

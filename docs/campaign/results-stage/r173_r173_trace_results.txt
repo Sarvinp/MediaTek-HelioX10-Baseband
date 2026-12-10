@@ -1,0 +1,693 @@
+======================================================================
+EXACT SYMBOL ADDRESSES (r173f ELF)
+======================================================================
+  mipi_subfreq_pre_scan: 0x001eb961 size=130
+  ephy_rf_setRFMipiDataTable: 0x001ec881 size=696
+  EPHY_ErrorCheck_SubFreq_Zero: 0x001ece1d size=32
+  EPHY_ErrorCheck_SubFreq_Max: 0x001ece3d size=32
+  EPHY_ErrorCheck_SubFreq_Lower_Bound: 0x001ecddd size=32
+  EPHY_ErrorCheck_SubFreq_Upper_Bound: 0x001ecdfd size=32
+  EPHY_ErrorCheck_Data_Seq_Type: 0x001ecdbd size=32
+  EPHY_ErrorCheck_TRx_Event_Type: 0x001eceb9 size=32
+  mipi_combine_data: 0x001eb9e5 size=116
+  mipi_sch_trx_subband_evt_data_configure_process: 0x001ebb5d size=676
+  mipi_dram_addr_composite: 0x001ec3b5 size=560
+  mipi_dram_data_composite: 0x001ec5e5 size=668
+  ephy_rf_setRFMipiDataTable: 0x001ec881 size=696
+  mipi_table_config_assert_check: 0x001eb8b1 size=176
+  mipi_sch_tx_con_table_post_process: 0x001ebe01 size=232
+  LTE_MIPI_BYPASS_FEATURE_ENABLE: 0xf31e1ac6 size=2
+  LTE_MIPI_ENABLE: 0xf277f140 size=2
+  LTE_MIPI_TX_DATA_TABLE: 0xf27ad8e0 size=60
+  LTE_MIPI_RX_DATA_TABLE: 0xf27924bc size=60
+  LTE_MIPI_PA_TPC_SECTION_DATA: 0xf279d7c8 size=60
+  LTE_MIPI_TPC_DATA_TABLE: 0xf27a5d0c size=60
+  LTE_MIPI_BYPASS_TX_DATA_TABLE: 0xf2799114 size=24
+  LTE_MIPI_BYPASS_PA_TPC_SECTION_DATA: 0xf279adb4 size=24
+  LTE_MIPI_BYPASS_TPC_DATA_TABLE: 0xf27a9cb4 size=24
+  LTE_MIPI_BYPASS_BandIndArray: 0xf277f438 size=10
+  lteBandIndArray: 0xf277f41a size=30
+
+======================================================================
+SECTION 1: mipi_subfreq_pre_scan FULL DISASSEMBLY
+======================================================================
+
+D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+
+
+Disassembly of section ROM:
+
+001eb960 <mipi_subfreq_pre_scan>:
+  1eb960:	e92d 41f0 	stmdb	sp!, {r4, r5, r6, r7, r8, lr}
+  1eb964:	460c      	mov	r4, r1
+  1eb966:	4615      	mov	r5, r2
+  1eb968:	4698      	mov	r8, r3
+  1eb96a:	4606      	mov	r6, r0
+  1eb96c:	e022      	b.n	1eb9b4 <mipi_subfreq_pre_scan+0x54>
+  1eb96e:	2700      	movs	r7, #0
+  1eb970:	1c7b      	adds	r3, r7, #1
+  1eb972:	f836 2033 	ldrh.w	r2, [r6, r3, lsl #3]
+  1eb976:	b1aa      	cbz	r2, 1eb9a4 <mipi_subfreq_pre_scan+0x44>
+  1eb978:	6960      	ldr	r0, [r4, #20]
+  1eb97a:	4621      	mov	r1, r4
+  1eb97c:	2300      	movs	r3, #0
+  1eb97e:	e004      	b.n	1eb98a <mipi_subfreq_pre_scan+0x2a>
+  1eb980:	f831 cb02 	ldrh.w	ip, [r1], #2
+  1eb984:	4562      	cmp	r2, ip
+  1eb986:	d011      	beq.n	1eb9ac <mipi_subfreq_pre_scan+0x4c>
+  1eb988:	3301      	adds	r3, #1
+  1eb98a:	4283      	cmp	r3, r0
+  1eb98c:	d1f8      	bne.n	1eb980 <mipi_subfreq_pre_scan+0x20>
+  1eb98e:	f824 2013 	strh.w	r2, [r4, r3, lsl #1]
+  1eb992:	3301      	adds	r3, #1
+  1eb994:	2b0a      	cmp	r3, #10
+  1eb996:	6163      	str	r3, [r4, #20]
+  1eb998:	d908      	bls.n	1eb9ac <mipi_subfreq_pre_scan+0x4c>
+  1eb99a:	4640      	mov	r0, r8
+  1eb99c:	4629      	mov	r1, r5
+  1eb99e:	f001 fa4d 	bl	1ece3c <EPHY_ErrorCheck_SubFreq_Max>
+  1eb9a2:	e003      	b.n	1eb9ac <mipi_subfreq_pre_scan+0x4c>
+  1eb9a4:	4640      	mov	r0, r8
+  1eb9a6:	4629      	mov	r1, r5
+  1eb9a8:	f001 fa38 	bl	1ece1c <EPHY_ErrorCheck_SubFreq_Zero>
+  1eb9ac:	3701      	adds	r7, #1
+  1eb9ae:	2f05      	cmp	r7, #5
+  1eb9b0:	d1de      	bne.n	1eb970 <mipi_subfreq_pre_scan+0x10>
+  1eb9b2:	3630      	adds	r6, #48	; 0x30
+  1eb9b4:	8833      	ldrh	r3, [r6, #0]
+  1eb9b6:	2b00      	cmp	r3, #0
+  1eb9b8:	d1d9      	bne.n	1eb96e <mipi_subfreq_pre_scan+0xe>
+  1eb9ba:	6962      	ldr	r2, [r4, #20]
+  1eb9bc:	e00a      	b.n	1eb9d4 <mipi_subfreq_pre_scan+0x74>
+  1eb9be:	8818      	ldrh	r0, [r3, #0]
+  1eb9c0:	3101      	adds	r1, #1
+  1eb9c2:	f833 5f02 	ldrh.w	r5, [r3, #2]!
+  1eb9c6:	42a8      	cmp	r0, r5
+  1eb9c8:	bf84      	itt	hi
+  1eb9ca:	f823 5c02 	strhhi.w	r5, [r3, #-2]
+  1eb9ce:	8018      	strhhi	r0, [r3, #0]
+  1eb9d0:	4291      	cmp	r1, r2
+  1eb9d2:	d3f4      	bcc.n	1eb9be <mipi_subfreq_pre_scan+0x5e>
+  1eb9d4:	b11a      	cbz	r2, 1eb9de <mipi_subfreq_pre_scan+0x7e>
+  1eb9d6:	4623      	mov	r3, r4
+  1eb9d8:	2100      	movs	r1, #0
+  1eb9da:	3a01      	subs	r2, #1
+  1eb9dc:	e7f8      	b.n	1eb9d0 <mipi_subfreq_pre_scan+0x70>
+  1eb9de:	e8bd 81f0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, pc}
+	...
+
+001eb9e4 <mipi_combine_data>:
+  1eb9e4:	3801      	subs	r0, #1
+  1eb9e6:	b510      	push	{r4, lr}
+  1eb9e8:	460c      	mov	r4, r1
+  1eb9ea:	2804      	cmp	r0, #4
+  1eb9ec:	d828      	bhi.n	1eba40 <mipi_combine_data+0x5c>
+  1eb9ee:	e8df f000 	tbb	[pc, r0]
+  1eb9f2:	0d03      	.short	0x0d03
+  1eb9f4:	241a      	.short	0x241a
+  1eb9f6:	24          	.byte	0x24
+  1eb9f7:	00          	.byte	0x00
+  1eb9f8:	f003 037f 	and.w	r3, r3, #127	; 0x7f
+  1eb9fc:	f004 040f 	and.w	r4, r4, #15
+  1eba00:	041b      	lsls	r3, r3, #16
+  1eba02:	ea43 6004 	orr.w	r0, r3, r4, lsl #24
+  1eba06:	f440 0000 	orr.w	r0, r0, #8388608	; 0x800000
+  1eba0a:	bd10      	pop	{r4, pc}
+  1eba0c:	f004 040f 	and.w	r4, r4, #15
+  1eba10:	f002 021f 	and.w	r2, r2, #31
+  1eba14:	0624      	lsls	r4, r4, #24
+  1eba16:	f444 0480 	orr.w	r4, r4, #4194304	; 0x400000
+  1eba1a:	0618      	lsls	r0, r3, #24
+  1eba1c:	ea44 4202 	orr.w	r2, r4, r2, lsl #16
+  1eba20:	ea42 4010 	orr.w	r0, r2, r0, lsr #16
+  1eba24:	bd10      	pop	{r4, pc}
+  1eba26:	490b      	ldr	r1, [pc, #44]	; (1eba54 <mipi_combine_data+0x70>)
+
+
+======================================================================
+SECTION 2: SUBFREQ_ZERO CALL SITE IN PRE_SCAN
+======================================================================
+  SubFreq_Zero called at address: 0x1eb9a8
+
+  Context around SubFreq_Zero call:
+
+D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+
+
+Disassembly of section ROM:
+
+001eb980 <mipi_subfreq_pre_scan+0x20>:
+  1eb980:	f831 cb02 	ldrh.w	ip, [r1], #2
+  1eb984:	4562      	cmp	r2, ip
+  1eb986:	d011      	beq.n	1eb9ac <mipi_subfreq_pre_scan+0x4c>
+  1eb988:	3301      	adds	r3, #1
+  1eb98a:	4283      	cmp	r3, r0
+  1eb98c:	d1f8      	bne.n	1eb980 <mipi_subfreq_pre_scan+0x20>
+  1eb98e:	f824 2013 	strh.w	r2, [r4, r3, lsl #1]
+  1eb992:	3301      	adds	r3, #1
+  1eb994:	2b0a      	cmp	r3, #10
+  1eb996:	6163      	str	r3, [r4, #20]
+  1eb998:	d908      	bls.n	1eb9ac <mipi_subfreq_pre_scan+0x4c>
+  1eb99a:	4640      	mov	r0, r8
+  1eb99c:	4629      	mov	r1, r5
+  1eb99e:	f001 fa4d 	bl	1ece3c <EPHY_ErrorCheck_SubFreq_Max>
+  1eb9a2:	e003      	b.n	1eb9ac <mipi_subfreq_pre_scan+0x4c>
+  1eb9a4:	4640      	mov	r0, r8
+  1eb9a6:	4629      	mov	r1, r5
+  1eb9a8:	f001 fa38 	bl	1ece1c <EPHY_ErrorCheck_SubFreq_Zero>
+  1eb9ac:	3701      	adds	r7, #1
+  1eb9ae:	2f05      	cmp	r7, #5
+  1eb9b0:	d1de      	bne.n	1eb970 <mipi_subfreq_pre_scan+0x10>
+  1eb9b2:	3630      	adds	r6, #48	; 0x30
+  1eb9b4:	8833      	ldrh	r3, [r6, #0]
+  1eb9b6:	2b00      	cmp	r3, #0
+  1eb9b8:	d1d9      	bne.n	1eb96e <mipi_subfreq_pre_scan+0xe>
+  1eb9ba:	6962      	ldr	r2, [r4, #20]
+
+
+======================================================================
+SECTION 3: ephy_rf_setRFMipiDataTable FULL DISASSEMBLY
+======================================================================
+
+D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+
+
+Disassembly of section ROM:
+
+001ec880 <ephy_rf_setRFMipiDataTable>:
+  1ec880:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+  1ec884:	4b97      	ldr	r3, [pc, #604]	; (1ecae4 <ephy_rf_setRFMipiDataTable+0x264>)
+  1ec886:	881b      	ldrh	r3, [r3, #0]
+  1ec888:	2b01      	cmp	r3, #1
+  1ec88a:	b085      	sub	sp, #20
+  1ec88c:	4604      	mov	r4, r0
+  1ec88e:	f040 8125 	bne.w	1ecadc <ephy_rf_setRFMipiDataTable+0x25c>
+  1ec892:	f8df 8294 	ldr.w	r8, [pc, #660]	; 1ecb28 <ephy_rf_setRFMipiDataTable+0x2a8>
+  1ec896:	2500      	movs	r5, #0
+  1ec898:	f8df 9290 	ldr.w	r9, [pc, #656]	; 1ecb2c <ephy_rf_setRFMipiDataTable+0x2ac>
+  1ec89c:	f04f 0b18 	mov.w	fp, #24
+  1ec8a0:	f8df a28c 	ldr.w	sl, [pc, #652]	; 1ecb30 <ephy_rf_setRFMipiDataTable+0x2b0>
+  1ec8a4:	4b90      	ldr	r3, [pc, #576]	; (1ecae8 <ephy_rf_setRFMipiDataTable+0x268>)
+  1ec8a6:	6018      	str	r0, [r3, #0]
+  1ec8a8:	fb0b f605 	mul.w	r6, fp, r5
+  1ec8ac:	b2af      	uxth	r7, r5
+  1ec8ae:	2301      	movs	r3, #1
+  1ec8b0:	f858 0f04 	ldr.w	r0, [r8, #4]!
+  1ec8b4:	eb0a 0106 	add.w	r1, sl, r6
+  1ec8b8:	463a      	mov	r2, r7
+  1ec8ba:	f7ff f851 	bl	1eb960 <mipi_subfreq_pre_scan>
+  1ec8be:	4a8b      	ldr	r2, [pc, #556]	; (1ecaec <ephy_rf_setRFMipiDataTable+0x26c>)
+  1ec8c0:	2300      	movs	r3, #0
+  1ec8c2:	1991      	adds	r1, r2, r6
+  1ec8c4:	f859 0f04 	ldr.w	r0, [r9, #4]!
+  1ec8c8:	463a      	mov	r2, r7
+  1ec8ca:	3501      	adds	r5, #1
+  1ec8cc:	f7ff f848 	bl	1eb960 <mipi_subfreq_pre_scan>
+  1ec8d0:	2d0e      	cmp	r5, #14
+  1ec8d2:	d1e9      	bne.n	1ec8a8 <ephy_rf_setRFMipiDataTable+0x28>
+  1ec8d4:	4b86      	ldr	r3, [pc, #536]	; (1ecaf0 <ephy_rf_setRFMipiDataTable+0x270>)
+  1ec8d6:	881b      	ldrh	r3, [r3, #0]
+  1ec8d8:	2b01      	cmp	r3, #1
+  1ec8da:	d10f      	bne.n	1ec8fc <ephy_rf_setRFMipiDataTable+0x7c>
+  1ec8dc:	4e85      	ldr	r6, [pc, #532]	; (1ecaf4 <ephy_rf_setRFMipiDataTable+0x274>)
+  1ec8de:	2500      	movs	r5, #0
+  1ec8e0:	4f85      	ldr	r7, [pc, #532]	; (1ecaf8 <ephy_rf_setRFMipiDataTable+0x278>)
+  1ec8e2:	f04f 0818 	mov.w	r8, #24
+  1ec8e6:	fb08 7105 	mla	r1, r8, r5, r7
+  1ec8ea:	b2aa      	uxth	r2, r5
+  1ec8ec:	2302      	movs	r3, #2
+  1ec8ee:	f856 0f04 	ldr.w	r0, [r6, #4]!
+  1ec8f2:	3501      	adds	r5, #1
+  1ec8f4:	f7ff f834 	bl	1eb960 <mipi_subfreq_pre_scan>
+  1ec8f8:	2d05      	cmp	r5, #5
+  1ec8fa:	d1f4      	bne.n	1ec8e6 <ephy_rf_setRFMipiDataTable+0x66>
+  1ec8fc:	4620      	mov	r0, r4
+  1ec8fe:	f7ff fd59 	bl	1ec3b4 <mipi_dram_addr_composite>
+  1ec902:	f7ff fe6f 	bl	1ec5e4 <mipi_dram_data_composite>
+  1ec906:	f504 50d0 	add.w	r0, r4, #6656	; 0x1a00
+  1ec90a:	497c      	ldr	r1, [pc, #496]	; (1ecafc <ephy_rf_setRFMipiDataTable+0x27c>)
+  1ec90c:	f44f 7296 	mov.w	r2, #300	; 0x12c
+  1ec910:	3014      	adds	r0, #20
+  1ec912:	f20d ee18 	blx	3fa544 <____wrap_memcpy_from_thumb>
+  1ec916:	497a      	ldr	r1, [pc, #488]	; (1ecb00 <ephy_rf_setRFMipiDataTable+0x280>)
+  1ec918:	f44f 7296 	mov.w	r2, #300	; 0x12c
+  1ec91c:	f504 50da 	add.w	r0, r4, #6976	; 0x1b40
+  1ec920:	f20d ee10 	blx	3fa544 <____wrap_memcpy_from_thumb>
+  1ec924:	f504 50e2 	add.w	r0, r4, #7232	; 0x1c40
+  1ec928:	f44f 7296 	mov.w	r2, #300	; 0x12c
+  1ec92c:	302c      	adds	r0, #44	; 0x2c
+  1ec92e:	4975      	ldr	r1, [pc, #468]	; (1ecb04 <ephy_rf_setRFMipiDataTable+0x284>)
+  1ec930:	f504 5bec 	add.w	fp, r4, #7552	; 0x1d80
+  1ec934:	f20d ee06 	blx	3fa544 <____wrap_memcpy_from_thumb>
+  1ec938:	4b6a      	ldr	r3, [pc, #424]	; (1ecae4 <ephy_rf_setRFMipiDataTable+0x264>)
+  1ec93a:	881a      	ldrh	r2, [r3, #0]
+  1ec93c:	4b72      	ldr	r3, [pc, #456]	; (1ecb08 <ephy_rf_setRFMipiDataTable+0x288>)
+  1ec93e:	801a      	strh	r2, [r3, #0]
+  1ec940:	f504 3caa 	add.w	ip, r4, #87040	; 0x15400
+  1ec944:	4b71      	ldr	r3, [pc, #452]	; (1ecb0c <ephy_rf_setRFMipiDataTable+0x28c>)
+  1ec946:	f10c 0c38 	add.w	ip, ip, #56	; 0x38
+  1ec94a:	2600      	movs	r6, #0
+  1ec94c:	f10b 0b18 	add.w	fp, fp, #24
+  1ec950:	4635      	mov	r5, r6
+  1ec952:	461f      	mov	r7, r3
+  1ec954:	46e0      	mov	r8, ip
+  1ec956:	46a1      	mov	r9, r4
+  1ec958:	e04f      	b.n	1ec9fa <ephy_rf_setRFMipiDataTable+0x17a>
+  1ec95a:	4639      	mov	r1, r7
+  1ec95c:	4628      	mov	r0, r5
+  1ec95e:	f240 2236 	movw	r2, #566	; 0x236
+  1ec962:	f20d edf0 	blx	3fa544 <____wrap_memcpy_from_thumb>
+  1ec966:	9b01      	ldr	r3, [sp, #4]
+  1ec968:	4650      	mov	r0, sl
+  1ec96a:	1919      	adds	r1, r3, r4
+  1ec96c:	f240 2286 	movw	r2, #646	; 0x286
+  1ec970:	f504 7420 	add.w	r4, r4, #640	; 0x280
+  1ec974:	f20d ede6 	blx	3fa544 <____wrap_memcpy_from_thumb>
+  1ec978:	f507 770c 	add.w	r7, r7, #560	; 0x230
+  1ec97c:	3406      	adds	r4, #6
+  1ec97e:	f641 123c 	movw	r2, #6460	; 0x193c
+  1ec982:	3706      	adds	r7, #6
+  1ec984:	4294      	cmp	r4, r2
+  1ec986:	f505 750e 	add.w	r5, r5, #568	; 0x238
+  1ec98a:	f50a 7a22 	add.w	sl, sl, #648	; 0x288
+  1ec98e:	d1e4      	bne.n	1ec95a <ephy_rf_setRFMipiDataTable+0xda>
+  1ec990:	9d02      	ldr	r5, [sp, #8]
+  1ec992:	2400      	movs	r4, #0
+  1ec994:	4b5e      	ldr	r3, [pc, #376]	; (1ecb10 <ephy_rf_setRFMipiDataTable+0x290>)
+  1ec996:	eb05 0a09 	add.w	sl, r5, r9
+  1ec99a:	f50a 3a2c 	add.w	sl, sl, #176128	; 0x2b000
+  1ec99e:	195b      	adds	r3, r3, r5
+  1ec9a0:	9f03      	ldr	r7, [sp, #12]
+  1ec9a2:	46ac      	mov	ip, r5
+  1ec9a4:	f50a 6ad3 	add.w	sl, sl, #1688	; 0x698
+  1ec9a8:	461d      	mov	r5, r3
+  1ec9aa:	eb0a 0004 	add.w	r0, sl, r4
+  1ec9ae:	1929      	adds	r1, r5, r4
+  1ec9b0:	f44f 72ee 	mov.w	r2, #476	; 0x1dc
+  1ec9b4:	f8cd c000 	str.w	ip, [sp]
+  1ec9b8:	f504 74ee 	add.w	r4, r4, #476	; 0x1dc
+  1ec9bc:	f8cd 9004 	str.w	r9, [sp, #4]
+  1ec9c0:	f20d edc0 	blx	3fa544 <____wrap_memcpy_from_thumb>
+  1ec9c4:	f640 124c 	movw	r2, #2380	; 0x94c
+  1ec9c8:	4294      	cmp	r4, r2
+  1ec9ca:	f8dd c000 	ldr.w	ip, [sp]
+  1ec9ce:	d1ec      	bne.n	1ec9aa <ephy_rf_setRFMipiDataTable+0x12a>
+  1ec9d0:	f50c 6514 	add.w	r5, ip, #2368	; 0x940
+  1ec9d4:	350c      	adds	r5, #12
+  1ec9d6:	f507 57b0 	add.w	r7, r7, #5632	; 0x1600
+  1ec9da:	f506 56c8 	add.w	r6, r6, #6400	; 0x1900
+  1ec9de:	f248 2328 	movw	r3, #33320	; 0x8228
+  1ec9e2:	371c      	adds	r7, #28
+  1ec9e4:	363c      	adds	r6, #60	; 0x3c
+  1ec9e6:	429d      	cmp	r5, r3
+  1ec9e8:	f50b 5bb0 	add.w	fp, fp, #5632	; 0x1600
+  1ec9ec:	f508 58ca 	add.w	r8, r8, #6464	; 0x1940
+  1ec9f0:	f10b 0b30 	add.w	fp, fp, #48	; 0x30
+  1ec9f4:	f108 0810 	add.w	r8, r8, #16
+  1ec9f8:	d008      	beq.n	1eca0c <ephy_rf_setRFMipiDataTable+0x18c>
+  1ec9fa:	4a46      	ldr	r2, [pc, #280]	; (1ecb14 <ephy_rf_setRFMipiDataTable+0x294>)
+  1ec9fc:	46c2      	mov	sl, r8
+  1ec9fe:	9502      	str	r5, [sp, #8]
+  1eca00:	2400      	movs	r4, #0
+  1eca02:	1992      	adds	r2, r2, r6
+  1eca04:	9703      	str	r7, [sp, #12]
+  1eca06:	465d      	mov	r5, fp
+  1eca08:	9201      	str	r2, [sp, #4]
+  1eca0a:	e7a6      	b.n	1ec95a <ephy_rf_setRFMipiDataTable+0xda>
+  1eca0c:	4b38      	ldr	r3, [pc, #224]	; (1ecaf0 <ephy_rf_setRFMipiDataTable+0x270>)
+  1eca0e:	881b      	ldrh	r3, [r3, #0]
+  1eca10:	2b01      	cmp	r3, #1
+  1eca12:	464c      	mov	r4, r9
+  1eca14:	d156      	bne.n	1ecac4 <ephy_rf_setRFMipiDataTable+0x244>
+  1eca16:	f509 384e 	add.w	r8, r9, #210944	; 0x33800
+  1eca1a:	f8df a118 	ldr.w	sl, [pc, #280]	; 1ecb34 <ephy_rf_setRFMipiDataTable+0x2b4>
+  1eca1e:	f108 08c0 	add.w	r8, r8, #192	; 0xc0
+  1eca22:	2500      	movs	r5, #0
+  1eca24:	4e38      	ldr	r6, [pc, #224]	; (1ecb08 <ephy_rf_setRFMipiDataTable+0x288>)
+  1eca26:	f8a6 39fe 	strh.w	r3, [r6, #2558]	; 0x9fe
+  1eca2a:	f835 300a 	ldrh.w	r3, [r5, sl]
+  1eca2e:	f8a6 3a00 	strh.w	r3, [r6, #2560]	; 0xa00
+  1eca32:	4b39      	ldr	r3, [pc, #228]	; (1ecb18 <ephy_rf_setRFMipiDataTable+0x298>)
+  1eca34:	5aeb      	ldrh	r3, [r5, r3]
+  1eca36:	f8a6 3a0a 	strh.w	r3, [r6, #2570]	; 0xa0a
+  1eca3a:	f640 4b9e 	movw	fp, #3230	; 0xc9e
+  1eca3e:	4b37      	ldr	r3, [pc, #220]	; (1ecb1c <ephy_rf_setRFMipiDataTable+0x29c>)
+  1eca40:	5aeb      	ldrh	r3, [r5, r3]
+  1eca42:	f8a6 3a14 	strh.w	r3, [r6, #2580]	; 0xa14
+  1eca46:	4647      	mov	r7, r8
+  1eca48:	4b35      	ldr	r3, [pc, #212]	; (1ecb20 <ephy_rf_setRFMipiDataTable+0x2a0>)
+  1eca4a:	2400      	movs	r4, #0
+  1eca4c:	fb0b 3b05 	mla	fp, fp, r5, r3
+  1eca50:	f641 133c 	movw	r3, #6460	; 0x193c
+  1eca54:	eb0b 0104 	add.w	r1, fp, r4
+  1eca58:	4638      	mov	r0, r7
+  1eca5a:	f240 2286 	movw	r2, #646	; 0x286
+  1eca5e:	9300      	str	r3, [sp, #0]
+  1eca60:	f504 7420 	add.w	r4, r4, #640	; 0x280
+  1eca64:	f20d ed6e 	blx	3fa544 <____wrap_memcpy_from_thumb>
+  1eca68:	9b00      	ldr	r3, [sp, #0]
+  1eca6a:	3406      	adds	r4, #6
+  1eca6c:	429c      	cmp	r4, r3
+  1eca6e:	f507 7722 	add.w	r7, r7, #648	; 0x288
+  1eca72:	d1ef      	bne.n	1eca54 <ephy_rf_setRFMipiDataTable+0x1d4>
+  1eca74:	9b01      	ldr	r3, [sp, #4]
+  1eca76:	f240 47a6 	movw	r7, #1190	; 0x4a6
+  1eca7a:	2400      	movs	r4, #0
+  1eca7c:	f503 3b6c 	add.w	fp, r3, #241664	; 0x3b000
+  1eca80:	4b28      	ldr	r3, [pc, #160]	; (1ecb24 <ephy_rf_setRFMipiDataTable+0x2a4>)
+  1eca82:	f50b 6bea 	add.w	fp, fp, #1872	; 0x750
+  1eca86:	fb07 3705 	mla	r7, r7, r5, r3
+  1eca8a:	f640 134c 	movw	r3, #2380	; 0x94c
+  1eca8e:	eb0b 0004 	add.w	r0, fp, r4
+  1eca92:	1939      	adds	r1, r7, r4
+  1eca94:	f44f 72ee 	mov.w	r2, #476	; 0x1dc
+  1eca98:	9300      	str	r3, [sp, #0]
+  1eca9a:	f20d ed54 	blx	3fa544 <____wrap_memcpy_from_thumb>
+  1eca9e:	9b00      	ldr	r3, [sp, #0]
+  1ecaa0:	f504 74ee 	add.w	r4, r4, #476	; 0x1dc
+  1ecaa4:	429c      	cmp	r4, r3
+  1ecaa6:	d1f2      	bne.n	1eca8e <ephy_rf_setRFMipiDataTable+0x20e>
+  1ecaa8:	9a01      	ldr	r2, [sp, #4]
+  1ecaaa:	3502      	adds	r5, #2
+  1ecaac:	3602      	adds	r6, #2
+  1ecaae:	f502 6314 	add.w	r3, r2, #2368	; 0x940
+  1ecab2:	330c      	adds	r3, #12
+  1ecab4:	2d0a      	cmp	r5, #10
+  1ecab6:	f508 58ca 	add.w	r8, r8, #6464	; 0x1940
+  1ecaba:	9301      	str	r3, [sp, #4]
+  1ecabc:	f108 0810 	add.w	r8, r8, #16
+  1ecac0:	d1b3      	bne.n	1eca2a <ephy_rf_setRFMipiDataTable+0x1aa>
+  1ecac2:	464c      	mov	r4, r9
+  1ecac4:	f504 6458 	add.w	r4, r4, #3456	; 0xd80
+  1ecac8:	f104 001c 	add.w	r0, r4, #28
+  1ecacc:	490e      	ldr	r1, [pc, #56]	; (1ecb08 <ephy_rf_setRFMipiDataTable+0x288>)
+  1ecace:	f640 4276 	movw	r2, #3190	; 0xc76
+  1ecad2:	b005      	add	sp, #20
+  1ecad4:	e8bd 4ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+  1ecad8:	f20e b922 	b.w	3fad20 <____wrap_memcpy_from_thumb>
+  1ecadc:	b005      	add	sp, #20
+  1ecade:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+  1ecae2:	bf00      	nop
+  1ecae4:	f277f140 	.word	0xf277f140
+  1ecae8:	f31c77e0 	.word	0xf31c77e0
+  1ecaec:	f31e0bcc 	.word	0xf31e0bcc
+  1ecaf0:	f31e1ac6 	.word	0xf31e1ac6
+  1ecaf4:	f2799114 	.word	0xf2799114
+  1ecaf8:	f31c77e4 	.word	0xf31c77e4
+  1ecafc:	f31e0d1c 	.word	0xf31e0d1c
+  1ecb00:	f31e0aa0 	.word	0xf31e0aa0
+  1ecb04:	f31c785c 	.word	0xf31c785c
+  1ecb08:	f31e0e50 	.word	0xf31e0e50
+  1ecb0c:	f31ac42a 	.word	0xf31ac42a
+  1ecb10:	f31a4202 	.word	0xf31a4202
+  1ecb14:	f31c798a 	.word	0xf31c798a
+  1ecb18:	f277f132 	.word	0xf277f132
+  1ecb1c:	f277f44c 	.word	0xf277f44c
+  1ecb20:	f31bf9b2 	.word	0xf31bf9b2
+  1ecb24:	f31ddad2 	.word	0xf31ddad2
+  1ecb28:	f27ad8e0 	.word	0xf27ad8e0
+  1ecb2c:	f27924bc 	.word	0xf27924bc
+  1ecb30:	f31e0950 	.word	0xf31e0950
+  1ecb34:	f277f438 	.word	0xf277f438
+
+001ecb38 <EPHY_RF_CheckRFMipiDataTable>:
+  1ecb38:	e92d 4ff8 	stmdb	sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, lr}
+
+
+======================================================================
+SECTION 4: ALL REFERENCES TO LTE_MIPI_BYPASS_FEATURE_ENABLE
+======================================================================
+
+  Bypass variable address: 0xf31e1ac6
+
+  Found 13 literal pool references to 0xf31e1ac6:
+    file_offset=0x1f1fc4, approx vaddr=0x1e9fc4
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+      Disassembly of section ROM:
+      001e9fb0 <EPHY_RF_READ_NVRAM_DATA_ALL+0x1d4>:
+        1e9fb0:	f2791278 	.word	0xf2791278
+        1e9fb4:	f279ac58 	.word	0xf279ac58
+        1e9fb8:	f27a0850 	.word	0xf27a0850
+        1e9fbc:	f27a5e50 	.word	0xf27a5e50
+        1e9fc0:	f279fa20 	.word	0xf279fa20
+        1e9fc4:	f31e1ac6 	.word	0xf31e1ac6
+        1e9fc8:	f2790fb0 	.word	0xf2790fb0
+    file_offset=0x1f3808, approx vaddr=0x1eb808
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+      Disassembly of section ROM:
+      001eb7f4 <EPHY_CUSTOM_DynamicSetRfParams+0x140>:
+        1eb7f4:	006b7c2f 	.word	0x006b7c2f
+        1eb7f8:	f277f456 	.word	0xf277f456
+        1eb7fc:	f31a3ed0 	.word	0xf31a3ed0
+        1eb800:	f39a6aac 	.word	0xf39a6aac
+        1eb804:	006fd370 	.word	0x006fd370
+        1eb808:	f31e1ac6 	.word	0xf31e1ac6
+      001eb80c <EPHY_CUSTOM_DynamicInit>:
+        1eb80c:	b538      	push	{r3, r4, r5, lr}
+        1eb80e:	4b1d      	ldr	r3, [pc, #116]	; (1eb884 <EPHY_CUSTOM_DynamicInit+0x78>)
+    file_offset=0x1f3df4, approx vaddr=0x1ebdf4
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+      Disassembly of section ROM:
+      001ebde0 <mipi_sch_trx_subband_evt_data_configure_process+0x284>:
+        1ebde0:	2c04      	cmp	r4, #4
+        1ebde2:	42a2      	cmp	r2, r4
+        1ebde4:	d199      	bne.n	1ebd1a <mipi_sch_trx_subband_evt_data_configure_process+0x1be>
+        1ebde6:	e79f      	b.n	1ebd28 <mipi_sch_trx_subband_evt_data_configure_process+0x1cc>
+        1ebde8:	f31c77e4 	.word	0xf31c77e4
+        1ebdec:	f31e0bcc 	.word	0xf31e0bcc
+        1ebdf0:	f31e0950 	.word	0xf31e0950
+        1ebdf4:	f31e1ac6 	.word	0xf31e1ac6
+        1ebdf8:	006cdf15 	.word	0x006cdf15
+    file_offset=0x1f422c, approx vaddr=0x1ec22c
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+      Disassembly of section ROM:
+      001ec218 <mipi_sch_tpc_table_composite+0xac>:
+        1ec218:	e8bd 87fc 	ldmia.w	sp!, {r2, r3, r4, r5, r6, r7, r8, r9, sl, pc}
+        1ec21c:	f27933f8 	.word	0xf27933f8
+        1ec220:	f27a5d0c 	.word	0xf27a5d0c
+        1ec224:	f279d7c8 	.word	0xf279d7c8
+        1ec228:	f31a4202 	.word	0xf31a4202
+        1ec22c:	f31e1ac6 	.word	0xf31e1ac6
+        1ec230:	f27a5e38 	.word	0xf27a5e38
+    file_offset=0x1f45d8, approx vaddr=0x1ec5d8
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+      Disassembly of section ROM:
+      001ec5c4 <mipi_dram_addr_composite+0x210>:
+        1ec5c4:	00a00080 	.word	0x00a00080
+        1ec5c8:	f31e0e50 	.word	0xf31e0e50
+        1ec5cc:	f31e0bcc 	.word	0xf31e0bcc
+        1ec5d0:	f31e0950 	.word	0xf31e0950
+        1ec5d4:	f279d7c8 	.word	0xf279d7c8
+        1ec5d8:	f31e1ac6 	.word	0xf31e1ac6
+        1ec5dc:	f31c77e4 	.word	0xf31c77e4
+    file_offset=0x1f4860, approx vaddr=0x1ec860
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+      Disassembly of section ROM:
+      001ec84c <mipi_dram_data_composite+0x268>:
+        1ec84c:	f31e0d1c 	.word	0xf31e0d1c
+        1ec850:	f31e0aa0 	.word	0xf31e0aa0
+        1ec854:	f31c785c 	.word	0xf31c785c
+        1ec858:	f31ac42a 	.word	0xf31ac42a
+        1ec85c:	f31c798a 	.word	0xf31c798a
+        1ec860:	f31e1ac6 	.word	0xf31e1ac6
+        1ec864:	f31bf9b2 	.word	0xf31bf9b2
+    file_offset=0x1f4af0, approx vaddr=0x1ecaf0
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+      Disassembly of section ROM:
+      001ecadc <ephy_rf_setRFMipiDataTable+0x25c>:
+        1ecadc:	b005      	add	sp, #20
+        1ecade:	e8bd 8ff0 	ldmia.w	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, pc}
+        1ecae2:	bf00      	nop
+        1ecae4:	f277f140 	.word	0xf277f140
+        1ecae8:	f31c77e0 	.word	0xf31c77e0
+        1ecaec:	f31e0bcc 	.word	0xf31e0bcc
+        1ecaf0:	f31e1ac6 	.word	0xf31e1ac6
+        1ecaf4:	f2799114 	.word	0xf2799114
+    file_offset=0x1f4c28, approx vaddr=0x1ecc28
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+      Disassembly of section ROM:
+      001ecc14 <EPHY_RF_CheckRFMipiBypassDataTable+0x50>:
+        1ecc14:	4638      	mov	r0, r7
+        1ecc16:	4629      	mov	r1, r5
+        1ecc18:	2202      	movs	r2, #2
+        1ecc1a:	f7fe ff75 	bl	1ebb08 <ephy_check_subband_MipiTpcSectionData.part.5>
+        1ecc1e:	3404      	adds	r4, #4
+        1ecc20:	2c14      	cmp	r4, #20
+        1ecc22:	d1db      	bne.n	1ecbdc <EPHY_RF_CheckRFMipiBypassDataTable+0x18>
+        1ecc24:	e8bd 8ff8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, pc}
+        1ecc28:	f31e1ac6 	.word	0xf31e1ac6
+        1ecc2c:	f277f436 	.word	0xf277f436
+    file_offset=0x1f5128, approx vaddr=0x1ed128
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+      Disassembly of section ROM:
+      001ed114 <EPHY_RF_CHECK_WIFI_COEXISTENCE_BAND+0x74>:
+        1ed114:	e002      	b.n	1ed11c <EPHY_RF_CHECK_WIFI_COEXISTENCE_BAND+0x7c>
+        1ed116:	4620      	mov	r0, r4
+        1ed118:	e000      	b.n	1ed11c <EPHY_RF_CHECK_WIFI_COEXISTENCE_BAND+0x7c>
+        1ed11a:	2001      	movs	r0, #1
+        1ed11c:	b006      	add	sp, #24
+        1ed11e:	bd70      	pop	{r4, r5, r6, pc}
+        1ed120:	f277ea64 	.word	0xf277ea64
+        1ed124:	f277eda6 	.word	0xf277eda6
+        1ed128:	f31e1ac6 	.word	0xf31e1ac6
+        1ed12c:	f277f438 	.word	0xf277f438
+    file_offset=0x48b844, approx vaddr=0x483844
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+      Disassembly of section ROM:
+      00483830 <nvram_get_eL1_default_value_to_write+0x3d0>:
+        483830:	f279fa20 	.word	0xf279fa20
+        483834:	f27924bc 	.word	0xf27924bc
+        483838:	f2791278 	.word	0xf2791278
+        48383c:	f27ad8e0 	.word	0xf27ad8e0
+        483840:	f27a0850 	.word	0xf27a0850
+        483844:	f31e1ac6 	.word	0xf31e1ac6
+        483848:	f2799114 	.word	0xf2799114
+    file_offset=0x8669dc, approx vaddr=0x85e9dc
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+    file_offset=0xc08708, approx vaddr=0xc00708
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+    file_offset=0xca8a18, approx vaddr=0xca0a18
+    Context:
+      D:\htc-modem\modem-ver-173\source_snapshot\r173f.elf:     file format elf32-littlearm
+
+  Searching for STR instructions targeting 0xf31e1ac6...
+
+    Code context near literal at 0x1e9fc4:
+        1e9fb8:	f27a0850 	.word	0xf27a0850
+        1e9fbc:	f27a5e50 	.word	0xf27a5e50
+        1e9fc0:	f279fa20 	.word	0xf279fa20
+        1e9fc4:	f31e1ac6 	.word	0xf31e1ac6
+        1e9fc8:	f2790fb0 	.word	0xf2790fb0
+        1e9fcc:	f2799114 	.word	0xf2799114
+        1e9fd0:	f27a5e38 	.word	0xf27a5e38
+        1e9fd4:	f27a9cb4 	.word	0xf27a9cb4
+        1e9fd8:	f279adb4 	.word	0xf279adb4
+        1e9fdc:	f27984b4 	.word	0xf27984b4
+        1e9fe0:	f27a1f28 	.word	0xf27a1f28
+
+    Code context near literal at 0x1eb808:
+        1eb7fc:	f31a3ed0 	.word	0xf31a3ed0
+        1eb800:	f39a6aac 	.word	0xf39a6aac
+        1eb804:	006fd370 	.word	0x006fd370
+        1eb808:	f31e1ac6 	.word	0xf31e1ac6
+      001eb80c <EPHY_CUSTOM_DynamicInit>:
+        1eb80c:	b538      	push	{r3, r4, r5, lr}
+        1eb80e:	4b1d      	ldr	r3, [pc, #116]	; (1eb884 <EPHY_CUSTOM_DynamicInit+0x78>)
+        1eb810:	781c      	ldrb	r4, [r3, #0]
+        1eb812:	2c01      	cmp	r4, #1
+        1eb814:	d119      	bne.n	1eb84a <EPHY_CUSTOM_DynamicInit+0x3e>
+
+    Code context near literal at 0x1ebdf4:
+        1ebde8:	f31c77e4 	.word	0xf31c77e4
+        1ebdec:	f31e0bcc 	.word	0xf31e0bcc
+        1ebdf0:	f31e0950 	.word	0xf31e0950
+        1ebdf4:	f31e1ac6 	.word	0xf31e1ac6
+        1ebdf8:	006cdf15 	.word	0x006cdf15
+        1ebdfc:	006fd385 	.word	0x006fd385
+      001ebe00 <mipi_sch_tx_con_table_post_process>:
+        1ebe00:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+        1ebe04:	b08f      	sub	sp, #60	; 0x3c
+        1ebe06:	f89d c06c 	ldrb.w	ip, [sp, #108]	; 0x6c
+
+    Code context near literal at 0x1ec22c:
+        1ec220:	f27a5d0c 	.word	0xf27a5d0c
+        1ec224:	f279d7c8 	.word	0xf279d7c8
+        1ec228:	f31a4202 	.word	0xf31a4202
+        1ec22c:	f31e1ac6 	.word	0xf31e1ac6
+        1ec230:	f27a5e38 	.word	0xf27a5e38
+        1ec234:	f27a9cb4 	.word	0xf27a9cb4
+        1ec238:	f279adb4 	.word	0xf279adb4
+        1ec23c:	f31ddad2 	.word	0xf31ddad2
+      001ec240 <mipi_imm_bsi_table_post_process.constprop.8>:
+        1ec240:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+
+    Code context near literal at 0x1ec5d8:
+        1ec5cc:	f31e0bcc 	.word	0xf31e0bcc
+        1ec5d0:	f31e0950 	.word	0xf31e0950
+        1ec5d4:	f279d7c8 	.word	0xf279d7c8
+        1ec5d8:	f31e1ac6 	.word	0xf31e1ac6
+        1ec5dc:	f31c77e4 	.word	0xf31c77e4
+        1ec5e0:	f279adb4 	.word	0xf279adb4
+      001ec5e4 <mipi_dram_data_composite>:
+        1ec5e4:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+        1ec5e8:	b087      	sub	sp, #28
+        1ec5ea:	f7fe fefd 	bl	1eb3e8 <EPHY_CUSTOM_DynamicQueryDrdiEnable>
+
+    Code context near literal at 0x1ec860:
+        1ec854:	f31c785c 	.word	0xf31c785c
+        1ec858:	f31ac42a 	.word	0xf31ac42a
+        1ec85c:	f31c798a 	.word	0xf31c798a
+        1ec860:	f31e1ac6 	.word	0xf31e1ac6
+        1ec864:	f31bf9b2 	.word	0xf31bf9b2
+        1ec868:	f2797714 	.word	0xf2797714
+        1ec86c:	f27924bc 	.word	0xf27924bc
+        1ec870:	f27ad8e0 	.word	0xf27ad8e0
+        1ec874:	f27984cc 	.word	0xf27984cc
+        1ec878:	f2790fb0 	.word	0xf2790fb0
+        1ec87c:	f2799114 	.word	0xf2799114
+
+    Code context near literal at 0x1ecaf0:
+        1ecae4:	f277f140 	.word	0xf277f140
+        1ecae8:	f31c77e0 	.word	0xf31c77e0
+        1ecaec:	f31e0bcc 	.word	0xf31e0bcc
+        1ecaf0:	f31e1ac6 	.word	0xf31e1ac6
+        1ecaf4:	f2799114 	.word	0xf2799114
+        1ecaf8:	f31c77e4 	.word	0xf31c77e4
+        1ecafc:	f31e0d1c 	.word	0xf31e0d1c
+        1ecb00:	f31e0aa0 	.word	0xf31e0aa0
+        1ecb04:	f31c785c 	.word	0xf31c785c
+        1ecb08:	f31e0e50 	.word	0xf31e0e50
+        1ecb0c:	f31ac42a 	.word	0xf31ac42a
+
+    Code context near literal at 0x1ecc28:
+        1ecc20:	2c14      	cmp	r4, #20
+        1ecc22:	d1db      	bne.n	1ecbdc <EPHY_RF_CheckRFMipiBypassDataTable+0x18>
+        1ecc24:	e8bd 8ff8 	ldmia.w	sp!, {r3, r4, r5, r6, r7, r8, r9, sl, fp, pc}
+        1ecc28:	f31e1ac6 	.word	0xf31e1ac6
+        1ecc2c:	f277f436 	.word	0xf277f436
+        1ecc30:	f279adb4 	.word	0xf279adb4
+        1ecc34:	f2799114 	.word	0xf2799114
+        1ecc38:	f27a5e38 	.word	0xf27a5e38
+        1ecc3c:	f27a9cb4 	.word	0xf27a9cb4
+      001ecc40 <ephy_rf_GetMipiPaPowerLevelCWNumBitmap>:
+
+    Code context near literal at 0x1ed128:
+        1ed11e:	bd70      	pop	{r4, r5, r6, pc}
+        1ed120:	f277ea64 	.word	0xf277ea64
+        1ed124:	f277eda6 	.word	0xf277eda6
+        1ed128:	f31e1ac6 	.word	0xf31e1ac6
+        1ed12c:	f277f438 	.word	0xf277f438
+      001ed130 <errc_chm_set_srb_specified_cfg>:
+        1ed130:	2301      	movs	r3, #1
+        1ed132:	2207      	movs	r2, #7
+        1ed134:	f880 3027 	strb.w	r3, [r0, #39]	; 0x27
+        1ed138:	f880 3028 	strb.w	r3, [r0, #40]	; 0x28
+
+    Code context near literal at 0x483844:
+        483838:	f2791278 	.word	0xf2791278
+        48383c:	f27ad8e0 	.word	0xf27ad8e0
+        483840:	f27a0850 	.word	0xf27a0850
+        483844:	f31e1ac6 	.word	0xf31e1ac6
+        483848:	f2799114 	.word	0xf2799114
+        48384c:	f27a1f28 	.word	0xf27a1f28
+        483850:	f2790fb0 	.word	0xf2790fb0
+        483854:	f27984b4 	.word	0xf27984b4
+        483858:	f27a5e38 	.word	0xf27a5e38
+        48385c:	f279faf4 	.word	0xf279faf4
+        483860:	f279adb4 	.word	0xf279adb4
+
+======================================================================
+SECTION 5: UMTS DATA TABLES WITH 48B STRIDE (checking for freq=0)
+======================================================================

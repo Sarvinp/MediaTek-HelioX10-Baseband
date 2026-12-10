@@ -1,0 +1,22 @@
+# 00_md5s.txt — modem-ver-247 (phase-345 CW table transplant, SERVER SOURCE REBUILD)
+# Completed by phase-345-cw-table-transplant-prep (takeover of orphaned phase-345-cw-restore delivery)
+# 2026-11-10 16:3x | Hermes flashes by EXACT md5, never filename.
+
+r247.img                                  3186e3c5b0767d9f2db19634aee850a6  9001400B
+r247.payload.mdbin                        8e8b48e26699211157f15a80553f7044  9001100B
+r247.elf                                  db68844b4ae723684c0290c4891e3a46  14814272B
+BPLGUInfoCustomAppSrcP_MT6795_S00_MOLY_LR9_W1423_MD_LWTG_MP_V24.r247
+                                          fb94cf1e6a8802ebad848dcab016ac2a  7930734B  (PAIRED DB, byte-identical campaign pair)
+r247_new.log                              (build transcript copy, server /root/r247_new.log)
+
+PROVENANCE
+- Server FULL rebuild completed 2026-11-11 00:20:08 UTC (log gate "Done.", zero make/perl procs after).
+- Tree: /root/MediaTek-HelioX10-Baseband/(FDD)MT6795.MOLY.LR9.W1423.MD.LWTG.MP.V24
+- Edited file: custom/modem/el1_rf/MT6795_LTE_MT6169_CUSTOM/lte_custom_mipi.c
+  pre a70eb62e8fc7536938a3c9782e578d56 (.orig-345 backup) -> post bc591ee4d42421ca1ac870091a142abc
+  (both re-verified server-side this phase; 12 htc345 markers present)
+- Fresh build outputs fetched from build/MT6795_HIAU/LWG_DSDS_CUSTOM/bin/:
+  MT6795_HIAU_MDBIN_PCB01_MT6795_S00.elf -> r247.elf
+  MT6795_HIAU_MDBIN_PCB01_MT6795_S00.MOLY_LR9_W1423_MD_LWTG_MP_V24.bin -> r247.payload.mdbin
+- r247.img packed locally: donor envelope (r245.img 81c8ff83 hdr64 + tail236, @0x3C=8994188 donor-verbatim) + fresh payload
+- r247 carries NO binary lineage patches (single-variable source law; see PATCH-MANIFEST.json)

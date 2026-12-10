@@ -1,0 +1,335 @@
+
+============================================================
+BOOT REASON
+============================================================
+wdt_by_pass_pwk
+
+============================================================
+UPTIME
+============================================================
+up time: 00:00:31, idle time: 00:00:27, sleep time: 00:00:00
+
+============================================================
+SIM
+============================================================
+NOT_READY
+
+============================================================
+WATCHDOG KMSG
+============================================================
+/system/bin/sh: tail: not found
+
+============================================================
+RADIO LOG
+============================================================
+I/        (  397): [terserver] service not enabled. exit.
+
+D/TelephonyManager(  437): No /proc/cmdline exception=java.io.FileNotFoundException: /proc/cmdline: open failed: EACCES (Permission denied)
+
+D/TelephonyManager(  437): /proc/cmdline=
+
+D/TelephonyManager(  436): No /proc/cmdline exception=java.io.FileNotFoundException: /proc/cmdline: open failed: EACCES (Permission denied)
+
+D/TelephonyManager(  436): /proc/cmdline=
+
+E/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3663:main(): Enter
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3651:isDualTalkSupport(): isDualTalkSupport:0
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3711:main(): ccci_get_node_name=/dev/ttyC0
+
+E/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3834:main(): /system/bin/gsm0710muxd $Rev: 1 $ starting
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3838:main(): Called with following options:
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3839:main(): 	-d: Fork, get a daemon [yes]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3840:main(): 	-v: Set verbose logging level. 0 (Silent) - 7 (Debug) [6]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3841:main(): 	-s <serial port name>: Serial port device to connect to [/dev/ttyC0]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3842:main(): 	-t <timeout>: reset modem after this number of seconds of silence [0]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3843:main(): 	-P <pin-code>: PIN code to unlock SIM [-1]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3844:main(): 	-p <number>: use ping and reset modem after this number of unanswered pings [0]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3845:main(): 	-b <baudrate>: mode baudrate [115200]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3846:main(): 	-m <modem>: Mode (basic, advanced) [basic]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3847:main(): 	-f <framsize>: Frame size [512]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3848:main(): 	-n <number of ports>: Number of virtual ports to create, must be in range 1-31 [12]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3849:main(): 	-o <output log to file>: Output log to /tmp/gsm0710muxd.log [no]
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 2959:open_serial_device(): Opened serial port,serial->fd=0
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3029:open_serial_device(): Configured serial device
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3285:watchdog(): Watchdog started
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3097:start_muxer(): Configuring modem
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1817:poll_modem_ready(): serial device buff: 
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): +EIND: 64
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1817:poll_modem_ready(): serial device buff: 
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): +EIND: 64
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): 
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): +EIND: 128
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1820:poll_modem_ready(): Received +EIND: 128
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1917:chat(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1925:chat(): serial device buff: A
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1917:chat(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1925:chat(): serial device buff: AT
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1917:chat(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1925:chat(): serial device buff: AT
+
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): OK
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1928:chat(): Received OK
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1917:chat(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1925:chat(): serial device buff: A
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1917:chat(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1925:chat(): serial device buff: AT
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1917:chat(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1925:chat(): serial device buff: ATZ
+
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): OK
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1928:chat(): Received OK
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1917:chat(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1925:chat(): serial device buff: A
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1917:chat(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1925:chat(): serial device buff: AT
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1917:chat(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1925:chat(): serial device buff: ATE0
+
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): OK
+
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1928:chat(): Received OK
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 3145:start_muxer(): Starting mux mode
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 1963:chatCmux(): Enter
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 2002:chatCmux(): Wrote 18 bytes
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 2026:chatCmux(): select sel:1, checkMuxFlag:0
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 2038:chatCmux(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 2043:chatCmux(): Read 12 bytes from serial device
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 2046:chatCmux(): serial device buff: +CMUX: READY
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 2058:chatCmux(): Received CMUX: READY, it is new modem, start to init control channel
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 2026:chatCmux(): select sel:1, checkMuxFlag:1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 2038:chatCmux(): Selected 1
+
+I/use-Rlog/RLOG-RILMUXD(  911): [gsm0710muxd] 2043:chatCmux(): Read 2 bytes from serial device
+
+============================================================
+SYSTEM CRASH
+============================================================
+W/PackageManager(  914): Unknown permission com.android.remotecontrolservice.REMOTE_CONTROL in package com.lmi.htc.rescue
+
+W/PackageManager(  914): Unknown permission com.google.android.voicesearch.SHORTCUTS_ACCESS in package com.google.android.googlequicksearchbox
+
+W/PackageManager(  914): Unknown permission com.google.android.voicesearch.ACCESS_SETTINGS in package com.google.android.googlequicksearchbox
+
+W/PackageManager(  914): Unknown permission com.android.browser.permission.PRELOAD in package com.google.android.googlequicksearchbox
+
+W/PackageManager(  914): Unknown permission com.google.android.ears.permission.WRITE in package com.google.android.googlequicksearchbox
+
+W/PackageManager(  914): Unknown permission com.google.android.apps.googlevoice.permission.AUTO_SEND in package com.google.android.googlequicksearchbox
+
+W/PackageManager(  914): Unknown permission com.android.chrome.PRERENDER_URL in package com.google.android.googlequicksearchbox
+
+W/PackageManager(  914): Unknown permission com.google.android.launcher.permission.CONTENT_REDIRECT in package com.google.android.googlequicksearchbox
+
+I/PackageManager(  914): Un-granting permission com.htc.permission.APP_MEDIA from package com.android.providers.partnerbookmarks (protectionLevel=18 flags=0x88be45)
+
+W/PackageManager(  914): Unknown permission com.htc.laputa.permission.LB_CONTENT_PROVIDER in package com.htc.AutoMotive.Traffic
+
+W/PackageManager(  914): Unknown permission com.htc.task in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission htc.permission.weather.USE_DATA in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission htc.permission.weather.RECEIVER in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.permission.ACCESS_VIDEO_CENTER in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.deals.permission.ACCESS_PROVIDER in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.deals.permission.SYNC_DATA in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.stock.permission.ACCESS_STOCK_DATA in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.permission.BIND_HTC_APPWIDGET in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.launcher.permission.BI_LOG in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.permission.UBLS_WRITE_LOG in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.framework.permission.NO_EXTERNAL_APPLICATIONS_AVAILABLE in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.sprint.permission.RECEIVE_SW_START in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.cs.dm.permission.CONFIGURATION in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.cs.dm.permission.NAMESPACE_CHANGE in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission com.htc.permission.READ_EXTERNAL_STORAGE in package com.htc.launcher
+
+W/PackageManager(  914): Unknown permission htc.permission.weather.USE_DATA in package com.htc.simplelauncher
+
+W/PackageManager(  914): Unknown permission com.westtek.jcp.PRINT in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.rcs.permission.RCS in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.android.email.permission.READ_ATTACHMENT in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.fusionone.android.sync.permission.READ_WRITE_PROVIDERS in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.vcast.mediamanager.CLOUD_PERMISSION in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission htc.opensense.permission.USE_SERVICE in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission htc.friendstream.renrenwebplugin.permission.SYSTEM_USE in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission htc.socialmanager.permission.USE_SOCIALSERVICE in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.flickr.permission.useprovider in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.syncml.permission.READ_SYNCML_PROFILE in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.syncml.permission_attaddressbook in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.HTCSpeaker.ACCESS_VR in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.vvm.permission.PLAY_VVM in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.vvm.permission.PLAY_VOICE_MAIL in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.album.permission.UseHtcGallery in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.permission.UBLS_PROTECTED_USAGE in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.permission.UBLS_WRITE_LOG in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission htc.socialmanager.permission.SOCIAL_HOST in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.bluetooth.permission.BT_PTS in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.permission.vdmc.ACCESS_HTCDM_PROPERTY in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.htc.permission.ACCESS_VOWIFI in package com.htc.contacts
+
+W/PackageManager(  914): Unknown permission com.android.launcher.permission.READ_SETTINGS in package com.google.android.onetimeinitializer
+
+W/PackageManager(  914): Unknown permission com.android.launcher.permission.WRITE_SETTINGS in package com.google.android.onetimeinitializer
+
+W/PackageManager(  914): Unknown permission com.android.gallery3d.permission.GALLERY_PROVIDER in package com.android.bluetooth
+
+W/PackageManager(  914): Unknown permission android.permission.MMS_SEND_OUTBOX_MSG in package com.android.bluetooth
+
+W/PackageManager(  914): Unknown permission com.htc.HTCSpeaker.ACCESS_VR in package com.android.bluetooth
+
+W/PackageManager(  914): Unknown permission com.htc.permission.UBLS_WRITE_LOG in package com.android.bluetooth
+
+W/PackageManager(  914): Unknown permission com.android.email.permission.READ_ATTACHMENT in package com.android.bluetooth
+
+W/PackageManager(  914): Unknown permission android.permission.LOCAL_MAC_ADDRESS in package com.htc.mirrorlinkserver
+
+W/PackageManager(  914): Unknown permission android.permission.REQUEST_DELETE_PACKAGES in package com.topjohnwu.magisk
+
+W/PackageManager(  914): Unknown permission android.permission.FOREGROUND_SERVICE in package com.topjohnwu.magisk
+
+W/PackageManager(  914): Unknown permission android.permission.REQUEST_INSTALL_PACKAGES in package com.topjohnwu.magisk
+
+W/PackageManager(  914): Unknown permission android.permission.QUERY_ALL_PACKAGES in package com.topjohnwu.magisk
+
+W/PackageManager(  914): Unknown permission android.permission.USE_BIOMETRIC in package com.topjohnwu.magisk
+
+W/PackageManager(  914): Unknown permission android.permission.USE_FINGERPRINT in package com.topjohnwu.magisk
+
+W/PackageManager(  914): Unknown permission com.htc.aurora.permission.LAUNCH_FROM_SETUPWIZARD in package com.htc.backup
+
+W/PackageManager(  914): Unknown permission com.htc.getstarted.permission.websettings.PROVIDER_READ in package com.htc.backup
+
+W/PackageManager(  914): Unknown permission com.htc.cs.identity.permission.SETUP in package com.htc.backup
+
+W/PackageManager(  914): Unknown permission com.htc.permission.UBLS_WRITE_LOG in package com.htc.backup
+
+W/PackageManager(  914): Unknown permission com.htc.permission.UBLS_PROTECTED_USAGE in package com.htc.backup
+
+W/PackageManager(  914): Unknown permission com.htc.aurora.permission.INTERNAL_BROADCAST in package com.htc.backup
+
+W/PackageManager(  914): Not granting permission android.permission.INTERACT_ACROSS_USERS_FULL to package com.htc.autobot (protectionLevel=2 flags=0x4088be45)
+
+W/PackageManager(  914): Unknown permission com.htc.framework.permission.ACCESS_AUTOBOT_FILENODE in package com.htc.autobot
+
+W/PackageManager(  914): Unknown permission android.permission.RAISED_THREAD_PRIORITY in package com.kkbox.alc.android
+
+W/PackageManager(  914): Unknown permission com.htc.permission.UBLS_WRITE_LOG in package com.htc.guide
+
+W/PackageManager(  914): Unknown permission com.htc.permission.ACCESS_VIDEO_CENTER in package com.htc.guide
+
+W/PackageManager(  914): Unknown permission com.android.launcher.permission.READ_SETTINGS in package com.cleanmaster.mguard
+
+W/PackageManager(  914): Unknown permission com.android.launcher.permission.WRITE_SETTINGS in package com.cleanmaster.mguard
+
+W/PackageManager(  914): Unknown permission com.android.launcher3.permission.READ_SETTINGS in package com.cleanmaster.mguard
+
+W/PackageManager(  914): Unknown permission com.android.launcher3.permission.WRITE_SETTINGS in package com.cleanmaster.mguard
+
+W/PackageManager(  914): Not granting permission android.permission.MOUNT_UNMOUNT_FILESYSTEMS to package com.cleanmaster.mguard (protectionLevel=18 flags=0x8be04)
+
+W/PackageManager(  914): Not granting permission android.permission.BATTERY_STATS to package com.cleanmaster.mguard (protectionLevel=50 flags=0x8be04)
+
+W/PackageManager(  914): Unknown permission android.permission.SYSTEM_OVERLAY_WINDOW in package com.cleanmaster.mguard
+
+W/PackageManager(  914): Unknown permission com.google.android.email.permission.READ_ATTACHMENT in package com.google.android.gm

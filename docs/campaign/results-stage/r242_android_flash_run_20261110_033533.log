@@ -1,0 +1,17 @@
+[STEP] PC-side payload re-hash
+[OK] r242.img 045b05e883cb5b284076e76610e68f9e
+[OK] DB fb94cf1e6a8802ebad848dcab016ac2a
+[STEP] device guard: Android up
+[OK] Android up
+[STEP] stage payloads
+[OK] staged to /sdcard/hermes_r242/
+[STEP] CAPTURE PRE-STATE FIRST (rollback evidence)
+[OK] boot p40 prefix (8704000B) captured
+[OK] pre-state pulled to modem-ver-242/prestate_pull_20261110_033533/ (boot_prefix_md5=unavailable)
+[STEP] write r242 img (su dd, file-level)
+[OK] img readback EXACT 045b05e883cb5b284076e76610e68f9e
+[STEP] write PAIRED DB
+[OK] DB readback EXACT fb94cf1e6a8802ebad848dcab016ac2a
+[STEP] sync + marker + reboot (standing approval)
+R242_FLASH_VERIFIED_ANDROID img=045b05e883cb5b284076e76610e68f9e db=fb94cf1e6a8802ebad848dcab016ac2a prestate=prestate_pull_20261110_033533 boot_prefix_md5=unavailable ts=20261110_033533
+[OK] writes verified - rebooting into r242 life

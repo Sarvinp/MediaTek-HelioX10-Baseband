@@ -1,0 +1,6 @@
+CLAIMED_phase322 by opencode @ 2026-11-09 17:4x
+Task: phase-322-build-ephy-family-gate -> build modem-ver-239
+Base: r238 bytes (img md5 1a3adf30e72a6c0ec0b5d89cff279122 / elf cabcae1c-*)
+Patch: 8 wrapper thunks -> bx lr (2B each: VA 0x1ec434/0x1ec454/0x1ec474/0x1ec494/0x1ec4b4/0x1ec4d4/0x1ec510/0x1ec5c8)
+       + nop shared blx @VA 0x1eb316 (4B). img offset = VA+0x40, elf file = VA+0x8000.
+Route: pure bytes on r238 img/elf copies. Zero device contact. Server tree untouched.

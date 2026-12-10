@@ -1,0 +1,15 @@
+[STEP] PC-side payload re-hash
+[OK] r245.img 81c8ff834dadfe5ffd7f3787664b3ef5
+[OK] DB fb94cf1e6a8802ebad848dcab016ac2a
+[STEP] device guard: Android up
+[OK] Android up
+[STEP] stage payloads
+[OK] staged
+[STEP] CAPTURE PRE-STATE FIRST (rollback evidence)
+[OK] pre-state kept on /sdcard/hermes_r245 (pull skipped)
+[STEP] write r245 img (su dd, file-level)
+[OK] img readback EXACT 81c8ff834dadfe5ffd7f3787664b3ef5
+[STEP] write PAIRED DB
+[OK] DB readback EXACT fb94cf1e6a8802ebad848dcab016ac2a
+[STEP] sync + marker + reboot (FULL-AUTO standing law)
+[OK] writes verified - rebooting into r245 life

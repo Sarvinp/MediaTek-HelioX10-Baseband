@@ -1,0 +1,80 @@
+# FLASH_CLEARANCE.txt — r243 (stock-authentic MIPI feeder transplant)
+# FILLED at A4 execution 2026-11-10 09:1x (binary route, all-local).
+# Every former [TBD] now carries a real, tool-verified value. A5 flash remains
+# Hermes-only (user re-open gate); G6 discipline rows are Hermes-verify-at-flash.
+# Evidence transcripts: modem-ver-243/logs/ (apply 21_*, census 30_*),
+# phase-334-r243-apply-prep/logs/offline_check_phase334.20261110T091305.A4-PRE-APPLY.out.txt
+
+====================================================================
+IMG IDENTIFICATION (A4-verified values, re-hashed from disk)
+====================================================================
+img file:        modem-ver-243/r243.img          md5: 64c6f18748d3df2d897ee705adf2c134
+payload file:    modem-ver-243/r243.payload.mdbin md5: 1d7881503e2181e829e76d57ebfbe035
+elf file:        modem-ver-243/r243.elf          md5: 26e15a27bf765cd9eb023f12dad1f245
+PAIRED DB:       BPLGUInfoCustomAppSrcP_MT6795_S00_MOLY_LR9_W1423_MD_LWTG_MP_V24
+                 md5 (must equal fb94cf1e6a8802ebad848dcab016ac2a): fb94cf1e6a8802ebad848dcab016ac2a  [EXACT MATCH]
+provenance:      r242 lineage (045b05e8) + stock-authentic LTE MIPI feeder
+                 transplant, 23 REPLACE_SAMESIZE rows, 8128 declared extent
+                 bytes / 785 actual differing bytes, per
+                 phase-334/logs/20_transplant_manifest.json (copy in modem-ver-243/)
+stock source:    D:/htc-modem/agent-bridge/pulls-288-probe/modem_now.img
+                 md5 60ec997cf1af01ede6270801b902f33c  [N4: present+verified pre-transplant]
+route:           BINARY (all-local)  [EXECUTED — BUILD COMPLETE, rc=0]
+                 SOURCE (server)     [fallback, NOT NEEDED — runbook r243_source_route.runbook.sh unused]
+
+====================================================================
+GATE CHECKLIST — ALL PASS AT A4 (flash still Hermes-gated)
+====================================================================
+[G1] lineage pins: r242.elf f861258b7e8d3b0d4fa7fbf4dd1d02f1 EXACT ....... PASS (P0-identity elf; img 045b05e883cb5b284076e76610e68f9e, payload 2e4be6c5a1864db597f4ca93d46bcab1, DB fb94cf1e... — all re-hashed EXACT before apply)
+[G2] manifest integrity: 82 slots, region law spread=0, 0 unresolved ...... PASS (M1a-M1h: 28 NOOP+23 REPLACE+31 SOURCE_ROUTE+0 UNRESOLVED; VA law per-row; spread=0 on 56 calibrations; assets md5-frozen pre-run)
+[G3] post-build census closure:
+     - transplanted rows == stock bytes (all 3 layers) .................... PASS (23/23 rows payload+elf+img == manifest stock bytes; manifest bytes == stock img @stock_off re-tied per row; census C2, 467-case run 30_postbuild_verify.20261110T091525)
+     - whole-file diff confined to declared row extents ................... PASS (785 bytes changed; payload+img+elf each confined; apply G3-confinement + independent recount C6)
+     - phase-323-class row-structure census on transplanted extents = 0
+        violations ......................................................... PASS (p334_postbuild_verify.py: 467 cases, 0 violations; alignment+VA-law per all 82 rows; NOOP 28/28 still factory-identical; SOURCE_ROUTE 31/31 untouched)
+[G4] non-regression: V1 ring 0x700397C0/0x7003ECA8/0x7003ECD0 untouched ... PASS (apply G4-ring x3 + P1 zero-rest pre-checks)
+     feeder walk 0x1EB000-0x1EBA00 untouched .............................. PASS (apply G4-feeder-walk)
+     :483/:486/:135 sites untouched ....................................... PASS (sites 0x1EB2F8/0x1EB30A/0x1EB316/0x1EB424 byte-identical, apply G4-site x4)
+     hook family extent 0x6A734C..0x6A769A untouched ...................... PASS (H1: byte-identical payload/img offset-space AND elf VA-space 0x6AF34C..0x6AF69D — census C464-C467)
+[G5] offline checker (phase-334 apply gates + census) ALL PASS ........... PASS (39 PASS / 0 FAIL, A4-PRE-APPLY transcript 20261110T091305; post-build census 467/0)
+[G6] discipline:  (rows below are HERMES-VERIFY-AT-FLASH — not opencode-passable)
+     - PAIR LAW: DB flashes WITH img (same file-level operation) .......... HERMES-VERIFY-AT-FLASH (DB md5 verified byte-identical fb94cf1e6a8802ebad848dcab016ac2a on disk; pairing action itself is the flash executor's)
+     - BYTE-PATCH BOOT LAW: r242 carries its own on-device verdict
+       (md_s=1 FROZEN class iv, banked 04:32/06:5x) => stacking lawful ... [PASS-BANKED]
+     - rollback anchor: r242.img 045b05e8 + DB fb94cf1e re-flashable ...... [PASS-BANKED]
+     - SAFE-CAPTURE LAW: verification kit = v7 SAFE-CORE class ONLY
+       (NO /dev/mem — structurally fatal, 3/3 kernel panics proven in
+       phase-332-freeze-rca; NO ccci pokes; NO background loops) .......... [PASS-LAW]
+
+====================================================================
+A4 EXECUTION NOTES (deviations, all logged)
+====================================================================
+1. p334_apply_r243_binary.py first run: FileNotFoundError — manifest path
+   resolved under scripts/logs/ (script authored-but-never-run). ONE-LINE fix:
+   MANIFEST now resolves to phase-folder logs/. Script md5 drifted:
+   965428a0aa79d9e0cc579b208843292f -> 74c7b5b8423ce6412022006ea2a65de3
+   (only that line changed). No gate, no byte, no artifact affected — failure
+   occurred before any P0 pin.
+2. p334_postbuild_verify.py (new, this folder): v1 had an img-extent bug
+   (used payload_off instead of off+64 for the img diff-confinement case);
+   corrected, then re-run clean 467/0. First run's 1 VIOL was verifier-side,
+   never a build defect.
+3. N5 (two consecutive G3/G4 failures = withdraw): NOT triggered — zero
+   G3/G4 failures in the apply run.
+4. Server contact: ZERO (binary route is all-local). Source-route runbook
+   NOT executed; .orig-333 backup law unexercised (nothing to back up).
+
+====================================================================
+VERIFICATION PROTOCOL AFTER FLASH (Hermes; one boot, one verdict)
+====================================================================
+1. boot capture at t~250s: dmesg md_s matrix (class per phase-325 sec-5)
+2. D1: capture ccci1_log tail (<=60s, v7-class) -> run
+   phase-332-stage0-prep/scripts/p332_d1_ccci_decoder.py -> W0/G0 verdict row
+3. verdict classes: md_s=4 progress => feeder wall BROKEN (proceed soak);
+   md_s=1 frozen => transplant falsified for the freeze -> NO-GO N5 discipline
+   (withdraw, do not iterate); any assert/CCI-DUMP => log-not-halt residue
+   observed (ring-stranded expected; treat as data, not failure)
+4. soak (only on md_s progress): 10-min READ-ONLY, zero 3661119, then B/C/D/E
+   gates per the operative plan.
+NO chained flashes. NO reboot without capture armed first. ZERO /dev/mem ever.
+====================================================================

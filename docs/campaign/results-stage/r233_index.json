@@ -1,0 +1,32 @@
+{
+  "phase": "308-r232-dcl-datums-inplace",
+  "folder": "D:/htc-modem/modem-ver-233",
+  "claimed": "2026-11-09 06:05",
+  "deliverable": {
+    "img": "r232.img",
+    "md5": "75e57b51dcf39ce475031610eb5f1621",
+    "size": 9001272,
+    "base": "r228.img 06997396b24e8e1f487491132718d51e (on device)",
+    "db_pairing": "UNCHANGED 1ca5dce3 (payload-only delta)"
+  },
+  "patch": {
+    "window_img": "[0x109F74, +4)",
+    "window_va": "0x109F34..0x109F38 (DclSIM_Control fail-join block interior)",
+    "old": "f1f290ea blx 0x3FB458 (__kal_assert_fail_line_veneer, ARM ldr pc trampoline -> kal_assert_fail_line, tbb type=3 = hardcoded para zeros)",
+    "new": "f0f218ee blx 0x3FAB68 (__kal_assert_fail_ext_veneer -> kal_assert_fail_ext, tbb type=4 = caller-frame paras)",
+    "effective_changed_bytes": 3,
+    "cave_windows_new": 0,
+    "boot_path": "untouched (custom_configmem 36B + INT_IntializeSystemMemory dispatch byte-identical)"
+  },
+  "carry": "para0 = failed guard word (names route head/tail + raw corrupt datum), para1 = handle (r4), para2 = cmd (r5; names wrapper: 0 reset /1 cmd /3 card_info /6 clk_stop /8 get_speed /9 query_9000); filename dcl_sim.c + line 740 + type(5):ASSERT unchanged",
+  "t1_verdict": "CONFIRM - STOP RULE NOT TRIGGERED (empty para slots exist and the ext contract carries both datums via the already-in-place push {r4,r5,r6,lr} frame)",
+  "verify_chain": {
+    "00_md5s": "logs/00_md5s.txt",
+    "byte_diff": "3 bytes, confined to declared window, 0 elsewhere (checker g06/g07/g30)",
+    "checker": "offline_check_phase308.py 39/39 PASS rc=0 one-shot (logs/offline_check_phase308.out.txt)"
+  },
+  "expected_soak": "type(5) dcl_sim.c:740 line now prints real handle/cmd datums naming the failing wrapper; cadence/terminality unchanged (~300s WDT pairs); capture not a fix - SIM NOT_READY persists pending upstream RCA",
+  "rollback": "re-flash r228 06997396 + DB 1ca5dce3 (one-swap from /sdcard staging, re-verify md5); deeper anchors r219b f85ff9a5, r226 de22ce71",
+  "device_contact": "ZERO (phone stays r228 + DB, Hermes-owned)",
+  "server": "READ-ONLY recon only (no r228 artifact server-side; no writes, no builds, nothing to .orig-backup)"
+}

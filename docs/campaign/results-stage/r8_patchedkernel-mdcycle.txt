@@ -1,0 +1,52 @@
+<5>[  149.707223] (0)[174:mtk charger_hv_][0x805e]=0x19c7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  149.707892] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=23%, duty 117647385, period 500312000, req_cnt=254 
+<6>[  149.707912] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=183820 sectors offset, req_cnt=254, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  149.707928] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=47611 kB/s, size: 5570560 bytes, time:117 ms
+<6>[  149.707943] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  149.708009] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {07824:00000:00000000:01360:05570560}{02111:00000:00000000:00001:00004096}{00355:00000:00000000:00001:00004096}{00340:00000:00000000:00005:00020480}{01571:00000:00000000:00002:00008192}{00887:00000:00000000:00024:00098304}{00888:00000:00000000:00012:00049152}{01992:00000:00000000:00001:00004096}{00889:00000:00000000:00009:00036864}{02029:00000:00000000:00014:00057344}{00864:00000:00000000:00008:00032768}{02145:00000:00000000:00001:00004096}{02157:00000:00000000:00001:00004096}{00886:00000:00000000:00023:00094208}{01332:00000:00000000:00010:00040960}{01961:00000:00000000:00004:00016384}{00976:00000:00000000:00002:00008192}{00380:00000:00000000:00004:00016384}{02132:00000:00000000:00004:00016384}{00845:00000:00000000:00001:00004096}
+<6>[  149.708034] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:738048)(FD:20)(ND:36912)(WB:0)(NW:37208)
+<6>[  150.113141]-(1)[0:swapper/1]CPU1: Booted secondary processor
+<7>[  150.113670] (0)[75:hps_main]wdk: [wdk]bind kicker thread[202] to cpu[1]
+<4>[  150.113725] (0)[75:hps_main]wdk: [WDK]cpu 1 plug on kick wdt
+<7>[  150.114037] (0)[75:hps_main][HPS] (0080)(2)action end(100)(186)(0)(2) (8)(8)(8)(8)(1) (3)(1) (200)(116)(0) (0)(0)(0) (0)(186)(116)(0)(186)
+<6>[  150.208046] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=9%, duty 45984844, period 500149000, req_cnt=92 
+<6>[  150.208077] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=601757 sectors offset, req_cnt=92, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  150.208093] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=24029 kB/s, size: 1081344 bytes, time:45 ms
+<6>[  150.208108] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:1 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  150.208172] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {07824:00000:00000000:00199:00815104}{01789:00000:00000000:00002:00008192}{00889:00000:00000000:00002:00008192}{00380:00000:00000000:00001:00004096}{01652:00000:00000000:00001:00004096}{00886:00000:00000000:00005:00020480}{00887:00000:00000000:00004:00016384}{00888:00000:00000000:00003:00012288}{01910:00000:00000000:00003:00012288}{01838:00000:00000000:00002:00008192}{02029:00000:00000000:00001:00004096}{02159:00000:00000000:00002:00008192}{01301:00000:00000000:00002:00008192}{00855:00000:00000000:00001:00004096}{01332:00000:00000000:00001:00004096}{00351:00000:00000000:00002:00008192}{07859:00000:00000000:00056:00229376}{00381:00000:00000000:00001:00004096}{00864:00000:00000000:00002:00008192}{07869:00000:00000000:00015:00061440}
+<6>[  150.208196] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:739260)(FD:24)(ND:36916)(WB:0)(NW:37208)
+<3>[  150.292425] (1)[7865:RenderThread][GED] ged_open:0:0
+<6>[  150.406889] (0)[7824:main]name:dev/ashmem/dalvik-main space unmap vm_start 762b3000  end: 764b4000
+<14>[  150.446431] (1)[1:init]init: waitpid returned pid 7820, status = 00000000
+<7>[  150.509903] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<3>[  150.539904] (0)[76:hang_detect][Hang_Detect] init found pid:1.
+<3>[  150.540036] (0)[76:hang_detect][Hang_Detect] mmcqd/0 found pid:176.
+<3>[  150.540104] (0)[76:hang_detect][Hang_Detect] surfaceflinger found pid:331.
+<3>[  150.540127] (0)[76:hang_detect][Hang_Detect] debuggerd found pid:348.
+<3>[  150.540142] (0)[76:hang_detect][Hang_Detect] debuggerd64 found pid:349.
+<3>[  150.540213] (0)[76:hang_detect][Hang_Detect] system_server found pid:864.
+<3>[  150.540232] (0)[76:hang_detect][Hang_Detect] ndroid.systemui found pid:1301.
+<3>[  150.540273] (0)[76:hang_detect][Hang_Detect] mmcqd/1 found pid:2349.
+<3>[  150.540326] (0)[76:hang_detect][Hang_Detect] hang_detect thread counts down 10:10.
+<5>[  150.712637] (1)[174:mtk charger_hv_][0x805e]=0x19c7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  151.490181] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 2349 
+<6>[  151.490210] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[  151.490232] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=2%, duty 33243073, period 1282127000, req_cnt=75 
+<6>[  151.490253] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2732158 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  151.490274] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=396179 sectors offset, req_cnt=70, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  151.490294] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9011 kB/s, size: 45056 bytes, time:5 ms
+<6>[  151.490313] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=43083 kB/s, size: 1163264 bytes, time:27 ms
+<6>[  151.490334] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  151.490426] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {07869:00001:00004096:00089:00364544}{00889:00000:00000000:00005:00020480}{00830:00000:00000000:00001:00004096}{00887:00000:00000000:00002:00008192}{00888:00000:00000000:00001:00004096}{02029:00001:00004096:00004:00016384}{02132:00000:00000000:00005:00020480}{00864:00000:00000000:00004:00016384}{01323:00000:00000000:00002:00008192}{01910:00000:00000000:00003:00012288}{01487:00000:00000000:00001:00004096}{07824:00000:00000000:00189:00774144}{00886:00000:00000000:00003:00012288}{01937:00000:00000000:00001:00004096}{00331:00000:00000000:00001:00004096}{01961:00000:00000000:00001:00004096}{01301:00000:00000000:00001:00004096}{01332:00000:00000000:00002:00008192}{01696:00000:00000000:00001:00004096}{00841:00000:00000000:00001:00004096}
+<6>[  151.490459] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:740292)(FD:120)(ND:37024)(WB:0)(NW:37220)
+<6>[  151.949899] (0)[43:kworker/0:1][U3D][2]T0,R6144[U3D][3]T6595,R5120[U3D][4]T130,R0[U3D]T6725,R11264
+<7>[  152.174626]-(0)[864:system_server][864:system_server] sig 9 to [7076:com.htc.sdm] stat=S
+<7>[  152.175460]-(0)[864:system_server][864:system_server] sig 9 to [7076:com.htc.sdm] stat=R
+<7>[  152.175779]-(1)[864:system_server][864:system_server] sig 9 to [7076:com.htc.sdm] stat=R
+<7>[  152.176118]-(1)[864:system_server][864:system_server] sig 9 to [7076:com.htc.sdm] stat=R
+<7>[  152.177379]-(0)[864:system_server][864:system_server] sig 9 to [7076:com.htc.sdm] stat=R
+<7>[  152.178473]-(0)[864:system_server][864:system_server] sig 9 to [7076:com.htc.sdm] stat=R
+<7>[  152.180015] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[  152.184278]-(0)[864:system_server][864:system_server] sig 9 to [7076:com.htc.sdm] stat=R
+<7>[  152.190950]-(1)[864:system_server][864:system_server] sig 9 to [7076:com.htc.sdm] stat=D
+<7>[  152.204094]-(0)[864:system_server][864:system_server] sig 9 to [7076:com.htc.sdm] stat=D

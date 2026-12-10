@@ -1,0 +1,16 @@
+# 00_md5s.txt — modem-ver-251 (phase-350-verno001, r251)
+# Flash pair: r251.img + stock HTW DB (vernos match => HTC records served)
+0ed6010be4f556ba47e249b8e991ae89 *r251.img  (9001400 B; hdr64+payload+tail236, donor envelope = FLASH-VERIFIED r249.img 714a247b, @0x3C=8994188)
+dda6edfa396eb7689e0fe025729c9d54 *r251.elf  (14814272 B)
+4bee39c3d91a02d3c2f5bd16e58e6e22 *r251.payload.mdbin  (9001100 B; embedded at img offset 64)
+5353d505bee56ff8e70e47a8fd96d09f *BPLGUInfoCustomAppSrcP_MT6795_S00_1_1506V24P59_2508_1112_HTW_1_lwg_n.r251  (7973673 B; STOCK HTW DB, anchors-pair-proven)
+c985d59af59d1a15bcae0706e5cffe34 *r251_new.log
+11d2f000b916a4948b1e67fd3c9a3569 *lidinfo_r251.log
+# provenance
+793505b92f8c0d2be697aebdf305d2ef *server interface/service/nvram/nvram_editor_data_item.h PRE-edit (.orig-350 on server)
+16101389abbf41c506cbd88ace5aa0ef *server interface/service/nvram/nvram_editor_data_item.h POST-edit (byte-exact revert of 114 verno bumps; normalized == local stock reference)
+a64961ae577b566b9b4d3903604c4894 *server mtk_rel/LCSH6795_LWT_L/LWG/lib/libephy.a (RESTORED PRISTINE; patched r249 state preserved as libephy.a.patched-347 c941ea24)
+bc591ee4d42421ca1ac870091a142abc *server custom/modem/el1_rf/MT6795_LTE_MT6169_CUSTOM/lte_custom_mipi.c (UNTOUCHED, r247 CW stock rows)
+ffd18bbda0494908c5b00e714ff88a5a *server service/nvram/src/nvram_el1def.c (UNTOUCHED - sizes sizeof-form, already stock-matching)
+9631101c742f5b38badfb66dad2f5e23 *server service/nvram/src/nvram_interface.c (UNTOUCHED - r211c/r211i hooks live)
+# NOT shipped: fresh-build DB (build/.../BPLGUInfoCustomAppSrcP_...MOLY_LR9_W1423_MD_LWTG_MP_V24) - per-build DB law; stock DB is the REQUIRED experiment pair per dispatch

@@ -1,0 +1,1284 @@
+<7>[ 2499.730136]-(0)[0:swapper/0][Power/swap] [09]dpidle_condition_mask[CG_MJC  ]=0x0000000f		dpidle_block_mask[CG_MJC  ]=0x00000000
+<7>[ 2499.730152]-(0)[0:swapper/0][Power/swap] [10]dpidle_condition_mask[CG_VENC ]=0x00001111		dpidle_block_mask[CG_VENC ]=0x00000000
+<7>[ 2500.240145]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2500.240200] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2500.240221] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<5>[ 2500.418292] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2500.637812] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[ 2500.637899] (0)[1152:tx_thread][wlan] [13] TRANSITION: [0] -> [2]
+<6>[ 2500.637931] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[21] to CMD Q
+<6>[ 2500.637973] (0)[1152:tx_thread][wlan] [19] TRANSITION: [0] -> [1]
+<6>[ 2500.637995] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x03] SEQ[22] to CMD Q
+<6>[ 2500.639422] (0)[1153:hif_thread][wlan] DRIVER OWN
+<6>[ 2500.639687] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<7>[ 2500.649939] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2500.650150] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[21] SET[1] LEN[20]
+<6>[ 2500.650352] (0)[1153:hif_thread][wlan] TX CMD: ID[0x03] SEQ[22] SET[1] LEN[388]
+<7>[ 2500.719305] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2501.423578] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2501.430395] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2501.430422] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2501.430443] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4455538, period 2890248923, req_cnt=5 
+<6>[ 2501.430465] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2604848 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2501.430485] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5120 kB/s, size: 20480 bytes, time:4 ms
+<6>[ 2501.430506] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2501.430532] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00920:00001:00004096:00000:00000000}{00916:00001:00004096:00000:00000000}
+<6>[ 2501.430553] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839648)(FD:16)(ND:85348)(WB:0)(NW:84772)
+<5>[ 2502.428958] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2503.265898] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x0D] SEQ[0] LEN[24]
+<6>[ 2503.265934] (0)[1152:tx_thread][wlan] New scnEventScanDone Version[3]!!! size of ScanDone[16], ucCompleteChanCount[38], ucCurrentState[7]  
+<6>[ 2503.265952] (0)[1152:tx_thread][wlan] New u4ScanDurBcnCnt[19]!!! fgIsPNOenabled[0]  
+<6>[ 2503.265968] (0)[1152:tx_thread][wlan]  scnEventScanDone at FW_SCAN_STATE_SCAN_DONE state 
+<6>[ 2503.265993] (0)[1152:tx_thread][wlan] [19] TRANSITION: [1] -> [0]
+<6>[ 2503.266014] (0)[1152:tx_thread][wlan] ScanDone
+<6>[ 2503.266185] (0)[1152:tx_thread][wlan] cfg80211_scan_done send event 
+<6>[ 2503.266214] (0)[1152:tx_thread][wlan] cfg80211_scan_done event done 
+<6>[ 2503.266317] (0)[1152:tx_thread][wlan] [13] TRANSITION: [2] -> [0]
+<6>[ 2503.266345] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[23] to CMD Q
+<6>[ 2503.266373] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x14] SEQ[24] to CMD Q
+<6>[ 2503.268543] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[23] SET[1] LEN[20]
+<6>[ 2503.268714] (0)[1153:hif_thread][wlan] TX CMD: ID[0x14] SEQ[24] SET[1] LEN[12]
+<6>[ 2503.268940] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2503.268970] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2503.269173] (0)[1153:hif_thread][wlan] FW OWN
+<6>[ 2503.270861] (0)[1153:hif_thread][wlan] DRIVER OWN
+<7>[ 2503.289973] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2503.290461] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[ 2503.290482] (0)[1152:tx_thread][wlan] NAF=0,0,0
+<6>[ 2503.296796] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2503.296921] (0)[1153:hif_thread][wlan] FW OWN
+<7>[ 2503.379881] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2503.434348] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2503.749920] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2503.836364] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2504.439673] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2504.560138] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 7432539, period 3129742308, req_cnt=6 
+<6>[ 2504.560170] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2104875 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2504.560191] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6436 kB/s, size: 45056 bytes, time:7 ms
+<6>[ 2504.560212] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2504.560242] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}{00920:00002:00008192:00000:00000000}{00916:00003:00012288:00000:00000000}
+<6>[ 2504.560262] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839660)(FD:32)(ND:85384)(WB:0)(NW:84792)
+<4>[ 2505.259791]-(0)[0:swapper/0][printk_delayed:start]
+<4>[ 2505.259820]-(0)[0:swapper/0][WDK], local_bit:0x0, cpu:0,RT[2505249864991]
+<4>[ 2505.259820][WDK], local_bit:0x1, cpu:0, check bit0x:1,RT[2505249875991]
+<4>[ 2505.259820][WDK]: kick Ex WDT,RT[2505249879299]
+<4>[ 2505.259820][thread:204][RT:2505249926837] 2026-10-13 12:04:29.734203 UTC; android time 2026-10-13 15:34:29.734203
+<4>[ 2505.259843]-(0)[0:swapper/0][printk_delayed:done]
+<5>[ 2505.445064] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2505.559908] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2505.629809] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[ 2505.689836] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic start (10-13 15:34:30)
+<6>[ 2505.689862] (0)[9913:kworker/0:1]wakeup sources: 
+<6>[ 2505.696662] (0)[9913:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8007)
+<6>[ 2505.696684] (0)[9913:kworker/0:1][K]       0(75)%	921	system_server		8(6)
+<6>[ 2505.696702] (0)[9913:kworker/0:1][K]       0(100)%	174	mtk charger_hv_		5(5)
+<6>[ 2505.696721] (0)[9913:kworker/0:1][K]       0(66)%	1172	wpa_supplicant		3(2)
+<6>[ 2505.696739] (0)[9913:kworker/0:1][K]       0(50)%	917	logcat		2(1)
+<6>[ 2505.696756] (0)[9913:kworker/0:1][K]       0(50)%	1504	m.android.phone		2(1)
+<6>[ 2505.696768] (0)[9913:kworker/0:1][K] CPU usage per core: [2%][0%][0%][0%][0%][0%][0%][0%]
+<6>[ 2505.697049] (0)[9913:kworker/0:1][K] pon: reboot, poff: NA
+<6>[ 2505.697062] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic done
+<5>[ 2506.450395] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2506.460312] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2506.460336] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2506.460357] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2959615, period 1900178385, req_cnt=2 
+<6>[ 2506.460379] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=4648 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2506.460399] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8192 kB/s, size: 16384 bytes, time:2 ms
+<6>[ 2506.460419] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2506.460444] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}{00920:00002:00008192:00000:00000000}
+<6>[ 2506.460465] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839664)(FD:8)(ND:85392)(WB:0)(NW:84824)
+<6>[ 2506.509812] (0)[9913:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[ 2507.455755] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2507.580052] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3824769, period 1119738230, req_cnt=3 
+<6>[ 2507.580083] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=10960 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2507.580104] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=12288 kB/s, size: 36864 bytes, time:3 ms
+<6>[ 2507.580124] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2507.580153] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}{00001:00001:00004096:00000:00000000}{00920:00001:00004096:00000:00000000}
+<6>[ 2507.580175] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839664)(FD:24)(ND:85416)(WB:0)(NW:84832)
+<5>[ 2508.461038] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2508.704562] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 2508.707487] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4943 AUX_VCHRIN_AP=4867
+<5>[ 2508.709174] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 2508.709223] (0)[173:bat_thread_kthr][FGADC] Curr:+818, CC:4, TCC:f4, *(rtc)100
+<5>[ 2508.709223] 		 Volt:4385, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 2508.709223] 		 SOC_by_c:100,100,2737, Caging:2737,0,-14,0,0,1000,4401,1000
+<5>[ 2508.709223] 		 D0:0, D1:0,100,103, BattID:0
+<5>[ 2508.709250] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 2508.709511] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4943),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4385),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 2508.713194] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2508.713517] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 2508.713545] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 2508.713681] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 2508.713927] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[ 2508.713941] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 2508.714724] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 2508.716322] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 2508.716347] (0)[385:healthd]healthd: send_already = 0
+<7>[ 2508.719932] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2508.779840] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2509.466462] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2510.240267]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2510.240347] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2510.240367] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<5>[ 2510.471721] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2510.590123] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2437385, period 3010071847, req_cnt=1 
+<6>[ 2510.590150] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=2048 kB/s, size: 4096 bytes, time:2 ms
+<6>[ 2510.590171] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2510.590194] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}
+<6>[ 2510.590214] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839668)(FD:28)(ND:85424)(WB:0)(NW:84836)
+<3>[ 2510.684562] (0)[1226:watchdog]AEEIOCTL_RT_MON_Kick ( 300)
+<3>[ 2510.684587] (0)[1226:watchdog][Hang_Detect] hang_detect enabled 10
+<5>[ 2511.477114] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2511.480358] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2511.480384] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2511.480405] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3398232, period 890237154, req_cnt=3 
+<6>[ 2511.480426] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=10412 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2511.480446] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 12288 bytes, time:3 ms
+<6>[ 2511.480467] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2511.480490] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}
+<6>[ 2511.480510] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839668)(FD:12)(ND:85436)(WB:0)(NW:84864)
+<7>[ 2511.499863] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2511.578143] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2512.482512] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2513.487888] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2513.610160] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 6604384, period 2129798154, req_cnt=4 
+<6>[ 2513.610190] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=8832 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2513.610211] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5461 kB/s, size: 32768 bytes, time:6 ms
+<6>[ 2513.610231] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2513.610262] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00920:00002:00008192:00000:00000000}{00916:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[ 2513.610282] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839668)(FD:24)(ND:85456)(WB:0)(NW:84872)
+<7>[ 2513.739961] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2513.879834] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2514.493183] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2515.498546] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2515.649881] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[ 2515.649959] (0)[1152:tx_thread][wlan] [13] TRANSITION: [0] -> [2]
+<6>[ 2515.649992] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[25] to CMD Q
+<6>[ 2515.650031] (0)[1152:tx_thread][wlan] [19] TRANSITION: [0] -> [1]
+<6>[ 2515.650052] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x03] SEQ[26] to CMD Q
+<6>[ 2515.651509] (0)[1153:hif_thread][wlan] DRIVER OWN
+<6>[ 2515.651782] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<7>[ 2515.659927] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2515.669902] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[25] SET[1] LEN[20]
+<6>[ 2515.670067] (0)[1153:hif_thread][wlan] TX CMD: ID[0x03] SEQ[26] SET[1] LEN[388]
+<6>[ 2515.709832] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic start (10-13 15:34:40)
+<6>[ 2515.709856] (0)[9913:kworker/0:1]wakeup sources: 
+<6>[ 2515.716332] (0)[9913:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8013)
+<6>[ 2515.716350] (0)[9913:kworker/0:1][K]       0(100)%	174	mtk charger_hv_		5(5)
+<6>[ 2515.716364] (0)[9913:kworker/0:1][K]       0(100)%	917	logcat		4(4)
+<6>[ 2515.716377] (0)[9913:kworker/0:1][K]       0(50)%	921	system_server		4(2)
+<6>[ 2515.716390] (0)[9913:kworker/0:1][K]       0(50)%	1504	m.android.phone		2(1)
+<6>[ 2515.716403] (0)[9913:kworker/0:1][K]       0(100)%	173	bat_thread_kthr		1(1)
+<6>[ 2515.716412] (0)[9913:kworker/0:1][K] CPU usage per core: [1%][0%][0%][0%][0%][0%][0%][0%]
+<6>[ 2515.716626] (0)[9913:kworker/0:1][K] pon: reboot, poff: NA
+<6>[ 2515.716635] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic done
+<7>[ 2515.719863] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[ 2516.070054] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4247230, period 2459890307, req_cnt=5 
+<6>[ 2516.070086] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=7842 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2516.070107] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5120 kB/s, size: 20480 bytes, time:4 ms
+<6>[ 2516.070128] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2516.070154] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00920:00001:00004096:00000:00000000}{00916:00002:00008192:00000:00000000}
+<6>[ 2516.070174] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839676)(FD:16)(ND:85472)(WB:0)(NW:84896)
+<5>[ 2516.503960] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2516.510390] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2516.510417] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<7>[ 2516.519872] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2516.529827] (0)[9913:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<7>[ 2516.589812] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[ 2516.629980] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=1%, duty 10175923, period 559935800, req_cnt=6 
+<6>[ 2516.630003] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=23633 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2516.630024] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5734 kB/s, size: 57344 bytes, time:10 ms
+<6>[ 2516.630044] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2516.630072] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}{00920:00003:00012288:00000:00000000}{00916:00002:00008192:00000:00000000}
+<6>[ 2516.630093] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839676)(FD:16)(ND:85472)(WB:0)(NW:84896)
+<5>[ 2517.509257] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2518.295547] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x0D] SEQ[0] LEN[24]
+<6>[ 2518.295580] (0)[1152:tx_thread][wlan] New scnEventScanDone Version[3]!!! size of ScanDone[16], ucCompleteChanCount[38], ucCurrentState[7]  
+<6>[ 2518.295599] (0)[1152:tx_thread][wlan] New u4ScanDurBcnCnt[32]!!! fgIsPNOenabled[0]  
+<6>[ 2518.295616] (0)[1152:tx_thread][wlan]  scnEventScanDone at FW_SCAN_STATE_SCAN_DONE state 
+<6>[ 2518.295640] (0)[1152:tx_thread][wlan] [19] TRANSITION: [1] -> [0]
+<6>[ 2518.295662] (0)[1152:tx_thread][wlan] ScanDone
+<6>[ 2518.295853] (0)[1152:tx_thread][wlan] cfg80211_scan_done send event 
+<6>[ 2518.295881] (0)[1152:tx_thread][wlan] cfg80211_scan_done event done 
+<6>[ 2518.295984] (0)[1152:tx_thread][wlan] [13] TRANSITION: [2] -> [0]
+<6>[ 2518.296013] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[27] to CMD Q
+<6>[ 2518.296041] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x14] SEQ[28] to CMD Q
+<6>[ 2518.297514] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[27] SET[1] LEN[20]
+<6>[ 2518.297666] (0)[1153:hif_thread][wlan] TX CMD: ID[0x14] SEQ[28] SET[1] LEN[12]
+<6>[ 2518.297857] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2518.298008] (0)[1153:hif_thread][wlan] FW OWN
+<6>[ 2518.298392] (0)[1153:hif_thread][wlan] DRIVER OWN
+<6>[ 2518.310287] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[ 2518.310320] (0)[1152:tx_thread][wlan] NAF=0,0,0
+<7>[ 2518.319950] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2518.326447] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2518.326582] (0)[1153:hif_thread][wlan] FW OWN
+<7>[ 2518.389853] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2518.514629] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2518.704593] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 2518.707648] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4937 AUX_VCHRIN_AP=4867
+<5>[ 2518.709345] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 2518.709395] (0)[173:bat_thread_kthr][FGADC] Curr:+806, CC:4, TCC:f4, *(rtc)100
+<5>[ 2518.709395] 		 Volt:4385, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 2518.709395] 		 SOC_by_c:100,100,2737, Caging:2737,0,-14,0,0,1000,4401,1000
+<5>[ 2518.709395] 		 D0:0, D1:0,100,103, BattID:0
+<5>[ 2518.709421] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 2518.709705] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4937),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4385),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 2518.713379] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2518.713710] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 2518.713738] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 2518.713933] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 2518.714201] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[ 2518.714215] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 2518.714997] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 2518.716618] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 2518.716644] (0)[385:healthd]healthd: send_already = 0
+<7>[ 2518.719922] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2518.779837] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[ 2519.419164] (0)[9950:RxIOThreadPool-]name:dev/ashmem/dalvik-main space unmap vm_start f3f17000  end: f3f1a000
+<5>[ 2519.520011] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2519.640236] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2419231, period 3010251538, req_cnt=1 
+<6>[ 2519.640266] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=2048 kB/s, size: 4096 bytes, time:2 ms
+<6>[ 2519.640287] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2519.640309] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}
+<6>[ 2519.640329] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839692)(FD:0)(ND:85520)(WB:0)(NW:84916)
+<7>[ 2520.240413]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2520.240484] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2520.240504] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<5>[ 2520.525319] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<3>[ 2521.179835] (0)[76:hang_detect][Hang_Detect] init found pid:1.
+<3>[ 2521.179966] (0)[76:hang_detect][Hang_Detect] mmcqd/0 found pid:176.
+<3>[ 2521.179984] (0)[76:hang_detect][Hang_Detect] mmcqd/1 found pid:180.
+<3>[ 2521.180046] (0)[76:hang_detect][Hang_Detect] surfaceflinger found pid:389.
+<3>[ 2521.180067] (0)[76:hang_detect][Hang_Detect] debuggerd found pid:406.
+<3>[ 2521.180082] (0)[76:hang_detect][Hang_Detect] debuggerd64 found pid:407.
+<3>[ 2521.180154] (0)[76:hang_detect][Hang_Detect] system_server found pid:921.
+<3>[ 2521.180172] (0)[76:hang_detect][Hang_Detect] ndroid.systemui found pid:1094.
+<3>[ 2521.180238] (0)[76:hang_detect][Hang_Detect] hang_detect thread counts down 10:10.
+<5>[ 2521.530682] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2521.540287] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2521.540312] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2521.540332] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3492308, period 1900053462, req_cnt=3 
+<6>[ 2521.540354] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=58256 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2521.540375] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8192 kB/s, size: 24576 bytes, time:3 ms
+<6>[ 2521.540394] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2521.540420] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00003:00012288:00000:00000000}{00920:00002:00008192:00000:00000000}
+<6>[ 2521.540440] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839692)(FD:4)(ND:85524)(WB:0)(NW:84960)
+<7>[ 2521.629833] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2522.536106] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2522.660055] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3751385, period 1119764154, req_cnt=3 
+<6>[ 2522.660086] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=10884 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2522.660107] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=10922 kB/s, size: 32768 bytes, time:3 ms
+<6>[ 2522.660128] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2522.660158] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}{00001:00001:00004096:00000:00000000}{00920:00001:00004096:00000:00000000}
+<6>[ 2522.660180] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839696)(FD:28)(ND:85552)(WB:0)(NW:84964)
+<5>[ 2523.541476] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2523.749912] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2523.879826] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2524.546833] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<4>[ 2525.269792]-(0)[0:swapper/0][printk_delayed:start]
+<4>[ 2525.269821]-(0)[0:swapper/0][WDK], local_bit:0x0, cpu:0,RT[2525259860608]
+<4>[ 2525.269821][WDK], local_bit:0x1, cpu:0, check bit0x:1,RT[2525259870915]
+<4>[ 2525.269821][WDK]: kick Ex WDT,RT[2525259874300]
+<4>[ 2525.269821][thread:204][RT:2525259932069] 2026-10-13 12:04:49.744208 UTC; android time 2026-10-13 15:34:49.744208
+<4>[ 2525.269844]-(0)[0:swapper/0][printk_delayed:done]
+<5>[ 2525.552267] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2525.670153] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2433923, period 3010097846, req_cnt=1 
+<6>[ 2525.670181] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=2048 kB/s, size: 4096 bytes, time:2 ms
+<6>[ 2525.670202] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2525.670224] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}
+<6>[ 2525.670243] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839700)(FD:32)(ND:85560)(WB:0)(NW:84968)
+<6>[ 2525.729827] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic start (10-13 15:34:50)
+<6>[ 2525.729848] (0)[9913:kworker/0:1]wakeup sources: 
+<6>[ 2525.729865] (0)[9913:kworker/0:1][K][THERMAL] Sensor 0 (  cpu) = 35700
+<6>[ 2525.729881] (0)[9913:kworker/0:1][K][THERMAL] Sensor 1 (  abb) = 40400
+<6>[ 2525.729896] (0)[9913:kworker/0:1][K][THERMAL] Sensor 2 ( pmic) = 34710
+<6>[ 2525.729912] (0)[9913:kworker/0:1][K][THERMAL] Sensor 3 ( batt) = 31000
+<6>[ 2525.729927] (0)[9913:kworker/0:1][K][THERMAL] Sensor 6 ( wifi) = 36000
+<6>[ 2525.729942] (0)[9913:kworker/0:1][K][THERMAL] Sensor 8 ( buck) = 33433
+<6>[ 2525.729959] (0)[9913:kworker/0:1][K][THERMAL] Sensor 9 (   ap) = 26250
+<6>[ 2525.736714] (0)[9913:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8013)
+<6>[ 2525.736737] (0)[9913:kworker/0:1][K]       0(100)%	174	mtk charger_hv_		6(6)
+<6>[ 2525.736755] (0)[9913:kworker/0:1][K]       0(33)%	921	system_server		6(2)
+<6>[ 2525.736773] (0)[9913:kworker/0:1][K]       0(20)%	917	logcat		5(1)
+<6>[ 2525.736791] (0)[9913:kworker/0:1][K]       0(100)%	1152	tx_thread		2(2)
+<6>[ 2525.736808] (0)[9913:kworker/0:1][K]       0(100)%	173	bat_thread_kthr		1(1)
+<6>[ 2525.736820] (0)[9913:kworker/0:1][K] CPU usage per core: [2%][0%][0%][0%][0%][0%][0%][0%]
+<6>[ 2525.737101] (0)[9913:kworker/0:1][K] pon: reboot, poff: NA
+<6>[ 2525.737113] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic done
+<6>[ 2526.549818] (0)[9913:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[ 2526.557651] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2526.560342] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2526.560365] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2526.560387] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3396155, period 890192308, req_cnt=3 
+<6>[ 2526.560408] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=10900 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2526.560429] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5461 kB/s, size: 16384 bytes, time:3 ms
+<6>[ 2526.560449] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2526.560471] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00003:00012288:00000:00000000}
+<6>[ 2526.560491] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839700)(FD:4)(ND:85564)(WB:0)(NW:85000)
+<6>[ 2527.070063] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3765537, period 509708000, req_cnt=3 
+<6>[ 2527.070097] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=13324 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2527.070118] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9557 kB/s, size: 28672 bytes, time:3 ms
+<6>[ 2527.070138] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2527.070168] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}{00920:00001:00004096:00000:00000000}{00916:00001:00004096:00000:00000000}
+<6>[ 2527.070190] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839700)(FD:4)(ND:85564)(WB:0)(NW:85000)
+<5>[ 2527.563059] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2528.568330] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2528.690103] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3175230, period 1620048231, req_cnt=2 
+<6>[ 2528.690134] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=42480 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2528.690155] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 12288 bytes, time:3 ms
+<6>[ 2528.690176] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2528.690196] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839708)(FD:28)(ND:85592)(WB:0)(NW:85004)
+<5>[ 2528.704612] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 2528.707461] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4945 AUX_VCHRIN_AP=4875
+<5>[ 2528.709233] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 2528.709283] (0)[173:bat_thread_kthr][FGADC] Curr:+780, CC:4, TCC:f4, *(rtc)100
+<5>[ 2528.709283] 		 Volt:4385, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 2528.709283] 		 SOC_by_c:100,100,2737, Caging:2737,0,-13,0,0,1000,4401,1000
+<5>[ 2528.709283] 		 D0:0, D1:0,100,103, BattID:0
+<5>[ 2528.709309] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 2528.709583] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4945),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4385),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 2528.713270] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2528.713593] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 2528.713630] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 2528.713765] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 2528.714021] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[ 2528.714034] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 2528.714840] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 2528.716428] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 2528.716454] (0)[385:healthd]healthd: send_already = 0
+<7>[ 2528.729916] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2528.789834] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2529.573779] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2529.755412]-(0)[0:swapper/0][Power/swap] dpidle_cnt[0]=0, rgidle_cnt[0]=591546
+<7>[ 2529.755431]-(0)[0:swapper/0][Power/swap] dpidle_cnt[1]=0, rgidle_cnt[1]=331824
+<7>[ 2529.755445]-(0)[0:swapper/0][Power/swap] dpidle_cnt[2]=0, rgidle_cnt[2]=46698
+<7>[ 2529.755459]-(0)[0:swapper/0][Power/swap] dpidle_cnt[3]=0, rgidle_cnt[3]=18888
+<7>[ 2529.755472]-(0)[0:swapper/0][Power/swap] dpidle_cnt[4]=0, rgidle_cnt[4]=13136
+<7>[ 2529.755485]-(0)[0:swapper/0][Power/swap] dpidle_cnt[5]=0, rgidle_cnt[5]=11577
+<7>[ 2529.755498]-(0)[0:swapper/0][Power/swap] dpidle_cnt[6]=0, rgidle_cnt[6]=8785
+<7>[ 2529.755512]-(0)[0:swapper/0][Power/swap] dpidle_cnt[7]=0, rgidle_cnt[7]=4743
+<7>[ 2529.755526]-(0)[0:swapper/0][Power/swap] [0]dpidle_block_cnt[by_cpu]=0
+<7>[ 2529.755538]-(0)[0:swapper/0][Power/swap] [1]dpidle_block_cnt[by_clk]=2178
+<7>[ 2529.755551]-(0)[0:swapper/0][Power/swap] [2]dpidle_block_cnt[by_tmr]=0
+<7>[ 2529.755563]-(0)[0:swapper/0][Power/swap] [3]dpidle_block_cnt[by_oth]=0
+<7>[ 2529.755575]-(0)[0:swapper/0][Power/swap] [4]dpidle_block_cnt[by_vtg]=0
+<7>[ 2529.755593]-(0)[0:swapper/0][Power/swap] [00]dpidle_condition_mask[CG_PERI ]=0x2ff61ffd		dpidle_block_mask[CG_PERI ]=0x00000400
+<7>[ 2529.755609]-(0)[0:swapper/0][Power/swap] [01]dpidle_condition_mask[CG_INFRA]=0x0000a080		dpidle_block_mask[CG_INFRA]=0x00000000
+<7>[ 2529.755625]-(0)[0:swapper/0][Power/swap] [02]dpidle_condition_mask[CG_DISP0]=0xffffffff		dpidle_block_mask[CG_DISP0]=0x00000000
+<7>[ 2529.755641]-(0)[0:swapper/0][Power/swap] [03]dpidle_condition_mask[CG_DISP1]=0x000003ff		dpidle_block_mask[CG_DISP1]=0x00000000
+<7>[ 2529.755656]-(0)[0:swapper/0][Power/swap] [04]dpidle_condition_mask[CG_IMAGE]=0x00000be1		dpidle_block_mask[CG_IMAGE]=0x00000000
+<7>[ 2529.755672]-(0)[0:swapper/0][Power/swap] [05]dpidle_condition_mask[CG_MFG  ]=0x0000000f		dpidle_block_mask[CG_MFG  ]=0x00000000
+<7>[ 2529.755688]-(0)[0:swapper/0][Power/swap] [06]dpidle_condition_mask[CG_AUDIO]=0x00000000		dpidle_block_mask[CG_AUDIO]=0x00000000
+<7>[ 2529.755703]-(0)[0:swapper/0][Power/swap] [07]dpidle_condition_mask[CG_VDEC0]=0x00000001		dpidle_block_mask[CG_VDEC0]=0x00000000
+<7>[ 2529.755719]-(0)[0:swapper/0][Power/swap] [08]dpidle_condition_mask[CG_VDEC1]=0x00000001		dpidle_block_mask[CG_VDEC1]=0x00000000
+<7>[ 2529.755734]-(0)[0:swapper/0][Power/swap] [09]dpidle_condition_mask[CG_MJC  ]=0x0000000f		dpidle_block_mask[CG_MJC  ]=0x00000000
+<7>[ 2529.755751]-(0)[0:swapper/0][Power/swap] [10]dpidle_condition_mask[CG_VENC ]=0x00001111		dpidle_block_mask[CG_VENC ]=0x00000000
+<7>[ 2530.240547]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2530.240612] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2530.240634] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<5>[ 2530.579120] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2530.664051] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[ 2530.664137] (0)[1152:tx_thread][wlan] [13] TRANSITION: [0] -> [2]
+<6>[ 2530.664171] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[29] to CMD Q
+<6>[ 2530.664210] (0)[1152:tx_thread][wlan] [19] TRANSITION: [0] -> [1]
+<6>[ 2530.664231] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x03] SEQ[30] to CMD Q
+<6>[ 2530.665666] (0)[1153:hif_thread][wlan] DRIVER OWN
+<6>[ 2530.665933] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[ 2530.679919] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[29] SET[1] LEN[20]
+<6>[ 2530.680139] (0)[1153:hif_thread][wlan] TX CMD: ID[0x03] SEQ[30] SET[1] LEN[388]
+<5>[ 2531.584512] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2531.590417] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2531.590442] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2531.590463] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2446000, period 2900318615, req_cnt=1 
+<6>[ 2531.590484] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 8192 bytes, time:2 ms
+<6>[ 2531.590505] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2531.590526] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}
+<6>[ 2531.590546] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839712)(FD:16)(ND:85604)(WB:0)(NW:85028)
+<7>[ 2531.599871] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2531.689807] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<14>[ 2532.121288] (0)[1:init]init: [PropSet]: pid:396 uid:0 gid:0 set dalvik.vm.dex2oat-threadcount=4
+<14>[ 2532.121332] (0)[1:init]init: PropSet [dalvik.vm.dex2oat-threadcount:4] Start>>
+<14>[ 2532.121713] (0)[1:init]init: PropSet [dalvik.vm.dex2oat-threadcount:4] Done
+<4>[ 2532.189844] (0)[9913:kworker/0:1]3[HIF-SDIO][I]wmt_dev_tra_sdio_poll:**poll_during_time = 45120 > 3000, sdio_during_count = 2300 > 200, query
+<4>[ 2532.219819] (0)[9913:kworker/0:1][STP-PSM] [I]_stp_psm_do_wait: STP is waiting state for ACT, i=1, state = 0
+<4>[ 2532.222597] (0)[881:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<4>[ 2532.225329] (0)[881:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_READ_CMD command OK!
+<4>[ 2532.228074] (0)[881:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<5>[ 2532.589952] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2533.199898] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x0D] SEQ[0] LEN[24]
+<6>[ 2533.199933] (0)[1152:tx_thread][wlan] New scnEventScanDone Version[3]!!! size of ScanDone[16], ucCompleteChanCount[38], ucCurrentState[7]  
+<6>[ 2533.199951] (0)[1152:tx_thread][wlan] New u4ScanDurBcnCnt[20]!!! fgIsPNOenabled[0]  
+<6>[ 2533.199968] (0)[1152:tx_thread][wlan]  scnEventScanDone at FW_SCAN_STATE_SCAN_DONE state 
+<6>[ 2533.199991] (0)[1152:tx_thread][wlan] [19] TRANSITION: [1] -> [0]
+<6>[ 2533.200013] (0)[1152:tx_thread][wlan] ScanDone
+<6>[ 2533.200188] (0)[1152:tx_thread][wlan] cfg80211_scan_done send event 
+<6>[ 2533.200215] (0)[1152:tx_thread][wlan] cfg80211_scan_done event done 
+<6>[ 2533.200316] (0)[1152:tx_thread][wlan] [13] TRANSITION: [2] -> [0]
+<6>[ 2533.200344] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[31] to CMD Q
+<6>[ 2533.200373] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x14] SEQ[32] to CMD Q
+<6>[ 2533.202042] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[31] SET[1] LEN[20]
+<6>[ 2533.202207] (0)[1153:hif_thread][wlan] TX CMD: ID[0x14] SEQ[32] SET[1] LEN[12]
+<6>[ 2533.202400] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2533.203048] (0)[1153:hif_thread][wlan] FW OWN
+<6>[ 2533.203075] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[ 2533.203094] (0)[1152:tx_thread][wlan] NAF=0,0,0
+<6>[ 2533.203111] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2533.203141] (0)[1153:hif_thread][wlan] DRIVER OWN
+<7>[ 2533.219958] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2533.220918] (0)[1153:hif_thread][wlan] FW OWN Failed due to pending INT
+<6>[ 2533.232427] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2533.232564] (0)[1153:hif_thread][wlan] FW OWN
+<7>[ 2533.289868] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2533.595307] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2533.749933] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2533.819820] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2534.600620] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2534.710122] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 6915692, period 3119701462, req_cnt=6 
+<6>[ 2534.710152] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=26000 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2534.710174] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=7509 kB/s, size: 45056 bytes, time:6 ms
+<6>[ 2534.710195] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2534.710229] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00003:00012288:00000:00000000}{00408:00002:00008192:00000:00000000}{00920:00002:00008192:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[ 2534.710251] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839724)(FD:32)(ND:85640)(WB:0)(NW:85048)
+<5>[ 2535.516612] (0)[989:AlarmManager][Power/Alarm] alarm 3 set 3885.506000000
+<5>[ 2535.605958] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2535.749827] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic start (10-13 15:35:00)
+<6>[ 2535.749851] (0)[9913:kworker/0:1]wakeup sources: 
+<6>[ 2535.756622] (0)[9913:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8007)
+<6>[ 2535.756644] (0)[9913:kworker/0:1][K]       0(33)%	921	system_server		6(2)
+<6>[ 2535.756663] (0)[9913:kworker/0:1][K]       0(100)%	174	mtk charger_hv_		5(5)
+<6>[ 2535.756680] (0)[9913:kworker/0:1][K]       0(0)%	917	logcat		3(0)
+<6>[ 2535.756699] (0)[9913:kworker/0:1][K]       0(100)%	173	bat_thread_kthr		1(1)
+<6>[ 2535.756716] (0)[9913:kworker/0:1][K]       0(100)%	453	thermal		1(1)
+<6>[ 2535.756729] (0)[9913:kworker/0:1][K] CPU usage per core: [2%][0%][0%][0%][0%][0%][0%][0%]
+<6>[ 2535.757011] (0)[9913:kworker/0:1][K] pon: reboot, poff: NA
+<6>[ 2535.757023] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic done
+<6>[ 2536.569824] (0)[9913:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[ 2536.611349] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2536.620263] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2536.620286] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2536.620307] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2962846, period 1910145385, req_cnt=2 
+<6>[ 2536.620329] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=13360 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2536.620349] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8192 kB/s, size: 16384 bytes, time:2 ms
+<6>[ 2536.620369] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2536.620399] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00408:00001:00004096:00000:00000000}{00916:00002:00008192:00000:00000000}{00920:00002:00008192:00000:00000000}
+<6>[ 2536.620420] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839728)(FD:8)(ND:85648)(WB:0)(NW:85080)
+<7>[ 2536.629877] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2536.689810] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<4>[ 2537.229812] (0)[0:swapper/0][STP-PSM] [I]_stp_psm_stp_is_idle: **IDLE is over 5000 msec, go to sleep!!!**
+<5>[ 2537.616720] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2537.730052] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 5525461, period 1109786385, req_cnt=3 
+<6>[ 2537.730083] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=10816 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2537.730104] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=7372 kB/s, size: 36864 bytes, time:5 ms
+<6>[ 2537.730125] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2537.730154] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00003:00012288:00000:00000000}{00001:00001:00004096:00000:00000000}{00920:00001:00004096:00000:00000000}
+<6>[ 2537.730175] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839736)(FD:24)(ND:85672)(WB:0)(NW:85088)
+<5>[ 2538.622133] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2538.704638] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 2538.707440] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4917 AUX_VCHRIN_AP=4859
+<5>[ 2538.709236] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 2538.709286] (0)[173:bat_thread_kthr][FGADC] Curr:+788, CC:4, TCC:f4, *(rtc)100
+<5>[ 2538.709286] 		 Volt:4386, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 2538.709286] 		 SOC_by_c:100,100,2737, Caging:2737,0,-14,0,0,1000,4401,1000
+<5>[ 2538.709286] 		 D0:0, D1:0,100,103, BattID:0
+<5>[ 2538.709314] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 2538.709588] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4917),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4386),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 2538.713245] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2538.713569] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 2538.713598] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 2538.713747] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 2538.714021] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[ 2538.714036] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 2538.714819] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 2538.716457] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 2538.716482] (0)[385:healthd]healthd: send_already = 0
+<7>[ 2538.719932] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2538.779843] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2539.017567] (0)[989:AlarmManager][Power/Alarm] alarm 2 set 2847.848000000
+<5>[ 2539.037257] (0)[921:system_server][Power/Alarm] alarm 3 set 2595.506000000
+<7>[ 2539.050002] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[ 2539.141208] (0)[1223:Binder_4][Power/Alarm] alarm 3 set 2539.117000000
+<5>[ 2539.141753] (0)[989:AlarmManager][Power/Alarm] alarm 3 set 2595.506000000
+<5>[ 2539.150360] (0)[1223:Binder_4][Power/Alarm] alarm 2 set 2659.139000000
+<5>[ 2539.393291] (0)[1752:Binder_E][Power/Alarm] alarm 2 set 2659.382000000
+<5>[ 2539.627413] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2539.663315] (0)[1667:Binder_B][Power/Alarm] alarm 2 set 2659.652000000
+<7>[ 2539.899847] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[ 2540.240677]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2540.240735] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2540.240756] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<5>[ 2540.632767] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<3>[ 2540.686786] (0)[1226:watchdog]AEEIOCTL_RT_MON_Kick ( 300)
+<3>[ 2540.686810] (0)[1226:watchdog][Hang_Detect] hang_detect enabled 10
+<6>[ 2540.740093] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2430692, period 3010037230, req_cnt=1 
+<6>[ 2540.740123] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=2048 kB/s, size: 4096 bytes, time:2 ms
+<6>[ 2540.740144] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2540.740167] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}
+<6>[ 2540.740186] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839744)(FD:36)(ND:85688)(WB:0)(NW:85092)
+<5>[ 2541.638109] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2541.640412] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2541.640439] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2541.640461] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2482462, period 900325385, req_cnt=1 
+<6>[ 2541.640481] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 8192 bytes, time:2 ms
+<6>[ 2541.640503] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2541.640524] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}
+<6>[ 2541.640545] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839748)(FD:20)(ND:85700)(WB:0)(NW:85120)
+<5>[ 2542.643481] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2543.648888] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2543.749976] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2543.750550] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4432462, period 2110136616, req_cnt=4 
+<6>[ 2543.750576] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=11640 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2543.750597] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=10240 kB/s, size: 40960 bytes, time:4 ms
+<6>[ 2543.750617] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2543.750724] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}{00920:00003:00012288:00000:00000000}{00900:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[ 2543.750746] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839748)(FD:32)(ND:85724)(WB:0)(NW:85132)
+<7>[ 2543.849738] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[ 2544.049944] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2544.129830] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[ 2544.559985] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2544.629845] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2544.654150] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<4>[ 2545.279791]-(0)[0:swapper/0][printk_delayed:start]
+<4>[ 2545.279820]-(0)[0:swapper/0][WDK], local_bit:0x0, cpu:0,RT[2545269876147]
+<4>[ 2545.279820][WDK], local_bit:0x1, cpu:0, check bit0x:1,RT[2545269885840]
+<4>[ 2545.279820][WDK]: kick Ex WDT,RT[2545269889224]
+<4>[ 2545.279820][thread:204][RT:2545269936070] 2026-10-13 12:05:09.754212 UTC; android time 2026-10-13 15:35:09.754212
+<4>[ 2545.279843]-(0)[0:swapper/0][printk_delayed:done]
+<5>[ 2545.659564] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2545.668588] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[ 2545.668677] (0)[1152:tx_thread][wlan] [13] TRANSITION: [0] -> [2]
+<6>[ 2545.668708] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[33] to CMD Q
+<6>[ 2545.668748] (0)[1152:tx_thread][wlan] [19] TRANSITION: [0] -> [1]
+<6>[ 2545.668770] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x03] SEQ[34] to CMD Q
+<6>[ 2545.669893] (0)[1153:hif_thread][wlan] DRIVER OWN
+<6>[ 2545.670463] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<7>[ 2545.689925] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2545.690183] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[33] SET[1] LEN[20]
+<6>[ 2545.690441] (0)[1153:hif_thread][wlan] TX CMD: ID[0x03] SEQ[34] SET[1] LEN[388]
+<7>[ 2545.761139] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[ 2545.769898] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic start (10-13 15:35:10)
+<6>[ 2545.769921] (0)[9913:kworker/0:1]wakeup sources: 
+<6>[ 2545.777109] (0)[9913:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8013)
+<6>[ 2545.777133] (0)[9913:kworker/0:1][K]       0(59)%	921	system_server		47(28)
+<6>[ 2545.777152] (0)[9913:kworker/0:1][K]       0(12)%	5771	com.htc.cs.dm		40(5)
+<6>[ 2545.777170] (0)[9913:kworker/0:1][K]       0(100)%	174	mtk charger_hv_		5(5)
+<6>[ 2545.777188] (0)[9913:kworker/0:1][K]       0(60)%	917	logcat		5(3)
+<6>[ 2545.777205] (0)[9913:kworker/0:1][K]       0(25)%	1504	m.android.phone		4(1)
+<6>[ 2545.777217] (0)[9913:kworker/0:1][K] CPU usage per core: [11%][0%][0%][0%][0%][0%][0%][0%]
+<6>[ 2545.777501] (0)[9913:kworker/0:1][K] pon: reboot, poff: NA
+<6>[ 2545.777514] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic done
+<6>[ 2546.070084] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3389231, period 2319523692, req_cnt=3 
+<6>[ 2546.070119] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=13304 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2546.070140] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6826 kB/s, size: 20480 bytes, time:3 ms
+<6>[ 2546.070160] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2546.070183] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00004:00016384:00000:00000000}
+<6>[ 2546.070202] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839752)(FD:8)(ND:85736)(WB:0)(NW:85168)
+<6>[ 2546.589830] (0)[9913:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[ 2546.664913] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2546.670281] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2546.670304] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2546.670327] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3061384, period 600206000, req_cnt=2 
+<6>[ 2546.670348] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=32320 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2546.670370] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8192 kB/s, size: 24576 bytes, time:3 ms
+<6>[ 2546.670389] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2546.670411] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}
+<6>[ 2546.670430] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839752)(FD:8)(ND:85736)(WB:0)(NW:85168)
+<5>[ 2547.670243] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2548.208217] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x0D] SEQ[0] LEN[24]
+<6>[ 2548.208252] (0)[1152:tx_thread][wlan] New scnEventScanDone Version[3]!!! size of ScanDone[16], ucCompleteChanCount[38], ucCurrentState[7]  
+<6>[ 2548.208270] (0)[1152:tx_thread][wlan] New u4ScanDurBcnCnt[26]!!! fgIsPNOenabled[0]  
+<6>[ 2548.208287] (0)[1152:tx_thread][wlan]  scnEventScanDone at FW_SCAN_STATE_SCAN_DONE state 
+<6>[ 2548.208312] (0)[1152:tx_thread][wlan] [19] TRANSITION: [1] -> [0]
+<6>[ 2548.208333] (0)[1152:tx_thread][wlan] ScanDone
+<6>[ 2548.208514] (0)[1152:tx_thread][wlan] cfg80211_scan_done send event 
+<6>[ 2548.208541] (0)[1152:tx_thread][wlan] cfg80211_scan_done event done 
+<6>[ 2548.208640] (0)[1152:tx_thread][wlan] [13] TRANSITION: [2] -> [0]
+<6>[ 2548.208668] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[35] to CMD Q
+<6>[ 2548.208696] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x14] SEQ[36] to CMD Q
+<6>[ 2548.210728] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[35] SET[1] LEN[20]
+<6>[ 2548.210889] (0)[1153:hif_thread][wlan] TX CMD: ID[0x14] SEQ[36] SET[1] LEN[12]
+<6>[ 2548.211181] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2548.211204] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[ 2548.211223] (0)[1152:tx_thread][wlan] NAF=0,0,0
+<6>[ 2548.212070] (0)[1153:hif_thread][wlan] FW OWN Failed due to pending INT
+<6>[ 2548.212165] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2548.212307] (0)[1153:hif_thread][wlan] FW OWN
+<7>[ 2548.249973] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2548.309855] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2548.675625] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2548.704658] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 2548.707521] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4909 AUX_VCHRIN_AP=4851
+<5>[ 2548.709263] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 2548.709313] (0)[173:bat_thread_kthr][FGADC] Curr:+788, CC:4, TCC:f4, *(rtc)100
+<5>[ 2548.709313] 		 Volt:4386, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 2548.709313] 		 SOC_by_c:100,100,2737, Caging:2737,0,-14,0,0,1000,4401,1000
+<5>[ 2548.709313] 		 D0:0, D1:0,100,103, BattID:0
+<5>[ 2548.709339] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 2548.709609] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4909),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4386),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 2548.713281] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2548.713608] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 2548.713635] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 2548.713773] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 2548.714025] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[ 2548.714038] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 2548.714832] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 2548.716416] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 2548.716442] (0)[385:healthd]healthd: send_already = 0
+<7>[ 2548.729911] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2548.789820] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2549.681020] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2549.780191] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 7877232, period 3109906154, req_cnt=5 
+<6>[ 2549.780222] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=23400 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2549.780243] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5851 kB/s, size: 40960 bytes, time:7 ms
+<6>[ 2549.780264] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2549.780297] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}{00920:00002:00008192:00000:00000000}{00916:00003:00012288:00000:00000000}{00900:00001:00004096:00000:00000000}
+<6>[ 2549.780318] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839764)(FD:0)(ND:85792)(WB:0)(NW:85184)
+<7>[ 2550.240801]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2550.240876] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2550.240897] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<5>[ 2550.686400] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<3>[ 2551.189843] (0)[76:hang_detect][Hang_Detect] init found pid:1.
+<3>[ 2551.189975] (0)[76:hang_detect][Hang_Detect] mmcqd/0 found pid:176.
+<3>[ 2551.189994] (0)[76:hang_detect][Hang_Detect] mmcqd/1 found pid:180.
+<3>[ 2551.190057] (0)[76:hang_detect][Hang_Detect] surfaceflinger found pid:389.
+<3>[ 2551.190079] (0)[76:hang_detect][Hang_Detect] debuggerd found pid:406.
+<3>[ 2551.190094] (0)[76:hang_detect][Hang_Detect] debuggerd64 found pid:407.
+<3>[ 2551.190165] (0)[76:hang_detect][Hang_Detect] system_server found pid:921.
+<3>[ 2551.190183] (0)[76:hang_detect][Hang_Detect] ndroid.systemui found pid:1094.
+<3>[ 2551.190251] (0)[76:hang_detect][Hang_Detect] hang_detect thread counts down 10:10.
+<5>[ 2551.691763] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2551.700362] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2551.700390] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2551.700411] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 5049155, period 1920174000, req_cnt=6 
+<6>[ 2551.700432] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=23355 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2551.700452] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6553 kB/s, size: 32768 bytes, time:5 ms
+<6>[ 2551.700472] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2551.700502] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00003:00012288:00000:00000000}{00900:00001:00004096:00000:00000000}{00920:00002:00008192:00000:00000000}
+<6>[ 2551.700523] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839764)(FD:4)(ND:85796)(WB:0)(NW:85232)
+<7>[ 2551.709866] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2551.762462] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[ 2552.390020] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2552.449823] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2552.697093] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2552.800088] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3492846, period 1099723770, req_cnt=3 
+<6>[ 2552.800119] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=10740 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2552.800140] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=10922 kB/s, size: 32768 bytes, time:3 ms
+<6>[ 2552.800161] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2552.800191] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}{00920:00001:00004096:00000:00000000}
+<6>[ 2552.800212] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839776)(FD:32)(ND:85828)(WB:0)(NW:85236)
+<5>[ 2553.702448] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2553.749936] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2553.879817] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2554.707947] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2555.713350] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2555.789845] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic start (10-13 15:35:20)
+<6>[ 2555.789871] (0)[9913:kworker/0:1]wakeup sources: 
+<6>[ 2555.796614] (0)[9913:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8012)
+<6>[ 2555.796636] (0)[9913:kworker/0:1][K]       0(38)%	921	system_server		13(5)
+<6>[ 2555.796655] (0)[9913:kworker/0:1][K]       0(100)%	174	mtk charger_hv_		6(6)
+<6>[ 2555.796673] (0)[9913:kworker/0:1][K]       0(33)%	917	logcat		3(1)
+<6>[ 2555.796690] (0)[9913:kworker/0:1][K]       0(100)%	173	bat_thread_kthr		1(1)
+<6>[ 2555.796707] (0)[9913:kworker/0:1][K]       0(100)%	425	mtk_agpsd		1(1)
+<6>[ 2555.796719] (0)[9913:kworker/0:1][K] CPU usage per core: [2%][0%][0%][0%][0%][0%][0%][0%]
+<6>[ 2555.797001] (0)[9913:kworker/0:1][K] pon: reboot, poff: NA
+<6>[ 2555.797014] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic done
+<6>[ 2555.810138] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2463308, period 3010052769, req_cnt=1 
+<6>[ 2555.810163] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 8192 bytes, time:2 ms
+<6>[ 2555.810184] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2555.810206] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}
+<6>[ 2555.810225] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839776)(FD:28)(ND:85832)(WB:0)(NW:85244)
+<6>[ 2556.609818] (0)[9913:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[ 2556.718640] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2556.720238] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2556.720262] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2556.720284] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3349000, period 910102077, req_cnt=3 
+<6>[ 2556.720306] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=11012 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2556.720327] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 12288 bytes, time:3 ms
+<6>[ 2556.720346] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2556.720370] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}
+<6>[ 2556.720389] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839776)(FD:4)(ND:85836)(WB:0)(NW:85272)
+<5>[ 2557.724027] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2558.704697] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 2558.707594] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4925 AUX_VCHRIN_AP=4867
+<5>[ 2558.709380] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 2558.709430] (0)[173:bat_thread_kthr][FGADC] Curr:+768, CC:4, TCC:f4, *(rtc)100
+<5>[ 2558.709430] 		 Volt:4386, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 2558.709430] 		 SOC_by_c:100,100,2737, Caging:2737,0,-13,0,0,1000,4401,1000
+<5>[ 2558.709430] 		 D0:0, D1:0,100,103, BattID:0
+<5>[ 2558.709456] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 2558.709731] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4925),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4386),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 2558.713847] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2558.714169] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 2558.714197] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 2558.714335] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 2558.714607] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[ 2558.714620] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 2558.715403] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 2558.716978] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 2558.717002] (0)[385:healthd]healthd: send_already = 0
+<7>[ 2558.719934] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[ 2558.729365] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2558.789843] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[ 2558.830141] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 6725462, period 2109903462, req_cnt=5 
+<6>[ 2558.830167] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=17300 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2558.830188] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=7509 kB/s, size: 45056 bytes, time:6 ms
+<6>[ 2558.830208] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2558.830239] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}{00920:00001:00004096:00000:00000000}{00916:00003:00012288:00000:00000000}
+<6>[ 2558.830260] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839784)(FD:24)(ND:85864)(WB:0)(NW:85280)
+<5>[ 2559.734751] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2559.759826]-(0)[0:swapper/0][Power/swap] dpidle_cnt[0]=0, rgidle_cnt[0]=593714
+<7>[ 2559.759843]-(0)[0:swapper/0][Power/swap] dpidle_cnt[1]=0, rgidle_cnt[1]=331824
+<7>[ 2559.759857]-(0)[0:swapper/0][Power/swap] dpidle_cnt[2]=0, rgidle_cnt[2]=46698
+<7>[ 2559.759870]-(0)[0:swapper/0][Power/swap] dpidle_cnt[3]=0, rgidle_cnt[3]=18888
+<7>[ 2559.759884]-(0)[0:swapper/0][Power/swap] dpidle_cnt[4]=0, rgidle_cnt[4]=13136
+<7>[ 2559.759897]-(0)[0:swapper/0][Power/swap] dpidle_cnt[5]=0, rgidle_cnt[5]=11577
+<7>[ 2559.759910]-(0)[0:swapper/0][Power/swap] dpidle_cnt[6]=0, rgidle_cnt[6]=8785
+<7>[ 2559.759924]-(0)[0:swapper/0][Power/swap] dpidle_cnt[7]=0, rgidle_cnt[7]=4743
+<7>[ 2559.759938]-(0)[0:swapper/0][Power/swap] [0]dpidle_block_cnt[by_cpu]=0
+<7>[ 2559.759951]-(0)[0:swapper/0][Power/swap] [1]dpidle_block_cnt[by_clk]=2168
+<7>[ 2559.759964]-(0)[0:swapper/0][Power/swap] [2]dpidle_block_cnt[by_tmr]=0
+<7>[ 2559.759976]-(0)[0:swapper/0][Power/swap] [3]dpidle_block_cnt[by_oth]=0
+<7>[ 2559.759989]-(0)[0:swapper/0][Power/swap] [4]dpidle_block_cnt[by_vtg]=0
+<7>[ 2559.760006]-(0)[0:swapper/0][Power/swap] [00]dpidle_condition_mask[CG_PERI ]=0x2ff61ffd		dpidle_block_mask[CG_PERI ]=0x00000400
+<7>[ 2559.760022]-(0)[0:swapper/0][Power/swap] [01]dpidle_condition_mask[CG_INFRA]=0x0000a080		dpidle_block_mask[CG_INFRA]=0x00000000
+<7>[ 2559.760038]-(0)[0:swapper/0][Power/swap] [02]dpidle_condition_mask[CG_DISP0]=0xffffffff		dpidle_block_mask[CG_DISP0]=0x00000000
+<7>[ 2559.760053]-(0)[0:swapper/0][Power/swap] [03]dpidle_condition_mask[CG_DISP1]=0x000003ff		dpidle_block_mask[CG_DISP1]=0x00000000
+<7>[ 2559.760069]-(0)[0:swapper/0][Power/swap] [04]dpidle_condition_mask[CG_IMAGE]=0x00000be1		dpidle_block_mask[CG_IMAGE]=0x00000000
+<7>[ 2559.760084]-(0)[0:swapper/0][Power/swap] [05]dpidle_condition_mask[CG_MFG  ]=0x0000000f		dpidle_block_mask[CG_MFG  ]=0x00000000
+<7>[ 2559.760100]-(0)[0:swapper/0][Power/swap] [06]dpidle_condition_mask[CG_AUDIO]=0x00000000		dpidle_block_mask[CG_AUDIO]=0x00000000
+<7>[ 2559.760116]-(0)[0:swapper/0][Power/swap] [07]dpidle_condition_mask[CG_VDEC0]=0x00000001		dpidle_block_mask[CG_VDEC0]=0x00000000
+<7>[ 2559.760132]-(0)[0:swapper/0][Power/swap] [08]dpidle_condition_mask[CG_VDEC1]=0x00000001		dpidle_block_mask[CG_VDEC1]=0x00000000
+<7>[ 2559.760148]-(0)[0:swapper/0][Power/swap] [09]dpidle_condition_mask[CG_MJC  ]=0x0000000f		dpidle_block_mask[CG_MJC  ]=0x00000000
+<7>[ 2559.760164]-(0)[0:swapper/0][Power/swap] [10]dpidle_condition_mask[CG_VENC ]=0x00001111		dpidle_block_mask[CG_VENC ]=0x00000000
+<7>[ 2560.240939]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2560.241014] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2560.241034] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<6>[ 2560.682233] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[ 2560.682319] (0)[1152:tx_thread][wlan] [13] TRANSITION: [0] -> [2]
+<6>[ 2560.682352] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[37] to CMD Q
+<6>[ 2560.682392] (0)[1152:tx_thread][wlan] [19] TRANSITION: [0] -> [1]
+<6>[ 2560.682413] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x03] SEQ[38] to CMD Q
+<6>[ 2560.683862] (0)[1153:hif_thread][wlan] DRIVER OWN
+<6>[ 2560.684125] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<7>[ 2560.699873] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2560.700075] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[37] SET[1] LEN[20]
+<6>[ 2560.700272] (0)[1153:hif_thread][wlan] TX CMD: ID[0x03] SEQ[38] SET[1] LEN[388]
+<5>[ 2560.739971] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2560.759829] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2561.745312] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2561.750403] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2561.750430] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2561.750451] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4038231, period 2920258461, req_cnt=4 
+<6>[ 2561.750473] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=16901 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2561.750493] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 16384 bytes, time:4 ms
+<6>[ 2561.750513] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2561.750539] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00920:00001:00004096:00000:00000000}{00916:00001:00004096:00000:00000000}
+<6>[ 2561.750559] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839788)(FD:16)(ND:85876)(WB:0)(NW:85300)
+<5>[ 2562.750606] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2563.206137] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x0D] SEQ[0] LEN[24]
+<6>[ 2563.206170] (0)[1152:tx_thread][wlan] New scnEventScanDone Version[3]!!! size of ScanDone[16], ucCompleteChanCount[38], ucCurrentState[7]  
+<6>[ 2563.206188] (0)[1152:tx_thread][wlan] New u4ScanDurBcnCnt[30]!!! fgIsPNOenabled[0]  
+<6>[ 2563.206205] (0)[1152:tx_thread][wlan]  scnEventScanDone at FW_SCAN_STATE_SCAN_DONE state 
+<6>[ 2563.206229] (0)[1152:tx_thread][wlan] [19] TRANSITION: [1] -> [0]
+<6>[ 2563.206251] (0)[1152:tx_thread][wlan] ScanDone
+<6>[ 2563.206428] (0)[1152:tx_thread][wlan] cfg80211_scan_done send event 
+<6>[ 2563.206455] (0)[1152:tx_thread][wlan] cfg80211_scan_done event done 
+<6>[ 2563.206555] (0)[1152:tx_thread][wlan] [13] TRANSITION: [2] -> [0]
+<6>[ 2563.206583] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[39] to CMD Q
+<6>[ 2563.206612] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x14] SEQ[40] to CMD Q
+<6>[ 2563.208092] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[39] SET[1] LEN[20]
+<6>[ 2563.208561] (0)[1153:hif_thread][wlan] TX CMD: ID[0x14] SEQ[40] SET[1] LEN[12]
+<6>[ 2563.208758] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2563.208997] (0)[1153:hif_thread][wlan] FW OWN
+<6>[ 2563.209013] (0)[1153:hif_thread][wlan] DRIVER OWN
+<7>[ 2563.219955] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2563.220378] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[ 2563.220400] (0)[1152:tx_thread][wlan] NAF=0,0,0
+<6>[ 2563.237078] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2563.237217] (0)[1153:hif_thread][wlan] FW OWN
+<7>[ 2563.299856] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[ 2563.749948] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[ 2563.755914] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2563.879825] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2564.761323] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2564.850128] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 7287847, period 3099726077, req_cnt=6 
+<6>[ 2564.850157] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=26009 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2564.850178] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6436 kB/s, size: 45056 bytes, time:7 ms
+<6>[ 2564.850198] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2564.850228] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00003:00012288:00000:00000000}{00920:00002:00008192:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[ 2564.850249] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839800)(FD:32)(ND:85912)(WB:0)(NW:85320)
+<4>[ 2565.289791]-(0)[0:swapper/0][printk_delayed:start]
+<4>[ 2565.289818]-(0)[0:swapper/0][WDK], local_bit:0x0, cpu:0,RT[2565279868764]
+<4>[ 2565.289818][WDK], local_bit:0x1, cpu:0, check bit0x:1,RT[2565279878687]
+<4>[ 2565.289818][WDK]: kick Ex WDT,RT[2565279882071]
+<4>[ 2565.289818][thread:204][RT:2565279935841] 2026-10-13 12:05:29.764212 UTC; android time 2026-10-13 15:35:29.764212
+<4>[ 2565.289842]-(0)[0:swapper/0][printk_delayed:done]
+<5>[ 2565.766761] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2565.809823] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic start (10-13 15:35:30)
+<6>[ 2565.809847] (0)[9913:kworker/0:1]wakeup sources: 
+<6>[ 2565.816627] (0)[9913:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8009)
+<6>[ 2565.816649] (0)[9913:kworker/0:1][K]       0(16)%	921	system_server		6(1)
+<6>[ 2565.816667] (0)[9913:kworker/0:1][K]       0(100)%	174	mtk charger_hv_		5(5)
+<6>[ 2565.816685] (0)[9913:kworker/0:1][K]       0(40)%	917	logcat		5(2)
+<6>[ 2565.816702] (0)[9913:kworker/0:1][K]       0(50)%	1504	m.android.phone		2(1)
+<6>[ 2565.816720] (0)[9913:kworker/0:1][K]       0(100)%	173	bat_thread_kthr		1(1)
+<6>[ 2565.816732] (0)[9913:kworker/0:1][K] CPU usage per core: [2%][0%][0%][0%][0%][0%][0%][0%]
+<6>[ 2565.817014] (0)[9913:kworker/0:1][K] pon: reboot, poff: NA
+<6>[ 2565.817026] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic done
+<6>[ 2566.629826] (0)[9913:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[ 2566.772141] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2566.780283] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2566.780309] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2566.780330] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3041923, period 1930156924, req_cnt=2 
+<6>[ 2566.780351] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=13312 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2566.780372] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5461 kB/s, size: 16384 bytes, time:3 ms
+<6>[ 2566.780392] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2566.780418] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}{00920:00002:00008192:00000:00000000}
+<6>[ 2566.780438] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839800)(FD:4)(ND:85916)(WB:0)(NW:85352)
+<7>[ 2566.789875] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2566.879810] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2567.777521] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2567.870070] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3570539, period 1089783230, req_cnt=3 
+<6>[ 2567.870100] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=10668 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2567.870122] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=10922 kB/s, size: 32768 bytes, time:3 ms
+<6>[ 2567.870142] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2567.870172] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}{00920:00001:00004096:00000:00000000}
+<6>[ 2567.870192] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839812)(FD:28)(ND:85944)(WB:0)(NW:85356)
+<5>[ 2568.704749] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 2568.707725] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4927 AUX_VCHRIN_AP=4859
+<5>[ 2568.709453] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 2568.710093] (0)[173:bat_thread_kthr][FGADC] Curr:+760, CC:4, TCC:f4, *(rtc)100
+<5>[ 2568.710093] 		 Volt:4386, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 2568.710093] 		 SOC_by_c:100,100,2737, Caging:2737,0,-13,0,0,1000,4401,1000
+<5>[ 2568.710093] 		 D0:0, D1:0,100,103, BattID:0
+<5>[ 2568.710122] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 2568.710387] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4927),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4386),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 2568.714069] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2568.714396] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 2568.714425] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 2568.714562] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 2568.714824] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[ 2568.714837] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 2568.715631] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 2568.717215] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 2568.717240] (0)[385:healthd]healthd: send_already = 0
+<7>[ 2568.719930] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2568.779834] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2568.782924] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2569.069917] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2569.129812] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2569.788282] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2570.241077]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2570.241141] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2570.241161] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<3>[ 2570.689049] (0)[1226:watchdog]AEEIOCTL_RT_MON_Kick ( 300)
+<3>[ 2570.689075] (0)[1226:watchdog][Hang_Detect] hang_detect enabled 10
+<5>[ 2570.793669] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2570.880195] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2714231, period 3010125078, req_cnt=1 
+<6>[ 2570.880223] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 8192 bytes, time:2 ms
+<6>[ 2570.880244] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2570.880265] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}
+<6>[ 2570.880285] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839816)(FD:28)(ND:85952)(WB:0)(NW:85364)
+<5>[ 2571.799055] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2571.800406] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2571.800432] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2571.800453] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2920230, period 920213153, req_cnt=2 
+<6>[ 2571.800475] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=3600 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2571.800495] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6144 kB/s, size: 12288 bytes, time:2 ms
+<6>[ 2571.800516] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2571.800538] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}
+<6>[ 2571.800557] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839816)(FD:12)(ND:85964)(WB:0)(NW:85392)
+<7>[ 2571.879834] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2572.804481] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2573.749960] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[ 2573.809643] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2573.809832] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[ 2573.890179] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 5608923, period 2089769462, req_cnt=4 
+<6>[ 2573.890210] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=11525 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2573.890231] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6553 kB/s, size: 32768 bytes, time:5 ms
+<6>[ 2573.890251] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2573.890282] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}{00920:00002:00008192:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[ 2573.890302] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839820)(FD:24)(ND:85984)(WB:0)(NW:85400)
+<5>[ 2574.815027] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2575.696286] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[ 2575.696374] (0)[1152:tx_thread][wlan] [13] TRANSITION: [0] -> [2]
+<6>[ 2575.696407] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[41] to CMD Q
+<6>[ 2575.696447] (0)[1152:tx_thread][wlan] [19] TRANSITION: [0] -> [1]
+<6>[ 2575.696469] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x03] SEQ[42] to CMD Q
+<6>[ 2575.697905] (0)[1153:hif_thread][wlan] DRIVER OWN
+<6>[ 2575.698173] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<7>[ 2575.709910] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2575.710135] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[41] SET[1] LEN[20]
+<6>[ 2575.710317] (0)[1153:hif_thread][wlan] TX CMD: ID[0x03] SEQ[42] SET[1] LEN[388]
+<7>[ 2575.779326] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2575.820436] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2575.830014] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic start (10-13 15:35:40)
+<6>[ 2575.830039] (0)[9913:kworker/0:1]wakeup sources: 
+<6>[ 2575.836806] (0)[9913:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8013)
+<6>[ 2575.836828] (0)[9913:kworker/0:1][K]       0(60)%	921	system_server		10(6)
+<6>[ 2575.836846] (0)[9913:kworker/0:1][K]       0(100)%	174	mtk charger_hv_		6(6)
+<6>[ 2575.836863] (0)[9913:kworker/0:1][K]       0(33)%	1504	m.android.phone		3(1)
+<6>[ 2575.836881] (0)[9913:kworker/0:1][K]       0(100)%	173	bat_thread_kthr		1(1)
+<6>[ 2575.836899] (0)[9913:kworker/0:1][K]       0(100)%	915	htc_ebdlogd		1(1)
+<6>[ 2575.836911] (0)[9913:kworker/0:1][K] CPU usage per core: [2%][0%][0%][0%][0%][0%][0%][0%]
+<6>[ 2575.837192] (0)[9913:kworker/0:1][K] pon: reboot, poff: NA
+<6>[ 2575.837205] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic done
+<6>[ 2576.070070] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4262615, period 2179891770, req_cnt=5 
+<6>[ 2576.070102] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=8068 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2576.070124] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5120 kB/s, size: 20480 bytes, time:4 ms
+<6>[ 2576.070144] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2576.070170] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00920:00001:00004096:00000:00000000}{00916:00002:00008192:00000:00000000}
+<6>[ 2576.070191] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839828)(FD:16)(ND:86000)(WB:0)(NW:85424)
+<6>[ 2576.649833] (0)[9913:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[ 2576.825771] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2576.830314] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2576.830340] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2576.830362] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3205307, period 760248000, req_cnt=2 
+<6>[ 2576.830383] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=32248 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2576.830404] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 12288 bytes, time:3 ms
+<6>[ 2576.830423] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2576.830444] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839828)(FD:16)(ND:86000)(WB:0)(NW:85424)
+<4>[ 2577.309839] (0)[9913:kworker/0:1]3[HIF-SDIO][I]wmt_dev_tra_sdio_poll:**poll_during_time = 45120 > 3000, sdio_during_count = 2420 > 200, query
+<4>[ 2577.315421] (0)[881:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<4>[ 2577.318244] (0)[881:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_READ_CMD command OK!
+<4>[ 2577.321095] (0)[881:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<5>[ 2577.831162] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2578.229452] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x0D] SEQ[0] LEN[24]
+<6>[ 2578.229482] (0)[1152:tx_thread][wlan] New scnEventScanDone Version[3]!!! size of ScanDone[16], ucCompleteChanCount[38], ucCurrentState[7]  
+<6>[ 2578.229500] (0)[1152:tx_thread][wlan] New u4ScanDurBcnCnt[23]!!! fgIsPNOenabled[0]  
+<6>[ 2578.229517] (0)[1152:tx_thread][wlan]  scnEventScanDone at FW_SCAN_STATE_SCAN_DONE state 
+<6>[ 2578.229541] (0)[1152:tx_thread][wlan] [19] TRANSITION: [1] -> [0]
+<6>[ 2578.229562] (0)[1152:tx_thread][wlan] ScanDone
+<6>[ 2578.229731] (0)[1152:tx_thread][wlan] cfg80211_scan_done send event 
+<6>[ 2578.229758] (0)[1152:tx_thread][wlan] cfg80211_scan_done event done 
+<6>[ 2578.229882] (0)[1152:tx_thread][wlan] [13] TRANSITION: [2] -> [0]
+<6>[ 2578.229911] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[43] to CMD Q
+<6>[ 2578.229939] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x14] SEQ[44] to CMD Q
+<6>[ 2578.233703] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[43] SET[1] LEN[20]
+<6>[ 2578.233869] (0)[1153:hif_thread][wlan] TX CMD: ID[0x14] SEQ[44] SET[1] LEN[12]
+<6>[ 2578.234063] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2578.234091] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2578.234234] (0)[1153:hif_thread][wlan] FW OWN
+<6>[ 2578.235083] (0)[1153:hif_thread][wlan] DRIVER OWN
+<7>[ 2578.249951] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2578.250383] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[ 2578.250406] (0)[1152:tx_thread][wlan] NAF=0,0,0
+<6>[ 2578.261765] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2578.261898] (0)[1153:hif_thread][wlan] FW OWN
+<7>[ 2578.429869] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2578.704789] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 2578.707775] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4923 AUX_VCHRIN_AP=4882
+<5>[ 2578.709481] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 2578.709531] (0)[173:bat_thread_kthr][FGADC] Curr:+746, CC:4, TCC:f4, *(rtc)100
+<5>[ 2578.709531] 		 Volt:4386, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 2578.709531] 		 SOC_by_c:100,100,2737, Caging:2737,0,-13,0,0,1000,4401,1000
+<5>[ 2578.709531] 		 D0:0, D1:0,100,103, BattID:0
+<5>[ 2578.709557] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 2578.710200] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4923),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4386),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 2578.713891] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2578.714214] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 2578.714242] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 2578.714377] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 2578.714638] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[ 2578.714652] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 2578.715441] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 2578.717038] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 2578.717063] (0)[385:healthd]healthd: send_already = 0
+<7>[ 2578.719928] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2578.779861] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2578.836508] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2579.447451] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2579.499816] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2579.841923] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2579.920179] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 6943154, period 3089861538, req_cnt=5 
+<6>[ 2579.920210] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=23256 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2579.920231] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8192 kB/s, size: 49152 bytes, time:6 ms
+<6>[ 2579.920252] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2579.920285] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}{00920:00003:00012288:00000:00000000}{00916:00003:00012288:00000:00000000}{00869:00001:00004096:00000:00000000}
+<6>[ 2579.920307] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839852)(FD:0)(ND:86048)(WB:0)(NW:85444)
+<7>[ 2580.241202]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2580.241261] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2580.241281] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<5>[ 2580.847275] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<3>[ 2581.199823] (0)[76:hang_detect][Hang_Detect] init found pid:1.
+<3>[ 2581.199952] (0)[76:hang_detect][Hang_Detect] mmcqd/0 found pid:176.
+<3>[ 2581.199970] (0)[76:hang_detect][Hang_Detect] mmcqd/1 found pid:180.
+<3>[ 2581.200032] (0)[76:hang_detect][Hang_Detect] surfaceflinger found pid:389.
+<3>[ 2581.200053] (0)[76:hang_detect][Hang_Detect] debuggerd found pid:406.
+<3>[ 2581.200069] (0)[76:hang_detect][Hang_Detect] debuggerd64 found pid:407.
+<3>[ 2581.200140] (0)[76:hang_detect][Hang_Detect] system_server found pid:921.
+<3>[ 2581.200157] (0)[76:hang_detect][Hang_Detect] ndroid.systemui found pid:1094.
+<3>[ 2581.200227] (0)[76:hang_detect][Hang_Detect] hang_detect thread counts down 10:10.
+<5>[ 2581.852765] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2581.860337] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2581.860364] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2581.860385] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3683924, period 1940159231, req_cnt=3 
+<6>[ 2581.860406] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=58352 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2581.860426] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8192 kB/s, size: 24576 bytes, time:3 ms
+<6>[ 2581.860447] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2581.860477] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00003:00012288:00000:00000000}{00869:00001:00004096:00000:00000000}{00920:00002:00008192:00000:00000000}
+<6>[ 2581.860499] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839852)(FD:4)(ND:86052)(WB:0)(NW:85488)
+<7>[ 2581.869869] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2581.979806] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<4>[ 2582.329811] (0)[0:swapper/0][STP-PSM] [I]_stp_psm_stp_is_idle: **IDLE is over 5000 msec, go to sleep!!!**
+<5>[ 2582.858150] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2582.940057] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3799692, period 1079719616, req_cnt=3 
+<6>[ 2582.940086] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=10596 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2582.940107] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=10922 kB/s, size: 32768 bytes, time:3 ms
+<6>[ 2582.940127] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2582.940157] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}{00920:00001:00004096:00000:00000000}
+<6>[ 2582.940178] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839860)(FD:28)(ND:86080)(WB:0)(NW:85492)
+<7>[ 2583.749957] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2583.809820] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2583.863526] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2584.868923] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<4>[ 2585.299792]-(0)[0:swapper/0][printk_delayed:start]
+<4>[ 2585.299821]-(0)[0:swapper/0][WDK], local_bit:0x0, cpu:0,RT[2585289875611]
+<4>[ 2585.299821][WDK], local_bit:0x1, cpu:0, check bit0x:1,RT[2585289883534]
+<4>[ 2585.299821][WDK]: kick Ex WDT,RT[2585289887073]
+<4>[ 2585.299821][thread:204][RT:2585289935380] 2026-10-13 12:05:49.774212 UTC; android time 2026-10-13 15:35:49.774212
+<4>[ 2585.299846]-(0)[0:swapper/0][printk_delayed:done]
+<6>[ 2585.849835] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic start (10-13 15:35:50)
+<6>[ 2585.849868] (0)[9913:kworker/0:1]wakeup sources: 
+<6>[ 2585.849884] (0)[9913:kworker/0:1][K][THERMAL] Sensor 0 (  cpu) = 35600
+<6>[ 2585.849900] (0)[9913:kworker/0:1][K][THERMAL] Sensor 1 (  abb) = 40400
+<6>[ 2585.849916] (0)[9913:kworker/0:1][K][THERMAL] Sensor 2 ( pmic) = 34272
+<6>[ 2585.849932] (0)[9913:kworker/0:1][K][THERMAL] Sensor 3 ( batt) = 31000
+<6>[ 2585.849947] (0)[9913:kworker/0:1][K][THERMAL] Sensor 6 ( wifi) = 32000
+<6>[ 2585.849963] (0)[9913:kworker/0:1][K][THERMAL] Sensor 8 ( buck) = 33433
+<6>[ 2585.849978] (0)[9913:kworker/0:1][K][THERMAL] Sensor 9 (   ap) = 26000
+<6>[ 2585.856728] (0)[9913:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8009)
+<6>[ 2585.856751] (0)[9913:kworker/0:1][K]       0(16)%	921	system_server		18(3)
+<6>[ 2585.856769] (0)[9913:kworker/0:1][K]       0(100)%	174	mtk charger_hv_		4(4)
+<6>[ 2585.856788] (0)[9913:kworker/0:1][K]       0(50)%	915	htc_ebdlogd		2(1)
+<6>[ 2585.856805] (0)[9913:kworker/0:1][K]       0(0)%	4703	server		2(0)
+<6>[ 2585.856823] (0)[9913:kworker/0:1][K]       0(100)%	173	bat_thread_kthr		1(1)
+<6>[ 2585.856835] (0)[9913:kworker/0:1][K] CPU usage per core: [3%][0%][0%][0%][0%][0%][0%][0%]
+<6>[ 2585.857116] (0)[9913:kworker/0:1][K] pon: reboot, poff: NA
+<6>[ 2585.857128] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic done
+<5>[ 2585.874231] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2585.879871] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2585.949814] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[ 2585.950148] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2424846, period 3010098154, req_cnt=1 
+<6>[ 2585.950165] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=2048 kB/s, size: 4096 bytes, time:2 ms
+<6>[ 2585.950181] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2585.950197] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}
+<6>[ 2585.950212] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839864)(FD:32)(ND:86088)(WB:0)(NW:85496)
+<6>[ 2586.669821] (0)[9913:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[ 2586.879648] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2586.880737] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2586.880762] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2586.880783] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3392077, period 930585307, req_cnt=3 
+<6>[ 2586.880804] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=11112 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2586.880825] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5461 kB/s, size: 16384 bytes, time:3 ms
+<6>[ 2586.880845] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2586.880868] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00003:00012288:00000:00000000}
+<6>[ 2586.880887] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839864)(FD:4)(ND:86092)(WB:0)(NW:85528)
+<7>[ 2586.899859] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2586.976587] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[ 2587.002137] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2587.069822] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2587.885051] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2588.704798] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 2588.707769] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4924 AUX_VCHRIN_AP=4867
+<5>[ 2588.709445] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 2588.709495] (0)[173:bat_thread_kthr][FGADC] Curr:+752, CC:4, TCC:f4, *(rtc)100
+<5>[ 2588.709495] 		 Volt:4386, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 2588.709495] 		 SOC_by_c:100,100,2737, Caging:2737,0,-13,0,0,1000,4401,1000
+<5>[ 2588.709495] 		 D0:0, D1:0,100,103, BattID:0
+<5>[ 2588.709521] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 2588.710211] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4924),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4386),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 2588.713908] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2588.714230] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 2588.714259] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 2588.714395] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 2588.714642] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[ 2588.714656] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 2588.715455] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 2588.717042] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 2588.717068] (0)[385:healthd]healthd: send_already = 0
+<7>[ 2588.739872] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2588.799845] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2588.890424] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2588.970125] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 7612849, period 2089384539, req_cnt=6 
+<6>[ 2588.970155] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=18278 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2588.970177] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6436 kB/s, size: 45056 bytes, time:7 ms
+<6>[ 2588.970197] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2588.970226] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}{00920:00001:00004096:00000:00000000}{00916:00002:00008192:00000:00000000}
+<6>[ 2588.970247] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839872)(FD:24)(ND:86120)(WB:0)(NW:85536)
+<7>[ 2589.784850]-(0)[0:swapper/0][Power/swap] dpidle_cnt[0]=0, rgidle_cnt[0]=595864
+<7>[ 2589.784876]-(0)[0:swapper/0][Power/swap] dpidle_cnt[1]=0, rgidle_cnt[1]=331824
+<7>[ 2589.784890]-(0)[0:swapper/0][Power/swap] dpidle_cnt[2]=0, rgidle_cnt[2]=46698
+<7>[ 2589.784903]-(0)[0:swapper/0][Power/swap] dpidle_cnt[3]=0, rgidle_cnt[3]=18888
+<7>[ 2589.784916]-(0)[0:swapper/0][Power/swap] dpidle_cnt[4]=0, rgidle_cnt[4]=13136
+<7>[ 2589.784929]-(0)[0:swapper/0][Power/swap] dpidle_cnt[5]=0, rgidle_cnt[5]=11577
+<7>[ 2589.784942]-(0)[0:swapper/0][Power/swap] dpidle_cnt[6]=0, rgidle_cnt[6]=8785
+<7>[ 2589.784955]-(0)[0:swapper/0][Power/swap] dpidle_cnt[7]=0, rgidle_cnt[7]=4743
+<7>[ 2589.784969]-(0)[0:swapper/0][Power/swap] [0]dpidle_block_cnt[by_cpu]=0
+<7>[ 2589.784982]-(0)[0:swapper/0][Power/swap] [1]dpidle_block_cnt[by_clk]=2150
+<7>[ 2589.784994]-(0)[0:swapper/0][Power/swap] [2]dpidle_block_cnt[by_tmr]=0
+<7>[ 2589.785006]-(0)[0:swapper/0][Power/swap] [3]dpidle_block_cnt[by_oth]=0
+<7>[ 2589.785019]-(0)[0:swapper/0][Power/swap] [4]dpidle_block_cnt[by_vtg]=0
+<7>[ 2589.785036]-(0)[0:swapper/0][Power/swap] [00]dpidle_condition_mask[CG_PERI ]=0x2ff61ffd		dpidle_block_mask[CG_PERI ]=0x00000400
+<7>[ 2589.785052]-(0)[0:swapper/0][Power/swap] [01]dpidle_condition_mask[CG_INFRA]=0x0000a080		dpidle_block_mask[CG_INFRA]=0x00000000
+<7>[ 2589.785068]-(0)[0:swapper/0][Power/swap] [02]dpidle_condition_mask[CG_DISP0]=0xffffffff		dpidle_block_mask[CG_DISP0]=0x00000000
+<7>[ 2589.785084]-(0)[0:swapper/0][Power/swap] [03]dpidle_condition_mask[CG_DISP1]=0x000003ff		dpidle_block_mask[CG_DISP1]=0x00000000
+<7>[ 2589.785099]-(0)[0:swapper/0][Power/swap] [04]dpidle_condition_mask[CG_IMAGE]=0x00000be1		dpidle_block_mask[CG_IMAGE]=0x00000000
+<7>[ 2589.785114]-(0)[0:swapper/0][Power/swap] [05]dpidle_condition_mask[CG_MFG  ]=0x0000000f		dpidle_block_mask[CG_MFG  ]=0x00000000
+<7>[ 2589.785130]-(0)[0:swapper/0][Power/swap] [06]dpidle_condition_mask[CG_AUDIO]=0x00000000		dpidle_block_mask[CG_AUDIO]=0x00000000
+<7>[ 2589.785145]-(0)[0:swapper/0][Power/swap] [07]dpidle_condition_mask[CG_VDEC0]=0x00000001		dpidle_block_mask[CG_VDEC0]=0x00000000
+<7>[ 2589.785161]-(0)[0:swapper/0][Power/swap] [08]dpidle_condition_mask[CG_VDEC1]=0x00000001		dpidle_block_mask[CG_VDEC1]=0x00000000
+<7>[ 2589.785176]-(0)[0:swapper/0][Power/swap] [09]dpidle_condition_mask[CG_MJC  ]=0x0000000f		dpidle_block_mask[CG_MJC  ]=0x00000000
+<7>[ 2589.785192]-(0)[0:swapper/0][Power/swap] [10]dpidle_condition_mask[CG_VENC ]=0x00001111		dpidle_block_mask[CG_VENC ]=0x00000000
+<5>[ 2589.895782] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2590.241322]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2590.241384] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2590.241404] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<6>[ 2590.707227] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[ 2590.707314] (0)[1152:tx_thread][wlan] [13] TRANSITION: [0] -> [2]
+<6>[ 2590.707346] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[45] to CMD Q
+<6>[ 2590.707386] (0)[1152:tx_thread][wlan] [19] TRANSITION: [0] -> [1]
+<6>[ 2590.707407] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x03] SEQ[46] to CMD Q
+<6>[ 2590.708833] (0)[1153:hif_thread][wlan] DRIVER OWN
+<6>[ 2590.709094] (0)[1172:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<7>[ 2590.719919] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2590.720147] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[45] SET[1] LEN[20]
+<6>[ 2590.720334] (0)[1153:hif_thread][wlan] TX CMD: ID[0x03] SEQ[46] SET[1] LEN[388]
+<7>[ 2590.779805] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2590.901088] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2591.906500] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2591.910370] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2591.910396] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2591.910417] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3785846, period 2940247539, req_cnt=4 
+<6>[ 2591.910438] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=20592 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2591.910458] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5461 kB/s, size: 16384 bytes, time:3 ms
+<6>[ 2591.910478] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2591.910504] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00920:00001:00004096:00000:00000000}{00916:00001:00004096:00000:00000000}
+<6>[ 2591.910525] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839876)(FD:16)(ND:86132)(WB:0)(NW:85556)
+<5>[ 2592.911887] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2593.195943] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x0D] SEQ[0] LEN[24]
+<6>[ 2593.195975] (0)[1152:tx_thread][wlan] New scnEventScanDone Version[3]!!! size of ScanDone[16], ucCompleteChanCount[38], ucCurrentState[7]  
+<6>[ 2593.195994] (0)[1152:tx_thread][wlan] New u4ScanDurBcnCnt[20]!!! fgIsPNOenabled[0]  
+<6>[ 2593.196011] (0)[1152:tx_thread][wlan]  scnEventScanDone at FW_SCAN_STATE_SCAN_DONE state 
+<6>[ 2593.196035] (0)[1152:tx_thread][wlan] [19] TRANSITION: [1] -> [0]
+<6>[ 2593.196057] (0)[1152:tx_thread][wlan] ScanDone
+<6>[ 2593.196242] (0)[1152:tx_thread][wlan] cfg80211_scan_done send event 
+<6>[ 2593.196270] (0)[1152:tx_thread][wlan] cfg80211_scan_done event done 
+<6>[ 2593.196366] (0)[1152:tx_thread][wlan] [13] TRANSITION: [2] -> [0]
+<6>[ 2593.196394] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x11] SEQ[47] to CMD Q
+<6>[ 2593.196423] (0)[1152:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x14] SEQ[48] to CMD Q
+<6>[ 2593.197906] (0)[1153:hif_thread][wlan] TX CMD: ID[0x11] SEQ[47] SET[1] LEN[20]
+<6>[ 2593.198061] (0)[1153:hif_thread][wlan] TX CMD: ID[0x14] SEQ[48] SET[1] LEN[12]
+<6>[ 2593.198255] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2593.198408] (0)[1153:hif_thread][wlan] FW OWN
+<6>[ 2593.198779] (0)[1153:hif_thread][wlan] DRIVER OWN
+<6>[ 2593.210221] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[ 2593.210254] (0)[1152:tx_thread][wlan] NAF=0,0,0
+<7>[ 2593.219953] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[ 2593.226830] (0)[1152:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[ 2593.226963] (0)[1153:hif_thread][wlan] FW OWN
+<7>[ 2593.289863] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[ 2593.749952] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2593.809807] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2593.917253] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2594.922564] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2594.990173] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 7045615, period 3079798846, req_cnt=6 
+<6>[ 2594.990203] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=26019 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2594.990224] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6436 kB/s, size: 45056 bytes, time:7 ms
+<6>[ 2594.990245] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2594.990279] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00003:00012288:00000:00000000}{00920:00002:00008192:00000:00000000}{00001:00001:00004096:00000:00000000}{00944:00001:00004096:00000:00000000}
+<6>[ 2594.990300] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839884)(FD:32)(ND:86168)(WB:0)(NW:85576)
+<5>[ 2595.516665] (0)[989:AlarmManager][Power/Alarm] alarm 3 set 3889.131000000
+<5>[ 2595.534582] (0)[921:system_server][Power/Alarm] alarm 3 set 2655.505000000
+<7>[ 2595.549957] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2595.659830] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[ 2595.869835] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic start (10-13 15:36:00)
+<6>[ 2595.869864] (0)[9913:kworker/0:1]wakeup sources: 
+<6>[ 2595.876623] (0)[9913:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8010)
+<6>[ 2595.876644] (0)[9913:kworker/0:1][K]       0(33)%	921	system_server		15(5)
+<6>[ 2595.876662] (0)[9913:kworker/0:1][K]       0(57)%	917	logcat		7(4)
+<6>[ 2595.876681] (0)[9913:kworker/0:1][K]       0(100)%	174	mtk charger_hv_		6(6)
+<6>[ 2595.876698] (0)[9913:kworker/0:1][K]       0(100)%	894	ksdioirqd/mmc2		2(2)
+<6>[ 2595.876716] (0)[9913:kworker/0:1][K]       0(0)%	5338	server		2(0)
+<6>[ 2595.876727] (0)[9913:kworker/0:1][K] CPU usage per core: [3%][0%][0%][0%][0%][0%][0%][0%]
+<6>[ 2595.877010] (0)[9913:kworker/0:1][K] pon: reboot, poff: NA
+<6>[ 2595.877022] (0)[9913:kworker/0:1][K][PM] hTC PM Statistic done
+<5>[ 2595.927944] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2596.689825] (0)[9913:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[ 2596.933248] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2596.940293] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2596.940318] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2596.940339] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4380308, period 1950123538, req_cnt=2 
+<6>[ 2596.940361] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2216 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2596.940381] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 16384 bytes, time:4 ms
+<6>[ 2596.940401] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2596.940426] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}{00920:00002:00008192:00000:00000000}
+<6>[ 2596.940447] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839884)(FD:8)(ND:86176)(WB:0)(NW:85608)
+<7>[ 2596.949870] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2597.049429] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2597.938620] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2598.010073] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4009462, period 1069775770, req_cnt=4 
+<6>[ 2598.010105] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=7018 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2598.010126] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9216 kB/s, size: 36864 bytes, time:4 ms
+<6>[ 2598.010146] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2598.010175] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00920:00002:00008192:00000:00000000}{00916:00002:00008192:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[ 2598.010196] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839888)(FD:28)(ND:86204)(WB:0)(NW:85616)
+<5>[ 2598.704906] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[ 2598.707835] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4918 AUX_VCHRIN_AP=4859
+<5>[ 2598.709607] (0)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[ 2598.709656] (0)[173:bat_thread_kthr][FGADC] Curr:+734, CC:4, TCC:f4, *(rtc)100
+<5>[ 2598.709656] 		 Volt:4387, SOC_by_v:100, (hw)100,4358, (sw)65,3988,-5460,175
+<5>[ 2598.709656] 		 SOC_by_c:100,100,2737, Caging:2737,0,-13,0,0,1000,4401,1000
+<5>[ 2598.709656] 		 D0:0, D1:0,100,103, BattID:0
+<5>[ 2598.709682] (0)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[ 2598.710235] (0)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4918),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4387),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[ 2598.713919] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2598.714245] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[ 2598.714274] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[ 2598.714410] (0)[173:bat_thread_kthr]Cov = 100
+<5>[ 2598.714671] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[ 2598.714685] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[ 2598.715482] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[ 2598.717076] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[ 2598.717100] (0)[385:healthd]healthd: send_already = 0
+<7>[ 2598.719933] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2598.779848] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[ 2598.943919] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[ 2599.949314] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2600.241446]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[ 2600.241510] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[ 2600.241531] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<7>[ 2600.549963] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[ 2600.629841] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<3>[ 2600.691837] (0)[1226:watchdog]AEEIOCTL_RT_MON_Kick ( 300)
+<3>[ 2600.691861] (0)[1226:watchdog][Hang_Detect] hang_detect enabled 10
+<5>[ 2600.954706] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2601.020099] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2665077, period 3010027769, req_cnt=1 
+<6>[ 2601.020127] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 8192 bytes, time:2 ms
+<6>[ 2601.020147] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2601.020169] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00002:00008192:00000:00000000}
+<6>[ 2601.020188] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839888)(FD:24)(ND:86208)(WB:0)(NW:85624)
+<7>[ 2601.950006] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[ 2601.960862] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[ 2601.970530] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[ 2601.970553] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[ 2601.970569] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 2866153, period 950429230, req_cnt=2 
+<6>[ 2601.970584] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=25840 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[ 2601.970599] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 8192 bytes, time:2 ms
+<6>[ 2601.970615] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[ 2601.970633] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00916:00001:00004096:00000:00000000}
+<6>[ 2601.970647] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:839892)(FD:16)(ND:86224)(WB:0)(NW:85648)
+<7>[ 2602.485495]-(0)[10034:main][10034:main] sig 17 to [317:magiskd] stat=S
+<7>[ 2602.488293]-(0)[10051:magiskd][10051:magiskd] sig 17 to [317:magiskd] stat=S
+<6>[ 2602.843048]-(1)[0:swapper/1]CPU1: Booted secondary processor
+<7>[ 2602.843376] (0)[75:hps_main]wdk: [wdk]bind kicker thread[205] to cpu[1]
+<4>[ 2602.843429] (0)[75:hps_main]wdk: [WDK]cpu 1 plug on kick wdt
+<7>[ 2602.843729] (0)[75:hps_main][HPS] (0080)(2)action end(100)(128)(0)(1) (8)(8)(8)(8)(1) (3)(1) (200)(351)(1) (0)(0)(0) (0)(128)(351)(0)(128)
+<5>[ 2602.966147] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[ 2602.997737] (0)[415:pnpmgr][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 0
+<5>[ 2603.000842] (0)[415:pnpmgr][Power/GPU_DVFS] disable GPU DVFS: g_gpufreq_dvfs_disable_count = 1
+<7>[ 2603.015556] (0)[9996:kworker/u16:1]binder: binder_flush: 10052 woke 2 threads
+<7>[ 2603.016923]-(0)[10052:main][10052:main] sig 3 to [10060:Signal Catcher] stat=S
+<7>[ 2603.018038]-(1)[5487:opjohnwu.magisk][5487:opjohnwu.magisk] sig 11 to [5487:opjohnwu.magisk] stat=R
+<7>[ 2603.052867]-(1)[10069:magiskd][10069:magiskd] sig 17 to [317:magiskd] stat=S
+<7>[ 2603.055954]-(1)[10070:magisk][10070:magisk] sig 17 to [6173:libbusybox.so] stat=S

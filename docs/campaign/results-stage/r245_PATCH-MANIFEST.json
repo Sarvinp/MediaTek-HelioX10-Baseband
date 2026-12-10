@@ -1,0 +1,42 @@
+{
+ "phase": "phase-338-r245-walk387",
+ "lineage": {
+  "base": "r244",
+  "r244.img": "4efb7e84faaa18252f9d9f247e1f1803",
+  "r244.elf": "f25338fef5e0461f2320d32c06b18c00",
+  "r244.payload": "2ced9f1f1159a968dc30679d29543f69",
+  "db": "fb94cf1e6a8802ebad848dcab016ac2a"
+ },
+ "edit": {
+  "design": "tolerant-cave R2b-walk (dispatch NO-GO route: walk-side :387 target shares Gen_Data with tpc_pa/imm_bsi/USID; single-site needle does not exist)",
+  "head": {
+   "va": 2012088,
+   "old": "298843f8",
+   "new": "4ef123b6",
+   "sem": "b.w 0x73a002"
+  },
+  "cave": {
+   "va": 7577602,
+   "len": 24,
+   "bytes": "298843f8040d0139042902d90020b1f6d8b11846b1f6d3b1",
+   "sem": "replay ldrh+str; skip iff (uint32)(numData-1)>4 -> movs r0,#0; rejoin 0x1eb3c4; legal -> mov r0,r3; b.w 0x1eb3c0 (bl Gen_Data intact)"
+  }
+ },
+ "behavior": "r244-parity: Gen_Data nop already returns 0 for invalid rows (out+4=0xFFFF skip); cave replicates that outcome at the walk caller and hardens against Gen_Data :387 re-arm",
+ "md5s": {
+  "r245.payload.mdbin": "c0a93083c0b4cc1ddcbfb1d2f58460ed",
+  "r245.elf": "1274c8905adaa88a2e85febe559cac7a",
+  "r245.img": "81c8ff834dadfe5ffd7f3787664b3ef5",
+  "db": "fb94cf1e6a8802ebad848dcab016ac2a"
+ },
+ "sizes": {
+  "payload": 9001100,
+  "elf": 14814272,
+  "img": 9001400,
+  "db": 7930734
+ },
+ "incidents": [
+  "v1 cave had T16 halfword byte-order bug in 5 constants (subs/cmp/bls/movs/mov) - caught by capstone round-trip G5 assert; fixed LE byte order",
+  "v1 bls imm8 scaling bug (T16 cond-branch offset = imm8*2 not *4): bls landed at cave+16 (mid b.w) - caught by independent offline checker T4 c4 target assert BEFORE delivery; fixed imm8=2; rebuild + 68/0 re-verify"
+ ]
+}

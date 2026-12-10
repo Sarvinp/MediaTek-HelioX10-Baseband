@@ -1,0 +1,357 @@
+# Captured: 2026-10-26T07:29:26.636452
+# Buffer: main
+# Label: pre_reboot
+# Uptime: 2514.80 2511.97
+# Phone modem MD5: 446572bf0c58e99cab6f7c77f8f9e78b
+# Lines: 350
+
+10-26 17:59:26.111 D/ADB_SERVICES(  834):  closing because is_eof=1 r=-1 s->fde.force_eof=0
+
+10-26 17:59:26.111 W/ADB_SERVICES(  834): entered. LS(19) fd=20
+
+10-26 17:59:26.134 W/ADB_SERVICES(  834): create_local_service_socket() name=shell:cat /proc/uptime
+
+10-26 17:59:26.134 W/ADB_SERVICES(  834): service_to_fd() name=shell:cat /proc/uptime
+
+10-26 17:59:26.135 W/ADB_SERVICES(  834): read_meminfo() mem_free=138808
+
+10-26 17:59:26.136 W/ADB_SERVICES(  834): create_subproc ret_fd=20 pid=6466
+
+10-26 17:59:26.136 W/ADB_SERVICES(  834): LS(20): bound to 'shell:cat /proc/uptime' via 20
+
+10-26 17:59:26.137 W/ADB_SERVICES( 6466): adb: unable to update oom_score_adj
+
+10-26 17:59:26.142 D/ADB_SERVICES(  834):  closing because is_eof=1 r=1 s->fde.force_eof=0
+
+10-26 17:59:26.142 W/ADB_SERVICES(  834): entered. LS(20) fd=20
+
+10-26 17:59:26.165 W/ADB_SERVICES(  834): create_local_service_socket() name=shell:logcat -d -b radio -v time
+
+10-26 17:59:26.165 W/ADB_SERVICES(  834): service_to_fd() name=shell:logcat -d -b radio -v time
+
+10-26 17:59:26.166 W/ADB_SERVICES(  834): read_meminfo() mem_free=138808
+
+10-26 17:59:26.166 W/ADB_SERVICES(  834): create_subproc ret_fd=20 pid=6467
+
+10-26 17:59:26.166 W/ADB_SERVICES(  834): LS(21): bound to 'shell:logcat -d -b radio -v time' via 20
+
+10-26 17:59:26.168 W/ADB_SERVICES( 6467): adb: unable to update oom_score_adj
+
+10-26 17:59:26.182 D/ADB_SERVICES(  834):  closing because is_eof=1 r=-1 s->fde.force_eof=0
+
+10-26 17:59:26.182 W/ADB_SERVICES(  834): entered. LS(21) fd=20
+
+10-26 17:59:26.206 W/ADB_SERVICES(  834): create_local_service_socket() name=shell:su -c 'md5 /system/etc/firmware/modem_1_lwg_n.img'
+
+10-26 17:59:26.206 W/ADB_SERVICES(  834): service_to_fd() name=shell:su -c 'md5 /system/etc/firmware/modem_1_lwg_n.img'
+
+10-26 17:59:26.207 W/ADB_SERVICES(  834): read_meminfo() mem_free=138760
+
+10-26 17:59:26.207 W/ADB_SERVICES(  834): create_subproc ret_fd=20 pid=6468
+
+10-26 17:59:26.208 W/ADB_SERVICES(  834): LS(22): bound to 'shell:su -c 'md5 /system/etc/firmware/modem_1_lwg_n.img'' via 20
+
+10-26 17:59:26.209 W/ADB_SERVICES( 6468): adb: unable to update oom_score_adj
+
+10-26 17:59:26.515 I/art     ( 6470): buildType: user, roAaReport: com, roSf: 1
+
+10-26 17:59:26.625 D/CustomizationManager( 6470): ====startRecUseTime====
+
+10-26 17:59:26.625 D/htc.customization.log.level( 6470):  is 
+
+10-26 17:59:26.625 W/CustomizationLogLevel( 6470): Level value is invalid, use default level 2
+
+10-26 17:59:26.696 D/CustomizationManager( 6470):  Read ACC file spent 0.041 (s)
+
+10-26 17:59:26.698 V/CustomizationCIDLoader( 6470): full path : /system/customize/CID/default.xml
+
+10-26 17:59:26.699 I/CustomizationCIDLoader( 6470): Parsing tag category name = application
+
+10-26 17:59:26.700 I/CustomizationCIDLoader( 6470): Parsing tag category name = Settings
+
+10-26 17:59:26.700 I/CustomizationCIDLoader( 6470): Parsing tag category name = AutomotiveHome
+
+10-26 17:59:26.700 I/CustomizationCIDLoader( 6470): Parsing tag category name = SettingsProvider
+
+10-26 17:59:26.701 I/CustomizationCIDLoader( 6470): Parsing tag category name = system
+
+10-26 17:59:26.702 I/CustomizationCIDLoader( 6470): Parsing tag category name = AudioService
+
+10-26 17:59:26.703 D/CustomizationManager( 6470):  Read CID file spent 0.078 (s)
+
+10-26 17:59:26.703 D/CustomizationManager( 6470):  All configurations done spent 0.079 (s)
+
+10-26 17:59:26.723 E/ActTriggerJNI( 6470): no such path.
+
+10-26 17:59:26.734 E/cutils-trace( 6470): Error opening trace file: No such file or directory (2)
+
+10-26 17:59:26.748 I/art     ( 6470): System.exit called, status: 1
+
+10-26 17:59:27.058 I/art     ( 6488): buildType: user, roAaReport: com, roSf: 1
+
+10-26 17:59:27.175 D/CustomizationManager( 6488): ====startRecUseTime====
+
+10-26 17:59:27.176 D/htc.customization.log.level( 6488):  is 
+
+10-26 17:59:27.176 W/CustomizationLogLevel( 6488): Level value is invalid, use default level 2
+
+10-26 17:59:27.245 D/CustomizationManager( 6488):  Read ACC file spent 0.040 (s)
+
+10-26 17:59:27.247 V/CustomizationCIDLoader( 6488): full path : /system/customize/CID/default.xml
+
+10-26 17:59:27.248 I/CustomizationCIDLoader( 6488): Parsing tag category name = application
+
+10-26 17:59:27.248 I/CustomizationCIDLoader( 6488): Parsing tag category name = Settings
+
+10-26 17:59:27.249 I/CustomizationCIDLoader( 6488): Parsing tag category name = AutomotiveHome
+
+10-26 17:59:27.249 I/CustomizationCIDLoader( 6488): Parsing tag category name = SettingsProvider
+
+10-26 17:59:27.249 I/CustomizationCIDLoader( 6488): Parsing tag category name = system
+
+10-26 17:59:27.250 I/CustomizationCIDLoader( 6488): Parsing tag category name = AudioService
+
+10-26 17:59:27.251 D/CustomizationManager( 6488):  Read CID file spent 0.075 (s)
+
+10-26 17:59:27.251 D/CustomizationManager( 6488):  All configurations done spent 0.076 (s)
+
+10-26 17:59:27.270 E/ActTriggerJNI( 6488): no such path.
+
+10-26 17:59:27.280 E/cutils-trace( 6488): Error opening trace file: No such file or directory (2)
+
+10-26 17:59:27.292 I/libPerfService(  909): 1: set: 2
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5458
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5464
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5465
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5466
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5467
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5468
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5469
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5470
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5471
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5472
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5473
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5474
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5475
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5476
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5477
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5478
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5481
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5482
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5483
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5759
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5760
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5761
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5762
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5763
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5765
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5769
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5771
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5772
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5773
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5776
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5817
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5842
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5843
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5844
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5845
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5927
+
+10-26 17:59:27.295 I/libPerfService(  909): set_rootgroup - tid: 5928
+
+10-26 17:59:27.309 E/IMGSRV  (  909): :0: DbgFsParseFile: fopen of /d/pvr/driver_stats failed (No such file or directory)
+
+10-26 17:59:27.309 E/IMGSRV  (  909): :0: GetGraphicsMemtrackRecords: DbgFsParseDir for /d/ion failed (No such file or directory)
+
+10-26 17:59:27.318 I/AppCompatDelegate( 5458): The Activity's LayoutInflater already has a Factory installed so we can not install AppCompat's
+
+10-26 17:59:27.328 W/ResourceType( 5458): No package identifier when getting value for resource number 0x00000000
+
+10-26 17:59:27.329 W/PackageManager( 5458): Failure retrieving resources for com.android.shell: Resource ID #0x0
+
+10-26 17:59:27.333 V/PhoneWindow( 5458): DecorView setVisiblity: visibility = 4 ,Parent =null, this =com.android.internal.policy.impl.PhoneWindow$DecorView{3179208a I.E..... R.....I. 0,0-0,0}
+
+10-26 17:59:27.334 E/IMGSRV  (  909): :0: DbgFsParseFile: fopen of /d/pvr/driver_stats failed (No such file or directory)
+
+10-26 17:59:27.334 E/IMGSRV  (  909): :0: GetGraphicsMemtrackRecords: DbgFsParseDir for /d/ion failed (No such file or directory)
+
+10-26 17:59:27.340 V/PhoneWindow( 5458): DecorView setVisiblity: visibility = 0 ,Parent =ViewRoot{1433d248 com.topjohnwu.magisk/com.topjohnwu.magisk.ui.surequest.SuRequestActivity,ident = 8}, this =com.android.internal.policy.impl.PhoneWindow$DecorView{3179208a V.E..... R.....I. 0,0-0,0}
+
+10-26 17:59:27.343 I/libPerfService(  909): 1: set: 1
+
+10-26 17:59:27.345 D/HtcSystemUPManager(  909): HtcSystemUPolicy [canLog (default)] category: launch, enable: true
+
+10-26 17:59:27.346 I/libPerfService(  909): 1: set freq: 0
+
+10-26 17:59:27.352 E/Magisk  (  313): sqlite3_exec: table policies has no column named package_name
+
+10-26 17:59:27.413 I/BufferQueue(  387): [unnamed-387-20](this:0x55d0c096f0,id:20,api:0,p:-1,c:-1) BufferQueue core=(387:/system/bin/surfaceflinger)
+
+10-26 17:59:27.414 I/BufferQueueConsumer(  387): [unnamed-387-20](this:0x55d0c096f0,id:20,api:0,p:-1,c:387) connect(C): consumer=(387:/system/bin/surfaceflinger) controlledByApp=false
+
+10-26 17:59:27.414 I/BufferQueueConsumer(  387): [unnamed-387-20](this:0x55d0c096f0,id:20,api:0,p:-1,c:387) setConsumerName: unnamed-387-20
+
+10-26 17:59:27.414 I/BufferQueueConsumer(  387): [com.topjohnwu.magisk/com.topjohnwu.magisk.ui.surequest.SuRequestActivity](this:0x55d0c096f0,id:20,api:0,p:-1,c:387) setConsumerName: com.topjohnwu.magisk/com.topjohnwu.magisk.ui.surequest.SuRequestActivity
+
+10-26 17:59:27.414 I/BufferQueueConsumer(  387): [com.topjohnwu.magisk/com.topjohnwu.magisk.ui.surequest.SuRequestActivity](this:0x55d0c096f0,id:20,api:0,p:-1,c:387) setDefaultBufferSize: width=1 height=1
+
+10-26 17:59:27.427 I/BufferQueueProducer(  387): [com.topjohnwu.magisk/com.topjohnwu.magisk.ui.surequest.SuRequestActivity](this:0x55d0c096f0,id:20,api:1,p:5458,c:387) connect(P): api=1 producer=(5458:com.topjohnwu.magisk) producerControlledByApp=true
+
+10-26 17:59:27.429 I/BufferQueueProducer(  387): [com.topjohnwu.magisk/com.topjohnwu.magisk.ui.surequest.SuRequestActivity](this:0x55d0c096f0,id:20,api:1,p:5458,c:387) new GraphicBuffer needed
+
+10-26 17:59:27.429 D/IMGSRV  (  387): gralloc_device_alloc:1102: hnd=0x55d0c1f3b0 ID=898 fd=67 ref=1 64(64)x64-0x1 usage=0xb00 size=16384(16384) cache=0
+
+10-26 17:59:27.430 D/IMGSRV  ( 5458): gralloc_register_buffer:1390: hnd=0x55b9339d70 ID=898 fd=61 ref=1
+
+10-26 17:59:27.433 D/IMGSRV  (  387): gralloc_device_alloc:1102: hnd=0x55d0c1fd50 ID=900 fd=89 ref=1 64(64)x64-0x1 usage=0xb00 size=16384(16384) cache=0
+
+10-26 17:59:27.434 D/IMGSRV  (  387): gralloc_device_alloc:1102: hnd=0x55d0c207a0 ID=901 fd=92 ref=1 64(64)x64-0x1 usage=0xb00 size=16384(16384) cache=0
+
+10-26 17:59:27.442 D/ADB_SERVICES(  834):  closing because is_eof=1 r=-1 s->fde.force_eof=0
+
+10-26 17:59:27.442 W/ADB_SERVICES(  834): entered. LS(22) fd=20
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1641
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1647
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1648
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1649
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1650
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1651
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1652
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1653
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1654
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1655
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1656
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1657
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1658
+
+10-26 17:59:27.461 I/libPerfService(  909): set_rootgroup - tid: 1659
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 1660
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 1661
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 1775
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 1779
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 1856
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 1861
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 1906
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 1946
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 1982
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 1983
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2089
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2157
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2162
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2345
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2346
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2347
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2348
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2349
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2350
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2352
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2523
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2524
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2546
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2549
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2611
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2775
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2806
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2808
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2946
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2950
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2951
+
+10-26 17:59:27.462 I/libPerfService(  909): set_rootgroup - tid: 2952
+
+10-26 17:59:27.465 W/ADB_SERVICES(  834): create_local_service_socket() name=shell:logcat -d -b main -v time
+
+10-26 17:59:27.465 W/ADB_SERVICES(  834): service_to_fd() name=shell:logcat -d -b main -v time
+
+10-26 17:59:27.466 W/ADB_SERVICES(  834): read_meminfo() mem_free=128416
+
+10-26 17:59:27.466 W/ADB_SERVICES(  834): create_subproc ret_fd=20 pid=6514
+
+10-26 17:59:27.466 W/ADB_SERVICES(  834): LS(23): bound to 'shell:logcat -d -b main -v time' via 20
+
+10-26 17:59:27.466 W/ADB_SERVICES( 6514): adb: unable to update oom_score_adj
+
+10-26 17:59:27.485 I/ActivityManager(  909): [AppLaunch] Displayed Displayed com.topjohnwu.magisk/.ui.surequest.SuRequestActivity: +177ms (total +192ms)
+
+10-26 17:59:27.485 D/ActivityManager(  909): AP_PROF:AppLaunch_LaunchTime:com.topjohnwu.magisk/.ui.surequest.SuRequestActivity:177:2516153
+

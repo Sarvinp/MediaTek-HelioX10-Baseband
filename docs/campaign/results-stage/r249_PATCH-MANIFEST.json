@@ -1,0 +1,56 @@
+{
+  "phase": "phase-347-r249-ephy-family",
+  "build": "r249",
+  "date_utc": "2026-11-11T01:53:20Z..01:55:20Z",
+  "route": "server-tree source-side family patch (libephy.a archive member) + FULL rebuild (make.sh new, HIAU flavor LWG_DSDS_CUSTOM)",
+  "single_variable_vs_r248": "ALL 16 ephy validator-class function entry heads -> bx lr (r211n family law, ONE build)",
+  "target_file": "mtk_rel/LCSH6795_LWT_L/LWG/lib/libephy.a",
+  "member": "ephy_rf_error_check.obj (5604B, obj md5 b909027ef27cda2a9b6f9329d953b8fa)",
+  "member_body_abs": "0x24A72",
+  "backup_first": {"path": "libephy.a.orig-347", "md5": "a64961ae577b566b9b4d3903604c4894"},
+  "lib_md5_delta": ["a64961ae577b566b9b4d3903604c4894", "c941ea2442ed7e060bc5189d1a8f16b5"],
+  "archive_diff_bytes": 32,
+  "sites": [
+    {"name": "EPHY_ErrorCheck_Data_Seq_Type",       "line": 85,  "obj_off": "0x34",  "archive_abs": "0x24AA6", "cur": "07b50131", "patch": "7047", "linked_va": "0x1EC434", "caller": "mipi_combine_data@0x1EB0C2"},
+    {"name": "EPHY_ErrorCheck_SubFreq_Lower_Bound", "line": 92,  "obj_off": "0x54",  "archive_abs": "0x24AC6", "cur": "07b50131", "patch": "7047", "linked_va": "0x1EC454", "caller": "walk@0x1EB362"},
+    {"name": "EPHY_ErrorCheck_SubFreq_Upper_Bound", "line": 99,  "obj_off": "0x74",  "archive_abs": "0x24AE6", "cur": "07b50131", "patch": "7047", "linked_va": "0x1EC474", "caller": "walk@0x1EB39A"},
+    {"name": "EPHY_ErrorCheck_SubFreq_Zero",        "line": 105, "obj_off": "0x94",  "archive_abs": "0x24B06", "cur": "07b50131", "patch": "7047", "linked_va": "0x1EC494", "caller": "mipi_subfreq_pre_scan@0x1EB020"},
+    {"name": "EPHY_ErrorCheck_SubFreq_Max",         "line": 111, "obj_off": "0xB4",  "archive_abs": "0x24B26", "cur": "07b50131", "patch": "7047", "linked_va": "0x1EC4B4", "caller": "mipi_subfreq_pre_scan@0x1EB016"},
+    {"name": "EPHY_ErrorCheck_TPC_Data_Num",        "line": 117, "obj_off": "0xD4",  "archive_abs": "0x24B46", "cur": "07b50022", "patch": "7047", "linked_va": "0x1EC4D4", "caller": "mipi_tpc_pa_con_post_process@0x1EB6F0"},
+    {"name": "EPHY_ErrorCheck_IMM_Data_Num",        "line": 123, "obj_off": "0xF4",  "archive_abs": "0x24B66", "cur": "002307b5", "patch": "7047", "linked_va": "0x1EC4F4", "caller": "mipi_imm_bsi_table_post_process@0x1EB932"},
+    {"name": "EPHY_ErrorCheck_TPC_ELM_Type",        "line": 129, "obj_off": "0x110", "archive_abs": "0x24B82", "cur": "07b50022", "patch": "7047", "linked_va": "0x1EC510", "caller": "mipi_tpc_pa_con_post_process@0x1EB736"},
+    {"name": "EPHY_ErrorCheck_TRx_Event_Type",      "line": 135, "obj_off": "0x130", "archive_abs": "0x24BA2", "cur": "07b50131", "patch": "7047", "linked_va": "0x1EC530", "caller": "walk@0x1EB424", "note": "re-applied on pristine (was r248 standalone patch)"},
+    {"name": "EPHY_ErrorCheck_RFD_DRAM_SIZE",       "line": null,"obj_off": "0x150", "archive_abs": "0x24BC2", "cur": "002307b5", "patch": "7047", "linked_va": null,  "caller": null, "note": "NOT linked (gc-sectioned); patched for archive-level exhaustion"},
+    {"name": "EPHY_ErrorCheck_TRx_Event_Data_Num",  "line": 147, "obj_off": "0x16C", "archive_abs": "0x24BDE", "cur": "07b50346", "patch": "7047", "linked_va": "0x1EC550", "caller": "mipi_table_config_assert_check x2 (itself 0-caller dead-end)"},
+    {"name": "EPHY_ErrorCheck_TPC_Event_Data_Num",  "line": 153, "obj_off": "0x188", "archive_abs": "0x24BFA", "cur": "07b50022", "patch": "7047", "linked_va": "0x1EC56C", "caller": "mipi_table_config_assert_check (dead-end cluster)"},
+    {"name": "EPHY_ErrorCheck_MAX_Event_Data_Num",  "line": 159, "obj_off": "0x1A8", "archive_abs": "0x24C1A", "cur": "07b50022", "patch": "7047", "linked_va": "0x1EC58C", "caller": null},
+    {"name": "EPHY_ErrorCheck_RF_CheckSplitIndTable","line": 165,"obj_off": "0x1C8", "archive_abs": "0x24C3A", "cur": "07b50346", "patch": "7047", "linked_va": "0x1EC5AC", "caller": null},
+    {"name": "EPHY_ErrorCheck_Subband_MipiDataTable","line": 171,"obj_off": "0x1E4", "archive_abs": "0x24C56", "cur": "07b50346", "patch": "7047", "linked_va": "0x1EC5C8", "caller": "ephy_check_subband_MipiDataTable@0x1EB104/0x1EB158"},
+    {"name": "EPHY_ErrorCheck_Subband_MipiTpcSectionData","line": 177,"obj_off": "0x200","archive_abs": "0x24C72","cur": "07b50346","patch": "7047","linked_va": "0x1EC5E4","caller": null}
+  ],
+  "not_patched": [
+    {"what": "kal_assert_fail_ext ARM veneer @0x3FAB68 -> 0x700397C1", "why": "modem-wide shared assert HANDLER - banned class (3849 sites modem-wide)"},
+    {"what": "ephy_mipi_data.c direct asserts :483/:486 (walk @0x1EB2F8/0x1EB308)", "why": "different file family, out of validator-wrapper scope; never fired in any campaign life r236->r248; documented residual, STOP S0 covers"},
+    {"what": "EPHY_CUSTOM_Dynamic* config-time asserts (ephy region ~19 sites)", "why": "config-set-time family, never fired in campaign record; out of validator-wrapper scope"}
+  ],
+  "artifact_delta_vs_r248": {
+    "elf": "28 patch bytes (14 new sites x2 @VA+0x8000) + ASCII build-stamp digits @0x89B166/67",
+    "payload": "28 patch bytes (14 new sites x2 @VA) + ASCII build-stamp digits @0x878EA6/A7 + 0x8957A6/A7",
+    "continuity": ":135 site byte-identical r248->r249 (bx lr held)"
+  },
+  "build": {
+    "log": "/root/r249_new.log",
+    "launched_utc": "2026-11-11T01:53:20Z",
+    "done_utc": "2026-11-11T01:55:20Z",
+    "Done_gate": 2,
+    "error_census": 0,
+    "check_db_result_zero": 8,
+    "elf_md5": "1036a8c1da076b627de47a0d5b1485fe",
+    "payload_md5": "19d7467a77eb3c45d1265490934f074c"
+  },
+  "gates": {
+    "offline_check": "offline_check_phase347.py 48 PASS / 0 FAIL rc=0 (logs/08_offline_check.out.txt)",
+    "the_test": "fresh ELF ALL-15-BXL True (server logs/06) + local census ALL-15-BXL + call-site continuity 14/14 (logs/04)",
+    "archive_exhaustion": "ARCHIVE-16/16-BXL True incl. not-linked RFD_DRAM_SIZE (logs/07)"
+  }
+}

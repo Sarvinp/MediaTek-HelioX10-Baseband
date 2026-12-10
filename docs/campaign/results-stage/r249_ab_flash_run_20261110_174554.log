@@ -1,0 +1,15 @@
+[STEP] PC-side re-hash (img must equal current flashed r247 bytes; DB = stock HTW)
+[OK] img 3186e3c5b0767d9f2db19634aee850a6
+[OK] DB 5353d505bee56ff8e70e47a8fd96d09f
+[STEP] device guard: Android up
+[OK] Android up
+[STEP] stage payloads
+[OK] staged
+[STEP] CAPTURE PRE-STATE (rollback: campaign DB fb94cf1e in modem-ver-248/)
+[OK] pre-state captured on /sdcard/hermes_r249
+[STEP] write img (same bytes, refresh for md5 proof)
+[OK] img readback EXACT 3186e3c5b0767d9f2db19634aee850a6 (byte-identical to current life)
+[STEP] write STOCK HTW DB (the A/B variable)
+[OK] DB readback EXACT 5353d505bee56ff8e70e47a8fd96d09f (stock HTW 5353d505)
+[STEP] chmod + sync + reboot
+[OK] A/B probe staged - rebooting. Watch: :135 class (0,1,3) identical = DB exonerated; changed/gone = DB-origin.

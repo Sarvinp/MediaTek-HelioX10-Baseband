@@ -1,0 +1,47 @@
+phase-353-l2-autorecover deliverable digests (PC-side, 2026-11-11)
+
+r252.img
+md5  0e10cce6dc7c1cb05397efc447672319
+size 9001400
+donor envelope verbatim from FLASH-VERIFIED r251.img 0ed6010be4f556ba47e249b8e991ae89
+(hdr64 + tail236 verbatim; hdr @0x3C = 8994188 law)
+
+r252.payload.mdbin
+md5  0902930eab221d461b7f83cdf0faafe1
+size 9001100
+
+r252.elf
+md5  a2ddf7d6e744937e6e900874bb89622e
+size 14814272
+
+PAIR DB (STOCK HTW - dispatch law, fresh-build DB NOT shipped)
+BPLGUInfoCustomAppSrcP_MT6795_S00_1_1506V24P59_2508_1112_HTW_1_lwg_n.stock
+md5  5353d505bee56ff8e70e47a8fd96d09f
+size 7973673
+
+BASELINE (banked)
+r251.img      0ed6010be4f556ba47e249b8e991ae89  9001400  (donor + prior flashed)
+r251.payload  4bee39c3d91a02d3c2f5bd16e58e6e22  9001100  (delta census base)
+
+SERVER TREE EVIDENCE (banked transcripts, phase-353 session)
+custom/service/nvram/nvram_data_items.c          pre  41ffc3b6646430ff85bd68f498440bd8
+custom/service/nvram/nvram_data_items.c.orig-353      41ffc3b6646430ff85bd68f498440bd8
+custom/service/nvram/nvram_data_items.c          post 6851a072e534c62f85f667407dbf73b6
+diff orig->post: 57 changed lines (+57/-57), zero non-attr lines
+lineage (zero other source delta, phase-350 tree-final law):
+  lte_custom_mipi.c  (custom/modem/el1_rf/MT6795_LTE_MT6169_CUSTOM)  bc591ee4d42421ca1ac870091a142abc
+  nvram_interface.c  (service/nvram/src)                             9631101c742f5b38badfb66dad2f5e23
+  nvram_el1def.c     (service/nvram/src)                             ffd18bbda0494908c5b00e714ff88a5a
+  nvram_editor_data_item.h (interface/service/nvram)                 16101389abbf41c506cbd88ace5aa0ef
+  libephy.a          (mtk_rel/LCSH6795_LWT_L/LWG/lib)                a64961ae577b566b9b4d3903604c4894
+
+BINARY PROOF (offline_check_phase353.py C1-C9)
+r251.payload vs r252.payload delta = 61 bytes, fully classified:
+  57 x attr byte 0x00 -> 0x80 (NVRAM_ATTR_MULTIPLE | NVRAM_ATTR_AUTO_RECOVER)
+      at 0x20-stride sites 0x87A35D..0x87AA9D, each immediately preceding the
+      EL3x/EL4x record name (census EL3=36, EL4=21 = the 57-LID EL1_MIPI family)
+  4  x build-timestamp digits (0x878EA4/0x878EA7, 0x8957A4/0x8957A7 - banked class)
+  zero unclassified bytes
+
+BUILD GATES
+Done. x1, Check DB result: 0 x8, fatal error 0, Error 1 0, Error 2 0

@@ -1,0 +1,232 @@
+/* line: 0, address: 0x7003ce30 */ int __fastcall QUC_Send_To_Queue(int a1, _DWORD *a2, unsigned int a3, int a4)
+/* line: 1 */ {
+/* line: 2 */   unsigned int v8; // r0
+/* line: 3 */   unsigned int v9; // r2
+/* line: 4 */   int v10; // r1
+/* line: 5 */   int v11; // r2
+/* line: 6 */   int v12; // r1
+/* line: 7 */   int v13; // r8
+/* line: 8 */   int v14; // r5
+/* line: 9 */   int v16; // r2
+/* line: 10 */   int v17; // r1
+/* line: 11 */   _DWORD *v18; // r6
+/* line: 12 */   _DWORD *v19; // r2
+/* line: 13 */   _DWORD *v20; // r2
+/* line: 14 */   unsigned int v21; // r6
+/* line: 15 */   unsigned int v22; // r6
+/* line: 16 */   unsigned int v23; // r3
+/* line: 17 */   _DWORD *v24; // r1
+/* line: 18 */   int v25; // t1
+/* line: 19 */   _DWORD *v26; // r2
+/* line: 20 */   int v27; // r6
+/* line: 21 */   int v28; // r3
+/* line: 22 */   int v29; // t1
+/* line: 23 */   int v30; // r7
+/* line: 24 */   int v31; // r3
+/* line: 25 */   int v32; // r3
+/* line: 26 */   int v33; // t1
+/* line: 27 */   int v34; // r1
+/* line: 28 */   _DWORD *v35; // r2
+/* line: 29 */   int v36; // r3
+/* line: 30 */   int v37; // t1
+/* line: 31 */   int v38; // r0
+/* line: 32 */   int v39; // r3
+/* line: 33 */   int v40; // t1
+/* line: 34 */   _DWORD v41[2]; // [sp+Ch] [bp-24h] BYREF
+/* line: 35 */   char v42; // [sp+14h] [bp-1Ch]
+/* line: 36 */   int v43; // [sp+18h] [bp-18h]
+/* line: 37 */   int v44; // [sp+1Ch] [bp-14h]
+/* line: 38 */   _DWORD *v45; // [sp+20h] [bp-10h]
+/* line: 39 */   unsigned int v46; // [sp+24h] [bp-Ch]
+/* line: 40 */   int v47; // [sp+2Ch] [bp-4h]
+/* line: 41 */ 
+/* line: 42, address: 0x7003ce40 */   v8 = TCCT_Protect(a1: &TCD_System_Protect);
+/* line: 43, address: 0x7003ce48 */   if ( *(_BYTE *)(a1 + 24) != 0 )
+/* line: 44 */   {
+/* line: 45, address: 0x7003ce4a */     v9 = *(_DWORD *)(a1 + 40);
+/* line: 46, address: 0x7003ce4c */     v10 = 0;
+/* line: 47, address: 0x7003ce4c */     goto LABEL_3;
+/* line: 48 */   }
+/* line: 49, address: 0x7003cea4 */   v16 = *(_DWORD *)(a1 + 68);
+/* line: 50, address: 0x7003ceae */   if ( v16 != 0 && *(_DWORD *)(a1 + 32) != 0 )
+/* line: 51 */   {
+/* line: 52, address: 0x7003ceb0 */     v17 = *(unsigned __int8 *)(a1 + 25);
+/* line: 53, address: 0x7003ceb6 */     if ( *(_BYTE *)(a1 + 25) != 0 )
+/* line: 54, address: 0x7003ceb8 */       v17 = 1;
+/* line: 55, address: 0x7003cebc */     if ( a4 == 0 )
+/* line: 56, address: 0x7003cebe */       v17 |= 1u;
+/* line: 57, address: 0x7003cec2 */     v8 = TCD_Current_Thread;
+/* line: 58, address: 0x7003cf6a */     if ( v17 != 0 || *(unsigned __int8 *)(v16 + 8) <= (unsigned int)*(unsigned __int8 *)(TCD_Current_Thread + 26) )
+/* line: 59 */     {
+/* line: 60, address: 0x7003ced0 */       if ( *(_DWORD *)(a1 + 40) < *(_DWORD *)(a1 + 40) + a3 )
+/* line: 61 */       {
+/* line: 62 */ LABEL_4:
+/* line: 63, address: 0x7003ce56 */         if ( a4 != 0 )
+/* line: 64 */         {
+/* line: 65, address: 0x7003ce60 */           v11 = *(unsigned __int8 *)(a1 + 25);
+/* line: 66, address: 0x7003ce62 */           v12 = *(_DWORD *)(a1 + 60) + 1;
+/* line: 67, address: 0x7003ce64 */           v45 = a2;
+/* line: 68, address: 0x7003ce68 */           v13 = TCD_Current_Thread;
+/* line: 69, address: 0x7003ce6c */           v43 = a1;
+/* line: 70, address: 0x7003ce6e */           *(_DWORD *)(a1 + 60) = v12;
+/* line: 71, address: 0x7003ce70 */           v41[1] = 0;
+/* line: 72, address: 0x7003ce72 */           v41[0] = 0;
+/* line: 73, address: 0x7003ce74 */           v46 = a3;
+/* line: 74, address: 0x7003ce76 */           v44 = v13;
+/* line: 75, address: 0x7003ce7c */           if ( v11 != 0 )
+/* line: 76 */           {
+/* line: 77, address: 0x7003ce84 */             CSC_Place_On_List(a1: a1 + 68, a2: v41);
+/* line: 78 */           }
+/* line: 79 */           else
+/* line: 80 */           {
+/* line: 81, address: 0x7003cf7c */             v42 = *(_BYTE *)(v13 + 26);
+/* line: 82, address: 0x7003cf80 */             CSC_Priority_Place_On_List(a1: a1 + 68, a2: v41);
+/* line: 83 */           }
+/* line: 84, address: 0x7003ce92 */           v8 = TCC_Suspend_Task(a1: v13, a2: 4, a3: QUC_Cleanup, a4: v41, a5: a4);
+/* line: 85, address: 0x7003ce96 */           v14 = v47;
+/* line: 86 */         }
+/* line: 87 */         else
+/* line: 88 */         {
+/* line: 89, address: 0x7003d006 */           v14 = -46;
+/* line: 90 */         }
+/* line: 91, address: 0x7003ce96 */         goto LABEL_8;
+/* line: 92 */       }
+/* line: 93 */ LABEL_17:
+/* line: 94, address: 0x7003ced2 */       v18 = *(_DWORD **)(a1 + 68);
+/* line: 95, address: 0x7003cede */       if ( v18 == nullptr || *(_DWORD *)(a1 + 32) != 0 )
+/* line: 96 */       {
+/* line: 97, address: 0x7003cee0 */         v19 = *(_DWORD **)(a1 + 56);
+/* line: 98, address: 0x7003cee4 */         if ( *(_BYTE *)(a1 + 24) != 0 )
+/* line: 99 */         {
+/* line: 100, address: 0x7003cf8a */           v27 = a3 - 1;
+/* line: 101, address: 0x7003cf8c */           *v19 = *a2;
+/* line: 102, address: 0x7003cf8c */           v8 = (unsigned int)(v19 + 1);
+/* line: 103, address: 0x7003cf90 */           v32 = a3 - 1;
+/* line: 104, address: 0x7003cf94 */           if ( a3 == 1 )
+/* line: 105, address: 0x7003cf94 */             goto LABEL_29;
+/* line: 106, address: 0x7003cfa0 */           do
+/* line: 107 */           {
+/* line: 108, address: 0x7003cf96 */             --v32;
+/* line: 109, address: 0x7003cf98 */             v33 = a2[1];
+/* line: 110, address: 0x7003cf98 */             ++a2;
+/* line: 111, address: 0x7003cf9c */             v19[1] = v33;
+/* line: 112, address: 0x7003cf9c */             ++v19;
+/* line: 113 */           }
+/* line: 114, address: 0x7003cfa0 */           while ( v32 != 0 );
+/* line: 115 */         }
+/* line: 116 */         else
+/* line: 117 */         {
+/* line: 118, address: 0x7003cee6 */           *v19 = a3;
+/* line: 119, address: 0x7003cee6 */           v20 = v19 + 1;
+/* line: 120, address: 0x7003ceea */           v21 = *(_DWORD *)(a1 + 48);
+/* line: 121, address: 0x7003cef0 */           if ( (unsigned int)v20 >= v21 )
+/* line: 122, address: 0x7003cef2 */             v20 = *(_DWORD **)(a1 + 44);
+/* line: 123, address: 0x7003cef8 */           --*(_DWORD *)(a1 + 40);
+/* line: 124, address: 0x7003cefa */           v22 = (int)(v21 - (_DWORD)v20) >> 2;
+/* line: 125, address: 0x7003cefe */           if ( a3 <= v22 )
+/* line: 126 */           {
+/* line: 127, address: 0x7003cfec */             v27 = a3 - 1;
+/* line: 128, address: 0x7003cfee */             *v20 = *a2;
+/* line: 129, address: 0x7003cfee */             v8 = (unsigned int)(v20 + 1);
+/* line: 130, address: 0x7003cff2 */             v39 = a3 - 1;
+/* line: 131, address: 0x7003cff6 */             if ( a3 == 1 )
+/* line: 132, address: 0x7003cff6 */               goto LABEL_29;
+/* line: 133, address: 0x7003d002 */             do
+/* line: 134 */             {
+/* line: 135, address: 0x7003cff8 */               --v39;
+/* line: 136, address: 0x7003cffa */               v40 = a2[1];
+/* line: 137, address: 0x7003cffa */               ++a2;
+/* line: 138, address: 0x7003cffe */               v20[1] = v40;
+/* line: 139, address: 0x7003cffe */               ++v20;
+/* line: 140 */             }
+/* line: 141, address: 0x7003d002 */             while ( v39 != 0 );
+/* line: 142 */           }
+/* line: 143 */           else
+/* line: 144 */           {
+/* line: 145, address: 0x7003cf06 */             v23 = v22 - 1;
+/* line: 146, address: 0x7003cf08 */             v24 = a2 + 1;
+/* line: 147, address: 0x7003cf0c */             *v20 = *a2;
+/* line: 148, address: 0x7003cf12 */             if ( v22 != 1 )
+/* line: 149 */             {
+/* line: 150, address: 0x7003cf1e */               do
+/* line: 151 */               {
+/* line: 152, address: 0x7003cf14 */                 --v23;
+/* line: 153, address: 0x7003cf16 */                 v25 = a2[1];
+/* line: 154, address: 0x7003cf16 */                 ++a2;
+/* line: 155, address: 0x7003cf1a */                 v20[1] = v25;
+/* line: 156, address: 0x7003cf1a */                 ++v20;
+/* line: 157 */               }
+/* line: 158, address: 0x7003cf1e */               while ( v23 != 0 );
+/* line: 159, address: 0x7003cf20 */               v24 += v22 - 1;
+/* line: 160 */             }
+/* line: 161, address: 0x7003cf24 */             v26 = *(_DWORD **)(a1 + 44);
+/* line: 162, address: 0x7003cf2a */             v27 = a3 - v22 - 1;
+/* line: 163, address: 0x7003cf2e */             v28 = v27;
+/* line: 164, address: 0x7003cf30 */             *v26 = *v24;
+/* line: 165, address: 0x7003cf30 */             v8 = (unsigned int)(v26 + 1);
+/* line: 166, address: 0x7003cf34 */             if ( v27 == 0 )
+/* line: 167, address: 0x7003cf34 */               goto LABEL_29;
+/* line: 168, address: 0x7003cf40 */             do
+/* line: 169 */             {
+/* line: 170, address: 0x7003cf36 */               --v28;
+/* line: 171, address: 0x7003cf38 */               v29 = v24[1];
+/* line: 172, address: 0x7003cf38 */               ++v24;
+/* line: 173, address: 0x7003cf3c */               v26[1] = v29;
+/* line: 174, address: 0x7003cf3c */               ++v26;
+/* line: 175 */             }
+/* line: 176, address: 0x7003cf40 */             while ( v28 != 0 );
+/* line: 177 */           }
+/* line: 178 */         }
+/* line: 179, address: 0x7003cf42 */         v8 += 4 * v27;
+/* line: 180 */ LABEL_29:
+/* line: 181, address: 0x7003cf46 */         v30 = *(_DWORD *)(a1 + 40) - a3;
+/* line: 182, address: 0x7003cf50 */         if ( v8 >= *(_DWORD *)(a1 + 48) )
+/* line: 183, address: 0x7003cf56 */           *(_DWORD *)(a1 + 56) = *(_DWORD *)(a1 + 44);
+/* line: 184 */         else
+/* line: 185, address: 0x7003cf52 */           *(_DWORD *)(a1 + 56) = v8;
+/* line: 186, address: 0x7003cf58 */         v14 = 0;
+/* line: 187, address: 0x7003cf5a */         v31 = *(_DWORD *)(a1 + 32);
+/* line: 188, address: 0x7003cf5c */         *(_DWORD *)(a1 + 40) = v30;
+/* line: 189, address: 0x7003cf60 */         *(_DWORD *)(a1 + 32) = v31 + 1;
+/* line: 190, address: 0x7003cf62 */         goto LABEL_8;
+/* line: 191 */       }
+/* line: 192, address: 0x7003cfaa */       v34 = *(_DWORD *)(a1 + 68);
+/* line: 193, address: 0x7003cfae */       --*(_DWORD *)(a1 + 60);
+/* line: 194, address: 0x7003cfb0 */       CSC_Remove_From_List(a1: a1 + 68, a2: v34);
+/* line: 195, address: 0x7003cfb4 */       v18[8] = 0;
+/* line: 196, address: 0x7003cfb8 */       v35 = (_DWORD *)v18[5];
+/* line: 197, address: 0x7003cfbc */       *v35 = *a2;
+/* line: 198, address: 0x7003cfbe */       v36 = a3 - 1;
+/* line: 199, address: 0x7003cfc0 */       if ( a3 != 1 )
+/* line: 200 */       {
+/* line: 201, address: 0x7003cfcc */         do
+/* line: 202 */         {
+/* line: 203, address: 0x7003cfc2 */           --v36;
+/* line: 204, address: 0x7003cfc4 */           v37 = a2[1];
+/* line: 205, address: 0x7003cfc4 */           ++a2;
+/* line: 206, address: 0x7003cfc8 */           v35[1] = v37;
+/* line: 207, address: 0x7003cfc8 */           ++v35;
+/* line: 208 */         }
+/* line: 209, address: 0x7003cfcc */         while ( v36 != 0 );
+/* line: 210 */       }
+/* line: 211, address: 0x7003cfce */       v38 = v18[4];
+/* line: 212, address: 0x7003cfd2 */       v18[7] = a3;
+/* line: 213, address: 0x7003cfd4 */       v8 = TCC_Resume_Task(a1: v38, a2: 4);
+/* line: 214, address: 0x7003cfd8 */       v14 = v8;
+/* line: 215, address: 0x7003cfdc */       if ( v8 != 0 )
+/* line: 216 */       {
+/* line: 217, address: 0x7003cfe0 */         v8 = _TCCT_Control_To_System_veneer_0();
+/* line: 218, address: 0x7003cfe4 */         v14 = 0;
+/* line: 219 */       }
+/* line: 220 */ LABEL_8:
+/* line: 221, address: 0x7003ce98 */       TCCT_Unprotect(a1: v8);
+/* line: 222, address: 0x7003cea0 */       return v14;
+/* line: 223 */     }
+/* line: 224 */   }
+/* line: 225, address: 0x7003cf6c */   v9 = *(_DWORD *)(a1 + 40);
+/* line: 226, address: 0x7003cf6e */   v10 = 1;
+/* line: 227 */ LABEL_3:
+/* line: 228, address: 0x7003ce52 */   if ( v9 < v10 + a3 )
+/* line: 229, address: 0x7003ce52 */     goto LABEL_4;
+/* line: 230, address: 0x7003ce52 */   goto LABEL_17;
+/* line: 231 */ }

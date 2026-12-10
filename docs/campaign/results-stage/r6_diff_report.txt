@@ -1,0 +1,253 @@
+========================================================================
+MODEM STRUCTURAL BINARY DIFF REPORT
+========================================================================
+  patched : D:\htc-modem\modem-ver-6\modem_1_lwg_n.img.patched  (8,994,488 bytes)
+  stock   : D:\htc-modem\modem-ver-6\stock_modem_1_lwg_n.img  (9,248,164 bytes)
+  size delta  : -253,676 bytes
+
+------------------------------------------------------------------------
+§1  HEADER COMPARISON  (first 256 bytes)
+------------------------------------------------------------------------
+  patched:
+    0000  53 53 53 53 00 00 00 00 00 00 00 00 00 00 00 00   |SSSS............|
+    0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   |................|
+    0020  00 00 00 00 01 00 00 00 94 00 00 00 40 00 00 00   |............@...|
+    0030  4a d5 f8 42 00 00 00 00 00 00 00 00 8c 3d 89 00   |J..B.........=..|
+    0040  df f8 1c f0 df f8 1c f0 df f8 1c f0 df f8 1c f0   |................|
+    0050  df f8 1c f0 df f8 1c f0 df f8 1c f0 df f8 1c f0   |................|
+    0060  89 2a 00 00 23 7c 51 00 3f 7c 51 00 67 7c 51 00   |.*..#|Q.?|Q.g|Q.|
+    0070  85 7c 51 00 00 00 00 00 f0 09 03 70 a4 69 10 00   |.|Q........p.i..|
+    0080  70 b5 05 46 19 ee 1d 4f 00 20 66 42 19 e0 19 ee   |p..F...O. fB....|
+    0090  1d 0f a0 42 2c bf c4 eb 00 00 30 18 e1 f0 22 ff   |...B,.....0...".|
+    00a0  09 a3 d3 e9 00 23 89 f2 9f f5 09 a3 d3 e9 00 23   |.....#.........#|
+    00b0  e1 f0 dc fd 08 a3 d3 e9 00 23 89 f2 bf f6 8a f2   |.........#......|
+    00c0  b1 f3 a8 42 e3 d3 70 bd e0 22 9c a9 8e c4 f8 3f   |...B..p..".....?|
+    00d0  e0 22 9c a9 8e c4 e8 3f 00 00 00 00 00 40 8f 40   |.".....?.....@.@|
+    00e0  2d e9 f0 41 17 46 42 4a 06 46 0c 46 13 68 33 b9   |-..A.FBJ.F.F.h3.|
+    00f0  40 4b d8 06 1c bf 23 f0 1f 03 20 33 13 60 3e 4b   |@K....#... 3.`>K|
+
+  stock:
+    0000  53 53 53 53 00 00 00 00 00 00 00 00 00 00 00 00   |SSSS............|
+    0010  00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00   |................|
+    0020  00 00 00 00 01 00 00 00 94 00 00 00 40 00 00 00   |............@...|
+    0030  79 7b 79 7b 00 00 00 00 00 00 00 00 78 1c 8d 00   |y{y{........x...|
+    0040  df f8 1c f0 df f8 1c f0 df f8 1c f0 df f8 1c f0   |................|
+    0050  df f8 1c f0 df f8 1c f0 df f8 1c f0 df f8 1c f0   |................|
+    0060  89 2a 00 00 63 04 56 00 7f 04 56 00 a7 04 56 00   |.*..c.V...V...V.|
+    0070  c5 04 56 00 00 00 00 00 40 0b 03 70 20 ab 10 00   |..V.....@..p ...|
+    0080  70 b5 05 46 19 ee 1d 4f 00 20 66 42 19 e0 19 ee   |p..F...O. fB....|
+    0090  1d 0f a0 42 2c bf c4 eb 00 00 30 18 e5 f0 22 f8   |...B,.....0...".|
+    00a0  09 a3 d3 e9 00 23 d4 f2 eb f3 09 a3 d3 e9 00 23   |.....#.........#|
+    00b0  e4 f0 dc fe 08 a3 d3 e9 00 23 d4 f2 0b f5 d5 f2   |.........#......|
+    00c0  fd f1 a8 42 e3 d3 70 bd e0 22 9c a9 8e c4 f8 3f   |...B..p..".....?|
+    00d0  e0 22 9c a9 8e c4 e8 3f 00 00 00 00 00 40 8f 40   |.".....?.....@.@|
+    00e0  2d e9 f0 41 17 46 42 4a 06 46 0c 46 13 68 33 b9   |-..A.FBJ.F.F.h3.|
+    00f0  40 4b d8 06 1c bf 23 f0 1f 03 20 33 13 60 3e 4b   |@K....#... 3.`>K|
+
+------------------------------------------------------------------------
+§2  STRING BUCKET DIFF  (printable ASCII >= 6 chars, categorised)
+------------------------------------------------------------------------
+
+  [PROJECT_IDENTITY]
+    patched=27  stock=39  +11  -23  =15
+    ++ only in patched:
+       0x00727438  build/LCSH6795_LWT_L/LWG/rel/L4/csm/ss/applib2_asn_common.c
+       0x00727550  build/LCSH6795_LWT_L/LWG/rel/L4/csm/ss/applib2_asn_memory.c
+       0x00739c28  build/LCSH6795_LWT_L/LWG/modem/dbme/db_access.c
+       0x00739c90  build/LCSH6795_LWT_L/LWG/modem/dbme/dbme.c
+       0x0073a41b  build/LCSH6795_LWT_L/LWG/modem/rrc_asn/rrc_db_decode.c
+       0x0073a452  build/LCSH6795_LWT_L/LWG/modem/rrc_asn/rrc_db_encode.c
+       0x0074f280  custom/driver/drv/misc_drv/_Default_BB/MT6795/custom_sim_driver.c
+       0x008377b4  LCSH6795_LWT_L_HW
+       0x00877398  MOLY.LR9.W1423.MD.LWTG.MP.V24
+       0x008773b6  LR9.W1423.MD.LWTG.MP LCSH6795_LWT_L
+       0x00893bcc  LCSH6795_LWT_L
+       0x00893c70  MOLY.LR9.W1423.MD.LWTG.MP.V24
+    -- only in stock:
+       0x0077b034  mtk_rel/MT6795_HIAU/LWG_DSDS_CUSTOM/L4/csm/ss/applib2_asn_common.c
+       0x0077b154  mtk_rel/MT6795_HIAU/LWG_DSDS_CUSTOM/L4/csm/ss/applib2_asn_memory.c
+       0x0078dafc  build/MT6795_HIAU/LWG_DSDS_CUSTOM/modem/dbme/db_access.c
+       0x0078db70  build/MT6795_HIAU/LWG_DSDS_CUSTOM/modem/dbme/dbme.c
+       0x0078e304  build/MT6795_HIAU/LWG_DSDS_CUSTOM/modem/rrc_asn/rrc_db_decode.c
+       0x0078e344  build/MT6795_HIAU/LWG_DSDS_CUSTOM/modem/rrc_asn/rrc_db_encode.c
+       0x007a342c  custom/driver/drv/misc_drv/MT6795_HIAU/DEFAULT/custom_sim_driver.c
+       0x007a36c5  HTCDBG: [SDR] custom_htc_sdr_hdlr(): CMD AT+HTC_SDR? -> SDR_MODE=%d, SDR_PS_STATE=%d
+       0x007a371a  HTCDBG: [SDR] custom_htc_sdr_hdlr(): SDR_ScanDone=%d, SDR_mode1_first_URC_sent=%d, SDR_mode2_URC_sent=%d
+       0x007a3783  HTCDBG: [SDR] custom_htc_sdr_hdlr(): reply +HTC_SDRQ: %d,0x14
+       0x007a37c1  HTCDBG: [SDR] custom_htc_sdr_hdlr(): reply +HTC_SDRQ: %d,d. Network busy: searching or registering
+       0x007a3845  HTCDBG: [SDR] custom_htc_sdr_hdlr(): SDR_MODE=%d , SDR_PS_STATE=%d
+       0x007a3888  HTCDBG: [SDR] custom_htc_sdr_hdlr(): CMD AT+HTC_SDR=%d
+       0x007a38bf  HTCDBG: [SDR] custom_htc_sdr_hdlr(): set SDR_MODE from 2 to 0, set SDR_ScanDone to false
+       0x007a3918  HTCDBG: [SDR] custom_htc_sdr_hdlr(): SDR find PS service, change to Auto mode
+       0x007a3966  HTCDBG: [SDR] custom_htc_sdr_hdlr(): incorrect parameter of AT+HTC_SDR
+       0x007a39ad  HTCDBG: [SDR] custom_command_hdlr(): ALPS02109835 Mtk fix for reply ok 
+       0x007a39f5  HTCDBG: [SDR] custom_command_hdlr(): ALPS02109835 Mtk fix for reply error 
+       0x0088c210  LWG_DSDS_CUSTOM
+       0x0088c220  MT6795_HIMAR_HW
+       0x008b51ff  LR9.W1423.MD.LWTG.MP MT6795_HIMAR_UHL
+       0x008d1ab8  MT6795_HIAU
+       0x008d1b38  LWG_DSDS_CUSTOM
+       0x008d1b5c  LR9.W1423.MD.LWTG.MP.W15.06.LTE.P2
+
+  [RF_CALIBRATION]
+    patched=40  stock=40  +0  -0  =40
+
+  [DSDS_DRIVER]
+    patched=40  stock=40  +1  -1  =39
+    ++ only in patched:
+       0x006ced18  =========>ccci_lb_it_1_task_create
+    -- only in stock:
+       0x00714b17  SPC [EPOF]SpcIO_Msg_Handler_inAudL drop SPC_ID_AUDIO_A2M_CCCI cmd=%x
+
+  [PLATFORM_HW]
+    patched=40  stock=40  +0  -0  =40
+
+  [BUILD_META]
+    patched=40  stock=40  +0  -0  =40
+
+  [SECURITY]
+    patched=40  stock=40  +4  -4  =34
+    ++ only in patched:
+       0x0071f3c5  AT+EKEY
+       0x0071f3cd  at+ekey
+       0x00720d1e  +ESMLCK:(0-4), (0-4), <key>, <data_imsi>, <data_gid1>, <data_gid2>
+       0x00722a5d  (key != NULL) && (keycode != NULL)
+    -- only in stock:
+       0x00771ae0  HTCDBG: ECIO Signal filter L1 invalid value %d is detected and use previous %d
+       0x00771b2f  HTCDBG: ECIO Signal filter L1 invalid value %d is detected, no previous value available %d
+       0x00771b8a  HTCDBG: Signal filter 3G EcIo smoothed, original=%d, new=%d, len=%d
+       0x00771bce  HTCDBG: Signal filter 3G EcIo no need to smooth, original=%d, new=%d, len=%d
+
+  Total unique strings -- patched: 20,231  stock: 20,464
+  Only in patched: 2,943  Only in stock: 3,176
+
+------------------------------------------------------------------------
+§3  BYTE-LEVEL REGION DIFF  (chunk size: 0x10000)
+------------------------------------------------------------------------
+  Differing regions: 142  out of 142
+
+  [00] region 0x00000000-0x00010000  delta_bytes=51,524  first_diff=0x00000030
+    patched: 4a d5 f8 42 00 00 00 00 00 00 00 00 8c 3d 89 00 df f8 1c f0 df f8 1c f0 df f8 1c f0 df f8 1c f0  |J..B.........=..................|
+    stock  : 79 7b 79 7b 00 00 00 00 00 00 00 00 78 1c 8d 00 df f8 1c f0 df f8 1c f0 df f8 1c f0 df f8 1c f0  |y{y{........x...................|
+
+  [01] region 0x00010000-0x00020000  delta_bytes=64,428  first_diff=0x00010000
+    patched: 23 b1 44 48 41 f6 be 31 67 f2 6c fd 4f f4 96 73 03 fb 05 66 96 f8 91 30 53 b1 3f 4b 1e 88 20 f3  |#.DHA..1g.l.O..s...f...0S.?K.. .|
+    stock  : 08 d1 13 4b 9b 78 9a 06 04 d5 18 49 12 48 0a 68 eb f3 1c ec 0e 4e 33 78 01 2b 08 d1 b3 78 9b 06  |...K.x.....I.H.h.....N3x.+...x..|
+
+  [02] region 0x00020000-0x00030000  delta_bytes=64,527  first_diff=0x00020000
+    patched: db ff 9d f8 2f 20 08 2a 04 9b 03 d8 1a b1 53 1e db b2 00 e0 08 23 84 f8 24 30 46 4b 1b 88 0a b1  |..../ .*......S......#..$0FK....|
+    stock  : 08 03 84 f8 4d 36 0c d0 e7 f7 4e fa a8 b1 94 f8 68 36 93 b1 08 f0 8c fd 08 b1 23 78 6b b1 00 23  |....M6....N.....h6........#xk..#|
+
+  [03] region 0x00030000-0x00040000  delta_bytes=64,663  first_diff=0x00030000
+    patched: 8b 60 c5 f3 c2 11 80 02 40 f4 20 00 40 ea 41 40 23 49 ad 0a 08 60 45 f4 10 05 2a 48 4b 60 8d 60  |.`......@. .@.A@#I...`E...*HK`.`|
+    stock  : 00 21 02 fb 00 30 c5 68 30 78 cb f3 24 ec 1d 4b 14 22 00 21 02 fb 00 30 c4 68 30 78 cb f3 1a ec  |.!...0.h0x..$..K.".!...0.h0x....|
+
+  [04] region 0x00040000-0x00050000  delta_bytes=64,528  first_diff=0x00040000
+    patched: 6c a3 15 f8 0a 80 dd f8 08 90 0f fa 8b fa 07 9f 0a fb 08 fa 07 fb 0a 9a 09 fb 08 f7 9a fb f7 f9  |l...............................|
+    stock  : 8a 4b 4f ea 89 05 51 f8 29 20 5f fa 8a fa e3 18 1b 02 1a 60 42 46 7a 43 51 d0 a6 f0 93 ff 18 b9  |.KO...Q.) _........`BFzCQ.......|
+
+  [05] region 0x00050000-0x00060000  delta_bytes=64,575  first_diff=0x00050000
+    patched: 01 2b 04 d1 03 7b 01 2b 04 bf 01 4a 13 60 70 47 08 04 69 87 70 b5 04 46 28 b9 6e 48 40 f6 4c 12  |.+...{.+...J.`pG..i.p..F(.nH@.L.|
+    stock  : 10 bd 00 bf fd fa 07 00 97 00 f7 f5 38 5f 00 fa 10 b5 ab f3 dc eb 05 28 0a d0 0a 4b 1c 88 22 f3  |............8_.........(...K..".|
+
+  [06] region 0x00060000-0x00070000  delta_bytes=64,534  first_diff=0x00060000
+    patched: 00 30 18 bf 01 20 01 4b 18 60 70 47 64 00 21 87 00 30 18 bf 01 20 01 4b 18 60 70 47 64 00 41 87  |.0... .K.`pGd.!..0... .K.`pGd.A.|
+    stock  : 04 eb 4b 03 b3 f9 3e a4 0a fb 00 f0 0b e0 01 2f 08 d1 04 eb 4b 03 b3 f8 3e 04 4f f6 71 53 10 fb  |..K...>......../....K...>.O.qS..|
+
+  [07] region 0x00070000-0x00080000  delta_bytes=64,347  first_diff=0x00070000
+    patched: 34 46 8a f3 8a ee 62 04 0d 4d 29 88 52 0c 06 46 0c 48 00 f0 8b fa 01 21 28 88 8b f3 9a ea c4 f3  |4F....b..M).R..F.H.....!(.......|
+    stock  : 98 32 01 33 c4 f8 98 32 01 3e b7 4b de d1 c3 f8 c0 62 05 25 c3 f8 c4 62 1c 46 1d e0 d4 f8 c0 22  |.2.3...2.>.K.....b.%...b.F....."|
+
+  [08] region 0x00080000-0x00090000  delta_bytes=64,485  first_diff=0x00080000
+    patched: 78 11 7b f2 a0 1a 6c 00 fc ee 80 f2 01 22 02 4b 83 f8 66 22 da f7 42 be 94 ec 80 f2 08 b5 ff f7  |x.{...l......".K..f"..B.........|
+    stock  : f8 40 44 f3 b2 bb f8 bd b8 fc f6 f5 0c c8 70 00 01 2a 37 b5 05 46 0c 46 08 d0 00 23 0f 48 40 f6  |.@D...........p..*7..F.F...#.H@.|
+
+  [09] region 0x00090000-0x000a0000  delta_bytes=64,548  first_diff=0x00090000
+    patched: c6 62 11 49 6b f3 f0 ea 21 4b 93 f8 b8 2b 0c 4b 1a b1 20 4a 92 f8 88 21 0a b9 01 22 04 e0 00 21  |.b.Ik...!K...+.K.. J...!..."...!|
+    stock  : 08 e0 ff f7 01 fe 05 e0 0d 48 40 f2 e3 12 0a 49 6a f3 ea eb 05 48 90 f8 24 30 02 2b 05 d1 04 30  |.........H@....Ij....H..$0.+...0|
+
+  [10] region 0x000a0000-0x000b0000  delta_bytes=64,462  first_diff=0x000a0000
+    patched: c2 89 9a 42 a4 b0 04 46 0a d0 7a 4b 1d 88 90 f2 2f fc 40 f6 c9 31 2a 46 03 46 77 48 ec f7 f6 f8  |...B...F..zK..../.@..1*F.FwH....|
+    stock  : 58 d1 9d 6c 63 78 5b b1 7e 4b b3 f8 00 a0 d2 f2 61 fb 4f f4 08 71 52 46 03 46 79 48 ee f7 7e ff  |X..lcx[.~K......a.O..qRF.FyH..~.|
+
+  [11] region 0x000b0000-0x000c0000  delta_bytes=64,453  first_diff=0x000b0000
+    patched: 29 46 00 93 00 22 06 4b 04 46 18 69 05 4b cc f2 c5 ff 05 46 20 46 4a f3 e6 eb 28 46 3e bd 00 bf  |)F...".K.F.i.K.....F FJ...(F>...|
+    stock  : 2e 9a 00 2a 57 d0 bb 6f 1a 78 01 3a 1a 70 54 e0 2a 9b 9d f8 43 21 dd f8 38 e0 11 98 81 79 4f ea  |...*W..o.x.:.pT.*...C!..8....yO.|
+
+  [12] region 0x000c0000-0x000d0000  delta_bytes=64,449  first_diff=0x000c0000
+    patched: 06 20 4f ea 19 59 00 21 77 4b 78 4a cd f8 00 90 01 95 02 96 58 f0 da fb b7 f8 5a 34 4b 45 38 bf  |. O..Y.!wKxJ........X.....Z4KE8.|
+    stock  : 7f 03 e3 63 13 b9 e3 6c 01 33 e3 64 20 46 01 21 00 22 fe f7 31 fe 20 46 01 21 00 22 fe f7 62 f8  |...c...l.3.d F.!."..1. F.!."..b.|
+
+  [13] region 0x000d0000-0x000e0000  delta_bytes=64,442  first_diff=0x000d0000
+    patched: fa 73 09 e0 4f f4 7a 73 06 e0 38 48 40 f2 3f 22 27 49 2b f3 ea ea 00 23 63 64 95 f8 ca 34 2b b9  |.s..O.zs..8H@.?"'I+....#cd...4+.|
+    stock  : 09 08 94 f8 32 31 4f fa 89 f9 00 93 40 46 94 f8 31 31 00 21 01 93 94 f8 30 31 54 4a 02 93 54 4b  |....21O.....@F..11.!....01TJ..TK|
+
+  [14] region 0x000e0000-0x000f0000  delta_bytes=64,600  first_diff=0x000e0000
+    patched: 00 f0 b0 81 6b 6a 00 2b 00 f0 ac 81 95 f8 1c 90 2b 8b 03 fb 09 f3 b9 f1 1f 0f ad f8 32 30 08 d9  |....kj.+........+...........20..|
+    stock  : 25 4a 3d f0 b3 f9 23 78 01 2b 1a d1 23 4a 0d 20 67 68 31 46 ab 58 27 f0 7f 47 27 f4 70 07 1b 0d  |%J=...#x.+..#J. gh1F.X'..G'.p...|
+
+  [15] region 0x000f0000-0x00100000  delta_bytes=64,507  first_diff=0x000f0000
+    patched: 8f a3 6c 00 70 b5 0c 46 05 46 14 49 40 f2 d6 20 2a f0 64 f8 01 2c 05 d9 11 48 4f f4 f5 72 11 49  |..l.p..F.F.I@.. *.d..,...HO..r.I|
+    stock  : 78 2b 09 d9 0c 48 fc f7 9f fd 0c 48 fc f7 a4 fd a3 88 43 f0 08 03 a3 80 1f bd 00 bf bc 9f 0a f6  |x+...H.....H......C.............|
+
+  [16] region 0x00100000-0x00110000  delta_bytes=64,469  first_diff=0x00100000
+    patched: 32 00 f0 00 33 00 f0 00 90 5d 6c 00 34 00 f0 00 30 b5 00 25 a9 b0 01 21 04 46 2e 48 27 95 1b f0  |2...3....]l.4...0..%...!.F.H'...|
+    stock  : f7 b5 06 46 a0 f1 0a 00 0f 46 c0 b2 15 46 00 f0 49 fb 83 8c 9f 42 04 46 07 d0 01 93 be 22 05 48  |...F.....F...F..I....B.F.....".H|
+
+  [17] region 0x00110000-0x00120000  delta_bytes=64,569  first_diff=0x00110000
+    patched: 94 f8 0a 80 b8 f1 00 0f 4f d1 04 38 18 bf 01 20 41 46 42 46 2b 46 fd f7 ad f9 18 b1 84 f8 49 81  |........O..8... AFBF+F........I.|
+    stock  : e1 68 fe f7 f7 fb 98 f8 49 31 00 2b 00 f0 b0 80 95 f8 30 30 01 2b 2d d1 00 22 63 68 21 46 1a 84  |.h......I1.+......00.+-.."ch!F..|
+
+  [18] region 0x00120000-0x00130000  delta_bytes=64,102  first_diff=0x00120000
+    patched: 21 20 a0 e3 07 00 a0 e3 73 c0 bf e6 b1 30 8e e1 50 2e 42 e3 00 10 a0 e3 ac 3a 1f e5 00 c0 8d e5  |! ......s....0..P.B......:......|
+    stock  : 04 22 30 4b bf 1b 09 f1 01 09 03 eb 08 00 db f2 18 ea 2c 49 08 f1 04 08 01 eb 08 00 32 46 59 46  |."0K..............,I........2FYF|
+
+  [19] region 0x00130000-0x00140000  delta_bytes=64,505  first_diff=0x00130000
+    patched: 80 b2 b1 f7 7f ff cd e9 02 01 b0 b2 b1 f7 7a ff 00 22 2d 4b 59 f1 e8 f5 02 46 0b 46 dd e9 02 01  |..............z.."-KY....F.F....|
+    stock  : d9 f9 33 78 01 33 03 f0 1f 03 48 46 33 70 29 46 12 22 cb f2 b2 e8 3e 46 3f 68 04 f1 b8 03 9e 42  |..3x.3....HF3p)F."....>F?h.....B|
+
+  [20] region 0x00140000-0x00150000  delta_bytes=64,538  first_diff=0x00140000
+    patched: 01 01 82 42 73 eb 01 05 38 bf 4f f0 ff 33 04 f5 82 31 28 bf 10 98 dd e9 06 45 28 bf c0 eb 0a 03  |...Bs...8.O..3...1(......E(.....|
+    stock  : 5f 46 ba f2 32 ed 42 4e df f8 08 c1 00 23 df f8 fc e0 17 25 40 48 4f f4 06 64 9e f8 00 20 05 fb  |_F..2.BN.....#.....%@HO..d... ..|
+
+  [21] region 0x00150000-0x00160000  delta_bytes=64,503  first_diff=0x00150000
+    patched: 01 05 01 2b 07 d1 9d f8 5c 30 a3 f1 06 01 4b 42 43 eb 01 03 00 e0 00 23 06 98 1d 43 01 28 07 d1  |...+....\0....KBC......#...C.(..|
+    stock  : 2c 20 09 2b 0b d1 bd e8 38 40 ef f3 dd bb 20 46 3d 49 55 f2 a6 e3 30 b9 38 4b 18 71 2c 20 bd e8  |, .+....8@.... F=IU...0.8K.q, ..|
+
+  [22] region 0x00160000-0x00170000  delta_bytes=64,474  first_diff=0x00160000
+    patched: 06 91 07 90 09 f1 18 01 d4 e9 02 23 00 91 dd e9 14 01 cd e9 02 01 2d 98 f4 f7 b8 f8 b2 4b 00 93  |...........#..........-......K..|
+    stock  : 21 25 45 46 53 4a 06 20 8d e8 24 00 41 46 96 f8 f8 20 03 93 02 92 05 22 4f 4b cd f8 10 80 bd f7  |!%EFSJ. ..$.AF... ....."OK......|
+
+  [23] region 0x00170000-0x00180000  delta_bytes=64,633  first_diff=0x00170000
+    patched: bd e8 10 40 fd f7 72 bf 01 2a 05 d1 5b 78 98 07 02 d5 0b 48 8a f2 8e eb fd f7 9a ff 09 4b 22 68  |...@..r..*..[x.....H.........K"h|
+    stock  : 00 e0 01 24 20 46 70 bd 80 55 61 f6 c1 8f 71 00 52 e0 73 00 f8 b5 04 46 0d 46 e1 f7 01 fb 63 7d  |...$ Fp..Ua...q.R.s....F.F....c}|
+
+  [24] region 0x00180000-0x00190000  delta_bytes=64,523  first_diff=0x00180000
+    patched: 26 49 08 bf 00 21 01 20 00 fa 0c f0 01 42 1b bf c3 eb 02 0b c7 eb 0b 0b 9b 46 1f fa 8b fb ab 44  |&I...!. .....B...........F.....D|
+    stock  : e3 f3 b8 fc 00 f0 1a fc 19 ee 1d 6f 7a f2 b8 eb 1f 4a 13 78 01 2b 08 d1 53 78 9f 07 05 d5 43 1b  |...........oz....J.x.+..Sx....C.|
+
+  [25] region 0x00190000-0x001a0000  delta_bytes=64,506  first_diff=0x00190000
+    patched: 46 4b 02 90 53 f8 24 30 0c 93 41 4b 18 78 01 28 0a d1 5b 78 d8 07 07 d5 20 04 40 f4 3a 40 40 f0  |FK..S.$0..AK.x.(..[x.... .@.:@@.|
+    stock  : 4f 07 74 00 c0 cc f7 f5 e0 07 74 00 30 05 74 00 14 08 74 00 28 36 71 00 2a 00 70 19 d6 f8 80 35  |O.t.......t.0.t...t.(6q.*.p....5|
+
+  [26] region 0x001a0000-0x001b0000  delta_bytes=64,525  first_diff=0x001a0000
+    patched: 0d b0 bd e8 f0 8f 00 bf ec ce 77 f2 00 19 04 70 f0 ce 77 f2 c1 65 6f 00 7f 68 6f 00 19 4b 07 b5  |..........w....p..w..eo..ho..K..|
+    stock  : 01 f8 bb 7e d0 44 43 f0 40 03 a7 f8 04 a0 bb 76 a7 f8 0c b0 3f 68 00 2f ae d1 01 9b a4 f8 48 30  |...~.DC.@......v....?h./......H0|
+
+  [27] region 0x001b0000-0x001c0000  delta_bytes=63,948  first_diff=0x001b0000
+    patched: 45 48 40 f2 b2 42 45 49 4b f2 ee ea e0 69 43 68 e3 61 82 68 43 68 0a b1 53 60 00 e0 63 61 42 68  |EH@..BEIK....iCh.a.hCh..S`..caBh|
+    stock  : 6c 01 80 1a 0d 01 80 1a f5 b6 76 00 45 01 80 1a 11 01 80 1a 22 01 80 1a 22 39 75 00 2d e9 f0 41  |l.........v.E......."..."9u.-..A|
+
+  [28] region 0x001c0000-0x001d0000  delta_bytes=63,885  first_diff=0x001c0000
+    patched: 45 f2 62 43 00 96 f4 f7 3d fb 01 20 7c bd 00 bf 44 00 40 1b a9 93 6f 00 13 b5 04 46 00 20 01 46  |E.bC....=.. |...D.@...o....F. .F|
+    stock  : cb fc 77 60 94 f8 18 31 ab 42 d2 d8 00 23 84 f8 18 31 f8 bd 39 00 10 1b 2e 3a 74 00 10 b5 90 f8  |..w`...1.B...#...1..9....:t.....|
+
+  [29] region 0x001d0000-0x001e0000  delta_bytes=63,704  first_diff=0x001d0000
+    patched: 84 f8 54 32 04 f5 03 73 92 e8 03 00 83 e8 03 00 60 68 d6 f7 b5 fd 60 b9 e3 6f 04 2b 01 d8 01 33  |..T2...s........`h....`..o.+...3|
+    stock  : 00 21 00 93 05 20 02 4a 02 4b 4d f7 0f fa 0e bd 42 00 50 1b f5 b6 76 00 f7 b5 04 46 00 20 00 91  |.!... .J.KM.....B.P...v....F. ..|
+
+  ... 112 more regions not shown.
+
+========================================================================
+END OF REPORT
+========================================================================

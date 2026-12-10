@@ -1,0 +1,57 @@
+FLASH_CLEARANCE.txt — r247 (phase-345-cw-restore build, delivery COMPLETED by phase-345-cw-table-transplant-prep; SERVER SOURCE REBUILD)
+=========================================================================
+
+IDENTITY (filled 2026-11-10 16:3x by phase-345-cw-table-transplant-prep takeover; verifier must re-hash EXACT vs 00_md5s.txt):
+  r247.img md5                 : (see 00_md5s.txt table; re-hash EXACT required)
+  r247.payload.mdbin md5       : (see 00_md5s.txt table; re-hash EXACT required)
+  r247.elf md5                 : (see 00_md5s.txt table; re-hash EXACT required)
+  PAIRED DB md5                : fb94cf1e6a8802ebad848dcab016ac2a (byte-identical campaign pair)
+  build log                    : /root/r247_new.log (server) -> r247_new.log (local)
+
+WHAT CHANGED (single variable):
+  lte_custom_mipi.c: 12 row lines across the 6 LTE_MIPI_{INITIAL,SLEEP}_CW[_Set1|Set2]
+  blocks -> stock HTC-flavor rows (PORT1 + ANT/USID7), decoded byte-exact from the
+  verified stock img (phase-345 logs/07-09). ASM_ISOLATION untouched (already
+  stock-identical). FULL source rebuild, PERL5LIB env-only. .orig-345 backup on
+  server (a70eb62e). r247 carries NO binary lineage patches (no :387 nop, no walk
+  cave, no :529 bhi retarget, no 23-row transplant, no DFSR cave) — single-variable
+  source law per phase-344 strategy verdict.
+
+FLASH LAWS (Hermes-only; opencode NEVER flashes):
+  1. FLASH-BY-EXACT-MD5: verify r247.img + DB md5 EXACT vs 00_md5s.txt before ANY
+     device write; refuse on any mismatch.
+  2. FLASH-0644 LAW: after dd, chmod 644 img+DB and read modes back; mode check is
+     the FIRST verdict gate (0600 => NO-BOOT artifact, md_s matrix void).
+  3. TOOLING LAW: adb push always native D:/htc-modem/... paths (never /d/...);
+     verify push md5 BEFORE any rm; never rm-then-fail.
+  4. PAIR LAW: flash img + DB as a pair.
+  5. RESTART-BOOT LAW (amended): post-type(5/6) EE restart is kernel-silent; verdict
+     boots require COLD reboot (setprop sys.powerctl reboot).
+  6. emdlogger DISARMED on first verdict boot.
+  7. ONSET LAW: verdict capture at >=600s uptime.
+  8. CURRENT-ON-DEVICE (per INBOX 15:5x): T4-B capture build r246 812d740d + DB
+     fb94cf1e, PASS-STABLE-UNEXERCISED (capture record open). R1 delivery takes
+     FLASH PRIORITY over the live T4-B capture life per INBOX law. ROLLBACK
+     ANCHORS: r206b cbddd922ef5e8ceb5d7ddba6e47a0943 + stock HTW DB
+     5353d505bee56ff8e70e47a8fd96d09f (re-verify on disk before flash).
+
+STOP RULES (any hit => cold-rollback to anchors immediately):
+  S1. NEW assert family (not mml1_rf_mipi.c :387 / wrevent_mipi.c :529).
+  S2. :387 returns WITH NON-ZERO paras  ->  rows are flowing but content is
+      consumed differently; bank frames (RCA data), stop.
+  S3. :387/:529 persist with zero rows -> compile-time data is not the consumed
+      feed; bank frames (runtime-populated copies confirmed), stop.
+  S4. 3661119 data-abort class returns -> expected only per stock baseline;
+      treat as NOT-FIXED verdict + bank, stop.
+  S5. CLDMA power-off / mdinit exhausted terminal chain.
+  S6. Type(6) Fatal-error-task (521/5109977 SIM class) -> bank (phase-344 wall),
+      stop.
+
+EXPECTED SIGNATURES:
+  FIXED (R1 confirmed): ZERO :387 AND ZERO :529 frames all boot; MD climbs past
+  RF init; md_s progression; SIM fronts per r246 precedent (ICCID/baseband props).
+  NOT-FIXED: S2/S3/S4 classes — each is decisive RCA data for the runtime-feed
+  question; NO further builds without fresh dispatch.
+
+VERDICT MATRIX ROW: phase-344 R1 (populate CW tables) — the ranked root-cause
+build line. All analysis evidence: D:/htc-modem/phase-345-cw-restore/.

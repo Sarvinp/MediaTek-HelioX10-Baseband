@@ -1,0 +1,19 @@
+# modem-ver-244 md5 table (phase-337-r244-387-bypass, AUTHORITATIVE - folder owned by the USER direct dispatch)
+# r244 = r243 lineage + ONE 4B nop of the :387 assert blx @VA 0x476D00; checker 39 PASS / 0 FAIL rc=0
+# NOTE: the phase-341 R2 instance overwrote this file at 12:54 with its own table (img f9b8f03a / payload 5719e499 / elf 84215a5e);
+# that view is preserved verbatim at alt-R2-immbsi-tolerant/00_md5s.r2-view.txt. The DELIVERED+FLASHED artifacts are the ones below.
+# HERMES FLASH VERIFIED 12:55:56 (FLASH_DONE_HERMES): img readback EXACT 4efb7e84faaa18252f9d9f247e1f1803
+#                                              DB  readback EXACT fb94cf1e6a8802ebad848dcab016ac2a
+
+r244.img                                                              4efb7e84faaa18252f9d9f247e1f1803  9001400
+r244.elf                                                              f25338fef5e0461f2320d32c06b18c00  14814272
+r244.payload.mdbin                                                    2ced9f1f1159a968dc30679d29543f69  9001100
+BPLGUInfoCustomAppSrcP_MT6795_S00_MOLY_LR9_W1423_MD_LWTG_MP_V24.r244  fb94cf1e6a8802ebad848dcab016ac2a  7930734
+
+# base lineage pins (G1, re-hashed EXACT this phase)
+r243.img            64c6f18748d3df2d897ee705adf2c134  9001400
+r243.elf            26e15a27bf765cd9eb023f12dad1f245  14814272
+r243.payload.mdbin  1d7881503e2181e829e76d57ebfbe035  9001100
+
+# PAIR LAW: DB fb94cf1e flashed WITH r244.img (Hermes readback EXACT 12:55:56).
+# Patch geometry: 4B @payload 0x476D00 (blx 84f7aaeb -> nop nop 00bf00bf); whole-image diff = 12 bytes total across img+elf+payload.

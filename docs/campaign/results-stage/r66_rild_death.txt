@@ -1,0 +1,6 @@
+W/ADB_SERVICES(  837): create_local_service_socket() name=shell:su -c 'ps | grep rild'
+W/ADB_SERVICES(  837): service_to_fd() name=shell:su -c 'ps | grep rild'
+W/ADB_SERVICES(  837): LS(17): bound to 'shell:su -c 'ps | grep rild'' via 20
+W/ADB_SERVICES(  837): create_local_service_socket() name=shell:su -c 'logcat -d | grep -aiE "rild|fatal|died|killing"'
+W/ADB_SERVICES(  837): service_to_fd() name=shell:su -c 'logcat -d | grep -aiE "rild|fatal|died|killing"'
+W/ADB_SERVICES(  837): LS(18): bound to 'shell:su -c 'logcat -d | grep -aiE "rild|fatal|died|killing"'' via 20

@@ -1,0 +1,15 @@
+[STEP] PC-side payload re-hash
+[OK] r248.img aa4efc18ed51282d50c748e0f637d38f
+[OK] DB fb94cf1e6a8802ebad848dcab016ac2a
+[STEP] device guard: Android up
+[OK] Android up
+[STEP] stage payloads
+[OK] staged
+[STEP] CAPTURE PRE-STATE FIRST (rollback evidence)
+[OK] pre-state kept on /sdcard/hermes_r248
+[STEP] write r248 img (su dd, file-level)
+[OK] img readback EXACT aa4efc18ed51282d50c748e0f637d38f
+[STEP] write PAIRED DB
+[OK] DB readback EXACT fb94cf1e6a8802ebad848dcab016ac2a
+[STEP] sync + marker + reboot (FULL-AUTO standing law)
+[OK] writes verified - rebooting into r248 life

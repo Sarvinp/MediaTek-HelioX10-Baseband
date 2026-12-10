@@ -1,0 +1,98 @@
+FLASH_CLEARANCE.txt - r249 (phase-347-r249-ephy-family; SERVER TREE FAMILY PATCH + REBUILD)
+============================================================================================
+
+BUILD IDENTITY (verify EXACT vs 00_md5s.txt before ANY device write):
+  r249.img md5                 : 714a247bb4e284da434beb5770b5f863 (9001400B)
+  r249.payload.mdbin md5       : 19d7467a77eb3c45d1265490934f074c (9001100B)
+  r249.elf md5                 : 1036a8c1da076b627de47a0d5b1485fe (14814272B)
+  PAIRED DB md5                : fb94cf1e6a8802ebad848dcab016ac2a (byte-identical campaign pair; PAIR LAW)
+  build log                    : /root/r249_new.log (server); Done. gate 2026/11/11 01:55:20 UTC,
+                                 Check DB result: 0 (x8), zero error census.
+
+WHAT CHANGED (single variable vs r248):
+  Server tree patch (ONE build, r211n family law - NOT one-by-one):
+  mtk_rel/LCSH6795_LWT_L/LWG/lib/libephy.a, member ephy_rf_error_check.obj,
+  ALL 16 validator-class function ENTRY heads -> 70 47 (bx lr) = return success
+  immediately. Lines covered (linked 15): 85 Data_Seq_Type (the r248-fired sibling),
+  92/99 SubFreq bounds, 105/111 SubFreq zero/max, 117 TPC_Data_Num, 123 IMM_Data_Num,
+  129 TPC_ELM_Type, 135 TRx_Event_Type (r248's patch re-applied on pristine),
+  147/153 event-data-num cluster, 171 Subband_MipiDataTable, plus archive-level
+  159/165/177 (0-caller dead) and RFD_DRAM_SIZE (not linked; archive-exhaustion law).
+  Archive abs sites: 0x24AA6/AC6/AE6/B06/B26/B46/B66/B82/BA2/BC2/BDE/BFA/C1A/C3A/C56/C72.
+  Backup FIRST: libephy.a.orig-347 (md5 a64961ae577b566b9b4d3903604c4894 = pristine,
+  pre-write verified). Archive diff = EXACTLY 32 bytes, confined to the 16 site pairs.
+  FULL rebuild consumed the patched archive (fresh ELF: ALL 15 linked heads = 7047,
+  server THE-TEST ALL-15-BXL True; archive readback ARCHIVE-16/16-BXL True).
+  r249 vs r248 artifact delta = 28 patch bytes/layer (14 newly-patched sites x2) +
+  benign ASCII build-timestamp digits (0x89B166/67 elf; 0x878EA6/A7 + 0x8957A6/A7
+  payload). :135 site byte-identical r248->r249 (continuity). Everything else
+  byte-identical incl. CW stock tables, :387 armed (40f28312 @0x476CFA), :529 native
+  (28d8 @0x3057A after cmp r1,#3 @0x30578), walk guard 013b9bb2012b @0x1EB414,
+  donor envelope (hdr64+tail236 @0x3C=8994188 verbatim from flashed r248.img).
+  NO binary lineage patches carried (fresh-source law preserved).
+
+CENSUS / NO-GO ADJUDICATION (dispatch item 1):
+  Full census in phase-347-r249-ephy-family/logs/01-04 (r248.elf bc7c0159, capstone
+  cross-verified): all 15 linked validator wrappers mapped with line consts
+  {85..177}; every wrapper call site is inside the ephy region (mipi_combine_data,
+  the 25x12B walk, mipi_subfreq_pre_scan, tpc_pa_con_post, imm_bsi_post,
+  ephy_check_subband_MipiDataTable); ZERO non-ephy callers => NO-GO ("ephy sites
+  share stubs with non-ephy asserts") NOT triggered. The ONLY shared element is the
+  kal_assert_fail_ext ARM veneer @0x3FAB68 (-> 0x700397C1), which is the modem-wide
+  assert HANDLER and is NOT patched (banned class). Out-of-scope residuals
+  (documented, never fired in any campaign life r236->r248): ephy_mipi_data.c
+  direct :483/:486 blocks (walk, armed, behind flag-legal guards) and
+  EPHY_CUSTOM_Dynamic* config-time asserts (armed, passed on every boot).
+
+FLASH LAWS (Hermes-only; opencode NEVER flashes):
+  1. FLASH-BY-EXACT-MD5: verify r249.img + DB md5 EXACT vs 00_md5s.txt before ANY
+     device write; refuse on any mismatch.
+  2. FLASH-0644 LAW: after dd, chmod 644 img+DB and read modes back; mode check is
+     the FIRST verdict gate (0600 => NO-BOOT artifact, md_s matrix void).
+  3. TOOLING LAW: adb push always native D:/htc-modem/... paths (never /d/...);
+     verify push md5 BEFORE any rm; never rm-then-fail.
+  4. PAIR LAW: flash img + DB as a pair (r249.img + fb94cf1e).
+  5. RESTART-BOOT LAW (amended): post-type(5/6) EE restart is kernel-silent; verdict
+     boots require COLD reboot (setprop sys.powerctl reboot).
+  6. emdlogger DISARMED on first verdict boot.
+  7. ONSET LAW: verdict capture at >=600s uptime (lives historically continue
+     446s+ under :85 storms - capture the full life).
+  8. CURRENT-ON-DEVICE: rollback anchors r206b cbddd922ef5e8ceb5d7ddba6e47a0943 +
+     stock HTW DB 5353d505bee56ff8e70e47a8fd96d09f (post-r248-verdict rollback,
+     STATUS 17:3x; re-verify on disk before flash).
+
+STOP RULES (any hit => cold-rollback to anchors immediately):
+  S0. ANY ephy_rf_error_check.c line STILL fires (85..177 or new) => the family
+      bypass did not reach the firing path; bank frames, stop.
+      (Census predicts ZERO possible: every validator entry = bx lr in the flashed
+      ELF; a residual ephy frame would be a WRAPPER-EXTERNAL assert path, e.g.
+      ephy_mipi_data.c :483/:486 or EPHY_CUSTOM_* - bank as NEW-family RCA data.)
+  S1. :387 returns (any paras) => mipi zero-row wall re-exposed; bank frames, stop.
+  S2. :529 returns (any paras) => wall re-exposed; bank frames, stop.
+  S3. 3661119 data-abort class => bank (stock baseline class; if it appears here it
+      is the RF-bringup-era QUC abort - decisive RCA data), stop.
+  S4. Type(6) Fatal-error-task (521/5109977 SIM class) => bank (phase-344 wall), stop.
+  S5. CLDMA power-off / mdinit exhausted terminal chain.
+  S6. NEW unnamed assert family / any other filename => bank as RCA (assert-era
+      endgame clause: post-r249 new family = RCA, no iteration without fresh dispatch).
+
+EXPECTED SIGNATURES:
+  FIXED (predicted): ZERO ephy_rf_error_check.c frames of ANY line, ALL boot (family
+  exhaustion: 15/15 validator entries = bx lr); ZERO :387/:529 (CW fix holds);
+  ZERO 3661119; ZERO type(6). The ephy event-table walk completes; RF bring-up runs
+  to completion => md_s reaches 4 and STAYS (no WDT reassert loop); SIM init gets
+  its window; SIM fronts possible per r246 precedent (gsm.ril.uicctype /
+  ril.iccid.sim1 props) and r246 RCA datum (first ICCID/baseband props ever seen).
+  KNOWN RESIDUAL RISK (declared): all validators silenced means a REAL data defect
+  elsewhere now surfaces unmasked - the dispatch's own endgame clause: a NEW assert
+  family post-r249 is banked as RCA (the assert era closes; next walls are
+  post-assert-class). :483/:486 are the nearest armed ephy-adjacent sites (never
+  fired in campaign record; banked skip classes per phase-344 census).
+  NOT-FIXED: S0-S6 classes - each is banked RCA data; NO further builds without
+  fresh dispatch.
+
+VERDICT MATRIX ROW: phase-347 (ephy validator FAMILY exhaustion = the phase-320
+multi-site law closed in ONE build; r248's single-site patch was its declared
+residual risk realized). All analysis evidence:
+D:/htc-modem/phase-347-r249-ephy-family/. Offline checker: offline_check_phase347.py
+48 PASS / 0 FAIL rc=0 (transcript logs/08_offline_check.out.txt).

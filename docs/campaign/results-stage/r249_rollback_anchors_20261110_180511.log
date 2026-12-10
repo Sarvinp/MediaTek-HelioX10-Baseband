@@ -1,0 +1,12 @@
+[STEP] PC re-hash anchor img
+[OK] r206b.img cbddd922ef5e8ceb5d7ddba6e47a0943
+[STEP] device guard
+[OK] adb device
+[STEP] stage anchor img
+[OK] staged md5 EXACT
+[STEP] verify DB still stock 5353d505 (pair law)
+[OK] DB already stock EXACT (no write needed)
+[STEP] write anchor img: RM + FRESH DD
+[OK] anchor img readback EXACT cbddd922ef5e8ceb5d7ddba6e47a0943 ; mode -rw-r--r--
+[STEP] sync + COLD reboot
+[OK] rollback verified - COLD reboot into anchor baseline

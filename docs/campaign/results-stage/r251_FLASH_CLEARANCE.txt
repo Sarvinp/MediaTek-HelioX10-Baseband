@@ -1,0 +1,61 @@
+FLASH_CLEARANCE.txt — modem-ver-251 / r251 (phase-350-verno001)
+================================================================
+
+FLASH-0644 LAW: both files staged as 0644, readback md5 EXACT before reboot.
+COLD reboot required (power-off -> boot; no warm reboot).
+
+FLASH THIS PAIR (EXACT md5, PAIR LAW — both files, order: DB then img or img then DB,
+readback both):
+  modem image : r251.img                                                        9001400 B
+                md5 0ed6010be4f556ba47e249b8e991ae89
+  NVRAM DB    : BPLGUInfoCustomAppSrcP_MT6795_S00_1_1506V24P59_2508_1112_HTW_1_lwg_n.r251
+                md5 5353d505bee56ff8e70e47a8fd96d09f   (= STOCK HTW DB, anchors-pair)
+  PAIR LAW NOTE: the stock DB is REQUIRED for this experiment — its HTC records carry
+  the same stock vernos the modem now requests (000/002/001 map). Do NOT substitute
+  the campaign DB fb94cf1e (its records are at 003 => mismatch => regen => experiment
+  void). Do NOT use the fresh-build DB (embeds build timestamp, tree-default content).
+
+PRESTATE GATE (before flashing): record current on-device md5s; expected current =
+anchors r206b cbddd922 + stock DB 5353d505 (device at anchors per STATUS 19:0x).
+If the on-device modem img is NOT cbddd922, capture the prestate md5s to
+/sdcard/hermes_r251/ anyway (any current state is roll-backable via the anchors below).
+
+ROLLBACK ANCHORS (verified current on device):
+  modem img : r206b  cbddd922 (per Hermes 19:0x on-device re-verify)
+  NVRAM DB  : stock HTW 5353d505
+Procedure: rm + fresh dd, mode 0644, readback md5 EXACT, COLD reboot.
+
+VERDICT CAPTURE LAW (ONSET >= 600 s — /proc/uptime field 1, NOT the text uptime):
+  probe windows t~200 s, ~600 s, ~900 s, ~1200 s; dmesg -> /sdcard -> pull;
+  expected capture classes:
+  - ephy_rf_error_check.c filename/line/paras frames (VALIDATORS ARE ACTIVE IN r251)
+  - mml1_rf_mipi.c line=387 frames; any other filename=assert frames
+  - exception type(4)/(5)/(6) counts; 3661119; CCCI1-DUMP; md_s values; gsm.sim.state
+
+DECISION LAW (expected signatures):
+  H-FIX (PASS): ZERO ephy_rf_error_check.c asserts at ANY line (validators active and
+    satisfied by HTC-served content), ZERO :387/:529, ZERO 3661119/type(6),
+    md_s=4 STABLE, SIM init proceeds (gsm.sim.state transitions away from NOT_READY
+    within the 3-4 min window) => the verno/no-regen hypothesis CONFIRMED; soak and
+    then S1 signal-gap triage per the standing SIM-READY-MAP.
+  H-PARTIAL (DECISIVE RCA): an ephy assert STILL fires (e.g. :135 (0,1,3) or :85 class)
+    while zero :387/:529 => stock DB records ARE served (vernos match) but the offending
+    EVENT row is synthesized inside the MD from non-record inputs => the wall is the
+    runtime synthesis itself; bank, U-339-3 DFSR capture becomes the final line.
+  H-MASK (single next variable): fsd shows EL31-class files written AT THE STOCK VERNOS
+    (fresh regen files named EL31_000 etc.) => the r211i/r211c read-path hooks rejected
+    the HTC records and substituted tree defaults => next dispatch = remove/harden the
+    hooks (single variable) before any other change.
+  S1 STOP RULE: any NEW assert family (new filename, or a line never seen on this
+    lineage) or param-shape change => cold-rollback to anchors + RCA first.
+  S2 STOP RULE: md_s=1 frozen (AP-side 0644/mode artifact class) => fix modes, one retry.
+  FLASH-0644 + COLD + PAIR + readbacks are NON-NEGOTIABLE.
+
+RESIDUAL RISKS (declared):
+  - stock-DB schema vintage 1_1506V24P59 vs tree V24: A/B precedent r247.img+stock DB
+    booted with RF up (r249 probe life) => risk accepted, rollback trivial.
+  - r211i/r211c hooks could mask HTC EVENT/DATA records (fallback to defaults) =>
+    observable via fsd file writes (H-MASK above).
+  - on-disk NVRAM today may still carry _003-era files from r211k..r249 lives; the
+    modem now requests _000/_002/_001 names => those are bypassed (served from DB or
+    regen'd at stock vernos); no cleanup needed.

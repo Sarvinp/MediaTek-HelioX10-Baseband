@@ -1,0 +1,845 @@
+
+===== band  (106 hits) =====
+0x00703FDE  bandIdx <= (5)
+0x0070514C  band >= UMTSBand1 && band < UMTSBandcount
+0x00705176  band_indicator != 0
+0x0070558C  band_pri == band_sec
+0x00705A8E  RX_BAND != (0xFF)
+0x00706D1C  [4G DNL] Error!!!, Un-Handled band=%d, Apply 3G DNL
+0x00706D50  [4G DNL] 4G has NO band=%d Data, Apply 3G DNL !!!
+0x00706DBC  [4G DNL] Warning!!! Band = %d, Apply 3G DNL
+0x00707080  [3G DNL] Band=%d Start !
+0x00707099  [3G DNL] Band=%d End !
+0x007070B0  [3G DNL] Band=%d Not Performed !
+0x0070714A  [4G DNL] Warning!!! Band = %d, band_idx_match = %d
+0x0070717D  [4G DNL] Band = %d, i=%d, dnl_offset = %d/32 dB
+0x007087A2  TxPath_Setting_Is_Not_Matched_Band_Support_Indication
+0x007087D8  RxLNA_Setting_Is_Not_Matched_Band_Support_Indication
+0x0070880D  RxDLNA_Setting_Is_Not_Matched_Band_Support_Indication
+0x0070887A  Pathloss_Setting_Is_Not_Matched_Band_Support_Indication
+0x007394E9  EPHY_RF_CHECK_BAND_SUPPORT((kal_uint32)g_band) == KAL_TRUE
+0x0073AC57  a_band >=1 && a_band <= 64
+0x0073E52F  pCSR->csrSrchRec.bandIdx == band_of_last_rcvrpt
+0x0073E5F1  p_sniffRec->sniffer_bandinfo_idx < EL1_MAX_FREQ_BAND_LIST
+0x0073E6B5  EPHY_RF_CHECK_BAND_SUPPORT((kal_uint32)pSrchRec->bandIdx) == KAL_TRUE
+0x0073E730  pSrchList->lastRrcFreqBandIdx <= pSrchList->rrcFreqBandNum
+0x0073EA14  pSrchList->csr_compensation_info.valid_black_set_number < EL1_MAX_FREQ_BAND_LIST
+0x0073EAB5  bandIdx < MAX_SRCHED_BAND_NUM
+0x0073EAD3  freqOfst < el1_dl_band_freq_tbl[bandIdx][BF_TBL_DL_FREQ_NUM_IDX]
+0x0073EB72  pPwrScnRec->pwrScnListNum < MAX_SUB_BAND_NUM*8
+0x0073EBA1  i<subbandNum
+0x0073EBAE  pReqRec->config_by_band == KAL_TRUE
+0x0073EBD2  band == pCSR->csrSrchRec.bandIdx
+0x0073EC34  i < totalSubbandNum
+0x0073EC48  j<pSrchList->rrcFreqBandNum
+0x0073ECD1  pReq->band_list_num <= EL1_MAX_FREQ_BAND_LIST
+0x0073ECFF  current_band <EL1_MAX_FREQ_BAND_LIST
+0x0073ED24  total_arfcn_number_in_a_band >0
+0x00740260  pRssiGainTbl->bandIndex==band
+0x0074468E  modem/lte_sec/enas/emm/ratband/src/emm_ratband.cpp
+0x007446C1  modem/lte_sec/enas/emm/ratband/src/emm_ratband_snd_msg.cpp
+0x00744CC5  modem/lte_sec/enas/emm/ratchg/src/emm_ratchg_rcvmsg_ratband.cpp
+0x00747849  band > LTE_BandNone && band < LTE_Bandcount
+0x00747875  i<LTE_AUGMENTED_BAND_ARRAY_NUM
+0x00747A12  subband_section_end_idx >= 0
+0x00747B2E  a_band >= 1 && a_band <= 64
+0x00747B4A  (((kal_uint32)LTE_RSSIGainTbl[band_idx+1]) & MASK_TWO_BIT) == 0
+0x00747B8A  (((kal_uint32)LTE_EtVinLutTbl[band_idx+1]) & MASK_TWO_BIT) == 0
+0x00747F58  i < LTE_SPEC_SUPPORT_BAND_NUM
+0x00747F9B  prRxSdataBase->bandIdx != LTE_BandNone
+0x00747FC2  prTxSdataBase->bandIdx != LTE_BandNone
+0x00747FE9  i < LTE_AUGMENTED_BAND_ARRAY_NUM
+0x0074800A  (i < LTE_TARGET_MAX_SUPPORT_BAND_NUM)
+0x0074806B  band != LTE_BandNone
+0x007488D7  desBandInd <(14)
+0x00748A48  Subband_MipiDataTable
+0x00748A5E  Subband_MipiTpcSectionData
+0x0074E9D7  modem/lte_sec/errc/spv/src/errc_spv_set_rat_band.c
+0x0074EE04  (((void *)0) != p_cband_bitmap_index) &&(((void *)0) != p_cband_bitmap_bit)
+0x0074EF31  band_num > 0
+0x0074F22B  cmpl_band
+0x0074F2E1  ( p_carrs_req->freq_band_list_num > 0 ) &&( p_carrs_req->freq_band_list_num <= 64 )
+0x0074F335  (ERRC_CEL_CARRS_TYPE_FREQ_CONN_STORED == errc_cel_carrs_g_inf.curr_phase->carrs_type) ||(ERRC_CEL_CARRS_TYPE_FREQ_STORED == errc_cel_carrs_g_inf.curr_phase->carrs_type) ||(ERRC_CEL_CARRS_TYPE_FREQ_LEANRED == errc_cel_carrs_g_inf.curr_phase->carrs_type) ||(ERRC_CEL_CARRS_TYPE_FREQ_STORED_LEARNED == errc_cel_carrs_g_inf.curr_phase->carrs_type) ||(ERRC_CEL_CARRS_TYPE_FREQ_STORED_INTERLEAVE == errc_cel_carrs_g_inf.curr_phase->carrs_type) ||(ERRC_CEL_CARRS_TYPE_BAND_FULL == errc_cel_carrs_g_inf.curr_phase->carrs_type) ||(ERRC_CEL_CARRS_TYPE_BAND_LEARNED == errc_cel_carrs_g_inf.curr_phase->carrs_type) ||(ERRC_CEL_CARRS_TYPE_DESIGNATED == errc_cel_carrs_g_inf.curr_phase->carrs_type)
+0x0074F62B  ERRC_CEL_CARRS_TYPE_BAND_LEARNED == errc_cel_carrs_g_inf.curr_phase->carrs_type
+0x0074F707  p_ind->band_num <= 64
+0x0074F71D  p_ind->band_num == errc_cel_carrs_carrlist.band_list.band_num
+0x0074F75B  cband_bit & errc_cel_carrs_carrlist.band_list.carr_band[cband_index]
+0x0074F892  KAL_TRUE == errc_cel_carrs_srch_req_param_backup.config_by_band
+0x007506AF  (selected_band > 0) && (selected_band <= (8 * 8))
+0x007506E1  (selected_band > 0) && (selected_band <= 0x15)
+0x00753358  (errc_cel_plmns_g_tbl.search_method == ERRC_CEL_PLMN_SEARCH_METHOD_BAND)
+0x0075F28D  curr_band != 0xff
+0x0075F518  mrs_set_as_band
+0x00762396  (num_of_band_prio_assigned > 1) && (num_of_band_prio_assigned <= 4)
+0x007624F6  rrm_ptr->supported_band != 0
+0x007633CD  band_sort_index == num_of_rla
+0x007831D8  lte_band > 0
+0x00783213  (band_cnt == 0) || ((band_cnt != 0) && (lte_band_list_ptr != NULL))
+0x00783257  NULL != lte_band_list_ptr
+0x00783908  UBandBitmask != 0
+0x0078B48B  pFhcVar->rx_band_rpt_cntr==(*pBandNum-1)
+0x0078B4E1  pFhcVar->tx_band_cntr==pFhcVar->rx_band_cntr
+0x0078B5AE  *pBandIndx==band_end_indx
+0x0078B5C8  *pBandIndx==pFhcCfg->fdd_band_end_index
+0x0078B5F0  *pBandIndx==pFhcCfg->tdd_band_end_index
+0x0078B76E  pFhcCfg->fdd_band_start_index==0
+0x0078B78F  pFhcCfg->tdd_band_start_index==0
+0x0078B7B0  pFhcVar->tx_band_cntr==next_band_start_indx
+0x0078B7DC  pFhcVar->rx_band_cntr==next_band_start_indx
+0x0078BA25  csr.freq==pCellTblSet->freq&& csr.band==pCellTblSet->band
+0x0078BCC7  pRpt->band == pCs->sysInfo.bandIndx
+0x0078BDAD  pFhcCfg->band_switch_time>=2
+0x0078BDCA  (pFhcCfg->fdd_band_start_index>pFhcCfg->tdd_band_end_index) ||(pFhcCfg->tdd_band_start_index>pFhcCfg->fdd_band_end_index)
+0x0078BE44  pFhcCfg->txCmd.band_num==pFhcCfg->rxCmd.band_num
+0x0078BE75  pFhcCfg->txCmd.band_param[i].freq_num==pFhcCfg->rxCmd.band_param[i].freq_num
+0x0078BEC2  ((pFhcCfg->fdd_band_end_index<=MAX_FHC_BAND_NUM)||(pFhcCfg->fdd_band_end_index==0xFF)) &&((pFhcCfg->tdd_band_end_index<=MAX_FHC_BAND_NUM)||(pFhcCfg->tdd_band_end_index==0xFF))
+0x0078BFB3  (pDac->band_ind==(LTE_Band)bandIndx)&&(pPa->band_ind==(LTE_Band)bandIndx)
+0x0078BFFD  isBandExist==KAL_TRUE
+0x0078C013  g_rssiTbl.bandIndex==(LTE_Band)bandIndx
+0x0078C2B9  pCsr->band==pDlRxCfg->sysInfo.bandIndx
+0x0078C305  pCsr->band==pUlTxCfg->sysInfo.bandIndx
+0x0078C351  pCsr->band==pTxRxCfg->sysInfo.bandIndx
+0x0078C39D  pCsr->band==pDlCsCfg->sysInfo.bandIndx
+0x0078C3EB  pCsr->band==pPsTxRxCfg->sysInfo.bandIndx
+0x0078C428  pCsr->freq==pFhcCfg->txCmd.band_param[pVar->tx_band_cntr].dl_sync_freq
+0x0078C46F  pCsr->band==pFhcCfg->txCmd.band_param[pVar->tx_band_cntr].band_index
+0x0078C793  sizeof(ERfRSSIBandGainTable)==packed_peer_buff_len
+0x00795D12  freqBand < pAccessCap->ue_PowerClass.numElements && (pAccessCap->ue_PowerClass.numElements <= RRC_maxfreqBand)
+0x0079894F  band_prio_for_stored_info_search
+
+===== eutra  (439 hits) =====
+0x00706D82  [4G DNL] Error!!! IS_MMRF_RFC_DONE = %d, apply_lte_dnl=%d
+0x0070C9E9  FORCE_LTE_MEAS
+0x00711435  IS_INRANGE(pCfgReq->MAC_Scenario_Info, MAC_IRAT_REVERT_E_DCH_SETUP, MAC_E_DCH_MODIFY)
+0x00712CF3  [UL_Sync]emac_volte_calloff at sub_SP4G_emac_timing_update
+0x0071305B  debug sp4g_hisr_ul_amr emac_volte_callon
+0x00713084  debug sp4g_hisr_ul_amr emac_volte_calloff
+0x007138E7  RAT_Mode == RAT_4G_MODE
+0x00714406  RAT_4G_MODE == rat || RAT_3G_MODE == rat || RAT_2G_MODE == rat
+0x007144CC  RAT_Mode <= RAT_3G324M_MODE
+0x00716138  [volte_bgSnd_closeHandler] Enter
+0x00716159  volte_tone.is_used
+0x0071616C  [volte_bgSnd_closeHandler] Leave
+0x0071618D  [volte_BgSndClose] Enter
+0x007161A6  [volte_BgSndClose] Leave
+0x0071622F  [volte_BGSND_ULHdr] Enter
+0x00716249  [volte_BGSND_ULHdr]  ToneCnt %d Remains %d
+0x00716274  [volte_BGSND_ULHdr] we still need %d samples
+0x007162A1  [volte_BGSND_ULHdr] EXT_BGSND_WriteExtBuffer 
+0x007162CF  [volte_BGSND_ULHdr] No EXT_BGSND_WriteExtBuffer 
+0x00716300  [volte_BGSND_ULHdr] EXT_BGSND_WriteExtBuffer last data 
+0x00716338  [volte_BGSND_ULHdr] Should assert 
+0x0071635B  [volte_BGSND_ULHdr] Leave
+0x0071B599  LTE_PHY_TIMER_HISR
+0x0073937A  modem/lte_sec/edyn/src/edyn_isr.c
+0x0073942A  modem/lte_sec/edyn/src/lte_dyn.c
+0x00739498  modem/lte_sec/edyn/src/edyn_em.c
+0x007394C1  modem/lte_sec/el1/common/src/el1_main.c
+0x007398B6  modem/lte_sec/el1/common/include/el1_kal.h
+0x007398F8  modem/lte_sec/el1/meas/src/el1_meas.c
+0x007399A4  modem/lte_sec/el1/meas/src/el1_meas_ctrl.c
+0x00739D9A  rat != EL1_IRT_RAT_STANDBY
+0x00739DFF  rat != EL1_IRT_RAT_ACTIVE
+0x00739FAB  modem/lte_sec/el1/meas/src/el1_meas_event.c
+0x0073A16C  modem/lte_sec/el1/meas/src/el1_meas_phy.c
+0x0073A642  modem/lte_sec/el1/meas/src/el1_meas_tbl.c
+0x0073A86A  modem/lte_sec/el1/phs/src/el1_phs.c
+0x0073AA14  modem/lte_sec/el1/phs/src/el1_phs_rtb.c
+0x0073AB34  modem/lte_sec/el1/common/src/el1_public_api.c
+0x0073AB83  modem/lte_sec/el1/common/src/el1_rpt.c
+0x0073AC72  modem/lte_sec/el1/common/src/el1_utils.c
+0x0073B01B  modem/lte_sec/el1/tx/src/el1tx.c
+0x0073B050    00@@PP``(prefer_lte_time).frame_nb <= 1023 && (prefer_lte_time).subframe_nb <= 9
+0x0073B0A3  modem/lte_sec/el1/tx/src/el1tx_api.c
+0x0073B0DD  (rar_rcv_lte_time).frame_nb <= 1023 && (rar_rcv_lte_time).subframe_nb <= 9
+0x0073B15A  modem/lte_sec/el1/tx/src/el1tx_em.c
+0x0073B18C  modem/lte_sec/el1/tx/src/el1tx_mpr.c
+0x0073B1B7  modem/lte_sec/el1/tx/src/el1tx_pwr_ctrl.c
+0x0073B220  modem/lte_sec/el1/tx/src/el1tx_ra.c
+0x0073B3CF  modem/lte_sec/el1/tx/src/el1tx_tas.c
+0x0073B5E1  modem/lte_sec/el1/tx/src/el1tx_tbl.c
+0x0073B68E  sf_idx < EL1TX_LTE_SUBFRM_IDX_NUM
+0x0073CEB2  modem/lte_sec/el1/tx/src/el1tx_tx_ctrl.c
+0x0073CEDB  sf_idx <= EL1TX_MAX_LTE_SUBFRM_IDX
+0x0073D31E  modem/lte_sec/common/src/lte_meas.c
+0x0073D342  modem/lte_sec/el1/common/src/rf_conflict_check.c
+0x0073D3A0  modem/lte_sec/el1/ch/src/el1_ch.c
+0x0073D400  modem/lte_sec/el1/ch/src/el1_ch_bcch.c
+0x0073D4DC  modem/lte_sec/el1/ch/src/el1_ch_mgm.c
+0x0073DBCC  modem/lte_sec/el1/ch/src/el1_ch_nbcch.c
+0x0073DD7B  modem/lte_sec/el1/ch/src/el1_ch_pch.c
+0x0073E092  modem/lte_sec/el1/ch/src/el1_ch_sch.c
+0x0073E379  modem/lte_sec/el1/ch/src/el1_ch_scs.c
+0x0073E3A7  rat == EL1_IRT_RAT_STANDBY
+0x0073E3F7  modem/lte_sec/el1/csr/src/el1_csr.c
+0x0073E41B  modem/lte_sec/el1/csr/src/el1_csr_event.c
+0x0073E5A9  modem/lte_sec/el1/csr/src/el1_csr_phy.c
+0x0073E9C0  modem/lte_sec/el1/csr/src/el1_csr_srch.c
+0x0073EE4A  modem/lte_sec/el1/drv/src/el1_drv.c
+0x0073F2A4  modem/lte_sec/el1/drv/src/el1_drv_dsp_boot.c
+0x0073F372  modem/lte_sec/el1/idc/src/el1_idc.c
+0x0073F3CD  modem/lte_sec/el1/idc/src/el1_idc_api.c
+0x0073F4A6  (pTx->type == IDC_TX_LTE_TX_NOTIFY) && (pTx->level == 0)
+0x0073F593  modem/lte_sec/el1/idc/src/el1_idc_event.c
+0x0073F5FF  modem/lte_sec/el1/idc/src/el1_idc_rx.c
+0x0073F626  modem/lte_sec/el1/irt/src/el1_irt.c
+0x0073F64A  g_irt.curr_lte_state == EL1_IRT_LTE_NULL
+0x0073F673  pReq->rat_mode < EL1_RAT_MODE_INVALID
+0x0073F91C  modem/lte_sec/el1/irt/src/el1_irt_act_meas.c
+0x0073FB6F  g_irt.curr_lte_state == EL1_IRT_LTE_SCH_TRX
+0x0073FBEA  modem/lte_sec/el1/irt/src/el1_irt_api.c
+0x0073FD3A  modem/lte_sec/el1/irt/src/el1_irt_stb_meas.c
+0x0073FE70  modem/lte_sec/el1/irt/src/el1_irt_timing_sync.c
+0x0073FEA0  modem/lte_sec/el1/meas/src/el1_lpp.c
+0x00740231  modem/lte_sec/el1/drv/src/el1_cal_data_2_dsp.c
+0x00740286  modem/lte_sec/el2/emac/src/emac.c
+0x0074030D   $(,048<@modem/lte_sec/el2/emac/src/emac_common.c
+0x00740351  modem/lte_sec/el2/emac/src/emac_tx.h
+0x007403C9  g_emac_volte_t_period == 0
+0x007403E4  g_emac_volte_t_period
+0x00740570  modem/lte_sec/el2/emac/src/emac_tti_process.h
+0x0074059E  modem/lte_sec/el2/emac/src/emac_drx.c
+0x0074076A  modem/lte_sec/el2/emac/src/emac_ra.h
+0x0074078F  modem/lte_sec/el2/emac/src/emac_ra.c
+0x00740914  modem/lte_sec/el2/emac/src/emac_rx.c
+0x00740953  modem/lte_sec/el2/emac/src/emac_ta.c
+0x007409A2  modem/lte_sec/el2/emac/src/emac_tti_process.c
+0x007409FD  modem/lte_sec/el2/emac/src/emac_rx.h
+0x00740AEF  modem/lte_sec/el2/emac/src/emac_tx.c
+0x00740BA4  modem/lte_sec/el2/emac/src/emac_tx_bsr.h
+0x00740DA8  modem/lte_sec/el2/emac/src/emac_tx_bsr.c
+0x00740E04  modem/lte_sec/el2/emac/src/emac_tx_phr.c
+0x00740E76  modem/lte_sec/el2/emac/src/emac_tx_sr.c
+0x00740E9E  modem/lte_sec/el2/epdcp/src/epdcp_main.c
+0x00740F1A  modem/lte_sec/el2/epdcp/src/epdcp_rb_mgr.c
+0x007412DD  modem/lte_sec/el2/epdcp/src/epdcp_ul_proc.c
+0x007415FF  modem/lte_sec/el2/epdcp/src/epdcp_ulsdu_disc.c
+0x007416B7  modem/lte_sec/el2/erlcdl/erlcdl.c
+0x0074174A  modem/lte_sec/el2/erlcdl/erlcdl_ctrl.c
+0x00741790  modem/lte_sec/el2/erlcdl/erlcdl_ctrl_status.c
+0x007417FF  modem/lte_sec/el2/erlcdl/erlcdl_reasm.c
+0x00741827  modem/lte_sec/el2/erlcul/erlcul.c
+0x00741928  modem/lte_sec/el2/erlcul/erlcul_ctrl.c
+0x007419D4  modem/lte_sec/el2/erlcul/erlcul_data.c
+0x00741A57  modem/lte_sec/el2/epdcp/src/hw_drv_wrp.c
+0x00741C8C  modem/lte_sec/common/src/security.c
+0x00741DAD  modem/lte_sec/el2/common/el2_cdb.c
+0x00741E09  modem/lte_sec/el2/epdcp/src/epdcp.c
+0x00741EF3  modem/lte_sec/el2/epdcp/src/epdcp_dl_proc.c
+0x007421DA  modem/lte_sec/el2/epdcp/src/epdcp_lb_tst.c
+0x00742296  modem/lte_sec/enas/emm/common/src/emm_task_main.cpp
+0x007422D4  modem/lte_sec/enas/emm/timerif/src/emm_timerif.cpp
+0x00742307  modem/lte_sec/enas/emm/timerif/src/emm_timerif_ext_to_int.cpp
+0x007424A8  modem/lte_sec/enas/emm/timersrv/src/emm_timersrv.cpp
+0x0074250E  modem/lte_sec/enas/emm/usimsrv/src/emm_usimsrv.cpp
+0x00742549  modem/lte_sec/enas/emm/common/include/emm_list_tmpl_entity.h
+0x00742E78  modem/lte_sec/enas/emm/call/src/emm_call_ps.cpp
+0x00742EA8  modem/lte_sec/enas/emm/call/src/emm_call_public.cpp
+0x00742EDC  modem/lte_sec/enas/emm/call/src/emm_call_rcv_msg_conn.cpp
+0x00742F16  modem/lte_sec/enas/emm/call/src/emm_call_rcv_msg_errcif.cpp
+0x00742F52  modem/lte_sec/enas/emm/call/src/emm_call_rcv_msg_esmif.cpp
+0x00742F8D  modem/lte_sec/enas/emm/call/src/emm_call_rcv_msg_evalif.cpp
+0x00742FC9  modem/lte_sec/enas/emm/call/src/emm_call_rcv_msg_mmif.cpp
+0x00743003  modem/lte_sec/enas/emm/call/src/emm_call_rcv_msg_nasmsg.cpp
+0x0074303F  modem/lte_sec/enas/emm/call/src/emm_call_rcv_msg_plmnsel.cpp
+0x0074307C  modem/lte_sec/enas/emm/call/src/emm_call_rcv_msg_ratchg.cpp
+0x007430C4  modem/lte_sec/enas/emm/call/src/emm_call_rcv_msg_reg.cpp
+0x00743142  modem/lte_sec/enas/emm/call/src/emm_call_rcv_msg_timerif.cpp
+0x0074317F  modem/lte_sec/enas/emm/call/src/emm_call_snd_msg.cpp
+0x007431B4  modem/lte_sec/enas/emm/cmnproc/src/emm_cmnproc.cpp
+0x007431E7  modem/lte_sec/enas/emm/common/src/emm_common_lib.c
+0x0074321A  modem/lte_sec/enas/emm/conn/src/emm_conn_public.cpp
+0x007432A7  modem/lte_sec/enas/emm/errcif/src/emm_errcif.cpp
+0x007433E4  modem/lte_sec/enas/emm/errcif/src/emm_errcif_ext_to_int.cpp
+0x00743432  modem/lte_sec/enas/emm/errcif/src/emm_errcif_proc_rcv_msg.cpp
+0x007434C3  modem/lte_sec/enas/emm/esmif/src/emm_esmif_ext_to_int.cpp
+0x007434FD  modem/lte_sec/enas/emm/esmif/src/emm_esmif_proc_rcv_msg.cpp
+0x00743539  modem/lte_sec/enas/emm/etcif/src/emm_etcif_ext_to_int.cpp
+0x00743573  modem/lte_sec/enas/emm/etcif/src/emm_etcif_proc_rcv_msg.cpp
+0x007435AF  modem/lte_sec/enas/emm/evalif/src/emm_evalif.cpp
+0x007435E0  modem/lte_sec/enas/emm/evalif/src/emm_evalif_ext_to_int.cpp
+0x0074361C  modem/lte_sec/enas/emm/evalif/src/emm_evalif_proc_rcv_msg.cpp
+0x0074365A  modem/lte_sec/enas/emm/evtctrl/src/emm_evtctrl.cpp
+0x0074368D  modem/lte_sec/enas/emm/evtctrl/src/emm_evtctrl_f_rcv_msg.cpp
+0x007436CA  modem/lte_sec/enas/emm/evtctrl/src/emm_evtctrl_private_func.cpp
+0x0074370A  modem/lte_sec/enas/emm/evtctrl/src/emm_evtctrl_public_func.cpp
+0x00743749  modem/lte_sec/enas/emm/evtctrl/src/emm_evtctrl_sndInternalMsg.cpp
+0x007439FC  modem/lte_sec/enas/emm/mmif/src/emm_mmif_ext_to_int.cpp
+0x00743A34  modem/lte_sec/enas/emm/mmif/src/emm_mmif_proc_rcv_msg.cpp
+0x00743A6E  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_main.cpp
+0x00743AA4  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_public.cpp
+0x00743ADC  modem/lte_sec/enas/emm/nmsrv/src/emm_nmsrv_emm.cpp
+0x00743B0F  modem/lte_sec/enas/emm/nmsrv/src/emm_nmsrv_gutireallocation.cpp
+0x00743B4F  modem/lte_sec/enas/emm/nmsrv/src/emm_nmsrv_identity.cpp
+0x00743B87  modem/lte_sec/enas/emm/nmsrv/src/emm_nmsrv_transport.cpp
+0x00743BC0  modem/lte_sec/enas/emm/nvmsrv/src/emm_nvmsrv.cpp
+0x00743CE3  modem/lte_sec/enas/emm/opidsrv/src/emm_opidsrv.cpp
+0x00743D72  modem/lte_sec/enas/emm/opidsrv/src/emm_opidsrv_public.cpp
+0x00743DAC  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel.cpp
+0x00744410  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel_public.cpp
+0x0074444A  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel_rcv_msg_call.cpp
+0x0074448A  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel_rcv_msg_conn.cpp
+0x007444CA  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel_rcv_msg_errcif.cpp
+0x0074450C  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel_rcv_msg_esmif.cpp
+0x0074454D  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel_rcv_msg_evalif.cpp
+0x0074458F  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel_rcv_msg_evtctrl.cpp
+0x007445D2  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel_rcv_msg_ratchg.cpp
+0x00744614  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel_rcv_msg_reg.cpp
+0x00744653  modem/lte_sec/enas/emm/plmnsel/src/emm_plmnsel_snd_msg.cpp
+0x0074468E  modem/lte_sec/enas/emm/ratband/src/emm_ratband.cpp
+0x007446C1  modem/lte_sec/enas/emm/ratband/src/emm_ratband_snd_msg.cpp
+0x00744B4C  modem/lte_sec/enas/emm/ratchg/src/emm_ratchg_rcvmsg_conn.cpp
+0x00744B89  modem/lte_sec/enas/emm/ratchg/src/emm_ratchg_rcvmsg_errcif.cpp
+0x00744BC8  modem/lte_sec/enas/emm/ratchg/src/emm_ratchg_rcvmsg_esmif.cpp
+0x00744C06  modem/lte_sec/enas/emm/ratchg/src/emm_ratchg_rcvmsg_evalif.cpp
+0x00744C45  modem/lte_sec/enas/emm/ratchg/src/emm_ratchg_rcvmsg_evtctrl.cpp
+0x00744C85  modem/lte_sec/enas/emm/ratchg/src/emm_ratchg_rcvmsg_plmnsel.cpp
+0x00744CC5  modem/lte_sec/enas/emm/ratchg/src/emm_ratchg_rcvmsg_ratband.cpp
+0x00744D05  modem/lte_sec/enas/emm/ratchg/src/emm_ratchg_rcvmsg_reg.cpp
+0x00744D41  modem/lte_sec/enas/emm/ratchg/src/emm_ratchg_sndmsg.cpp
+0x00744DD5  modem/lte_sec/enas/emm/reg/src/emm_reg_common_func.cpp
+0x00744E0C  modem/lte_sec/enas/emm/reg/src/emm_reg_detach_func.cpp
+0x007463F0  modem/lte_sec/enas/emm/reg/src/emm_reg_nasmsg_func.cpp
+0x00746427  modem/lte_sec/enas/emm/reg/src/emm_reg_public.cpp
+0x0074646D  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_call.cpp
+0x007464A5  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_common.cpp
+0x007464DF  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_conn.cpp
+0x00746517  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_errcif.cpp
+0x00746551  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_esmif.cpp
+0x0074658A  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_evalif.cpp
+0x007465C4  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_eventctl.cpp
+0x00746600  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_mmif.cpp
+0x00746638  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_nasmsg.cpp
+0x00746672  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_plmnsel.cpp
+0x007466AD  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_ratchg.cpp
+0x007466E7  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_sec.cpp
+0x0074671E  modem/lte_sec/enas/emm/reg/src/emm_reg_rcv_msg_timerif.cpp
+0x00746759  modem/lte_sec/enas/emm/reg/src/emm_reg_snd_msg.cpp
+0x0074678C  modem/lte_sec/enas/emm/reg/src/emm_reg_tau_func.cpp
+0x007467C0  modem/lte_sec/enas/emm/sec/src/emm_sec.cpp
+0x00746B94  modem/lte_sec/enas/emm/sec/src/emm_sec_rcvmsg.cpp
+0x00746BC6  modem/lte_sec/enas/emm/sec/src/emm_sec_sndmsg.cpp
+0x00746BF8  modem/lte_sec/enas/emm/sv/src/emm_sv.cpp
+0x00746C21  modem/lte_sec/enas/emm/sv/src/emm_sv_rcv_msg.cpp
+0x00746C52  modem/lte_sec/enas/emm/sv/src/emm_sv_snd_msg.cpp
+0x00746C83  modem/lte_sec/enas/emm/common/src/emm_adt_translator.cpp
+0x00746D16  modem/lte_sec/enas/emm/call/src/emm_call_cs.cpp
+0x00746F88  modem/lte_sec/enas/emm/conn/src/emm_conn_rcv_internal_msg.cpp
+0x00746FC6  modem/lte_sec/enas/emm/conn/src/emm_conn_snd_internal_msg.cpp
+0x007470F4  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_rcv_accept_failure_ind.cpp
+0x0074713C  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_rcv_cell_change_ind.cpp
+0x00747181  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_rcv_cell_info_ind.cpp
+0x007471C4  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_rcv_data_ind.cpp
+0x00747202  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_rcv_default.cpp
+0x0074723F  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_rcv_epsbearer_data_ind.cpp
+0x00747287  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_rcv_exchg_reest_cnf.cpp
+0x007472CC  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_rcv_rel_ind.cpp
+0x00747309  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_rcv_snd_esm_msg_req.cpp
+0x0074734E  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_rcv_snd_nasmsg_req.cpp
+0x00747392  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_snd_internal_msg.cpp
+0x007473D4  modem/lte_sec/enas/emm/nmsrv/src/emm_nmsrv_attach.cpp
+0x0074740A  modem/lte_sec/enas/emm/nmsrv/src/emm_nmsrv_authentication.cpp
+0x00747448  modem/lte_sec/enas/emm/nmsrv/src/emm_nmsrv_detach.cpp
+0x0074747E  modem/lte_sec/enas/emm/nmsrv/src/emm_nmsrv_extended_service.cpp
+0x007474BE  modem/lte_sec/enas/emm/nmsrv/src/emm_nmsrv_security.cpp
+0x007474F6  modem/lte_sec/enas/emm/nmsrv/src/emm_nmsrv_trackingareaupdate.cpp
+0x00747538  modem/lte_sec/enas/emm/reg/src/emm_reg_attach_func.cpp
+0x0074756F  modem/lte_sec/enas/emm/sec/src/emm_sec_chkmsg.cpp
+0x007475A1  modem/lte_sec/enas/emm/sec/src/emm_sec_protmsg.cpp
+0x007475D4  modem/lte_sec/enas/emm/nasmsg/src/emm_nasmsg_common.cpp
+0x00747849  band > LTE_BandNone && band < LTE_Bandcount
+0x00747875  i<LTE_AUGMENTED_BAND_ARRAY_NUM
+0x007479D2  txPaOctData->octlev_num_section <= LTE_MAX_NUM_PA_CONTROL_LEVEL
+0x00747B4A  (((kal_uint32)LTE_RSSIGainTbl[band_idx+1]) & MASK_TWO_BIT) == 0
+0x00747B8A  (((kal_uint32)LTE_EtVinLutTbl[band_idx+1]) & MASK_TWO_BIT) == 0
+0x00747BCA  (((kal_uint32)&LTE_EtCompParam) & MASK_TWO_BIT) == 0
+0x00747F58  i < LTE_SPEC_SUPPORT_BAND_NUM
+0x00747F9B  prRxSdataBase->bandIdx != LTE_BandNone
+0x00747FC2  prTxSdataBase->bandIdx != LTE_BandNone
+0x00747FE9  i < LTE_AUGMENTED_BAND_ARRAY_NUM
+0x0074800A  (i < LTE_TARGET_MAX_SUPPORT_BAND_NUM)
+0x0074806B  band != LTE_BandNone
+0x007488E8  LTE_MIPI_ENABLE == 1
+0x00749060  modem/lte_sec/errc/chm/src/errc_chm_main.c
+0x0074908B  modem/lte_sec/errc/common/src/errc_common.c
+0x007490C4  rat_change_cnf != NULL
+0x007490DB  rat_change_ind != NULL
+0x0074914C  modem/lte_sec/errc/common/include/errc_utility.h
+0x007491BB  modem/lte_sec/errc/conn/include/errc_conn_rcv_snd_msg.h
+0x0074920B  modem/lte_sec/errc/conn/src/errc_conn_main.c
+0x007492D4  modem/lte_sec/errc/conn/src/errc_conn_mfrom_main.c
+0x0074947F  (rat_change_ind != ((void *)0))
+0x007495EF  modem/lte_sec/errc/conn/src/errc_conn_reconf_main.c
+0x007496CA  (rat_change_cnf != ((void *)0))
+0x00749A73  modem/lte_sec/errc/conn/src/errc_conn_reest_main.c
+0x00749CAD  modem/lte_sec/errc/conn/src/errc_conn_rel_main.c
+0x00749DF3  modem/lte_sec/errc/conn/src/errc_conn_smc_main.c
+0x00749F8C  modem/lte_sec/errc/conn/src/errc_conn_ueinfo_main.c
+0x0074A00E  modem/lte_sec/errc/evth/src/errc_evth.c
+0x0074D4C2  modem/lte_sec/errc/mob/src/errc_mob_imim_rpt.c
+0x0074D4F1  modem/lte_sec/errc/mob/src/errc_mob_mim_rpt.c
+0x0074D525  modem/lte_sec/errc/mob/src/errc_mob_mim_sib.c
+0x0074DAB4  modem/lte_sec/errc/mob/src/errc_mob_mmc.c
+0x0074DAF9  modem/lte_sec/errc/mob/src/errc_mob_mrm.c
+0x0074DB3E  modem/lte_sec/errc/mob/src/errc_mob_mss.c
+0x0074DB80  modem/lte_sec/errc/mob/src/errc_mob_rpt.c
+0x0074DBD5  modem/lte_sec/errc/mob/src/errc_mob_rpt_cgi.c
+0x0074DC63  modem/lte_sec/errc/mob/src/errc_mob_rpt_config.c
+0x0074DD56  modem/lte_sec/errc/mob/src/errc_mob_rpt_ecid.c
+0x0074DD88  modem/lte_sec/errc/mob/src/errc_mob_rpt_judge.c
+0x0074DE90  modem/lte_sec/errc/mob/src/errc_mob_rpt_proximity.c
+0x0074DED2  modem/lte_sec/errc/mob/src/errc_mob_rpt_result.c
+0x0074DF08  modem/lte_sec/errc/mob/src/errc_mob_sei.c
+0x0074E0D6  modem/lte_sec/errc/rcm/src/errc_rcm_main.c
+0x0074E231  modem/lte_sec/errc/spv/src/errc_spv_common.c
+0x0074E295  modem/lte_sec/errc/spv/src/errc_spv_gemini_common.c
+0x0074E5F4  modem/lte_sec/errc/spv/src/errc_spv_irat_from_lte.c
+0x0074E628  rat_chg_rsp != ((void *)0)
+0x0074E643  rat_chg_ind != ((void *)0)
+0x0074E65E  modem/lte_sec/errc/spv/src/errc_spv_irat_to_lte.c
+0x0074E6B5  rat_chg_cnf != ((void *)0)
+0x0074E6D0  modem/lte_sec/errc/spv/src/errc_spv_main.c
+0x0074E9A4  modem/lte_sec/errc/spv/src/errc_spv_param_update.c
+0x0074E9D7  modem/lte_sec/errc/spv/src/errc_spv_set_rat_band.c
+0x0074EA67  modem/lte_sec/errc/spv/src/errc_spv_state_update.c
+0x0074EB05  modem/lte_sec/errc/spv/src/errc_spv_status_update.c
+0x0074EBDE  modem/lte_sec/errc/sys/src/errc_sys_main.c
+0x0074EC31  modem/lte_sec/errc/common/src/errc_asn1_wrapper.c
+0x0074ECD7  modem/lte_sec/errc/cel/src/errc_cel_carrs.c
+0x0074FB7A  modem/lte_sec/errc/cel/src/errc_cel_cellrmng.c
+0x0074FD28  (ERRC_CEL_EXEC_RSLT_CEL_DURING_IR_PROC != errc_cel_irfromlte_g_inf.exec_rslt)
+0x0074FE9E  ((ERRC_CEL_IRFROMLTE_STATE_IDLE == errc_cel_irfromlte_g_inf.state) &&(ERRC_CEL_FUNC_CELLRMNG == errc_cel_g_tbl.trans_inf.trans_cmd.req_cel_func))
+0x0074FFB9  modem/lte_sec/errc/cel/src/errc_cel_cellswl.c
+0x00750485  modem/lte_sec/errc/cel/src/errc_cel_clm.c
+0x00750524  modem/lte_sec/errc/cel/src/errc_cel_common.c
+0x00750AF0  modem/lte_sec/errc/cel/src/errc_cel_ctrl.c
+0x007512E6  KAL_TRUE == errc_cel_g_tbl.gemini_inf.is_irfromlte_ongoing
+0x007517D4  KAL_TRUE == errc_cel_irfromlte_g_inf.is_eval_stop
+0x00751806  modem/lte_sec/errc/cel/src/errc_cel_irfromlte.c
+0x0075188A  IR_TYPE_CR == errc_cel_irfromlte_g_inf.irat_type
+0x0075199D  a_evt_ptr->extra_inf.irat_msg_extra_inf == errc_cel_irfromlte_g_inf.target_rat
+0x00751A03  rsp_ptr->target_rat == errc_cel_irfromlte_g_inf.target_rat
+0x00751A3E  (IR_RESULT_FAILURE == rsp_ptr->irat_result) ||(IR_RESULT_REJECT == rsp_ptr->irat_result)
+0x00751B97  modem/lte_sec/errc/cel/src/errc_cel_irtolte.c
+0x00751C09  ((void *)0) != errc_cel_irtolte_g_inf.redirect_freq_info
+0x00751D2A  (RAT_TYPE_GAS == errc_cel_irtolte_g_inf.source_rat)
+0x00751D8E  (ERRC_CEL_IRTOLTE_STATE_WAIT_EVAL_CMPL != errc_cel_irtolte_g_inf.state)
+0x00751E04  (ERRC_TIMER_CEL_IR_TO_LTE_TIMER == p_tmr->timer_id)
+0x00751E38  KAL_FALSE == errc_cel_irtolte_g_inf.is_ready_timer_expiry
+0x00752169  modem/lte_sec/errc/cel/src/errc_cel_iscells.c
+0x00752826  modem/lte_sec/errc/cel/src/errc_cel_measctrl.c
+0x00752915  modem/lte_sec/errc/cel/src/errc_cel_nasind.c
+0x00752A1A  modem/lte_sec/errc/cel/src/errc_cel_nesibrcv.c
+0x00752AC4  modem/lte_sec/errc/cel/src/errc_cel_nwsrch.c
+0x00752DE8  modem/lte_sec/errc/cel/src/errc_cel_paging.c
+0x00752F46  modem/lte_sec/errc/cel/src/errc_cel_plmnl.c
+0x007531EF  modem/lte_sec/errc/cel/src/errc_cel_plmns.c
+0x007537AB  modem/lte_sec/errc/cel/src/errc_cel_pwsmng.c
+0x00753928  modem/lte_sec/errc/cel/src/errc_cel_pwsrcv.c
+0x00753D98  modem/lte_sec/errc/cel/src/errc_cel_serv_mng.c
+0x0075409B  modem/lte_sec/errc/cel/src/errc_cel_sib_reread.c
+0x00754328  modem/lte_sec/errc/cel/src/errc_cel_sircv.c
+0x00754AE0  modem/lte_sec/errc/cel/src/errc_cel_sniff.c
+0x00754BF0  MRS_LTE_RAT != rat
+0x00754CCD  modem/lte_sec/errc/cel/src/errc_cel_standby_mng.c
+0x00754DAC  modem/lte_sec/errc/chm/src/errc_chm_chk_ie.c
+0x00754E25   modem/lte_sec/errc/chm/src/errc_chm_l1_control.c
+0x00754F07  modem/lte_sec/errc/chm/src/errc_chm_l2_control.c
+0x00755171  modem/lte_sec/errc/conn/src/errc_conn_common.c
+0x007553EC  modem/lte_sec/errc/conn/src/errc_conn_est_main.c
+0x007556D7  modem/lte_sec/errc/conn/src/errc_conn_infotrans_main.c
+0x007558D1  modem/lte_sec/errc/mob/src/errc_mob_cctrl.c
+0x007559BA  modem/lte_sec/errc/mob/src/errc_mob_cfi.c
+0x00755A24  modem/lte_sec/errc/mob/src/errc_mob_cjdg.c
+0x00755C60  modem/lte_sec/errc/mob/src/errc_mob_com.c
+0x00755CBC  modem/lte_sec/errc/mob/src/errc_mob_crej.c
+0x00755CE7  modem/lte_sec/errc/mob/src/errc_mob_icjdg.c
+0x00755D1A  modem/lte_sec/errc/mob/src/errc_mob_icrej.c
+0x00755D46  modem/lte_sec/errc/mob/src/errc_mob_imim_sib.c
+0x00755D82  modem/lte_sec/errc/mob/src/errc_mob_immc.c
+0x00755DAD  modem/lte_sec/errc/mob/src/errc_mob_imrm.c
+0x00755DDC  modem/lte_sec/errc/mob/src/errc_mob_inj.c
+0x00755EF8  modem/lte_sec/errc/mob/src/errc_mob_mcl.c
+0x00755F22  modem/lte_sec/errc/mob/src/errc_mob_mim_ctrl.c
+0x00755F5C  modem/lte_sec/errc/spv/src/errc_spv_activation.c
+0x00755F8D  KAL_TRUE == p_set_rat_cnf->success
+0x00755FB0  modem/lte_sec/errc/spv/src/errc_spv_el1_ctrl.c
+0x00755FF0  modem/lte_sec/errc/cel/src/errc_cel_autos.c
+0x00756400  modem/lte_sec/errc/cel/src/errc_cel_bgsrch.c
+0x00756497  ((ERRC_RAT_GSM == errc_cel_bgsrch_g_tbl.background_search_req_rat)|| (ERRC_RAT_UMTS == errc_cel_bgsrch_g_tbl.background_search_req_rat))
+0x00756748  modem/lte_sec/errc/cel/src/errc_cel_cellcgi.c
+0x00756951  modem/lte_sec/errc/cel/src/errc_cel_cellj.c
+0x00756A01  modem/lte_sec/errc/cel/src/errc_cel_chctrl.c
+0x00756A35  modem/lte_sec/errc/cel/src/errc_cel_conncs.c
+0x00756AF8  modem/lte_sec/errc/cel/src/errc_cel_cscom.c
+0x00756C34  ( errc_g_tbl.ue_capa_mng_tbl.rat_mode & 0x0008 )
+0x00757372  *++*modem/lte_sec/errc/mob/src/errc_mob_imcl.c
+0x007573A1  modem/lte_sec/enas/common/enas_adt_translator.c
+0x007573EA  modem/lte_sec/enas/esm/esm_data_path_ctrl.c
+0x0075741D  modem/lte_sec/enas/esm/esm_epsbc.c
+0x00757440  modem/lte_sec/enas/esm/esm_event_mng.c
+0x00757467  modem/lte_sec/enas/esm/esm_ims_common_api.c
+0x00757493  modem/lte_sec/enas/esm/esm_proc_trans.c
+0x007574D2  modem/lte_sec/enas/esm/esm_rat_manager.c
+0x007574FB  modem/lte_sec/enas/esm/esm_session_mng.c
+0x00757882  modem/lte_sec/enas/esm/esm_common_api.c
+0x007578DE  modem/lte_sec/enas/esm/esm_em_mng.c
+0x00757902  modem/lte_sec/enas/esm/esm_emm_event.c
+0x00757929  modem/lte_sec/enas/etc/src/etc_create.c
+0x00757960  modem/lte_sec/enas/etc/src/etc_handler.c
+0x007579A1  modem/lte_sec/etmr/src/etmr.c
+0x00757A51  modem/lte_sec/enas/eval/src/eval_create.c
+0x00757A88  modem/lte_sec/enas/eval/src/eval_main.c
+0x00757AB0  modem/lte_sec/enas/eval/src/eval_handler.c
+0x00761318  (CSRR_PTR->dedicated_mode_params.asgn_type == RMC_HO_CMD_FROM_UTRAN) || (CSRR_PTR->dedicated_mode_params.asgn_type == RMC_HO_CMD_FROM_EUTRAN)
+0x007630F2  modem/gas/rrm/rmc/src/rmc_interrat_cell_resel_procs.c
+0x00763156  lte_target_cell_ptr != NULL
+0x00763220  modem/gas/rrm/rmc/src/rmc_interrat_meas_procs.c
+0x00763899  modem/gas/common/src/rr_lte_para_decode.c
+0x0076947E  VoLTE_Setting_SIP_Force_Use_UDP
+0x007694C2  VoLTE_Setting_SIP_TCP_On_Demand
+0x00769506  VoLTE_Setting_SIP_TCP_MTU_Size
+0x0076C200  VoLTE_Setting_SIP_Force_Use_UDP
+0x0076C266  VoLTE_Setting_SIP_TCP_On_Demand
+0x0076C2CC  VoLTE_Setting_SIP_TCP_MTU_Size
+0x007725A6  rac_ptr_g->nvram_rat_mode != RAT_NONE
+0x007725CC  rac_ptr_g->rat_mode != RAT_NONE
+0x00772634  MSG_ID_INVALID_TYPE != ((rat_tcm_ptr_g)->rat_tcm_sib_tab[context_num].app_req_queue.deact_req.msg_id)
+0x0077269A  modem/l4/tcm/rat_tcm/src/rat_tcm_context.c
+0x007726C5  modem/l4/tcm/rat_tcm/src/rat_tcm_utils.c
+0x00779DB4   abcdefghijklmnopqrstuvwxyz     rat_tcm_delete_pending_23g_mt_primary_pdp()
+0x00779E00  modem/l4/tcm/rat_tcm/src/rat_tcm_fsm.c
+0x0077CF7C  modem/ll1/src/mll1_eutran.c
+0x0077F2DE  ##lte_voice_csr_main: not support, msg_id = %d
+0x0077F5D7  VOLTE_FM_SearchFrames_align
+0x0077F5F3  VOLTE_FM_CountFrames
+0x0077F608  VOLTE_FM_Config
+0x0077F618  VOLTE_FM_GetFrames
+0x0077FAFB  VOLTE_FM_CountFrames_align
+0x0077FB16  VOLTE_FM_SearchFrames
+0x0077FB2C  VOLTE_FM_Shift
+0x0077FB3B  VOLTE_FM_GetFrames_align
+0x0078055B  %s: VoLTE_Event_IPv4 ebi:%d rtp dst port:%d src port:%d
+0x00780593  %s: VoLTE_Event_IPv6 ebi:%d rtp dst port:%d src port:%d
+0x00780660  modem/lte_sec/ltm_multi/src/ltm.c
+0x00782AF5  mml1_rf_ctrl.curr_rat_mask==0
+0x00782CDC  mml1_mipi_ctrl.curr_rat_mask!=0
+0x00782CFC  mml1_mipi_ctrl.curr_rat_mask==0
+0x007831D8  lte_band > 0
+0x00783213  (band_cnt == 0) || ((band_cnt != 0) && (lte_band_list_ptr != NULL))
+0x00783257  NULL != lte_band_list_ptr
+0x007842D1  modem/nwsel/src/nwsel_rat_ctrl.c
+0x00784F6D  mm_plmn_list_req_ptr->rat != RAT_NONE
+0x00785079  RATCM_PTR->remaining_list_req_rat < RAT_GSM_UMTS
+0x0078AF74  modem/lte_sec/el1/tstm/src/test_mode.c
+0x0078BFB3  (pDac->band_ind==(LTE_Band)bandIndx)&&(pPa->band_ind==(LTE_Band)bandIndx)
+0x0078C013  g_rssiTbl.bandIndex==(LTE_Band)bandIndx
+0x0078C8E9   modem/lte_sec/el1/tstm/src/tstm_emac_tx.h
+0x0078C97A  modem/lte_sec/el1/tstm/src/tstm_emac_common.c
+0x0078CA69  modem/lte_sec/el1/tstm/src/tstm_emac_tti_process.c
+0x0078CBC4  modem/lte_sec/el1/tstm/src/tstm_emac_rx.h
+0x0078CC02  modem/lte_sec/el1/tstm/src/tstm_emac_tti_process.h
+0x0078CC4F  modem/lte_sec/el1/tstm/src/tstm_emac_tx.c
+0x0079A550  modem/uas/urr/common/src/other_rat_to_uas_ifc.c
+0x0079A9D9  modem/uas/urr/meme/src/rrc_meme_lte_layer.c
+0x0079AA17  pEURATFreqList->numElements <= MAX_NUM_EUTRA_FREQ
+0x0079AA8C  pEURATFreqList->numElements <= MAX_MEAS_IRAT_FREQ
+0x007A40FB  modem/lte_sec/edyn/src/edyn_ert_service.c
+0x007A4152  modem/lte_sec/el1/tx/src/el1tx_tstm.c
+0x007A4AF4  etcm_msgContPutNextMsg(cont, MSG_ID_TCM_RAT_TCM_INIT_DEACTIVATE_CONTEXT_IND, deactList->deact_list[i]) == KAL_TRUE
+
+===== nvram  (95 hits) =====
+0x007029A1  [Category] NVRAM: HSDPA=%d HSUPA=%d, HW: HSDPA=%d HSUPA=%d
+0x00703022  NVRAM_DPA_CAT
+0x00703030  NVRAM_UPA_CAT
+0x00704CA8  3G RXD detect diversity antenna OFF, but NVRAM configure ON!!!
+0x007069C0  [3G ANT SEL] antSel write = %d, write NVRAM = %d
+0x0071B73B  NVRAM Q
+0x00721B67  NVRAM module is not existed.
+0x00722038  [DHL] Auto save filters to nvram
+0x00722C8A  Filters are set successfully but not saved to NVRAM!!
+0x00739838  NVRAM_EF_EL1_RF_RX_PATH_CONFIG_SIZE==packed_peer_buff_len
+0x0073F0E3  (LID_Dac<=NVRAM_EF_EL1_TXDAC_END)&&(LID_Dac>=NVRAM_EF_EL1_TXDAC_START)
+0x0073F12A  (LID_Pa<=NVRAM_EF_EL1_TXPAOCTLEV_END)&&(LID_Pa>=NVRAM_EF_EL1_TXPAOCTLEV_START)
+0x0073F179  (LID<=NVRAM_EF_EL1_TXPAOCTLEV_END)&&(LID>=NVRAM_EF_EL1_TXPAOCTLEV_START)
+0x0073F1C2  (LID<=NVRAM_EF_EL1_RSSIGAINTBL_END)&&(LID>=NVRAM_EF_EL1_RSSIGAINTBL_START)
+0x00743BF1  ilm_ptr->src_mod_id == MOD_NVRAM
+0x00743C32  ilm_ptr->msg_id == MSG_ID_NVRAM_WRITE_CNF
+0x00743C5C  ((nvram_write_cnf_struct*)(ilm_ptr->local_para_ptr))->file_idx == NVRAM_EF_EPSLOCI_EPSNSC_TIN_LID
+0x00743CBE  m_nvram_write_processing == KAL_TRUE
+0x00748030  modem/ephy/ephy_rf/ephy_rf_nvram_data.c
+0x007580AA  middleware/meta/ft/src/ft_fnc_nvram.c
+0x007622B3  gas_custom_get_num_of_specific_channels() != 0
+0x007686C9  (nvram_read_cnf->file_idx == NVRAM_EF_IMS_PROFILE_LID)
+0x0076870D  (sizeof(imc_nvram_profile_struct) == imcf_msg_get_data_size(msg_ptr, 0))
+0x00768853  set_init_read_nvram_ready
+0x00768A42  (!priv_ptr->nvram_read_count)
+0x00768E41  imc_sim_set_nvram
+0x00768E81  copy sim %p nvram
+0x00768E93  reset sim %p nvram
+0x0077176B  NVRAM READ CNF: src_id < RMMI_SRC
+0x007724D0  read_cnf->result == NVRAM_IO_ERRNO_OK || read_cnf->result == NVRAM_IO_ERRNO_INIT
+0x00772521  0 < rac_ptr_g->nvram_write_counter
+0x007725A6  rac_ptr_g->nvram_rat_mode != RAT_NONE
+0x007780D1  pdu_len == (aux_info->nvram_rec_amount * 40)
+0x0077812F  pdu_length == (aux_info->nvram_rec_amount * SMSAL_SMS_ME_LEN)
+0x0077C054  modem/l4/phb/src/phb_nvram_access.c
+0x0077EFBB  %s: write nvram!
+0x00782B82  (mml1_custom_CombinedConfigIdx) < (mml1_rf_drdi_dynamic_init_param.mml1_custom_param.mml1_custom_total_set_nums)
+0x00783D84  service/nvram/src/nvram_el1def.c
+0x00783DB2  sizeof(stack_statistics_struct) < MAX_NVRAM_RECORD_SIZE
+0x00783DEA  service/nvram/src/nvram_interface.c
+0x00783E20  service/nvram/src/nvram_io.c
+0x00783E5C  service/nvram/src/nvram_l1def.c
+0x00783E8A  _NVRAM__YES_
+0x00783E97   _NVRAM__NO_
+0x00783EB0  service/nvram/src/nvram_main.c
+0x00783EF3  Z:\NVRAM\SWCHANGE
+0x00783F05  Z:\NVRAM\SWCHANGE.TXT
+0x00783F44  Z:\NVRAM\NVD_DATA
+0x00783F56  Z:\NVRAM\NVD_CORE
+0x00783F68  Z:\NVRAM\CALIBRAT
+0x00783F7A  Z:\NVRAM\NVD_IMEI
+0x00783F94  Z:\NVRAM\IMPORTNT
+0x00783FA6  service/nvram/src/nvram_multi_folder.c
+0x00783FD9  service/nvram/src/nvram_ul1def.c
+0x0078400F  service/nvram/src/nvram_util.c
+0x00784032  Z:\NVRAM
+0x0078403B  service/nvram/src/nvram_drval_fat.c
+0x00784064  service/nvram/src/nvram_handler_read.c
+0x0078408B  nvram_read_req != NULL
+0x007840A2  service/nvram/src/nvram_handler_reset.c
+0x007840CA  nvram_reset_req != NULL
+0x007840E2  service/nvram/src/nvram_handler_startup.c
+0x0078410C  nvram_startup_req != NULL
+0x00784126  service/nvram/src/nvram_handler_write.c
+0x0078414E  nvram_write_req
+0x0078417D  service/nvram/src/nvram_ilm.c
+0x007841A0  service/nvram/sec/nvram_sec.c
+0x007841EB  nvram_write_imei_req
+0x0078A993  The NVRAM setting disables SWLA addon
+0x0078AB7E  g _KTMDIRHHRIDMTK__KTMDIRHHRIDMTK_service/sys_svc_sec/custom/src/cust_chl_support.c
+0x0078C03B  NVRAM_EF_EL1_CTRL_REG_RW_SIZE==packed_peer_buff_len
+0x0078C06F  (pIlm->msg_id==MSG_ID_NVRAM_READ_CNF)&& (pReadCfnMsg->access_id==CTRL_REG_NVRAM_R_ID)&& (pReadCfnMsg->file_idx==NVRAM_EF_EL1_CTRL_REG_RW_LID)
+0x0078C130  (pIlm->msg_id==MSG_ID_NVRAM_WRITE_CNF)&& (pWriteCfnMsg->access_id==CTRL_REG_NVRAM_W_ID)&& (pWriteCfnMsg->file_idx==NVRAM_EF_EL1_CTRL_REG_RW_LID)
+0x0078C1C1  NVRAM_EF_EL1_DSPLOGFILTER_SIZE==packed_peer_buff_len
+0x0078C1F6  (pIlm->msg_id==MSG_ID_NVRAM_WRITE_CNF)&& (pWriteCfnMsg->access_id==DSP_LOG_NVRAM_W_ID)&& (pWriteCfnMsg->file_idx==NVRAM_EF_EL1_DSPLOGFILTER_LID)
+0x007A2344  custom/modem/common/ps/custom_atcmd_parse.c
+0x007A23B4  custom/modem/common/custom_ecc.c
+0x007A24AC  custom/modem/common/ps/custom_em.c
+0x007A24CF  custom/modem/common/ps/custom_gprs_pdp_value_check.c
+0x007A2573  custom/modem/common/ps/custom_l4_utility.c
+0x007A279B  custom/modem/common/ps/custom_nvram_extra.c
+0x007A282B  nvram_ef_ms_security_obj_g[source].smu_security_info_ptr != NULL
+0x007A342C  custom/driver/drv/misc_drv/MT6795_HIAU/DEFAULT/custom_sim_driver.c
+0x007A36C5  HTCDBG: [SDR] custom_htc_sdr_hdlr(): CMD AT+HTC_SDR? -> SDR_MODE=%d, SDR_PS_STATE=%d
+0x007A371A  HTCDBG: [SDR] custom_htc_sdr_hdlr(): SDR_ScanDone=%d, SDR_mode1_first_URC_sent=%d, SDR_mode2_URC_sent=%d
+0x007A3783  HTCDBG: [SDR] custom_htc_sdr_hdlr(): reply +HTC_SDRQ: %d,0x14
+0x007A37C1  HTCDBG: [SDR] custom_htc_sdr_hdlr(): reply +HTC_SDRQ: %d,d. Network busy: searching or registering
+0x007A3845  HTCDBG: [SDR] custom_htc_sdr_hdlr(): SDR_MODE=%d , SDR_PS_STATE=%d
+0x007A3888  HTCDBG: [SDR] custom_htc_sdr_hdlr(): CMD AT+HTC_SDR=%d
+0x007A38BF  HTCDBG: [SDR] custom_htc_sdr_hdlr(): set SDR_MODE from 2 to 0, set SDR_ScanDone to false
+0x007A3918  HTCDBG: [SDR] custom_htc_sdr_hdlr(): SDR find PS service, change to Auto mode
+0x007A3966  HTCDBG: [SDR] custom_htc_sdr_hdlr(): incorrect parameter of AT+HTC_SDR
+0x007A39AD  HTCDBG: [SDR] custom_command_hdlr(): ALPS02109835 Mtk fix for reply ok 
+0x007A39F5  HTCDBG: [SDR] custom_command_hdlr(): ALPS02109835 Mtk fix for reply error 
+0x007A419C  write_cnf->result == NVRAM_IO_ERRNO_OK || write_cnf->result == NVRAM_IO_ERRNO_INIT
+
+===== rmmi  (28 hits) =====
+0x0077176B  NVRAM READ CNF: src_id < RMMI_SRC
+0x00772724  modem/l4/atci/src/rmmi_analyzer.c
+0x007728E2  modem/l4/atci/src/rmmi_ind.c
+0x007737FA  modem/l4/atci/src/rmmi_msghdlr.c
+0x0077381B  cid < RMMI_MAX_CHANNEL_NUMBER
+0x00773839  Warning: RMMI uart_input_queue Full!
+0x0077385E  RMMI: online state
+0x00773871  RMMI: ClrTxBuffer
+0x00775550  modem/l4/atci/src/rmmi_rsp.c
+0x00775BF6  modem/l4/atci/src/rmmi_rspfmttr.c
+0x0077604E  modem/l4/atci/src/rmmi_utility.c
+0x00776A3B  HTCDBG:[SDR] rmmi_cops_hdlr(): URC +HTC_SDR: 1,f
+0x00776A6C  HTCDBG:[SDR] rmmi_cops_hdlr(): call l4c_nw_get_plmn_list_req()
+0x00776AAB  HTCDBG:[SDR] rmmi_cops_hdlr(): l4c_nw_get_plmn_list_req() return ERROR
+0x00776AF2  HTCDBG:[SDR] rmmi_cops_hdlr(): URC +HTC_SDR: 2,2 for user to retry SDR later
+0x00776B3F  HTCDBG:[SDR] rmmi_cops_hdlr(): SDR_MODE=2, reply OK to AT+COPS=0
+0x00776B80  HTCDBG:[SDR] rmmi_cops_hdlr(): try SDR_plmn_scan_list[%d],plmn %s,rat %d
+0x00776BC9  HTCDBG:[SDR] rmmi_cops_hdlr(): l4c_nw_exe_cops_req() return error, try next PLMN
+0x00776C1A  HTCDBG:[SDR] rmmi_cops_hdlr(): URC +HTC_SDR: 2,2 -> all available PLMN are tried
+0x00776CA3  HTCDBG:[SDR] rmmi_cops_hdlr(): URC +HTC_SDR: 1,e
+0x0077710C  modem/l4/atci/src/rmmi_validator_phb.c
+0x0077721C  modem/l4/atci/src/rmmi_validator_sim.c
+0x007773AD  modem/l4/atci/src/rmmi_validator_sms.c
+0x007775A7  modem/l4/atci/src/rmmi_validator_tcm.c
+0x00779E97  modem/l4/atci/src/rmmi_basic_val.c
+0x0077AC41  modem/l4/atci/src/rmmi_validator_cc.c
+0x0077ACFD  modem/l4/atci/src/rmmi_validator_ciss.c
+0x0077AD55  modem/l4/atci/src/rmmi_validator_em.c
+
+===== atcmd  (72 hits) =====
+0x000B64C4  +FJH
+0x000B64DA  +FEH
+0x000FB8EC  +I3F
+0x0011E748  +F8F
+0x0044E602  +FAF
+0x00530836  +FUJ
+0x0053E620  +FFI
+0x005B2AB0  +FDI
+0x005DA8D6  +HAF
+0x0076AFA6  +CMGS
+0x0076B6E0  +CREG
+0x0076BC10  +CMGS
+0x0076BC34  +EMGS
+0x0076BC58  +EIMSCNMA
+0x0076E740  +ECONF
+0x0076E788  +ECCTRL
+0x0076E9A4  +ECHUP
+0x0076E9C8  +CHLD
+0x0076E9EC  +VTS
+0x0076EA10  +EVTS
+0x0076EA34  +CEER
+0x0076EA58  +CLCC
+0x0076EAA0  +CHUP
+0x0076EAC4  +EVADSMOD
+0x0076EAE8  +EVADSREP
+0x0076EB30  +EIMS
+0x0076EB4C  +ECFGSET
+0x0076EB68  +ECFGGET
+0x0076EB84  +CMEE
+0x0076EBA0  +EPOF
+0x0076EBBC  +CFUN
+0x0076EBD8  +EFUN
+0x0076EBF4  +ECCP
+0x0076EC48  +EIMSCNMA
+0x0076EC64  +ECEMODE
+0x0076EC80  +CIREPI
+0x0076ECB8  +ECAMPON
+0x0076ECD4  +EIMSINFO
+0x0076ECF0  +ESMSOIP
+0x0076ED0C  +EAIC
+0x0076ED28  +CIREPI
+0x0076ED44  +CIREPH
+0x0076ED60  +CNEMS1
+0x0076ED7C  +ECVMOD
+0x0076ED98  +ECEVDP
+0x0076EDB4  +ECEMODE
+0x0076EDD0  +ERAT
+0x0076EDEC  +EIRAT
+0x0076EE08  +ENW
+0x0076EE24  +ECAMPON
+0x0076EE40  +CREG
+0x0076EE5C  +CGREG
+0x0076EE78  +CEREG
+0x0076EE94  +EIMSINFO
+0x0076EEB0  +ECPI
+0x0076EECC  +ESMMA
+0x0076EEE8  +CRING
+0x0076EF04  +CNEMS1
+0x0076EF20  +CGREG
+0x0076EF3C  +CEREG
+0x0076EF58  +ESTKCNUM
+0x0076EF74  +ERLM
+0x0076EF90  +ERLQ
+0x007728BC  +CCWV
+0x00772A98  +CEREG
+0x00772A9F  +CGREG
+0x0077377C  +ECODE33
+0x00776985  +COPS
+0x0077698B  +EOPS
+0x00777765  +CGTFTRDP
+0x00777808  +CGTFT
+0x007BB5A6  +FXJ
+
+===== sdr  (93 hits) =====
+0x00771815  HTCDBG:[SDR] l4crac_plmn_list_cnf_hdlr(): Copy available PLMN list
+0x00771858  HTCDBG:[SDR] l4crac_plmn_list_cnf_hdlr(): SDR_plmn_scan_list[%d],plmn %s,status %d,rat %d
+0x007718B2  HTCDBG:[SDR] l4crac_plmn_list_cnf_hdlr(): try SDR_plmn_scan_list[%d]
+0x007718F7  HTCDBG:[SDR] l4crac_plmn_list_cnf_hdlr(): l4c_nw_exe_cops_req() return error, try next PLMN
+0x00771961  HTCDBG:[SDR] l4crac_plmn_list_cnf_hdlr(): URC +HTC_SDR: 2,2 -> all available PLMN are tried
+0x007719BD  HTCDBG:[SDR] l4crac_plmn_list_cnf_hdlr(): SDR_MODE=2, reply OK to AT+COPS=0
+0x00771A09  HTCDBG.FN: simIndex %d, check sent_already %d
+0x00771A37  HTCDBG.FN: simIndex %d, set sent_already %d
+0x00771A63  HTCDBG.FN: reg_state_ind, simIndex %d
+0x00771A89  +HTCDBG: [IVSR] %d %d(4) %d(3) %d
+0x00771ABD  HTCDBG: UMTS, current sim_index %d
+0x00771AE0  HTCDBG: ECIO Signal filter L1 invalid value %d is detected and use previous %d
+0x00771B2F  HTCDBG: ECIO Signal filter L1 invalid value %d is detected, no previous value available %d
+0x00771B8A  HTCDBG: Signal filter 3G EcIo smoothed, original=%d, new=%d, len=%d
+0x00771BCE  HTCDBG: Signal filter 3G EcIo no need to smooth, original=%d, new=%d, len=%d
+0x00771C1B  HTCDBG: RSCP Signal filter L1 invalid value %d is detected and use previous %d
+0x00771C6A  HTCDBG: RSCP Signal filter L1 invalid value %d is detected, no previous value available %d
+0x00771CC5  HTCDBG: filt_strong_rssi_len=%d
+0x00771CE5  HTCDBG: Signal filter 3G RSCP smoothed, original=%d, new=%d, len=%d
+0x00771D29  HTCDBG: Signal filter 3G RSCP no need to smooth, original=%d, new=%d
+0x00771D6E  HTCDBG: GSM, current sim_index %d
+0x00771D90  HTCDBG: RSSI Signal filter L1 invalid value %d detected and use previous %d
+0x00771DDC  HTCDBG: RSSI Signal filter L1 invalid value %d detected, no previous value available %d
+0x00771E34  HTCDBG: Signal filter 2G RSSI smoothed, original=%d, new=%d, len=%d
+0x00771E78  HTCDBG: Signal filter 2G RSSI no need to smooth, original=%d, new=%d
+0x00771EBD  HTCDBG: LTE, current sim_index %d
+0x00771EDF  HTCDBG: RSRQ Signal filter L1 invalid value %d is detected and use previous %d
+0x00771F2E  HTCDBG: RSRQ Signal filter L1 invalid value %d is detected, no previous value available %d
+0x00771F89  HTCDBG: Signal filter LTE RSRQ smoothed, original=%d, new=%d, len=%d
+0x00771FCE  HTCDBG: Signal filter LTE RSRQ no need to smooth, original=%d, new=%d, len=%d
+0x0077201C  HTCDBG: RSRP Signal filter L1 invalid value %d is detected and use previous %d
+0x0077206B  HTCDBG: RSRP Signal filter L1 invalid value %d is detected, no previous value available %d
+0x007720C6  HTCDBG: Signal filter LTE RSRP smoothed, original=%d, new=%d, len=%d
+0x0077210B  HTCDBG: Signal filter LTE RSRP no need to smooth, original=%d, new=%d
+0x00772151  HTCDBG: Signal filter system change, original=%d, new=%d
+0x00772276  HTCDBG.FN:sim_error_ind, simIndex %d, cause %d
+0x00772761  [HTCDBG][FAKE UI] is_ignore_reg efun: %d sim: %d manual_first_reg = %d
+0x007727BD  +HTCDBG: Fake UI timer expired %d
+0x007727FE  [HTCDBG][SIGNAL BAR] skip +ECSQ URC since rat is not same or ecsq is disabled, current act = %d, sig1 = %d, sig2 = %d
+0x00772AA6  HTCDBG:[SDR] l4c_nw_reg_state_rind(): SDR_MODE=%d, SDR_PS_STATE=%d
+0x00772AE9  HTCDBG:[SDR] l4c_nw_reg_state_rind(): cur_sim_map %d (0:SIM1, 1:SIM2)
+0x00772B2F  HTCDBG:[SDR] l4c_nw_reg_state_rind(): SDR_creg_state=%d, SDR_cgreg_state=%d
+0x00772B7B  HTCDBG:[SDR] l4c_nw_reg_state_rind(): cause=%d, domain=%d
+0x00772BB5  HTCDBG:[SDR] l4c_nw_reg_state_rind(): URC +HTC_SDR: %d,0x14
+0x00772BF1  HTCDBG:[SDR] l4c_nw_reg_state_rind(): URC +HTC_SDR: %d,%d
+0x00772C2B  HTCDBG:[SDR] l4c_nw_reg_state_rind(): Ignore URC +HTC_SDR: %d,%d
+0x00772C6C  [HTCDBG][Fake UI] Stack %d domain %d attach %d CS %d %d %d PS %d %d %d act %d rat %d
+0x00772CC1  [HTCDBG] Create FREG_TIMER
+0x00772CDC  +HTCDBG: Start FAKE UI %d,%d,%d,%d
+0x00772CFF  +HTCDBG: Stop FAKE UI %d %d %d
+0x00772D1E  [HTCDBG][FAKE UI] report reg for rat changed in CS or CSPS
+0x00772D59  [HTCDBG][FAKE UI] report reg for rat changed in PS or CSPS
+0x00772D94  [HTCDBG][FAKE UI] report PS directy due to no auto attach
+0x00772E0A  [HTCDBG][SIGNAL BAR] report +ECSQ URC for CS rat changed, Act = %d
+0x00772EC7  [HTCDBG][SIGNAL BAR] report +ECSQ URC for PS rat changed, Act = %d
+0x00772F1B  [HTCDBG][ManualSelection] trigger for cops query. domain = %d
+0x00772F73  HTCDBG: Reset signal bar filter parameters for sim_index %d
+0x00772FAF  [HTCDBG][FAKE UI] rat non. Don't cache cs in service value
+0x00772FEA  [HTCDBG][FAKE UI] reset manual first reg flag since UE camps on NW
+0x0077302D  [HTCDBG][FAKE UI] rat non. Don't cache ps in service value
+0x00773068  [HTCDBG][FAKE UI] set cgreg to UNKNOWN because of detach
+0x00773106  [HTCDBG][SIGNAL BAR] ignore original +ECSQ URC, Act = %d
+0x007732DA  [HTCDBG][IVSR] skip +EIND URC, mcc = %d %d %d, cause = %d
+0x00775601  HTCDBG:[SDR] l4c_nw_exe_cops_rrsp(): SDR_MODE=2, reply OK to AT+COPS=0
+0x007769A3  [HTCDBG][ManualSelection] Register to home network (from cops). change to auto mode
+0x007769F7  [HTCDBG][FAKE UI] Same with PLMN of manual selection. Don't fake it
+0x00776A3B  HTCDBG:[SDR] rmmi_cops_hdlr(): URC +HTC_SDR: 1,f
+0x00776A6C  HTCDBG:[SDR] rmmi_cops_hdlr(): call l4c_nw_get_plmn_list_req()
+0x00776AAB  HTCDBG:[SDR] rmmi_cops_hdlr(): l4c_nw_get_plmn_list_req() return ERROR
+0x00776AF2  HTCDBG:[SDR] rmmi_cops_hdlr(): URC +HTC_SDR: 2,2 for user to retry SDR later
+0x00776B3F  HTCDBG:[SDR] rmmi_cops_hdlr(): SDR_MODE=2, reply OK to AT+COPS=0
+0x00776B80  HTCDBG:[SDR] rmmi_cops_hdlr(): try SDR_plmn_scan_list[%d],plmn %s,rat %d
+0x00776BC9  HTCDBG:[SDR] rmmi_cops_hdlr(): l4c_nw_exe_cops_req() return error, try next PLMN
+0x00776C1A  HTCDBG:[SDR] rmmi_cops_hdlr(): URC +HTC_SDR: 2,2 -> all available PLMN are tried
+0x00776C6B  [HTCDBG][FAKE UI] set manual first flag, don't fake reg
+0x00776CA3  HTCDBG:[SDR] rmmi_cops_hdlr(): URC +HTC_SDR: 1,e
+0x00776D3A  HTCDBG: BLC %d, ret_val %d
+0x00776D5F  HTCDBG.FN: efun, ret_val %d, fun %d, simIndex %d
+0x00776E59  [HTCDBG][SIGNAL BAR] report cache value for +ECSQ query, Act = %d
+0x0077753D  [HTCDBG][FAKE UI] Force to response value for +CGREG read command
+0x0077BCC0  [HTCDBG][FDN] In TW, 110/119 should be dialed as normal call even FDN is enabled
+0x007A3658  HTCDBG: SBPID = %d, TC01 = %d, PLMN_SAS = %d
+0x007A36C5  HTCDBG: [SDR] custom_htc_sdr_hdlr(): CMD AT+HTC_SDR? -> SDR_MODE=%d, SDR_PS_STATE=%d
+0x007A371A  HTCDBG: [SDR] custom_htc_sdr_hdlr(): SDR_ScanDone=%d, SDR_mode1_first_URC_sent=%d, SDR_mode2_URC_sent=%d
+0x007A3783  HTCDBG: [SDR] custom_htc_sdr_hdlr(): reply +HTC_SDRQ: %d,0x14
+0x007A37C1  HTCDBG: [SDR] custom_htc_sdr_hdlr(): reply +HTC_SDRQ: %d,d. Network busy: searching or registering
+0x007A3845  HTCDBG: [SDR] custom_htc_sdr_hdlr(): SDR_MODE=%d , SDR_PS_STATE=%d
+0x007A3888  HTCDBG: [SDR] custom_htc_sdr_hdlr(): CMD AT+HTC_SDR=%d
+0x007A38BF  HTCDBG: [SDR] custom_htc_sdr_hdlr(): set SDR_MODE from 2 to 0, set SDR_ScanDone to false
+0x007A3918  HTCDBG: [SDR] custom_htc_sdr_hdlr(): SDR find PS service, change to Auto mode
+0x007A3966  HTCDBG: [SDR] custom_htc_sdr_hdlr(): incorrect parameter of AT+HTC_SDR
+0x007A39AD  HTCDBG: [SDR] custom_command_hdlr(): ALPS02109835 Mtk fix for reply ok 
+0x007A39F5  HTCDBG: [SDR] custom_command_hdlr(): ALPS02109835 Mtk fix for reply error 

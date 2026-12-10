@@ -1,0 +1,57 @@
+=== ephy_rf_setRFMipiDataTable entry ===
+
+C:\Users\resalat\AppData\Local\Temp\opencode\r173f.elf:     file format elf32-littlearm
+
+
+Disassembly of section ROM:
+
+001ec880 <ephy_rf_setRFMipiDataTable>:
+  1ec880:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}
+  1ec884:	4b97      	ldr	r3, [pc, #604]	; (1ecae4 <ephy_rf_setRFMipiDataTable+0x264>)
+  1ec886:	881b      	ldrh	r3, [r3, #0]
+  1ec888:	2b01      	cmp	r3, #1
+  1ec88a:	b085      	sub	sp, #20
+  1ec88c:	4604      	mov	r4, r0
+  1ec88e:	f040 8125 	bne.w	1ecadc <ephy_rf_setRFMipiDataTable+0x25c>
+  1ec892:	f8df 8294 	ldr.w	r8, [pc, #660]	; 1ecb28 <ephy_rf_setRFMipiDataTable+0x2a8>
+  1ec896:	2500      	movs	r5, #0
+  1ec898:	f8df 9290 	ldr.w	r9, [pc, #656]	; 1ecb2c <ephy_rf_setRFMipiDataTable+0x2ac>
+  1ec89c:	f04f 0b18 	mov.w	fp, #24
+  1ec8a0:	f8df a28c 	ldr.w	sl, [pc, #652]	; 1ecb30 <ephy_rf_setRFMipiDataTable+0x2b0>
+  1ec8a4:	4b90      	ldr	r3, [pc, #576]	; (1ecae8 <ephy_rf_setRFMipiDataTable+0x268>)
+  1ec8a6:	6018      	str	r0, [r3, #0]
+  1ec8a8:	fb0b f605 	mul.w	r6, fp, r5
+  1ec8ac:	b2af      	uxth	r7, r5
+  1ec8ae:	2301      	movs	r3, #1
+  1ec8b0:	f858 0f04 	ldr.w	r0, [r8, #4]!
+  1ec8b4:	eb0a 0106 	add.w	r1, sl, r6
+  1ec8b8:	463a      	mov	r2, r7
+  1ec8ba:	f7ff f851 	bl	1eb960 <mipi_subfreq_pre_scan>
+  1ec8be:	4a8b      	ldr	r2, [pc, #556]	; (1ecaec <ephy_rf_setRFMipiDataTable+0x26c>)
+  1ec8c0:	2300      	movs	r3, #0
+  1ec8c2:	1991      	adds	r1, r2, r6
+  1ec8c4:	f859 0f04 	ldr.w	r0, [r9, #4]!
+  1ec8c8:	463a      	mov	r2, r7
+  1ec8ca:	3501      	adds	r5, #1
+  1ec8cc:	f7ff f848 	bl	1eb960 <mipi_subfreq_pre_scan>
+  1ec8d0:	2d0e      	cmp	r5, #14
+  1ec8d2:	d1e9      	bne.n	1ec8a8 <ephy_rf_setRFMipiDataTable+0x28>
+  1ec8d4:	4b86      	ldr	r3, [pc, #536]	; (1ecaf0 <ephy_rf_setRFMipiDataTable+0x270>)
+  1ec8d6:	881b      	ldrh	r3, [r3, #0]
+  1ec8d8:	2b01      	cmp	r3, #1
+  1ec8da:	d10f      	bne.n	1ec8fc <ephy_rf_setRFMipiDataTable+0x7c>
+  1ec8dc:	4e85      	ldr	r6, [pc, #532]	; (1ecaf4 <ephy_rf_setRFMipiDataTable+0x274>)
+  1ec8de:	2500      	movs	r5, #0
+  1ec8e0:	4f85      	ldr	r7, [pc, #532]	; (1ecaf8 <ephy_rf_setRFMipiDataTable+0x278>)
+  1ec8e2:	f04f 0818 	mov.w	r8, #24
+  1ec8e6:	fb08 7105 	mla	r1, r8, r5, r7
+  1ec8ea:	b2aa      	uxth	r2, r5
+  1ec8ec:	2302      	movs	r3, #2
+  1ec8ee:	f856 0f04 	ldr.w	r0, [r6, #4]!
+  1ec8f2:	3501      	adds	r5, #1
+  1ec8f4:	f7ff f834 	bl	1eb960 <mipi_subfreq_pre_scan>
+  1ec8f8:	2d05      	cmp	r5, #5
+  1ec8fa:	d1f4      	bne.n	1ec8e6 <ephy_rf_setRFMipiDataTable+0x66>
+  1ec8fc:	4620      	mov	r0, r4
+  1ec8fe:	f7ff fd59 	bl	1ec3b4 <mipi_dram_addr_composite>
+

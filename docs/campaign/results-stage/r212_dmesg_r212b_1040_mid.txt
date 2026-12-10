@@ -1,0 +1,1288 @@
+<7>[   33.154369]-(0)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=S
+<7>[   33.154622]-(0)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=R
+<7>[   33.155144]-(1)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=R
+<7>[   33.155493]-(1)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=x
+<7>[   33.156060]-(1)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=x
+<7>[   33.157058]-(1)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=x
+<7>[   33.159769]-(1)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=x
+<7>[   33.163311]-(3)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=x
+<7>[   33.169907]-(3)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=x
+<7>[   33.182898]-(1)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=x
+<6>[   33.189830] (1)[57:fuse_log][BLOCK_TAG] FUSEIO {3011:R(8192,2,3447),W(1,1,585)}{3011:getxattr(0,1,100)}{3011:flush(0,3,110)}{3011:release(0,3,17)}{3011:getattr(0,6,330)}{3011:unlink(1,1,2086)}{3011:lookup(0,2,358)}{3011:open(0,2,107)}{3115:setattr(0,2,597)}{3136:lookup(0,2,883)}{3137:setattr(0,2,115)}
+<5>[   33.191277] (2)[438:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<7>[   33.208683]-(2)[1530:Binder_6][1530:Binder_6] sig 9 to [2121:widget.hmsproc2] stat=x
+<7>[   33.211223]-(1)[2130:Heap thread poo][2130:Heap thread poo] sig 17 to [380:main] stat=S
+<5>[   33.225787] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<14>[   33.230349] (4)[216:ueventd]init: restorecon_recursive: /sys/kernel/slab/:t-0000016
+<14>[   33.230629] (4)[216:ueventd]init: restorecon_recursive: /sys/kernel/slab/ecryptfs_inode_cache
+<14>[   33.230711] (4)[216:ueventd]init: restorecon_recursive: /sys/kernel/slab/:t-0000576
+<7>[   33.231313]-(2)[2571:insmod][2571:insmod] sig 17 to [2566:sh] stat=S
+<7>[   33.231803]-(4)[2566:sh][2566:sh] sig 17 to [1:init] stat=S
+<14>[   33.232264] (0)[1:init]init: waitpid returned pid 2566, status = 00000000
+<13>[   33.232294] (0)[1:init]init: process 'mocana-startup', pid 2566 exited
+<14>[   33.232325] (0)[1:init]init: PropSet [init.svc.mocana-startup:stopped] Start>>
+<14>[   33.232539] (0)[1:init]init: PropSet [init.svc.mocana-startup:stopped] Done
+<6>[   33.357988] (0)[1116:Thread-87]lm3697: value = 272, code = 116, bl_lsb = 0x4, lb_msb = 0xe
+<5>[   33.369830] (4)[111:disp_idlemgr][DDP/ddp_manager]path enable irq on scenario primary_disp, level 2
+<6>[   33.369849] (4)[111:disp_idlemgr]scenario primary_disp, module rdma0  enable irq level 2
+<5>[   33.369894] (4)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<6>[   33.370070] (4)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush add memout mva(0x100000)
+<6>[   33.374727] (3)[1116:Thread-87]lm3697: value = 205, code = 83, bl_lsb = 0x3, lb_msb = 0xa
+<6>[   33.378997] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush wait wdma sof
+<5>[   33.379025] (0)[111:disp_idlemgr][DDP/ddp_manager]modify handle ffffffc06fcac000 from primary_all to primary_rdma0_color_disp
+<6>[   33.391502] (2)[1116:Thread-87]lm3697: value = 138, code = 56, bl_lsb = 0x0, lb_msb = 0x7
+<5>[   33.395489] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_off
+<5>[   33.395510] (0)[111:disp_idlemgr][DDP/WDMA]wdma0_clock_off
+<5>[   33.395531] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout acquire mutex 1 , left mutex 0x1c!
+<5>[   33.395538] (0)[111:disp_idlemgr][DDP/ddp_manager]assign default irqs table index 0
+<5>[   33.395550] (0)[111:disp_idlemgr][DDP/ddp_manager]create handle ffffffc0288a4000 on scenario primary_ovl_memout
+<5>[   33.395557] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module ovl0 
+<5>[   33.395565] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module wdma0 
+<6>[   33.395572] (0)[111:disp_idlemgr][DISPCHECK]dpmgr create ovl memout path SUCCESS(ffffffc0288a4000)
+<5>[   33.395578] (0)[111:disp_idlemgr][DDP/ddp_manager]set scenario primary_ovl_memout mode: Cmd_Mode
+<5>[   33.395585] (0)[111:disp_idlemgr][DDP/ddp_manager]path init on scenario primary_ovl_memout
+<5>[   33.395606] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  ovl0 
+<5>[   33.395612] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_on
+<5>[   33.395634] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  wdma0 
+<5>[   33.395640] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<5>[   33.395704] (0)[111:disp_idlemgr][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_rdma0_color_disp
+<5>[   33.395711] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event VSYNC on scenario primary_rdma0_color_disp, irtbit 0x4000004
+<5>[   33.395719] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event FRAME_START on scenario primary_rdma0_color_disp, irtbit 0x4000002
+<4>[   33.395729] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0
+<4>[   33.395736] (0)[111:disp_idlemgr][MMDVFS][pid=111]CMD 0 0 0
+<4>[   33.395742] (0)[111:disp_idlemgr][MMDVFS][pid=111]INFO VR 0 0
+<4>[   33.395750] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[   33.395757] (0)[111:disp_idlemgr][MMDVFS][pid=111]FHD 0
+<2>[   33.395764] (0)[111:disp_idlemgr][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[   33.395772] (0)[111:disp_idlemgr][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<7>[   33.405708] (3)[3162:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<6>[   33.408020] (4)[1116:Thread-87]lm3697: value = 80, code = 29, bl_lsb = 0x5, lb_msb = 0x3
+<7>[   33.420835] (2)[1064:kworker/u16:5]binder: binder_flush: 3030 woke 3 threads
+<6>[   33.529465] (1)[3189:server]server[3189]: syscall 384
+<6>[   33.529482] (1)[3189:server]Code: e3a03000 e3a04000 e3a05000 ef000000 (e59f1040) 
+<6>[   33.529493] (1)[3189:server]CPU: 1 PID: 3189 Comm: server Tainted: P        W  O 3.10.61-g4cfafca #1
+<6>[   33.529502] (1)[3189:server]task: ffffffc01dec8000 ti: ffffffc01df40000 task.ti: ffffffc01df40000
+<6>[   33.529513] (1)[3189:server]PC is at 0xab2c749c
+<6>[   33.529518] (1)[3189:server]LR is at 0x0
+<6>[   33.529525] (1)[3189:server]pc : [<00000000ab2c749c>] lr : [<0000000000000000>] pstate: 60070010
+<6>[   33.529531] (1)[3189:server]sp : 0000000000000000
+<6>[   33.529536] (1)[3189:server]x29: 0000000000000000 x28: 0000000000000000 
+<6>[   33.529548] (1)[3189:server]x27: 0000000000000000 x26: 0000000000000000 
+<6>[   33.529558] (1)[3189:server]x25: 0000000000000000 x24: 0000000000000000 
+<6>[   33.529568] (1)[3189:server]x23: 0000000000000000 x22: 0000000000000000 
+<6>[   33.529578] (1)[3189:server]x21: 0000000000000000 x20: 0000000000000000 
+<6>[   33.529588] (1)[3189:server]x19: 0000000000000000 x18: 0000000000000000 
+<6>[   33.529598] (1)[3189:server]x17: 0000000000000000 x16: 0000000000000000 
+<6>[   33.529608] (1)[3189:server]x15: 0000000000000000 x14: 00000000ab1b8308 
+<6>[   33.529618] (1)[3189:server]x13: 00000000bbc91c30 x12: 00000000bbdf0bbf 
+<6>[   33.529628] (1)[3189:server]x11: 00000000ffffffff x10: 00000000bbc000a0 
+<6>[   33.529638] (1)[3189:server]x9 : 0000000000000000 x8 : 00000000bbdf0bbc 
+<6>[   33.529648] (1)[3189:server]x7 : 0000000000000180 x6 : 000000000000001c 
+<6>[   33.529658] (1)[3189:server]x5 : 0000000000000000 x4 : 0000000000000000 
+<6>[   33.529668] (1)[3189:server]x3 : 0000000000000000 x2 : 0000000000000001 
+<6>[   33.529678] (1)[3189:server]x1 : 0000000000000001 x0 : 00000000bbc91c7c 
+<6>[   33.529688] (1)[3189:server]
+<6>[   33.573945] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=41%, duty 210688922, period 504031300, req_cnt=471 
+<6>[   33.573961] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=1084292 sectors offset, req_cnt=44, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   33.573970] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=315588 sectors offset, req_cnt=427, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   33.573978] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=13349 kB/s, size: 360448 bytes, time:27 ms
+<6>[   33.573986] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=140204 kB/s, size: 25657344 bytes, time:183 ms
+<6>[   33.573995] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   33.574025] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {03101:00000:00000000:05318:21782528}{03115:00000:00000000:00106:00434176}{00822:00007:00028672:00000:00000000}{00818:00013:00053248:00000:00000000}{00881:00002:00008192:00000:00000000}{00386:00002:00008192:00000:00000000}{03137:00000:00000000:00514:02105344}{00001:00005:00020480:00000:00000000}{00392:00002:00008192:00000:00000000}{03179:00000:00000000:00001:00004096}{00391:00000:00000000:00011:00045056}{03162:00000:00000000:00194:00794624}{03082:00002:00008192:00000:00000000}{03194:00000:00000000:00052:00212992}{03195:00000:00000000:00042:00172032}{03189:00000:00000000:00026:00106496}
+<6>[   33.574039] (1)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:799532)(FD:884)(ND:16028)(WB:184)(NW:14972)
+<6>[   33.594836] (4)[2144:mmcqd/1][BLOCK_TAG] mmcqd:2144 Workload < 1%, duty 2257155, period 708945385, req_cnt=4 
+<6>[   33.594854] (4)[2144:mmcqd/1][BLOCK_TAG] mmcqd:2144 Read Diversity=64 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=1
+<6>[   33.594862] (4)[2144:mmcqd/1][BLOCK_TAG] mmcqd:2144 Read Throughput=31744 kB/s, size: 63488 bytes, time:2 ms
+<6>[   33.594871] (4)[2144:mmcqd/1][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:7 WDR:0 HDR:0 WW:4 NWW:0 HW:0
+<6>[   33.594883] (4)[2144:mmcqd/1][BLOCK_TAG] mmcqd pid:2144 {02294:00000:00000000:00065:00033280}{02293:00000:00000000:00064:00032768}
+<6>[   33.594891] (4)[2144:mmcqd/1][BLOCK_TAG] vmstat (FP:799532)(FD:884)(ND:16028)(WB:184)(NW:14972)
+<7>[   33.603117] (1)[3200:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   33.679705]-(3)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=S
+<7>[   33.679988]-(3)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=R
+<7>[   33.680215]-(4)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=x
+<7>[   33.680515]-(1)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=x
+<7>[   33.681012]-(4)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=x
+<7>[   33.681922]-(1)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=x
+<7>[   33.683621]-(4)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=x
+<7>[   33.686944]-(1)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=x
+<7>[   33.693438]-(4)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=x
+<7>[   33.706396]-(0)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=x
+<7>[   33.732182]-(4)[1638:Binder_9][1638:Binder_9] sig 9 to [2717:earchbox:search] stat=x
+<7>[   33.741695]-(4)[2722:Heap thread poo][2722:Heap thread poo] sig 17 to [380:main] stat=S
+<5>[   33.774491] (0)[75:hps_main]CPU4: shutdown
+<4>[   33.774748] (0)[75:hps_main]wdk: [WDK]cpu 4 plug off, kick wdt
+<7>[   33.775900] (0)[75:hps_main][HPS] (0200)(4)action end(58)(50)(0)(0) (8)(8)(8)(8)(1) (8)(1) (357)(13)(1) (2419)(13)(5) (0)(50)(13)(0)(50)
+<7>[   33.820127] (2)[3226:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   33.830706]-(0)[2429:Binder_E][2429:Binder_E] sig 9 to [2753:id.partnersetup] stat=S
+<7>[   33.832019]-(1)[2429:Binder_E][2429:Binder_E] sig 9 to [2753:id.partnersetup] stat=x
+<7>[   33.832480]-(0)[2429:Binder_E][2429:Binder_E] sig 9 to [2753:id.partnersetup] stat=x
+<7>[   33.832920]-(0)[2429:Binder_E][2429:Binder_E] sig 9 to [2753:id.partnersetup] stat=x
+<7>[   33.833567]-(1)[2429:Binder_E][2429:Binder_E] sig 9 to [2753:id.partnersetup] stat=x
+<7>[   33.834638]-(0)[2429:Binder_E][2429:Binder_E] sig 9 to [2753:id.partnersetup] stat=x
+<7>[   33.836545]-(0)[2429:Binder_E][2429:Binder_E] sig 9 to [2753:id.partnersetup] stat=x
+<7>[   33.840116]-(2)[2429:Binder_E][2429:Binder_E] sig 9 to [2753:id.partnersetup] stat=x
+<7>[   33.846863]-(0)[2429:Binder_E][2429:Binder_E] sig 9 to [2753:id.partnersetup] stat=x
+<7>[   33.860194]-(1)[2429:Binder_E][2429:Binder_E] sig 9 to [2753:id.partnersetup] stat=x
+<7>[   33.881578]-(1)[2761:Heap thread poo][2761:Heap thread poo] sig 17 to [380:main] stat=S
+<7>[   33.956566] (3)[3247:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   33.960577]-(0)[1336:Binder_4][1336:Binder_4] sig 9 to [2788:.apps.magazines] stat=S
+<7>[   33.961025]-(0)[1336:Binder_4][1336:Binder_4] sig 9 to [2788:.apps.magazines] stat=x
+<7>[   33.961286]-(1)[1336:Binder_4][1336:Binder_4] sig 9 to [2788:.apps.magazines] stat=x
+<7>[   33.961636]-(3)[1336:Binder_4][1336:Binder_4] sig 9 to [2788:.apps.magazines] stat=x
+<7>[   33.962182]-(0)[1336:Binder_4][1336:Binder_4] sig 9 to [2788:.apps.magazines] stat=x
+<7>[   33.963158]-(1)[1336:Binder_4][1336:Binder_4] sig 9 to [2788:.apps.magazines] stat=x
+<7>[   33.964961]-(2)[1336:Binder_4][1336:Binder_4] sig 9 to [2788:.apps.magazines] stat=x
+<7>[   33.968364]-(0)[1336:Binder_4][1336:Binder_4] sig 9 to [2788:.apps.magazines] stat=x
+<7>[   33.975004]-(2)[1336:Binder_4][1336:Binder_4] sig 9 to [2788:.apps.magazines] stat=x
+<7>[   33.987986]-(3)[1336:Binder_4][1336:Binder_4] sig 9 to [2788:.apps.magazines] stat=x
+<3>[   34.012505] (3)[2930:Thread-227][GED] ged_release:0:0
+<7>[   34.012944]-(3)[2930:Thread-227][2930:Thread-227] sig 17 to [380:main] stat=S
+<7>[   34.015259]-(0)[0:swapper/0][Power/swap] dpidle_cnt[0]=0, rgidle_cnt[0]=42314
+<7>[   34.015282]-(0)[0:swapper/0][Power/swap] dpidle_cnt[1]=0, rgidle_cnt[1]=33292
+<7>[   34.015296]-(0)[0:swapper/0][Power/swap] dpidle_cnt[2]=0, rgidle_cnt[2]=21801
+<7>[   34.015310]-(0)[0:swapper/0][Power/swap] dpidle_cnt[3]=0, rgidle_cnt[3]=17105
+<7>[   34.015323]-(0)[0:swapper/0][Power/swap] dpidle_cnt[4]=0, rgidle_cnt[4]=16256
+<7>[   34.015336]-(0)[0:swapper/0][Power/swap] dpidle_cnt[5]=0, rgidle_cnt[5]=4623
+<7>[   34.015349]-(0)[0:swapper/0][Power/swap] dpidle_cnt[6]=0, rgidle_cnt[6]=6183
+<7>[   34.015362]-(0)[0:swapper/0][Power/swap] dpidle_cnt[7]=0, rgidle_cnt[7]=2952
+<7>[   34.015375]-(0)[0:swapper/0][Power/swap] [0]dpidle_block_cnt[by_cpu]=0
+<7>[   34.015388]-(0)[0:swapper/0][Power/swap] [1]dpidle_block_cnt[by_clk]=0
+<7>[   34.015400]-(0)[0:swapper/0][Power/swap] [2]dpidle_block_cnt[by_tmr]=0
+<7>[   34.015412]-(0)[0:swapper/0][Power/swap] [3]dpidle_block_cnt[by_oth]=0
+<7>[   34.015425]-(0)[0:swapper/0][Power/swap] [4]dpidle_block_cnt[by_vtg]=144290
+<7>[   34.015442]-(0)[0:swapper/0][Power/swap] [00]dpidle_condition_mask[CG_PERI ]=0x2ff61ffd		dpidle_block_mask[CG_PERI ]=0x00000000
+<7>[   34.015458]-(0)[0:swapper/0][Power/swap] [01]dpidle_condition_mask[CG_INFRA]=0x0000a080		dpidle_block_mask[CG_INFRA]=0x00000000
+<7>[   34.015474]-(0)[0:swapper/0][Power/swap] [02]dpidle_condition_mask[CG_DISP0]=0xffffffff		dpidle_block_mask[CG_DISP0]=0x00000000
+<7>[   34.015490]-(0)[0:swapper/0][Power/swap] [03]dpidle_condition_mask[CG_DISP1]=0x000003ff		dpidle_block_mask[CG_DISP1]=0x00000000
+<7>[   34.015505]-(0)[0:swapper/0][Power/swap] [04]dpidle_condition_mask[CG_IMAGE]=0x00000be1		dpidle_block_mask[CG_IMAGE]=0x00000000
+<7>[   34.015521]-(0)[0:swapper/0][Power/swap] [05]dpidle_condition_mask[CG_MFG  ]=0x0000000f		dpidle_block_mask[CG_MFG  ]=0x00000000
+<7>[   34.015537]-(0)[0:swapper/0][Power/swap] [06]dpidle_condition_mask[CG_AUDIO]=0x00000000		dpidle_block_mask[CG_AUDIO]=0x00000000
+<7>[   34.015552]-(0)[0:swapper/0][Power/swap] [07]dpidle_condition_mask[CG_VDEC0]=0x00000001		dpidle_block_mask[CG_VDEC0]=0x00000000
+<7>[   34.015568]-(0)[0:swapper/0][Power/swap] [08]dpidle_condition_mask[CG_VDEC1]=0x00000001		dpidle_block_mask[CG_VDEC1]=0x00000000
+<7>[   34.015583]-(0)[0:swapper/0][Power/swap] [09]dpidle_condition_mask[CG_MJC  ]=0x0000000f		dpidle_block_mask[CG_MJC  ]=0x00000000
+<7>[   34.015599]-(0)[0:swapper/0][Power/swap] [10]dpidle_condition_mask[CG_VENC ]=0x00001111		dpidle_block_mask[CG_VENC ]=0x00000000
+<7>[   34.045021]-(3)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=S
+<7>[   34.045237]-(3)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=R
+<7>[   34.045477]-(0)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=R
+<7>[   34.045798]-(1)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=R
+<7>[   34.046312]-(3)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=R
+<7>[   34.047256]-(0)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=R
+<7>[   34.049079]-(1)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=R
+<7>[   34.052489]-(0)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=R
+<7>[   34.059036]-(1)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=D
+<7>[   34.071978]-(2)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=D
+<7>[   34.097703]-(3)[1530:Binder_6][1530:Binder_6] sig 9 to [2832:om.htc.calendar] stat=D
+<7>[   34.101393]-(3)[2832:om.htc.calendar][2832:om.htc.calendar] sig 17 to [381:main] stat=S
+<6>[   34.189938] (3)[57:fuse_log][BLOCK_TAG] FUSEIO {3162:setattr(0,2,117)}{3177:lookup(0,8,8396)}{3200:setattr(0,2,137)}{3214:lookup(0,1,366)}{3226:setattr(0,4,501)}{3226:lookup(0,1,142)}{3247:setattr(0,2,126)}
+<7>[   34.204224] (2)[3268:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<5>[   34.231752] (1)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<7>[   34.323664] (0)[3289:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   34.340529]-(3)[2429:Binder_E][2429:Binder_E] sig 9 to [2853:tc.zero:re_proc] stat=S
+<7>[   34.341011]-(3)[2429:Binder_E][2429:Binder_E] sig 9 to [2853:tc.zero:re_proc] stat=R
+<7>[   34.341513]-(1)[2429:Binder_E][2429:Binder_E] sig 9 to [2853:tc.zero:re_proc] stat=x
+<7>[   34.342465]-(2)[2429:Binder_E][2429:Binder_E] sig 9 to [2853:tc.zero:re_proc] stat=x
+<7>[   34.343122]-(3)[2429:Binder_E][2429:Binder_E] sig 9 to [2853:tc.zero:re_proc] stat=x
+<7>[   34.344188]-(2)[2429:Binder_E][2429:Binder_E] sig 9 to [2853:tc.zero:re_proc] stat=x
+<7>[   34.346082]-(1)[2429:Binder_E][2429:Binder_E] sig 9 to [2853:tc.zero:re_proc] stat=x
+<7>[   34.349641]-(2)[2429:Binder_E][2429:Binder_E] sig 9 to [2853:tc.zero:re_proc] stat=x
+<7>[   34.356389]-(3)[2429:Binder_E][2429:Binder_E] sig 9 to [2853:tc.zero:re_proc] stat=x
+<7>[   34.369514]-(0)[2429:Binder_E][2429:Binder_E] sig 9 to [2853:tc.zero:re_proc] stat=x
+<7>[   34.393035]-(1)[2869:FinalizerWatchd][2869:FinalizerWatchd] sig 17 to [381:main] stat=S
+<6>[   34.435814] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=2%, duty 21220307, period 861838300, req_cnt=33 
+<6>[   34.435865] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2884462 sectors offset, req_cnt=20, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   34.435905] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=1866835 sectors offset, req_cnt=13, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   34.435941] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=26065 kB/s, size: 286720 bytes, time:11 ms
+<6>[   34.435975] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=35498 kB/s, size: 319488 bytes, time:9 ms
+<6>[   34.436010] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   34.436124] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00005:00020480:00000:00000000}{00881:00002:00008192:00000:00000000}{03189:00000:00000000:00003:00012288}{03177:00000:00000000:00059:00241664}{00392:00000:00000000:00013:00053248}{03195:00000:00000000:00001:00004096}{03223:00000:00000000:00002:00008192}{03082:00002:00008192:00000:00000000}{01766:00001:00004096:00000:00000000}
+<6>[   34.436170] (1)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:799940)(FD:972)(ND:16188)(WB:0)(NW:15228)
+<6>[   34.567206] (0)[2430:Binder_F][S_HUB][CW_MCU] firmware_odr: Only report_period changed, sensors_id = 4, delay_us = 297000000
+<6>[   34.567228] (0)[2430:Binder_F][S_HUB][CW_MCU] active_set: Initial proximitysensor
+<6>[   34.567240] (0)[2430:Binder_F][S_HUB][CW_MCU] setup_delay: Minimum delay = 66ms
+<6>[   34.567252] (0)[2430:Binder_F][S_HUB][CW_MCU] active_set: sensors_id = 4, enable = 0, enable_list = 0x9
+<5>[   34.571271] (0)[75:hps_main]CPU3: shutdown
+<4>[   34.571364] (0)[75:hps_main]wdk: [WDK]cpu 3 plug off, kick wdt
+<5>[   34.573352] (0)[75:hps_main]CPU2: shutdown
+<4>[   34.573438] (0)[75:hps_main]wdk: [WDK]cpu 2 plug off, kick wdt
+<7>[   34.574178] (0)[75:hps_main][HPS] (0200)(2)action end(232)(208)(0)(0) (8)(8)(8)(8)(1) (8)(1) (430)(8)(0) (1310)(8)(0) (0)(208)(8)(0)(208)
+<7>[   34.580235]-(0)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=R
+<7>[   34.580460]-(0)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=R
+<7>[   34.581704]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=x
+<7>[   34.582040]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=x
+<7>[   34.582552]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=x
+<7>[   34.583504]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=x
+<7>[   34.585436]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=x
+<7>[   34.588930]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=x
+<7>[   34.595543]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=x
+<7>[   34.608555]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=x
+<7>[   34.634374]-(0)[1661:Binder_B][1661:Binder_B] sig 9 to [2276:m.htc.dotmatrix] stat=x
+<7>[   34.662029]-(0)[2292:ReferenceQueueD][2292:ReferenceQueueD] sig 17 to [380:main] stat=S
+<7>[   34.711626] (1)[3317:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   34.723264]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2664:drive.activator] stat=S
+<7>[   34.723656]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2664:drive.activator] stat=R
+<7>[   34.723882]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2664:drive.activator] stat=R
+<7>[   34.724194]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2664:drive.activator] stat=R
+<7>[   34.727718]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2664:drive.activator] stat=R
+<7>[   34.730143]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2664:drive.activator] stat=R
+<7>[   34.731975]-(0)[1661:Binder_B][1661:Binder_B] sig 9 to [2664:drive.activator] stat=R
+<7>[   34.735384]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2664:drive.activator] stat=D
+<7>[   34.741962]-(0)[1661:Binder_B][1661:Binder_B] sig 9 to [2664:drive.activator] stat=D
+<7>[   34.754895]-(1)[1661:Binder_B][1661:Binder_B] sig 9 to [2664:drive.activator] stat=D
+<7>[   34.761696]-(1)[2664:drive.activator][2664:drive.activator] sig 17 to [380:main] stat=S
+<7>[   34.891669] (1)[3338:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   34.928205]-(1)[1636:Binder_8][1636:Binder_8] sig 9 to [2641:e.socialplugins] stat=S
+<7>[   34.928390]-(1)[1636:Binder_8][1636:Binder_8] sig 9 to [2641:e.socialplugins] stat=R
+<7>[   34.928687]-(1)[1636:Binder_8][1636:Binder_8] sig 9 to [2641:e.socialplugins] stat=R
+<7>[   34.929074]-(1)[1636:Binder_8][1636:Binder_8] sig 9 to [2641:e.socialplugins] stat=R
+<7>[   34.929603]-(1)[1636:Binder_8][1636:Binder_8] sig 9 to [2641:e.socialplugins] stat=R
+<7>[   34.930801]-(1)[1636:Binder_8][1636:Binder_8] sig 9 to [2641:e.socialplugins] stat=R
+<7>[   34.932619]-(1)[1636:Binder_8][1636:Binder_8] sig 9 to [2641:e.socialplugins] stat=R
+<7>[   34.936025]-(1)[1636:Binder_8][1636:Binder_8] sig 9 to [2641:e.socialplugins] stat=R
+<6>[   34.936661] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=17%, duty 87626079, period 500879500, req_cnt=134 
+<6>[   34.936676] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=404240 sectors offset, req_cnt=134, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   34.936684] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=73445 kB/s, size: 6389760 bytes, time:87 ms
+<6>[   34.936693] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   34.936712] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {03289:00000:00000000:01109:04542464}{03310:00000:00000000:00038:00155648}{03312:00000:00000000:00001:00004096}{03317:00000:00000000:00407:01667072}{03343:00000:00000000:00002:00008192}{03345:00000:00000000:00001:00004096}{03338:00000:00000000:00001:00004096}{03364:00000:00000000:00001:00004096}
+<6>[   34.936723] (1)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:806180)(FD:972)(ND:16188)(WB:0)(NW:15228)
+<7>[   34.942600]-(1)[1636:Binder_8][1636:Binder_8] sig 9 to [2641:e.socialplugins] stat=D
+<7>[   34.955947]-(0)[1636:Binder_8][1636:Binder_8] sig 9 to [2641:e.socialplugins] stat=D
+<7>[   34.962439]-(1)[2641:e.socialplugins][2641:e.socialplugins] sig 17 to [381:main] stat=S
+<6>[   35.071729]-(2)[0:swapper/2]CPU2: Booted secondary processor
+<7>[   35.071941] (0)[75:hps_main]wdk: [wdk]bind kicker thread[203] to cpu[2]
+<4>[   35.071973] (0)[75:hps_main]wdk: [WDK]cpu 2 plug on kick wdt
+<7>[   35.072155] (0)[75:hps_main][HPS] (0080)(3)action end(189)(204)(0)(0) (8)(8)(8)(8)(1) (8)(1) (383)(5)(1) (523)(4)(4) (0)(204)(5)(0)(204)
+<6>[   35.189889] (0)[57:fuse_log][BLOCK_TAG] FUSEIO {3268:setattr(0,2,314)}{3289:setattr(0,2,281)}{3317:setattr(0,2,1320)}{3338:setattr(0,2,339)}
+<5>[   35.191587] (0)[438:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<5>[   35.194394] (1)[852:Binder_1][Power/Alarm] alarm 2 set 35.820000000
+<5>[   35.269935] (1)[174:mtk charger_hv_][chr_plug_out_sw_detect]1 Reg[0x8d36]=0x1800
+<7>[   35.323621] (2)[3380:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<6>[   35.361425] (1)[833:system_server][S_HUB][CW_MCU] setup_delay: Minimum delay = 200ms
+<6>[   35.361442] (1)[833:system_server][S_HUB][CW_MCU] handle_batch_list: sensors_bit = 0x1, batched_list = 0x0
+<6>[   35.361702] (1)[1064:kworker/u16:5][S_HUB][CW_MCU] cwmcu_batch_fifo_read: Stop reading batch events because cri = 1, sleep 50ms
+<6>[   35.361833] (1)[833:system_server][S_HUB][CW_MCU] active_set: sensors_id = 0, enable = 0, enable_list = 0x8
+<6>[   35.375909] (0)[326:surfaceflinger][DISP]
+<4>[   35.375931] (0)[326:surfaceflinger][MMDVFS][pid=326]MMDVFS set voltage scen 9 step 0
+<4>[   35.375943] (0)[326:surfaceflinger][MMDVFS][pid=326]CMD 0 0 0
+<4>[   35.375951] (0)[326:surfaceflinger][MMDVFS][pid=326]INFO VR 0 0
+<4>[   35.375959] (0)[326:surfaceflinger][MMDVFS][pid=326]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[   35.375966] (0)[326:surfaceflinger][MMDVFS][pid=326]FHD 0
+<2>[   35.375974] (0)[326:surfaceflinger][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[   35.375983] (0)[326:surfaceflinger][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[   35.375996] (0)[326:surfaceflinger][DDP/ddp_manager]path deinit on scenario primary_ovl_memout
+<5>[   35.376019] (0)[326:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  ovl0 
+<5>[   35.376027] (0)[326:surfaceflinger][DDP/OVL]ovl0_clock_off
+<5>[   35.376039] (0)[326:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  wdma0 
+<5>[   35.376046] (0)[326:surfaceflinger][DDP/WDMA]wdma0_clock_off
+<5>[   35.376057] (0)[326:surfaceflinger][DDP/ddp_manager]destroy path handle ffffffc0288a4000 on scenario primary_ovl_memout
+<5>[   35.376065] (0)[326:surfaceflinger][DDP/ddp_manager]release mutex 1 , left mutex 0x1e!
+<5>[   35.376170] (0)[326:surfaceflinger][DDP/OVL]ovl0_clock_on
+<5>[   35.376184] (0)[326:surfaceflinger][DDP/ddp_manager]modify handle ffffffc06fcac000 from primary_rdma0_color_disp to primary_disp
+<5>[   35.377038] (1)[326:surfaceflinger][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_disp
+<5>[   35.377075] (1)[326:surfaceflinger][DDP/ddp_manager]enable event VSYNC on scenario primary_disp, irtbit 0x4000004
+<5>[   35.377103] (1)[326:surfaceflinger][DDP/ddp_manager]enable event FRAME_DONE on scenario primary_disp, irtbit 0x4000004
+<5>[   35.377132] (1)[326:surfaceflinger][DDP/ddp_manager]enable event FRAME_START on scenario primary_disp, irtbit 0x4000002
+<5>[   35.377162] (1)[326:surfaceflinger][DDP/ddp_manager]path enable irq on scenario primary_disp, level 0
+<6>[   35.377194] (1)[326:surfaceflinger]scenario primary_disp, module rdma0  enable irq level 0
+<3>[   35.380707] (1)[878:PMS][GED] ged_open:0:0
+<6>[   35.432829] (1)[1294:wpa_supplicant]-->mtk_cfg80211_testmode_cmd()
+<6>[   35.471904]-(3)[0:swapper/3]CPU3: Booted secondary processor
+<7>[   35.472168] (0)[75:hps_main]wdk: [wdk]bind kicker thread[204] to cpu[3]
+<4>[   35.472205] (0)[75:hps_main]wdk: [WDK]cpu 3 plug on kick wdt
+<6>[   35.474497]-(4)[0:swapper/4]CPU4: Booted secondary processor
+<7>[   35.474754] (0)[75:hps_main]wdk: [wdk]bind kicker thread[205] to cpu[4]
+<4>[   35.474788] (0)[75:hps_main]wdk: [WDK]cpu 4 plug on kick wdt
+<7>[   35.474973] (0)[75:hps_main][HPS] (0020)(5)action end(295)(495)(0)(1) (8)(8)(8)(8)(1) (8)(1) (393)(3)(1) (634)(3)(3) (1)(495)(4)(0)(495)
+<6>[   35.537738] (2)[1116:Thread-87]lm3697: value = 0, code = 0, bl_lsb = 0x0, lb_msb = 0x0
+<14>[   35.537982] (1)[216:ueventd]init: restorecon_recursive: /sys/devices/bus.2/11011000.I2C4/i2c-4/4-0036/leds/lcd-backlight-nits
+<6>[   35.561428] (4)[878:PMS][S_HUB][CW_MCU] firmware_odr: Only report_period changed, sensors_id = 3, delay_us = 990000
+<6>[   35.561447] (4)[878:PMS][S_HUB][CW_MCU] setup_delay: Minimum delay = 201ms
+<6>[   35.561455] (4)[878:PMS][S_HUB][CW_MCU] active_set: sensors_id = 3, enable = 0, enable_list = 0x0
+<6>[   35.561627] (4)[878:PMS][S_HUB][CW_MCU] cw_pseudo_irq_disable:
+<7>[   35.568691]-(4)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=S
+<7>[   35.568882]-(4)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=R
+<7>[   35.569099]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=x
+<7>[   35.569396]-(4)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=x
+<7>[   35.569902]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=x
+<7>[   35.570795]-(4)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=x
+<7>[   35.572570]-(4)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=x
+<7>[   35.575889]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=x
+<7>[   35.582388]-(4)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=x
+<7>[   35.595305]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=x
+<7>[   35.621007]-(4)[1063:Binder_3][1063:Binder_3] sig 9 to [2605:.htc.sense.news] stat=x
+<4>[   35.633864] (3)[1116:Thread-87][HIB/PM][state_store]entry (3)
+<4>[   35.633889]-(3)[1116:Thread-87][Ker_PM][request_suspend_state]sleep (0->3) at 35624112386 (2026-11-07 18:34:21.119649078 UTC)
+<4>[   35.633897]-(3)[1116:Thread-87][Ker_PM][request_suspend_state]sys_sync_work_queue early_sys_sync_work
+<4>[   35.633913]-(3)[1116:Thread-87][Ker_PM][request_suspend_state]suspend_work_queue early_suspend_work
+<4>[   35.633934] (1)[1064:kworker/u16:5][Ker_PM][early_sys_sync]++
+<4>[   35.634002] (1)[104:kworker/u16:2]@@@@@@@@@@@@@@@@@@@@@@@
+<4>[   35.634002]@@@__early_suspend__@@@
+<4>[   35.634002]@@@@@@@@@@@@@@@@@@@@@@@
+<4>[   35.634011] (1)[104:kworker/u16:2]early_suspend_count = 16, forbid_id = 0x0
+<4>[   35.634022] (1)[104:kworker/u16:2]ES handlers 0: [flashlight_early_suspend], level: 0
+<6>[   35.634028] (1)[104:kworker/u16:2][FLT]TPS flashlight_early_suspend
+<4>[   35.634038] (1)[104:kworker/u16:2]ES handlers 1: [FDVT_early_suspend], level: 51
+<4>[   35.634050] (1)[104:kworker/u16:2]ES handlers 2: [PVRSRVEarlySuspend], level: 51
+<4>[   35.634072] (1)[104:kworker/u16:2]ES handlers 3: [early_suspend], level: 99
+<6>[   35.634083] (1)[104:kworker/u16:2][S_HUB][CW_MCU] MCU early_suspend
+<4>[   35.634093] (1)[104:kworker/u16:2]ES handlers 4: [stop_drawing_early_suspend], level: 100
+<6>[   35.634708] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=14%, duty 103628078, period 698031000, req_cnt=185 
+<6>[   35.634726] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=1068009 sectors offset, req_cnt=185, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   35.634744] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=75358 kB/s, size: 7761920 bytes, time:103 ms
+<6>[   35.634753] (2)[176:mmcqd/0]binder: AG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<3>[   35.634760] (4)[873:android.display]binder: 2605: binder_alloc_buf, no vma
+<6>[   35.634765] (4)[873:android.display]binder: 833:873 buffer allocation failed on 2605:0
+<6>[   35.634770] (4)[873:android.display]binder: 833:873 transaction failed 29201, size 116-0
+<3>[   35.634777] (4)[873:android.display]binder: read put err 29201 to user 0000005596c2f188, thread error 29201:29185
+<6>[   35.634814] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {03338:00000:00000000:01339:05484544}{03362:00000:00000000:00004:00016384}{02502:00000:00000000:00001:00004096}{01506:00000:00000000:00127:00520192}{03366:00000:00000000:00001:00004096}{03360:00000:00000000:00161:00659456}{03367:00000:00000000:00002:00008192}{01953:00000:00000000:00126:00516096}{02937:00000:00000000:00101:00413696}{03368:00000:00000000:00001:00004096}{03310:00000:00000000:00012:00049152}{03369:00000:00000000:00002:00008192}{03370:00000:00000000:00008:00032768}{03372:00000:00000000:00001:00004096}{02316:00000:00000000:00009:00036864}{03376:00000:00000000:00001:00004096}
+<6>[   35.634829] (2)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:813800)(FD:244)(ND:16196)(WB:736)(NW:15228)
+<6>[   35.635119] (3)[2144:mmcqd/1][BLOCK_TAG] mmcqd:2144 Workload < 1%, duty 1982077, period 2040286462, req_cnt=4 
+<6>[   35.635131] (3)[2144:mmcqd/1][BLOCK_TAG] mmcqd:2144 Read Diversity=21 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   35.635140] (3)[2144:mmcqd/1][BLOCK_TAG] mmcqd:2144 Read Throughput=50176 kB/s, size: 50176 bytes, time:1 ms
+<6>[   35.635148] (3)[2144:mmcqd/1][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:6 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   35.635159] (3)[2144:mmcqd/1][BLOCK_TAG] mmcqd pid:2144 {02293:00000:00000000:00064:00032768}{02294:00000:00000000:00064:00032768}
+<6>[   35.635168] (3)[2144:mmcqd/1][BLOCK_TAG] vmstat (FP:813800)(FD:60)(ND:16196)(WB:920)(NW:15228)
+<4>[   35.636296] (4)[104:kworker/u16:2]ES handlers 5: [vcodec_early_suspend], level: 149
+<3>[   35.636311] (4)[104:kworker/u16:2]vcodec_early_suspend, tid = 104, PWR_USER = 0
+<4>[   35.636323] (4)[104:kworker/u16:2]ES handlers 6: [clkmgr_early_suspend], level: 150
+<7>[   35.636342] (4)[104:kworker/u16:2][Power/clkmgr] [clkmgr_early_suspend]: Dump Top MUX register, CLK_CFG_0=0x1000102, CLK_CFG_1=0x81818100, CLK_CFG_2=0x81010081,             CLK_CFG_3=0x2020201, CLK_CFG_4=0x1000181, CLK_CFG_5=0x81000100
+<4>[   35.636357] (4)[104:kworker/u16:2]ES handlers 7: [mtkfb_early_suspend], level: 150
+<6>[   35.636363] (4)[104:kworker/u16:2][DISP][FB Driver] enter early_suspend
+<4>[   35.636369] (4)[104:kworker/u16:2][LED]#6:0
+<5>[   35.636376] (4)[104:kworker/u16:2][LED]name:lcd-backlight, mode:4, level:0
+<5>[   35.636382] (4)[104:kworker/u16:2]turn off the backlight clock sourcelcm_setbacklight, r69338 backlight: level = 0
+<6>[   35.636442] (4)[104:kworker/u16:2]lm3697: value = 0, code = 0, bl_lsb = 0x0, lb_msb = 0x0
+<4>[   35.636889] (4)[1116:Thread-87][LED]dev name = button-backlight, level = 0, last = 255
+<5>[   35.636932] (3)[6:kworker/u16:0][LED]mt_mt65xx_led_work button-backlight:0
+<5>[   35.636943] (3)[6:kworker/u16:0][LED]name:button-backlight, mode:3, level:0
+<14>[   35.637124] (1)[216:ueventd]init: restorecon_recursive: /sys/devices/platform/leds-mt65xx/leds/button-backlight
+<7>[   35.640629]-(3)[2611:Heap thread poo][2611:Heap thread poo] sig 17 to [381:main] stat=S
+<6>[   35.641824] (0)[1294:wpa_supplicant]-->mtk_cfg80211_testmode_cmd()
+<6>[   35.641938] (1)[1250:tx_thread][MC debug] u4PacketFilter=40000008, IsSuspend=1
+<6>[   35.641955] (1)[1250:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x0A] SEQ[52] to CMD Q
+<6>[   35.641961] (1)[1250:tx_thread][MC debug] u4OsPacketFilter=4000000a
+<6>[   35.641991] (2)[1251:hif_thread][wlan] DRIVER OWN
+<6>[   35.659854] (4)[1251:hif_thread][wlan] TX CMD: ID[0x0A] SEQ[52] SET[1] LEN[12]
+<6>[   35.659984] (4)[1294:wpa_supplicant][wlan] IPv4 address is not avaliable for dev(0xffffffc06bf2c000)
+<6>[   35.660026] (1)[1250:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x58] SEQ[53] to CMD Q
+<6>[   35.660087] (0)[1251:hif_thread][wlan] TX CMD: ID[0x58] SEQ[53] SET[1] LEN[12]
+<6>[   35.660187] (1)[1250:tx_thread][wlan] wlanoidSetNetworkAddress: Set 0 IPv4 address for BSS[0]
+<6>[   35.660196] (1)[1250:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x10] SEQ[54] to CMD Q
+<6>[   35.660253] (4)[1251:hif_thread][wlan] TX CMD: ID[0x10] SEQ[54] SET[1] LEN[16]
+<6>[   35.660318] (4)[1294:wpa_supplicant][wlan] IPv4 address is not avaliable for dev(0xffffffc06a98e800)
+<6>[   35.660350] (4)[1250:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x58] SEQ[55] to CMD Q
+<6>[   35.660423] (0)[1251:hif_thread][wlan] TX CMD: ID[0x58] SEQ[55] SET[1] LEN[12]
+<6>[   35.660513] (4)[1250:tx_thread][wlan] wlanoidSetNetworkAddress: Set 0 IPv4 address for BSS[1]
+<6>[   35.660523] (4)[1250:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x10] SEQ[56] to CMD Q
+<6>[   35.660580] (2)[1251:hif_thread][wlan] TX CMD: ID[0x10] SEQ[56] SET[1] LEN[16]
+<6>[   35.669834] (4)[104:kworker/u16:2][DISPCHECK]primary_display_suspend begin
+<6>[   35.669856] (4)[104:kworker/u16:2][disp/] dsi0  is busy
+<6>[   35.671735] (4)[1250:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[   35.671855] (0)[1251:hif_thread][wlan] FW OWN
+<6>[   35.676685] (4)[104:kworker/u16:2][DISPCHECK][POWER]primary display path is busy now, wait frame done, event_ret=100
+<6>[   35.676699] (4)[104:kworker/u16:2][DISPCHECK][POWER]display cmdq trigger loop stop[begin]
+<6>[   35.676733] (4)[104:kworker/u16:2][DISPCHECK]primary display STOP cmdq trigger loop finished
+<6>[   35.676739] (4)[104:kworker/u16:2][DISPCHECK][POWER]display cmdq trigger loop stop[end]
+<6>[   35.676745] (4)[104:kworker/u16:2][DISPCHECK][POWER]primary display path stop[begin]
+<6>[   35.676754] (4)[104:kworker/u16:2][DISP]func|ddp_dsi_stop
+<6>[   35.676760] (4)[104:kworker/u16:2][DISP]dsi is video mode
+<6>[   35.676945] (4)[104:kworker/u16:2][DISP]dsi0 is busy
+<5>[   35.676956] (4)[104:kworker/u16:2][DDP/UFOE]ufoe_stop, ufoe_start:0x4
+<6>[   35.676968] (4)[104:kworker/u16:2][DISPCHECK][POWER]primary display path stop[end]
+<6>[   35.676981] (4)[104:kworker/u16:2][disp/] dsi0  is idle
+<6>[   35.676987] (4)[104:kworker/u16:2][DISPCHECK][POWER]lcm suspend[begin]
+<6>[   35.676994] (4)[104:kworker/u16:2][DISP]func|disp_lcm_suspend
+<6>[   35.677004] (4)[104:kworker/u16:2][TP]:synaptics_rmi4_touch_enable: enable=0, rmi4_data=ffffffc06e2d8000
+<6>[   35.677011] (4)[104:kworker/u16:2][TP]: synaptics_rmi4_early_suspend
+<6>[   35.677018] (4)[104:kworker/u16:2][TP]: synaptics_rmi4_early_suspend: sleep mode
+<6>[   35.677028] (4)[104:kworker/u16:2][TP]: synaptics_rmi4_sensor_sleep
+<6>[   35.678095] (0)[104:kworker/u16:2][TP]: synaptics_rmi4_sensor_sleep: 81
+<6>[   35.678605] (4)[104:kworker/u16:2][LCD] lcm_suspend begin
+<3>[   35.689260] (4)[2004:AsyncTask #1][mt-i2c]ERROR,527: id=3,addr: 28, transfer error
+<3>[   35.689277] (4)[2004:AsyncTask #1][mt-i2c]ERROR,533: I2C_ACKERR
+<3>[   35.689283] (4)[2004:AsyncTask #1][mt-i2c]I2C(3) dump info++++++++++++++++++++++
+<3>[   35.689297] (4)[2004:AsyncTask #1][mt-i2c]I2C structure:
+<3>[   35.689297][mt-i2c]Clk=17062,Id=3,Speed mode=0,St_rs=0,Dma_en=1,Op=1,Poll_en=0,Irq_stat=2
+<3>[   35.689297][mt-i2c]Trans_len=4,Trans_num=1,Trans_auxlen=0,Data_size=4,speed=100
+<3>[   35.689297][mt-i2c]Trans_stop=1,Trans_comp=0,Trans_error=2
+<3>[   35.689309] (4)[2004:AsyncTask #1][mt-i2c]base address 0xffffff800476c000
+<3>[   35.689328] (4)[2004:AsyncTask #1][mt-i2c]I2C register:
+<3>[   35.689328][mt-i2c]SLAVE_ADDR=50,INTR_MASK=f8,INTR_STAT=1,CONTROL=2c,TRANSFER_LEN=4
+<3>[   35.689328][mt-i2c]TRANSAC_LEN=1,DELAY_LEN=2,TIMING=1410,START=0,FIFO_STAT=1430
+<3>[   35.689328][mt-i2c]IO_CONFIG=3,HS=102,DCM_EN=0,DEBUGSTAT=40,EXT_CONF=8001,TRANSFER_LEN_AUX=0
+<3>[   35.689347] (4)[2004:AsyncTask #1][mt-i2c]before enable DMA register(0x-549744311680):
+<3>[   35.689347][mt-i2c]INT_FLAG=0,INT_EN=0,EN=0,RST=0,
+<3>[   35.689347][mt-i2c]STOP=0,FLUSH=0,CON=0,TX_MEM_ADDR=ad964000, RX_MEM_ADDR=ad964000
+<3>[   35.689347][mt-i2c]TX_LEN=4,RX_LEN=0,INT_BUF_SIZE=0,DEBUG_STATUS=4040400
+<3>[   35.689347][mt-i2c]TX_4G_SURPPORT=0,RX_4G_SURPPORT=0
+<3>[   35.689372] (4)[2004:AsyncTask #1][mt-i2c]DMA register(0xffffff8000af8280):
+<3>[   35.689372][mt-i2c]INT_FLAG=1,INT_EN=0,EN=0,RST=0,
+<3>[   35.689372][mt-i2c]STOP=0,FLUSH=0,CON=0,TX_MEM_ADDR=ad964004, RX_MEM_ADDR=ae37d004
+<3>[   35.689372][mt-i2c]TX_LEN=0,RX_LEN=0,INT_BUF_SIZE=0,DEBUG_STATUS=4040400
+<3>[   35.689372][mt-i2c]TX_4G_SURPPORT=0,RX_4G_SURPPORT=0
+<3>[   35.689390] (4)[2004:AsyncTask #1][mt-i2c]i2c(3) power=1 
+<3>[   35.689401] (4)[2004:AsyncTask #1][mt-i2c]mt_get_gpio_in I2C0_SDA=0,I2C0_SCA=0,I2C1_SDA=1,I2C1_SCA=1
+<3>[   35.689408] (4)[2004:AsyncTask #1][mt-i2c]I2C(3) dump info------------------------------
+<3>[   35.689481] (4)[2004:AsyncTask #1][mt-i2c]ERROR,415: id=3,addr: 28, dma HW reset
+<3>[   35.689493] (4)[2004:AsyncTask #1][NFC] [Err] pn544_TxData2(134) fail addr:0x2028 ret:-22 retry:0
+<6>[   35.701237]-(0)[1661:Binder_B][NFC] pn544_dev_irq_handler: irq=403
+<4>[   35.708302] (4)[1064:kworker/u16:5][Ker_PM][early_sys_sync]--
+<7>[   35.743091] (3)[3419:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<6>[   35.788767] (3)[104:kworker/u16:2][LCD] init_lcm_registers_sleep 
+<5>[   35.799886] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef8a,[0x807a]=0x4
+<6>[   35.808872] (0)[104:kworker/u16:2][LCD] lcm_suspend end
+<6>[   35.808891] (0)[104:kworker/u16:2][TP]:synaptics_rmi4_touch_enable: enable=2, rmi4_data=ffffffc06e2d8000
+<6>[   35.808899] (0)[104:kworker/u16:2][TP]:switch_sensor_hub: 1
+<6>[   35.808909] (0)[104:kworker/u16:2][TP]:[SensorHub] Switch touch i2c to MCU
+<6>[   35.808917] (0)[104:kworker/u16:2][S_HUB][CW_MCU] [TP] touch_status: status = 1
+<6>[   35.809749] (0)[104:kworker/u16:2][RTC] screen status: 0, enable alarm group
+<6>[   35.809766] (0)[104:kworker/u16:2][RTC] policy change: 0, align to 51:21
+<6>[   35.809799] (0)[104:kworker/u16:2][DISPCHECK][POWER]lcm suspend[end]
+<6>[   35.809811] (0)[104:kworker/u16:2][DISPCHECK][POWER]primary display path Release Fence[begin]
+<6>[   35.809828] (0)[104:kworker/u16:2][DISP]mtkfb_release_layer_fence  session=0x10000,layerid=0 
+<6>[   35.809847] (0)[104:kworker/u16:2][DISP]mtkfb_release_layer_fence  session=0x10000,layerid=1 
+<6>[   35.809856] (0)[104:kworker/u16:2][DISP]mtkfb_release_layer_fence  session=0x10000,layerid=2 
+<6>[   35.809865] (0)[104:kworker/u16:2][DISP]mtkfb_release_layer_fence  session=0x10000,layerid=3 
+<6>[   35.809874] (0)[104:kworker/u16:2][DISPCHECK][POWER]primary display path Release Fence[end]
+<6>[   35.809880] (0)[104:kworker/u16:2][DISPCHECK][POWER]dpmanager path power off[begin]
+<5>[   35.809890] (0)[104:kworker/u16:2][DDP/ddp_manager]path power off on scenario primary_disp
+<5>[   35.809897] (0)[104:kworker/u16:2][DDP/ddp_manager] ovl0  power off
+<5>[   35.809904] (0)[104:kworker/u16:2][DDP/OVL]ovl0_clock_off
+<5>[   35.809914] (0)[104:kworker/u16:2][DDP/ddp_manager] color0  power off
+<7>[   35.809921] (0)[104:kworker/u16:2][COLOR] color[0]_clock_off
+<7>[   35.809921]
+<5>[   35.809927] (0)[104:kworker/u16:2][DDP/ddp_manager] aal  power off
+<5>[   35.809936] (0)[104:kworker/u16:2][DDP/ddp_manager] od  power off
+<5>[   35.809945] (0)[104:kworker/u16:2][DDP/]od_clock off CG 0xffff7ffc 
+<5>[   35.809951] (0)[104:kworker/u16:2][DDP/ddp_manager] rdma0  power off
+<5>[   35.809960] (0)[104:kworker/u16:2][DDP/RDMA]rdma_0_clock_off CG 0xffff7ffc 
+<5>[   35.809967] (0)[104:kworker/u16:2][DDP/ddp_manager] ufoe  power off
+<5>[   35.809975] (0)[104:kworker/u16:2][DDP/UFOE]ufoe_clock off CG 0xffff7ffc 
+<5>[   35.809981] (0)[104:kworker/u16:2][DDP/ddp_manager] pwm0  power off
+<7>[   35.809987] (0)[104:kworker/u16:2][PWM] ddp_pwm_power_off: 12
+<7>[   35.809987]
+<5>[   35.809998] (0)[104:kworker/u16:2][DDP/ddp_manager] dsi0  power off
+<6>[   35.810004] (0)[104:kworker/u16:2][DISP]func|ddp_dsi_power_off
+<6>[   35.810011] (0)[104:kworker/u16:2][DISP]DSI_Swap_port, moduel=dsidual , 0
+<6>[   35.810038] (0)[104:kworker/u16:2]DSI_BackupRegisters VM_CMD_EN 1 TS_VFP_EN 1
+<6>[   35.814061] (0)[104:kworker/u16:2][DISP]func|DSI_DisableClk
+<5>[   35.816128] (0)[104:kworker/u16:2][DDP/ddp_path]ddp path top clock off
+<5>[   35.816143] (0)[104:kworker/u16:2][DDP/ddp_path]clear SMI_LARB0 & SMI_COMMON forced on
+<7>[   35.816163] (0)[104:kworker/u16:2][Power/clkmgr] [mt_disable_clock]: id=64, names=DDP_SMI
+<7>[   35.816171]-(0)[104:kworker/u16:2][Power/clkmgr] [larb_backup]: backup larb0
+<2>[   35.816236] (0)[152:vcorefs][VcoreFS] screen_off = 0, mm_off = 1, index = 3 (0)
+<6>[   35.816254] (0)[104:kworker/u16:2][DISPCHECK][POWER]dpmanager path power off[end]
+<6>[   35.816271] (0)[104:kworker/u16:2][DISPCHECK]primary_display_suspend end
+<6>[   35.816277] (0)[104:kworker/u16:2][DISP][FB Driver] leave early_suspend
+<4>[   35.816298] (0)[104:kworker/u16:2]ES handlers 8: [htc_batt_early_suspend], level: 150
+<5>[   35.816305] (0)[104:kworker/u16:2][htc_batt_early_suspend]
+<4>[   35.816316] (0)[104:kworker/u16:2]ES handlers 9: [pmic_early_suspend], level: 151
+<5>[   35.816325] (0)[104:kworker/u16:2][Power/PMIC] ******** MT pmic driver early suspend!! ********
+<4>[   35.816366] (0)[104:kworker/u16:2]ES handlers 10: [kick_compaction_early_suspend], level: 151
+<4>[   35.816381] (0)[104:kworker/u16:2]ES handlers 11: [mt_gpufreq_early_suspend], level: 350
+<4>[   35.816392] (0)[104:kworker/u16:2]ES handlers 12: [_mt_cpufreq_early_suspend], level: 350
+<7>[   35.816409] (0)[104:kworker/u16:2][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<4>[   35.820170] (1)[104:kworker/u16:2]ES handlers 13: [hps_early_suspend], level: 400
+<4>[   35.820200] (1)[104:kworker/u16:2]ES handlers 14: [spm_mcdi_early_suspend], level: 401
+<4>[   35.820223] (1)[104:kworker/u16:2]ES handlers 15: [vcorefs_early_suspend], level: 9999
+<4>[   35.820254] (1)[104:kworker/u16:2][Ker_PM][early_suspend]calling pm_autosleep_set_state() with parameter: 3
+<2>[   35.820267] (0)[152:vcorefs][VcoreFS] screen_off = 1, mm_off = 1, index = 3 (0)
+<2>[   35.820284] (0)[152:vcorefs][VcoreFS] 3 request: mask = 0x0, index = 3 (0x0)
+<2>[   35.820298] (0)[152:vcorefs][VcoreFS] delay_ms = 0
+<2>[   35.820314] (0)[152:vcorefs][VcoreFS] 3 kick: lock = 0, index = 3, curr_index = 2 (2)
+<2>[   35.820340] (0)[152:vcorefs][VcoreFS] pdn = 0x3c, curr_pdn = 0x30 
+<6>[   35.820355] (0)[152:vcorefs][sdio_stop_transfer] mtk_msdc_host[2] = NULL
+<6>[   35.820371] (0)[152:vcorefs]                                                                               
+<6>[   35.820376] (3)[1064:kworker/u16:5]active wakeup source: battery suspend wakelock
+<6>[   35.820384] (3)[1064:kworker/u16:5]active wakeup source: pn544
+<6>[   35.820391] (3)[1064:kworker/u16:5]active wakeup source: vcorefs_delay
+<6>[   35.820397] (3)[1064:kworker/u16:5]active wakeup source: vcorefs_dvfs
+<6>[   35.820404] (3)[1064:kworker/u16:5]active wakeup source: USB.lock
+<6>[   35.820448] (3)[1064:kworker/u16:5]active wakeup source: EINT wakelock (irq:115)
+<2>[   35.822438] (0)[152:vcorefs][VcoreFS] curr_pdn = 0x3c
+<6>[   35.822459] (0)[152:vcorefs][sdio_start_ot_transfer] mtk_msdc_host[2] = NULL
+<6>[   35.822472] (0)[152:vcorefs][sdio_start_ot_transfer] msdc3 Check vcore
+<3>[   35.822491] (0)[152:vcorefs][AUTO_K][autok_get_current_vcore_offset] vcore_uv = 1125000uV
+<3>[   35.822509] (0)[152:vcorefs][AUTO_K][autok_get_current_vcore_offset] Current Vcore = 1125000uV(0x44)
+<3>[   35.822526] (0)[152:vcorefs][AUTO_K]Cur Vcore:1125000uV, Sel Vcore:1125000uV
+<2>[   35.822674] (0)[152:vcorefs][VcoreFS] axi = 273000, curr_axi = 218400 
+<2>[   35.822686] (4)[3448:online tuning][VcoreFS] sdio lock: in online-tuning
+<3>[   35.822699] (4)[3448:online tuning][AUTO_K][autok_get_current_vcore_offset] vcore_uv = 1125000uV
+<3>[   35.822721] (4)[3448:online tuning][AUTO_K][autok_get_current_vcore_offset] Current Vcore = 1125000uV(0x44)
+<3>[   35.822739] (4)[3448:online tuning][AUTO_K]Cur Vcore:1125000uV, Sel Vcore:1125000uV
+<3>[   35.822754] (4)[3448:online tuning][AUTO_K]msdc_autok_apply_param...
+<2>[   35.822870] (0)[152:vcorefs][VcoreFS] ddr = 1466000, curr_ddr = 1333000 
+<6>[   35.822904]-(0)[152:vcorefs][[FH]] >p:f< 13f01a:13f3eb
+<6>[   35.823785]-(0)[152:vcorefs][[FH]] [wait_mpll_dds_stable] time:0.000848 count:91 dds:0x15ed5e slope0:0x6000140
+<6>[   35.823813]-(0)[152:vcorefs][[FH]] Enable mpll SSC mode
+<6>[   35.823828]-(0)[152:vcorefs][[FH]] DDS: 0x0015ed5e-(0)[152:vcorefs][[FH]] UPDNLMT: 0x08c50000
+<6>[   35.823868]-(0)[152:vcorefs][[FH]] CFG: 0x00900003<2>[   35.823888] (0)[152:vcorefs][VcoreFS] done: curr_index = 1 (1), err = 0
+<2>[   35.823906] (0)[152:vcorefs][VcoreFS] ddr = 800000, curr_ddr = 1466000 
+<7>[   35.823977]-(0)[152:vcorefs][Power/clkmgr] [clkmux_sel]: id=1, clksrc=1, name=SPM-DDRDFS
+<3>[   35.824799] (4)[3448:online tuning][AUTO_K]=====Delay Params Show:=====
+<3>[   35.824817] (4)[3448:online tuning][AUTO_K]PAD_CMD_RESP_RXDLY value:07
+<3>[   35.824841] (4)[3448:online tuning][AUTO_K]CMD_RSP_TA_CNTR value:03
+<3>[   35.824856] (4)[3448:online tuning][AUTO_K]R_SMPL value:00
+<3>[   35.824871] (4)[3448:online tuning][AUTO_K]CKGEN_MSDC_DLY_SEL value:00
+<3>[   35.824886] (4)[3448:online tuning][AUTO_K]PAD_CMD_RXDLY value:07
+<3>[   35.824900] (4)[3448:online tuning][AUTO_K]INT_DAT_LATCH_CK_SEL value:00
+<3>[   35.824915] (4)[3448:online tuning][AUTO_K]R_D_SMPL value:00
+<3>[   35.824930] (4)[3448:online tuning][AUTO_K]PAD_DATA_RD_RXDLY value:08
+<3>[   35.824945] (4)[3448:online tuning][AUTO_K]WRDAT_CRCS_TA_CNTR value:03
+<3>[   35.824959] (4)[3448:online tuning][AUTO_K]W_D_SMPL value:00
+<3>[   35.824983] (4)[3448:online tuning][AUTO_K]PAD_DATA_WR_RXDLY value:15
+<2>[   35.825024] (4)[3448:online tuning][VcoreFS] sdio unlock: in online-tuning
+<7>[   35.829877] (1)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 1
+<5>[   35.830828] (4)[1057:AlarmManager][Power/Alarm] alarm 2 set 55.235000000
+<2>[   35.837031] (0)[152:vcorefs][SPM] WARNING: MD SLEEP = 1, spm_ap_mdsrc_req CAN NOT polling AP_MD1SRC_ACK
+<2>[   35.837047] (0)[152:vcorefs][SPM] ptime = 1, ccci_r = 1
+<2>[   35.837168]-(0)[152:vcorefs][SPM] r6 = 0x80, r2 = 0x0, srf_us = 27, cnt = 1
+<6>[   35.837183]-(0)[152:vcorefs][vcore dvfs][channel A]modify high freq table: cha table addr = 0xffffffc000ece160
+<6>[   35.837193]-(0)[152:vcorefs][vcore dvfs][channel A]before modify: r0 fine -> addr = 0xffffffc000ece16c, value = 0x38383838
+<6>[   35.837202]-(0)[152:vcorefs][vcore dvfs][channel A]before modify: r1 fine -> addr = 0xffffffc000ece178, value = 0x0
+<6>[   35.837210]-(0)[152:vcorefs][vcore dvfs][channel A]after  modify: r0 fine -> addr = 0xffffffc000ece16c, value = 0x3a322c2c
+<6>[   35.837218]-(0)[152:vcorefs][vcore dvfs][channel A]after  modify: r1 fine -> addr = 0xffffffc000ece178, value = 0x0
+<6>[   35.837226]-(0)[152:vcorefs][vcore dvfs][channel B]modify high freq table: chb table addr = 0xffffffc000ece1b4
+<6>[   35.837235]-(0)[152:vcorefs][vcore dvfs][channel B] before modify: r0 fine -> addr = 0xffffffc000ece1c0, value = 0x38383838
+<6>[   35.837243]-(0)[152:vcorefs][vcore dvfs][channel B] before modify: r1 fine -> addr = 0xffffffc000ece1cc, value = 0x0
+<6>[   35.837251]-(0)[152:vcorefs][vcore dvfs][channel B] after  modify: r0 fine -> addr = 0xffffffc000ece1c0, value = 0x34372d29
+<6>[   35.837259]-(0)[152:vcorefs][vcore dvfs][channel B] after  modify: r1 fine -> addr = 0xffffffc000ece1cc, value = 0x0
+<7>[   35.837281]-(0)[152:vcorefs][Power/clkmgr] [clkmux_sel]: id=1, clksrc=0, name=SPM-DDRDFS
+<2>[   35.837295] (0)[152:vcorefs][VcoreFS] axi = 218400, curr_axi = 273000 
+<2>[   35.837476] (0)[152:vcorefs][VcoreFS] pdn = 0x30, curr_pdn = 0x3c 
+<6>[   35.837487] (0)[152:vcorefs][sdio_stop_transfer] mtk_msdc_host[2] = NULL
+<6>[   35.837498] (0)[152:vcorefs][sdio_stop_transfer] msdc3 prev. online tuning done, host->ot_work.chg_volt = 0
+<2>[   35.839504] (0)[152:vcorefs][VcoreFS] curr_pdn = 0x30
+<6>[   35.839518] (0)[152:vcorefs][sdio_start_ot_transfer] mtk_msdc_host[2] = NULL
+<6>[   35.839527] (0)[152:vcorefs][sdio_start_ot_transfer] msdc3 Check vcore
+<3>[   35.839540] (0)[152:vcorefs][AUTO_K][autok_get_current_vcore_offset] vcore_uv = 1000000uV
+<3>[   35.839552] (0)[152:vcorefs][AUTO_K][autok_get_current_vcore_offset] Current Vcore = 1000000uV(0x30)
+<3>[   35.839563] (0)[152:vcorefs][AUTO_K]Cur Vcore:1000000uV, Sel Vcore:1000000uV
+<2>[   35.839764] (0)[152:vcorefs][VcoreFS] done: curr_index = 3 (3), err = 0
+<2>[   35.840572] (4)[3450:online tuning][VcoreFS] sdio lock: in online-tuning
+<3>[   35.840593] (4)[3450:online tuning][AUTO_K][autok_get_current_vcore_offset] vcore_uv = 1000000uV
+<3>[   35.840605] (4)[3450:online tuning][AUTO_K][autok_get_current_vcore_offset] Current Vcore = 1000000uV(0x30)
+<3>[   35.840617] (4)[3450:online tuning][AUTO_K]Cur Vcore:1000000uV, Sel Vcore:1000000uV
+<3>[   35.840627] (4)[3450:online tuning][AUTO_K]msdc_autok_apply_param...
+<5>[   35.841731] (0)[75:hps_main]CPU4: shutdown
+<4>[   35.841931] (0)[75:hps_main]wdk: [WDK]cpu 4 plug off, kick wdt
+<5>[   35.844724] (0)[75:hps_main]CPU3: shutdown
+<4>[   35.844815] (0)[75:hps_main]wdk: [WDK]cpu 3 plug off, kick wdt
+<7>[   35.845755] (0)[75:hps_main][HPS] (0008)(3)action end(341)(403)(0)(0) (8)(8)(8)(8)(1) (3)(1) (0)(0)(0) (0)(0)(0) (0)(290)(3)(0)(290)
+<7>[   35.845870] (0)[363:pnpmgr][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<3>[   35.847220] (0)[3450:online tuning][AUTO_K]=====Delay Params Show:=====
+<3>[   35.847247] (0)[3450:online tuning][AUTO_K]PAD_CMD_RESP_RXDLY value:00
+<3>[   35.847260] (0)[3450:online tuning][AUTO_K]CMD_RSP_TA_CNTR value:03
+<3>[   35.847272] (0)[3450:online tuning][AUTO_K]R_SMPL value:01
+<3>[   35.847284] (0)[3450:online tuning][AUTO_K]CKGEN_MSDC_DLY_SEL value:03
+<3>[   35.847297] (0)[3450:online tuning][AUTO_K]PAD_CMD_RXDLY value:17
+<3>[   35.847308] (0)[3450:online tuning][AUTO_K]INT_DAT_LATCH_CK_SEL value:00
+<3>[   35.847321] (0)[3450:online tuning][AUTO_K]R_D_SMPL value:00
+<3>[   35.847333] (0)[3450:online tuning][AUTO_K]PAD_DATA_RD_RXDLY value:00
+<3>[   35.847344] (0)[3450:online tuning][AUTO_K]WRDAT_CRCS_TA_CNTR value:03
+<3>[   35.847356] (0)[3450:online tuning][AUTO_K]W_D_SMPL value:00
+<3>[   35.847367] (0)[3450:online tuning][AUTO_K]PAD_DATA_WR_RXDLY value:00
+<2>[   35.847414] (0)[3450:online tuning][VcoreFS] sdio unlock: in online-tuning
+<7>[   35.870139] (2)[3452:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   36.022248] (1)[3475:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   36.082622]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=S
+<7>[   36.082929]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=R
+<7>[   36.083198]-(1)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=R
+<7>[   36.083544]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=R
+<7>[   36.084242]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=R
+<7>[   36.085296]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=R
+<7>[   36.087232]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=R
+<7>[   36.090710]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=R
+<7>[   36.097413]-(1)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=D
+<7>[   36.110360]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=D
+<7>[   36.136076]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [2527:id.gms.wearable] stat=D
+<7>[   36.139809] (1)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[   36.141783] (1)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[   36.152470]-(0)[2527:id.gms.wearable][2527:id.gms.wearable] sig 17 to [380:main] stat=S
+<6>[   36.189932] (2)[57:fuse_log][BLOCK_TAG] FUSEIO {3380:setattr(0,2,153)}{3419:setattr(0,2,215)}{2809:lookup(0,3,4337)}{3055:getattr(0,1,126)}{3451:opendir(0,1,165)}{3451:readdir(0,3,211)}{3451:releasedir(0,1,7)}{3452:setattr(0,2,193)}{3451:getattr(0,1,119)}{3451:lookup(0,2,494)}{3475:setattr(0,4,765)}
+<7>[   36.204867]-(0)[0:swapper/0][PTP] [PTP_DET_CPU]
+<7>[   36.204891]-(0)[0:swapper/0][PTP] PTPINTSTS = 0x00020000
+<7>[   36.204902]-(0)[0:swapper/0][PTP] PTP_PTPEN = 0x00000002
+<7>[   36.204915]-(0)[0:swapper/0][PTP] *(ffffff8004d5e240) = 0x0225011C
+<7>[   36.204928]-(0)[0:swapper/0][PTP] *(ffffff8004d5e27c) = 0x02210225
+<7>[   36.204939]-(0)[0:swapper/0][PTP] @ handle_mon_mode_isr(PTP_DET_CPU)
+<7>[   36.204953]-(0)[0:swapper/0][PTP] ca7_temp=46300, c17_temp=42600 gpu_temp=41900
+<7>[   36.204973]-(0)[0:swapper/0][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[0] = 0x00000044 (112500)
+<7>[   36.204988]-(0)[0:swapper/0][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[1] = 0x0000003A (106250)
+<7>[   36.205002]-(0)[0:swapper/0][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[2] = 0x00000032 (101250)
+<7>[   36.205016]-(0)[0:swapper/0][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[3] = 0x0000002B (96875)
+<7>[   36.205030]-(0)[0:swapper/0][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[4] = 0x00000025 (93125)
+<7>[   36.205044]-(0)[0:swapper/0][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[5] = 0x00000020 (90000)
+<7>[   36.205058]-(0)[0:swapper/0][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[6] = 0x00000020 (90000)
+<7>[   36.205073]-(0)[0:swapper/0][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[7] = 0x00000020 (90000)
+<7>[   36.205082]-(0)[0:swapper/0][PTP] ptp_level = 0x00000000
+<7>[   36.205094]-(0)[0:swapper/0][PTP] ptp_set_ptp_volt cur_temp = 46300
+<7>[   36.222359] (1)[3499:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   36.229937] (1)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[   36.230516]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=S
+<7>[   36.231370]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=x
+<7>[   36.231633]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=x
+<7>[   36.231954]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=x
+<7>[   36.232494]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=x
+<7>[   36.233527]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=x
+<7>[   36.235524]-(1)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=x
+<7>[   36.242683]-(1)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=x
+<7>[   36.249483]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=x
+<7>[   36.255205]-(0)[380:main][PTP] [PTP_DET_CPU]
+<7>[   36.255227]-(0)[380:main][PTP] PTPINTSTS = 0x00020000
+<7>[   36.255233]-(0)[380:main][PTP] PTP_PTPEN = 0x00000002
+<7>[   36.255242]-(0)[380:main][PTP] *(ffffff8004d5e240) = 0x0225011C
+<7>[   36.255251]-(0)[380:main][PTP] *(ffffff8004d5e27c) = 0x02210225
+<7>[   36.255259]-(0)[380:main][PTP] @ handle_mon_mode_isr(PTP_DET_CPU)
+<7>[   36.255269]-(0)[380:main][PTP] ca7_temp=45900, c17_temp=42700 gpu_temp=41800
+<7>[   36.255285]-(0)[380:main][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[0] = 0x00000044 (112500)
+<7>[   36.255296]-(0)[380:main][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[1] = 0x0000003B (106875)
+<7>[   36.255306]-(0)[380:main][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[2] = 0x00000032 (101250)
+<7>[   36.255316]-(0)[380:main][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[3] = 0x0000002B (96875)
+<7>[   36.255325]-(0)[380:main][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[4] = 0x00000025 (93125)
+<7>[   36.255335]-(0)[380:main][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[5] = 0x00000020 (90000)
+<7>[   36.255345]-(0)[380:main][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[6] = 0x00000020 (90000)
+<7>[   36.255354]-(0)[380:main][PTP] ptp_detectors[PTP_DET_CPU].volt_tbl[7] = 0x00000020 (90000)
+<7>[   36.255361]-(0)[380:main][PTP] ptp_level = 0x00000000
+<7>[   36.255369]-(0)[380:main][PTP] ptp_set_ptp_volt cur_temp = 45900
+<7>[   36.262633]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=x
+<7>[   36.288613]-(1)[1063:Binder_3][1063:Binder_3] sig 9 to [3162:com.htc.sdm] stat=x
+<7>[   36.340092]-(2)[3171:Heap thread poo][3171:Heap thread poo] sig 17 to [380:main] stat=R
+<5>[   36.996099] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[   37.189941] (2)[57:fuse_log][BLOCK_TAG] FUSEIO {3499:setattr(0,2,245)}
+<5>[   37.261332] (0)[438:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<4>[   37.269841] (1)[104:kworker/u16:2][STP-PSM] [I]_stp_psm_stp_is_idle: **IDLE is over 5000 msec, go to sleep!!!**
+<5>[   38.002220] (2)[174:mtk charger_hv_][0x805e]=0x11c7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[   38.154572] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[   38.158232] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4666 AUX_VCHRIN_AP=4585
+<5>[   38.161072] (0)[173:bat_thread_kthr]soc_by_v_map=71,ll=0
+<5>[   38.161187] (0)[173:bat_thread_kthr][FGADC] Curr:+1972, CC:-2, TCC: -2, *(rtc)100
+<5>[   38.161187] 		 Volt:4037, SOC_by_v:71, (hw)97,4328, (sw)67,4001,-5446,176
+<5>[   38.161187] 		 SOC_by_c:100,100,2736, Caging:2736,0,-35,0,0,1000,4293,1000
+<5>[   38.161187] 		 D0:0, D1:0,100,103, BattID:0
+<5>[   38.161622] (0)[173:bat_thread_kthr]AvgVbat=(4038),bat_vol=(4293),AvgI=(0),I=(0),VChr=(4666),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4037),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[   38.165669] (0)[173:bat_thread_kthr][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<5>[   38.166201] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[   38.166259] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[   38.166484] (0)[173:bat_thread_kthr]Cov = 100
+<5>[   38.166821] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[   38.166857] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[   38.169972] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[   38.175083] (0)[322:healthd]healthd: battery p=-1 l=100 l2=50 v=4038 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[   38.175159] (0)[322:healthd]healthd: send_already = 0
+<6>[   38.189934] (2)[57:fuse_log][BLOCK_TAG] FUSEIO {372:lookup(0,2,56716)}
+<4>[   38.235923] (0)[104:kworker/u16:2]WQ warning! work (binder_deferred_func, ffffffc000f0a1d8) execute more than 1 sec, time: 1914693461 ns
+<4>[   38.236642] (1)[1054:kworker/1:2]3[HIF-SDIO][I]wmt_dev_tm_temp_query:high temperature (current temp = 99), we must keep querying temp temperature..
+<6>[   38.254774] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 2144 
+<6>[   38.254805] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[   38.254821] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=4%, duty 115764768, period 2620058300, req_cnt=138 
+<6>[   38.254837] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=1361420 sectors offset, req_cnt=56, break_cnt=0, tract_cnt=1, bit_cnt=0
+<6>[   38.254852] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=1014967 sectors offset, req_cnt=82, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   38.254867] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=24730 kB/s, size: 1310720 bytes, time:53 ms
+<6>[   38.254882] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=56419 kB/s, size: 3497984 bytes, time:62 ms
+<6>[   38.254896] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   38.254951] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {03082:00001:00004096:00000:00000000}{00001:00002:00008192:00000:00000000}{00881:00003:00012288:00000:00000000}{00818:00018:00073728:00000:00000000}{00822:00011:00045056:00000:00000000}{03189:00001:00004096:00000:00000000}{00386:00002:00008192:00000:00000000}{00833:00000:00000000:00016:00065536}{03445:00000:00000000:00001:00004096}{00391:00000:00000000:00001:00004096}{00392:00000:00000000:00012:00049152}{03449:00000:00000000:00001:00004096}{03451:00000:00000000:00012:00049152}{03452:00000:00000000:00778:03186688}{03474:00000:00000000:00033:00135168}
+<6>[   38.254973] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:817468)(FD:36)(ND:16392)(WB:0)(NW:16368)
+<4>[   38.259872] (1)[1054:kworker/1:2][STP-PSM] [I]_stp_psm_do_wait: STP is waiting state for ACT, i=1, state = 0
+<4>[   38.263749] (0)[782:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<4>[   38.267366] (2)[782:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_READ_CMD command OK!
+<4>[   38.270855] (1)[782:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<14>[   38.271992] (1)[1:init]init: [PropSet]: pid:833 uid:1000 gid:1000 set sys.psaver.stat=normal
+<14>[   38.272028] (1)[1:init]init: PropSet [sys.psaver.stat:normal] Start>>
+<14>[   38.272967] (1)[1:init]init: PropSet [sys.psaver.stat:normal] Done
+<7>[   38.273359]-(2)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=S
+<14>[   38.273573] (1)[1:init]init: [PropSet]: pid:833 uid:1000 gid:1000 set sys.psaver.gap=16
+<14>[   38.273593] (1)[1:init]init: PropSet [sys.psaver.gap:16] Start>>
+<7>[   38.273669]-(2)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=R
+<7>[   38.273932]-(0)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=R
+<14>[   38.273960] (1)[1:init]init: PropSet [sys.psaver.gap:16] Done
+<14>[   38.275690] (1)[1:init]init: [PropSet]: pid:833 uid:1000 gid:1000 set sys.psaver.stat=normal
+<14>[   38.275727] (1)[1:init]init: PropSet [sys.psaver.stat:normal] Start>>
+<7>[   38.275908]-(0)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=R
+<14>[   38.276094] (1)[1:init]init: PropSet [sys.psaver.stat:normal] Done
+<7>[   38.276858]-(0)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=R
+<7>[   38.277967]-(1)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=R
+<7>[   38.280421]-(0)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=R
+<7>[   38.284002]-(1)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=R
+<7>[   38.290690]-(0)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=R
+<7>[   38.303876]-(0)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=D
+<7>[   38.329751]-(1)[1669:Binder_C][1669:Binder_C] sig 9 to [3011:roid.music:main] stat=D
+<6>[   38.335241]-(0)[1670:Binder_D][USB] [g_android][XLOG_VERBOSE][USB]android_setup
+<6>[   38.336512]-(0)[0:swapper/0][USB] [g_android][XLOG_VERBOSE][USB]android_setup
+<7>[   38.341930]-(0)[3011:roid.music:main][3011:roid.music:main] sig 17 to [380:main] stat=S
+<7>[   38.394238]-(2)[1635:Binder_7][1635:Binder_7] sig 9 to [3226:droid.bluetooth] stat=S
+<7>[   38.394512]-(2)[1635:Binder_7][1635:Binder_7] sig 9 to [3226:droid.bluetooth] stat=R
+<7>[   38.394798]-(2)[1635:Binder_7][1635:Binder_7] sig 9 to [3226:droid.bluetooth] stat=x
+<7>[   38.395121]-(2)[1635:Binder_7][1635:Binder_7] sig 9 to [3226:droid.bluetooth] stat=x
+<7>[   38.395631]-(2)[1635:Binder_7][1635:Binder_7] sig 9 to [3226:droid.bluetooth] stat=x
+<7>[   38.396561]-(2)[1635:Binder_7][1635:Binder_7] sig 9 to [3226:droid.bluetooth] stat=x
+<7>[   38.398450]-(1)[1635:Binder_7][1635:Binder_7] sig 9 to [3226:droid.bluetooth] stat=x
+<7>[   38.399891] (1)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[   38.401984]-(2)[1635:Binder_7][1635:Binder_7] sig 9 to [3226:droid.bluetooth] stat=x
+<7>[   38.408712]-(0)[1635:Binder_7][1635:Binder_7] sig 9 to [3226:droid.bluetooth] stat=x
+<7>[   38.421684]-(1)[1635:Binder_7][1635:Binder_7] sig 9 to [3226:droid.bluetooth] stat=x
+<7>[   38.441728]-(2)[3241:FinalizerDaemon][3241:FinalizerDaemon] sig 17 to [381:main] stat=S
+<6>[   38.447285]-(0)[0:swapper/0][USB] [g_android][XLOG_VERBOSE][USB]android_setup
+<5>[   38.464897] (2)[1530:Binder_6][Power/Alarm] alarm 2 set 39.727000000
+<7>[   38.479944] (1)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[   38.482163] (1)[2144:mmcqd/1][BLOCK_TAG] mmcqd:2144 Workload < 1%, duty 1605153, period 2846858154, req_cnt=2 
+<6>[   38.482195] (1)[2144:mmcqd/1][BLOCK_TAG] mmcqd:2144 Write Diversity=4170134 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=3
+<6>[   38.482210] (1)[2144:mmcqd/1][BLOCK_TAG] mmcqd:2144 Write Throughput=1024 kB/s, size: 1024 bytes, time:1 ms
+<6>[   38.482226] (1)[2144:mmcqd/1][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   38.482248] (1)[2144:mmcqd/1][BLOCK_TAG] mmcqd pid:2144 {00786:00001:00000512:00000:00000000}{02232:00001:00000512:00000:00000000}
+<6>[   38.482263] (1)[2144:mmcqd/1][BLOCK_TAG] vmstat (FP:818460)(FD:36)(ND:16392)(WB:0)(NW:16368)
+<6>[   38.557895]-(0)[852:Binder_1][USB] [g_android][XLOG_VERBOSE][USB]android_setup
+<14>[   38.601651] (1)[1:init]init: [PropSet]: pid:833 uid:1000 gid:1000 set sys.usb.mtpConnect=mtpConnection
+<14>[   38.601688] (1)[1:init]init: PropSet [sys.usb.mtpConnect:mtpConnection] Start>>
+<14>[   38.602050] (1)[1:init]init: PropSet [sys.usb.mtpConnect:mtpConnection] Done
+<7>[   38.645029] (2)[3539:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<14>[   38.649948] (2)[1:init]init: [PropSet]: pid:833 uid:1000 gid:1000 set sys.usb.mtpConnect=mtpConnection
+<14>[   38.649981] (2)[1:init]init: PropSet [sys.usb.mtpConnect:mtpConnection] Start>>
+<14>[   38.650350] (2)[1:init]init: PropSet [sys.usb.mtpConnect:mtpConnection] Done
+<14>[   38.663590] (1)[1:init]init: [PropSet]: pid:833 uid:1000 gid:1000 set ro.runtime.firstboot=1794076464148
+<14>[   38.663629] (1)[1:init]init: PropSet [ro.runtime.firstboot:1794076464148] Start>>
+<14>[   38.663989] (1)[1:init]init: PropSet [ro.runtime.firstboot:1794076464148] Done
+<6>[   38.671064]-(0)[1670:Binder_D][USB] [g_android][XLOG_VERBOSE][USB]android_setup
+<7>[   38.682144] (0)[363:pnpmgr][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 0
+<5>[   38.686537] (0)[363:pnpmgr][Power/GPU_DVFS] disable GPU DVFS: g_gpufreq_dvfs_disable_count = 1
+<5>[   38.686717] (0)[363:pnpmgr][Power/GPU_DVFS] bad argument!! should be [enable fixed_freq fixed_volt]
+<14>[   38.695007] (1)[1:init]init: [PropSet]: pid:333 uid:0 gid:0 set htc.thermal_table=thermal_camera.conf
+<14>[   38.695036] (1)[1:init]init: PropSet [htc.thermal_table:thermal_camera.conf] Start>>
+<14>[   38.695361] (1)[1:init]init: PropSet [htc.thermal_table:thermal_camera.conf] Done
+<14>[   38.695436] (1)[1:init]init: processing action 0x527ba0 (property:htc.thermal_table=*)
+<0>[   38.695561] (0)[363:pnpmgr]
+<0>[   38.695561]<<SOC DVFS FLIPER>> Set bdw threshold 6998 -> 6999
+<6>[   38.695571] (0)[363:pnpmgr] fliper option: 52
+<14>[   38.695681] (1)[1:init]init: computing context for service '/system/bin/sh'
+<13>[   38.696088] (1)[1:init]init: starting 'htc_thermal'
+<14>[   38.696467] (1)[1:init]init: PropSet [init.svc.htc_thermal:running] Start>>
+<14>[   38.696783] (1)[1:init]init: PropSet [init.svc.htc_thermal:running] Done
+<14>[   38.696808] (1)[1:init]init: command 'start htc_thermal' action=property:htc.thermal_table=* status=0 (init.project.rc:234)
+<7>[   38.712824]-(2)[3567:getprop][3567:getprop] sig 17 to [3565:sh] stat=S
+<7>[   38.730440]-(1)[3570:getprop][3570:getprop] sig 17 to [3565:sh] stat=S
+<7>[   38.745512]-(2)[3571:getprop][3571:getprop] sig 17 to [3565:sh] stat=S
+<7>[   38.750337]-(2)[3573:thermal_manager][3573:thermal_manager] sig 17 to [3565:sh] stat=S
+<7>[   38.751047]-(1)[3565:sh][3565:sh] sig 17 to [1:init] stat=S
+<14>[   38.751731] (2)[1:init]init: waitpid returned pid 3565, status = 00000000
+<13>[   38.751786] (2)[1:init]init: process 'htc_thermal', pid 3565 exited
+<14>[   38.751803] (2)[1:init]init: PropSet [init.svc.htc_thermal:stopped] Start>>
+<14>[   38.752132] (2)[1:init]init: PropSet [init.svc.htc_thermal:stopped] Done
+<6>[   38.760195] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=14%, duty 73951002, period 505437800, req_cnt=68 
+<6>[   38.760218] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=3601325 sectors offset, req_cnt=14, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   38.760228] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=2258441 sectors offset, req_cnt=54, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   38.760239] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8874 kB/s, size: 159744 bytes, time:18 ms
+<6>[   38.760248] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=35523 kB/s, size: 1953792 bytes, time:55 ms
+<6>[   38.760258] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:1 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   38.760298] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {03289:00000:00000000:00197:00806912}{03499:00000:00000000:00017:00069632}{03521:00000:00000000:00008:00032768}{03524:00000:00000000:00088:00360448}{03525:00000:00000000:00016:00065536}{03523:00000:00000000:00015:00061440}{03526:00000:00000000:00023:00094208}{03528:00000:00000000:00002:00008192}{00392:00000:00000000:00001:00004096}{03529:00000:00000000:00042:00172032}{02192:00000:00000000:00012:00049152}{03531:00000:00000000:00001:00004096}{03532:00000:00000000:00001:00004096}{03535:00000:00000000:00001:00004096}{03537:00000:00000000:00001:00004096}{03536:00000:00000000:00014:00057344}{00870:00000:00000000:00006:00024576}{03554:00000:00000000:00001:00004096}{03553:00002:00008192:00028:00114688}{00386:00002:00008192:00000:00000000}
+<6>[   38.760317] (1)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:819328)(FD:36)(ND:16392)(WB:0)(NW:16368)
+<6>[   38.782735]-(0)[1163:ndroid.systemui][USB] [g_android][XLOG_VERBOSE][USB]android_setup
+<7>[   38.878800] (2)[3583:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<6>[   38.894639]-(0)[3553:Thread-122][USB] [g_android][XLOG_VERBOSE][USB]android_setup
+<7>[   38.942267]-(0)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=S
+<7>[   38.942533]-(0)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=R
+<7>[   38.942827]-(1)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=R
+<7>[   38.943200]-(2)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=R
+<7>[   38.945239]-(2)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=R
+<7>[   38.946341]-(0)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=R
+<7>[   38.948228]-(2)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=R
+<7>[   38.951861]-(1)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=R
+<7>[   38.958489]-(0)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=D
+<7>[   38.971512]-(1)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=D
+<7>[   38.997349]-(2)[853:Binder_2][853:Binder_2] sig 9 to [2382:com.htc.bgp] stat=D
+<5>[   39.007393] (1)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<7>[   39.021747]-(1)[2382:com.htc.bgp][2382:com.htc.bgp] sig 17 to [380:main] stat=S
+<7>[   39.064824]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=S
+<7>[   39.065106]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=R
+<7>[   39.065367]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=R
+<7>[   39.065679]-(1)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=R
+<7>[   39.066230]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=R
+<7>[   39.067305]-(1)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=R
+<7>[   39.069251]-(1)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=R
+<7>[   39.072726]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=R
+<7>[   39.079377]-(2)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=D
+<7>[   39.092423]-(1)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=D
+<7>[   39.118299]-(0)[1063:Binder_3][1063:Binder_3] sig 9 to [3289:m.htc.sense.mms] stat=D
+<7>[   39.122275]-(0)[3289:m.htc.sense.mms][3289:m.htc.sense.mms] sig 17 to [381:main] stat=S
+<6>[   39.189891] (0)[57:fuse_log][BLOCK_TAG] FUSEIO {3528:lookup(0,6,10982)}{3539:setattr(0,2,195)}{3583:setattr(0,2,1131)}
+<6>[   39.200198]-(0)[3358:GCDaemon][USB] [g_android][XLOG_VERBOSE][USB]android_setup
+<5>[   39.261980] (0)[438:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<7>[   39.269288] (2)[3616:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<6>[   39.269982] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=22%, duty 116792842, period 509788900, req_cnt=174 
+<6>[   39.270001] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=4373066 sectors offset, req_cnt=20, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   39.270012] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=1792131 sectors offset, req_cnt=154, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   39.270023] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=26065 kB/s, size: 286720 bytes, time:11 ms
+<6>[   39.270032] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=63741 kB/s, size: 6692864 bytes, time:105 ms
+<6>[   39.270042] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   39.270079] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {03553:00006:00024576:00033:00135168}{03338:00000:00000000:01122:04595712}{01163:00000:00000000:00042:00172032}{03539:00000:00000000:00012:00049152}{03579:00000:00000000:00001:00004096}{03575:00000:00000000:00001:00004096}{03583:00000:00000000:00259:01060864}{00001:00000:00000000:00001:00004096}{03606:00000:00000000:00001:00004096}{03607:00000:00000000:00001:00004096}{03608:00000:00000000:00002:00008192}{03367:00002:00008192:00000:00000000}{03609:00000:00000000:00001:00004096}{03610:00000:00000000:00080:00327680}{02937:00000:00000000:00016:00065536}{03358:00000:00000000:00056:00229376}{03612:00000:00000000:00001:00004096}{00833:00000:00000000:00007:00028672}
+<6>[   39.270097] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:826008)(FD:112)(ND:16572)(WB:0)(NW:16472)
+<14>[   39.402003] (2)[1:init]init: [PropSet]: pid:345 uid:1013 gid:1005 set persist.camera.Video_call_mode=0
+<14>[   39.402033] (2)[1:init]init: PropSet [persist.camera.Video_call_mode:0] Start>>
+<7>[   39.411402] (0)[3647:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<14>[   39.425712] (2)[1:init]init: PropSet [persist.camera.Video_call_mode:0] Done
+<7>[   39.451323] (1)[104:kworker/u16:2]binder: binder_flush: 3616 woke 2 threads
+<14>[   39.467091] (2)[1:init]init: [PropSet]: pid:333 uid:0 gid:0 set htc.thermal_table=thermal_pic.conf
+<14>[   39.467123] (2)[1:init]init: PropSet [htc.thermal_table:thermal_pic.conf] Start>>
+<6>[   39.467330] (0)[894:Binder_1][ISP] [ISP_open] - E. UserCount: 0.
+<7>[   39.467361] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=CAMERA
+<7>[   39.467426]-(0)[894:Binder_1][Power/clkmgr] [larb_restore]: restore larb0
+<4>[   39.467441]-(0)[894:Binder_1][SMI][pid=345]Init OSTD for larb_base: 0xffffff80004dc000
+<14>[   39.467449] (2)[1:init]init: PropSet [htc.thermal_table:thermal_pic.conf] Done
+<7>[   39.467484]-(0)[894:Binder_1][Power/clkmgr] [larb_restore]: restore larb2
+<4>[   39.467492]-(0)[894:Binder_1][SMI][pid=345]Init OSTD for larb_base: 0xffffff80004e0000
+<14>[   39.467513] (2)[1:init]init: processing action 0x527ba0 (property:htc.thermal_table=*)
+<14>[   39.467678] (2)[1:init]init: computing context for service '/system/bin/sh'
+<6>[   39.467528] (0)[894:Binder_1][ISP] [ISP_open] Curr UserCount(1), (process, pid, tgid)=(Binder_1, 894, 345), first user
+<6>[   39.467762] (0)[894:Binder_1][ISP] [ISP_open] - X. Ret: 0. UserCount: 1.<7>[   39.467999] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<13>[   39.468015] (2)[1:init]init: starting 'htc_thermal'
+<7>[   39.468022] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468029] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468040] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468048] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468060] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468067] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468078] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468086] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468098] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468105] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468117] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468125] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468136] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468143] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468154] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468161] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468172] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468180] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468192] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468199] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468211] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468218] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468230] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468237] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468249] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468257] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468268] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468276] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468287] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468294] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468305] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468313] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468324] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468331] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468342] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468350] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<6>[   39.468362] (0)[894:Binder_1]                                                s=smi_common
+<14>[   39.468364] (2)[1:init]init: PropSet [init.svc.htc_thermal:running] Start>>
+<7>[   39.468378] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468389] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.468396] (0)[894:Binder_1][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<7>[   39.468407] (0)[894:Binder_1][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<14>[   39.468691] (2)[1:init]init: PropSet [init.svc.htc_thermal:running] Done
+<14>[   39.468714] (2)[1:init]init: command 'start htc_thermal' action=property:htc.thermal_table=* status=0 (init.project.rc:234)
+<6>[   39.468808] (0)[894:Binder_1][ISP] [ISP_open] - E. UserCount: 1.
+<6>[   39.468821] (0)[894:Binder_1][ISP] [ISP_open] Curr UserCount(2), (process, pid, tgid)=(Binder_1, 894, 345), users exist (0)[894:Binder_1][ISP] [ISP_open] - X. Ret: 0. UserCount: 2.
+<6>[   39.468849] (0)[894:Binder_1][ISP] [ISP_mmap] - E. (0)[894:Binder_1][ISP] [ISP_mmap] pVma->vm_pgoff(0x15000),phy(0x15000000),pVmapVma->vm_start(0xf2afa000),pVma->vm_end(0xf2b04000),length(0xa000)
+<6>[   39.469254] (0)[894:Binder_1][ISP] [ISP_open] - E. UserCount: 2. (0)[894:Binder_1][ISP] [ISP_open] Curr UserCount(3), (process, pid, tgid)=(Binder_1, 894, 345), users exist
+<6>[   39.469280] (0)[894:Binder_1][ISP] [ISP_open] - X. Ret: 0. UserCount: 3. (0)[894:Binder_1][ISP] [ISP_mmap] - E.
+<6>[   39.469329] (0)[894:Binder_1][ISP] [ISP_mmap] pVma->vm_pgoff(0x15000),phy(0x15000000),pVmapVma->vm_start(0xf27f6000),pVma->vm_end(0xf2800000),length(0xa000) (0)[894:Binder_1][ISP] [ISP_mmap] - E.
+<6>[   39.469378] (0)[894:Binder_1][ISP] [mmap_kmem] Vma->vm_pgoff(0x10),Vma->vm_start(0xf27e6000),Vma->vm_end(0xf27f6000),length(0x10000) (0)[894:Binder_1][ISP] [ISP_Reset] - E.
+<6>[   39.469454] (0)[894:Binder_1][ISP] [ISP_Reset] isp gate clk(0xc1e),rst_path(1) (0)[894:Binder_1][ISP] [ISP_Reset] - X.
+<6>[   39.469480] (0)[894:Binder_1][ISP] [ISP_Reset] - E. (0)[894:Binder_1][ISP] [ISP_Reset] isp gate clk(0xc1e),rst_path(2)
+<6>[   39.469499] (0)[894:Binder_1][ISP] [ISP_Reset] - X. (0)[894:Binder_1][ISP] [ISP_Reset] - E.
+<6>[   39.469522] (0)[894:Binder_1][ISP] [ISP_Reset] isp gate clk(0xc1e),rst_path(3) (0)[894:Binder_1][ISP] [ISP_Reset] - X.
+<6>[   39.469548] (0)[894:Binder_1][ISP] [ISP_Reset] - E. (0)[894:Binder_1][ISP] [ISP_Reset] isp gate clk(0xc1e),rst_path(4)
+<6>[   39.469566] (0)[894:Binder_1][ISP] [ISP_Reset] - X. (1)[3675:initCamdevice][ISP] [ISP_open] - E. UserCount: 3.
+<6>[   39.472460] (1)[3675:initCamdevice][ISP] [ISP_open] Curr UserCount(4), (process, pid, tgid)=(initCamdevice, 3675, 345), users exist (1)[3675:initCamdevice][ISP] [ISP_open] - X. Ret: 0. UserCount: 4.
+<6>[   39.472524] (1)[3675:initCamdevice][ISP] [ISP_mmap] - E. (1)[3675:initCamdevice][ISP] [ISP_mmap] pVma->vm_pgoff(0x15000),phy(0x15000000),pVmapVma->vm_start(0xf2329000),pVma->vm_end(0xf2333000),length(0xa000)
+<6>[   39.472555] (1)[3675:initCamdevice][ISP] [ISP_mmap] - E. (1)[3675:initCamdevice][ISP] [ISP_mmap] pVma->vm_pgoff(0x15008),phy(0x15008000),pVmapVma->vm_start(0xf2325000),pVma->vm_end(0xf2329000),length(0x4000)
+<6>[   39.472582] (1)[3675:initCamdevice][ISP] [ISP_mmap] - E. (1)[3675:initCamdevice][ISP] [ISP_mmap] pVma->vm_pgoff(0x10000),phy(0x10000000),pVmapVma->vm_start(0xf2d02000),pVma->vm_end(0xf2d03000),length(0x1000)
+<6>[   39.472603] (1)[3675:initCamdevice][ISP] [ISP_mmap] - E. (1)[3675:initCamdevice][ISP] [ISP_mmap] pVma->vm_pgoff(0x10217),phy(0x10217000),pVmapVma->vm_start(0xf2322000),pVma->vm_end(0xf2325000),length(0x3000)
+<6>[   39.472627] (1)[3675:initCamdevice][ISP] [ISP_mmap] - E. (1)[3675:initCamdevice][ISP] [ISP_mmap] pVma->vm_pgoff(0x10005),phy(0x10005000),pVmapVma->vm_start(0xf231e000),pVma->vm_end(0xf231f000),length(0x1000)
+<6>[   39.484011] (1)[3675:initCamdevice][[kd_sensorlist]] pDrvIndex:0x00010004/0x00000000
+<6>[   39.484035] (1)[3675:initCamdevice][[kd_sensorlist]] [kdSetDriver]g_invokeSocketIdx[0] = 1
+<6>[   39.484043] (1)[3675:initCamdevice][[kd_sensorlist]] [kdSetDriver]drvIdx[0] = 4
+<6>[   39.484052] (1)[3675:initCamdevice][[kd_sensorlist]] [kdSetDriver] :[0][1][1][imx214mipiraw][32]
+<6>[   39.484065] (1)[3675:initCamdevice][[kd_sensorlist]] [CAMERA SENSOR] KDIMGSENSORIOC_X_GETRESOLUTION
+<6>[   39.484074] (1)[3675:initCamdevice][[kd_sensorlist]] [CAMERA SENSOR] compat_get_acdk_sensor_resolution_info_struct
+<6>[   39.484085] (1)[3675:initCamdevice][[kd_sensorlist]] [CAMERA SENSOR] unlocked_ioctl
+<6>[   39.484095] (1)[3675:initCamdevice][[kd_sensorlist]] [CAMERA_HW] adopt_CAMERA_HW_GetResolution, pBuf: ffffffc028878640
+<3>[   39.484104] (1)[3675:initCamdevice]IMX214_camera_sensor[get_resolution] E
+<6>[   39.484116] (1)[3675:initCamdevice][[kd_sensorlist]] [CAMERA SENSOR] CAOMPAT_KDIMGSENSORIOC_X_FEATURECONCTROL
+<3>[   39.484128] (1)[3675:initCamdevice]IMX214_camera_sensor[feature_control] feature_id = 3003
+<3>[   39.484137] (1)[3675:initCamdevice]IMX214_camera_sensor[feature_control] feature_Control imgsensor.pclk = 242400000,imgsensor.current_fps = 300
+<6>[   39.484150] (1)[3675:initCamdevice][[kd_sensorlist]] [CAMERA SENSOR] CAOMPAT_KDIMGSENSORIOC_X_FEATURECONCTROL
+<3>[   39.484158] (1)[3675:initCamdevice]IMX214_camera_sensor[feature_control] feature_id = 3002
+<6>[   39.484181] (1)[3675:initCamdevice][[kd_sensorlist]] [CAMERA SENSOR] kdSetSensorMclk on=1, freq= 1
+<7>[   39.484197] (1)[3675:initCamdevice][Power/clkmgr] [clkmux_sel]: id=11, clksrc=1, name=CAMERA_SENSOR
+<3>[   39.486858] (1)[3675:initCamdevice][GPIO]    28: GPIO50 HARDCODE warning!!! 
+<3>[   39.486888] (1)[3675:initCamdevice][GPIO]    28: GPIO50 HARDCODE warning!!! 
+<3>[   39.486899] (1)[3675:initCamdevice][GPIO]    28: GPIO50 HARDCODE warning!!! 
+<7>[   39.486973]-(0)[3680:getprop][3680:getprop] sig 17 to [3676:sh] stat=S
+<3>[   39.487927] (1)[3675:initCamdevice][GPIO]    28: GPIO64 HARDCODE warning!!! 
+<3>[   39.487955] (1)[3675:initCamdevice][GPIO]    28: GPIO64 HARDCODE warning!!! 
+<3>[   39.487966] (1)[3675:initCamdevice][GPIO]    28: GPIO64 HARDCODE warning!!! 
+<6>[   39.488999] (1)[3675:initCamdevice][Power/PMIC] [hwPowerOn] 0,NOP,0
+<5>[   39.489018] (1)[3675:initCamdevice][Power/PMIC] [hwPowerOn] acquire powerId:4 index:0 mod_name: kd_camera_hw powerVolt:1800
+<5>[   39.489027] (1)[3675:initCamdevice][Power/PMIC] [4] PMU LDO Enable
+<6>[   39.489036] (1)[3675:initCamdevice][Power/PMIC] [hwPowerOn] enable 4 by kd_camera_hw 
+<5>[   39.489045] (1)[3675:initCamdevice][Power/PMIC] ****[dct_pmic_VCAMA_sel] value=1800 
+<6>[   39.489067] (1)[3675:initCamdevice][Power/PMIC] [pmic_ldo_vol_sel] Receive powerId 4, action is 1800
+<5>[   39.489078] (1)[3675:initCamdevice][Power/PMIC] [dct_pmic_VCAMA_enable] 1
+<6>[   39.489094] (1)[3675:initCamdevice][Power/PMIC] [pmic_ldo_enable] Receive powerId 4, action is 1
+<3>[   39.489103] (1)[3675:initCamdevice][GPIO]    28: GPIO56 HARDCODE warning!!! 
+<3>[   39.489115] (1)[3675:initCamdevice][GPIO]    28: GPIO56 HARDCODE warning!!! 
+<3>[   39.489125] (1)[3675:initCamdevice][GPIO]    28: GPIO56 HARDCODE warning!!! 
+<3>[   39.490477] (1)[3675:initCamdevice][GPIO]    28: GPIO54 HARDCODE warning!!! 
+<3>[   39.490505] (1)[3675:initCamdevice][GPIO]    28: GPIO54 HARDCODE warning!!! 
+<3>[   39.490517] (1)[3675:initCamdevice][GPIO]    28: GPIO54 HARDCODE warning!!! 
+<5>[   39.491538] (1)[3675:initCamdevice][[kd_camera_hw]] [CAMERA SENSOR][CAMERA PWR]## MAIN CAM PWDN RST to PWR ON
+<3>[   39.491548] (1)[3675:initCamdevice][GPIO]    28: GPIO65 HARDCODE warning!!! 
+<3>[   39.491558] (1)[3675:initCamdevice][GPIO]    28: GPIO65 HARDCODE warning!!! 
+<3>[   39.491567] (1)[3675:initCamdevice][GPIO]    28: GPIO65 HARDCODE warning!!! 
+<7>[   39.511288]-(2)[3681:getprop][3681:getprop] sig 17 to [3676:sh] stat=S
+<6>[   39.511697] (1)[3675:initCamdevice][[kd_sensorlist]] [kdModulePowerOn]Profile = 24852
+<6>[   39.511714] (1)[3675:initCamdevice][[kd_sensorlist]] kd_MultiSensorOpen: switch I2C BUS1
+<3>[   39.511724] (1)[3675:initCamdevice]IMX214_camera_sensor[open] PLATFORM:MT6595,MIPI 2LANE
+<3>[   39.511732] (1)[3675:initCamdevice]IMX214_camera_sensor[open] preview 1280*960@30fps,864Mbps/lane; video 1280*960@30fps,864Mbps/lane; capture 5M@30fps,864Mbps/lane
+<3>[   39.512935] (2)[3675:initCamdevice]IMX214_camera_sensor[open] i2c write id: 0x34, sensor id: 0x214
+<3>[   39.512964] (2)[3675:initCamdevice]IMX214_camera_sensor[sensor_init] E
+<7>[   39.516624]-(2)[3673:getprop][3673:getprop] sig 17 to [3616:com.htc.autobot] stat=R
+<7>[   39.524240]-(0)[3682:getprop][3682:getprop] sig 17 to [3676:sh] stat=S
+<6>[   39.535874] (1)[3675:initCamdevice][[kd_sensorlist]] [SensorOpen]Profile = 24160
+<5>[   39.538314] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_write_dtm_setting input 0 1300 3 10 1 1300 4000 300 1050
+<5>[   39.538339] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_write_dtm_setting applied 0 1300 3 10 1 1300 4000 300 1050
+<5>[   39.538400] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_write_dtm_setting input 1 2000 3 10 1 360 2000 300 1050
+<5>[   39.538411] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_write_dtm_setting applied 1 2000 3 10 1 360 2000 300 1050
+<5>[   39.538479] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_write_ctm input 1 85000 59000 34999 38999 70000 60000 312494 6500 157498 2500
+<5>[   39.538833] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_unbind unbinding OK
+<5>[   39.538853] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_unbind unbinding OK
+<5>[   39.538865] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_unbind unbinding OK
+<5>[   39.538958] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_unbind unbinding OK
+<5>[   39.539337] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_bind binding OK, 3
+<5>[   39.539354] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_bind binding OK, 2
+<6>[   39.539365] (1)[3683:thermal_manager]thermal_direct_mode_config(en:0x0,mode:0x1)
+<6>[   39.539398] (1)[3683:thermal_manager]thermal_direct_mode_config(en:0x1,mode:0x1)
+<5>[   39.539414] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_bind binding OK, 0
+<6>[   39.539497] (1)[3683:thermal_manager]thermal_direct_mode_config(en:0x0,mode:0x1)
+<6>[   39.539527] (1)[3683:thermal_manager]thermal_direct_mode_config(en:0x1,mode:0x1)
+<5>[   39.539547] (1)[3683:thermal_manager][Power/CPU_Thermal] tscpu_bind binding OK, 1
+<14>[   39.539612] (2)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone1
+<14>[   39.540406] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone5
+<14>[   39.541237] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone4
+<6>[   39.542506] (1)[3683:thermal_manager][Power/WMT_Thermal] [wmt_tm_write]
+<4>[   39.542853] (1)[3683:thermal_manager]3[HIF-SDIO][I]wmt_dev_tra_sdio_poll:**poll_during_time = 4294706826 > 3000, sdio_during_count = 14610 > 200, query
+<14>[   39.542898] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone3
+<14>[   39.543369] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone2
+<14>[   39.543636] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone0
+<3>[   39.562560] (0)[894:Binder_1]IMX214_camera_sensor[sensor_otp_show] OTP AF Infinity position code (MSByte) = 0x0
+<3>[   39.562583] (0)[894:Binder_1]IMX214_camera_sensor[sensor_otp_show] OTP AF Infinity position code (LSByte) = 0xf0
+<3>[   39.562592] (0)[894:Binder_1]IMX214_camera_sensor[sensor_otp_show] OTP AF Macro position code (MSByte) = 0x1
+<3>[   39.562599] (0)[894:Binder_1]IMX214_camera_sensor[sensor_otp_show] OTP AF Macro position code (LSByte) = 0xf2
+<3>[   39.562725] (0)[894:Binder_1]IMX214_camera_sensor[sensor_otp_show] OTP AF Infinity position code (MSByte) = 0x0
+<3>[   39.562736] (0)[894:Binder_1]IMX214_camera_sensor[sensor_otp_show] OTP AF Infinity position code (LSByte) = 0xf0
+<3>[   39.562744] (0)[894:Binder_1]IMX214_camera_sensor[sensor_otp_show] OTP AF Macro position code (MSByte) = 0x1
+<3>[   39.562751] (0)[894:Binder_1]IMX214_camera_sensor[sensor_otp_show] OTP AF Macro position code (LSByte) = 0xf2
+<4>[   39.569875] (2)[3683:thermal_manager][STP-PSM] [I]_stp_psm_do_wait: STP is waiting state for ACT, i=1, state = 0
+<4>[   39.574314] (1)[782:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<4>[   39.578228] (1)[782:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_READ_CMD command OK!
+<4>[   39.584269] (1)[782:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<14>[   39.585295] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone7
+<14>[   39.586015] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone6
+<14>[   39.586918] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone8
+<6>[   39.587136] (2)[3683:thermal_manager][tsallts_write1] 
+<14>[   39.587568] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone9
+<6>[   39.587676] (2)[3683:thermal_manager][tsallts_write2] 
+<14>[   39.588075] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone10
+<14>[   39.588577] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone11
+<14>[   39.589336] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/virtual/thermal/thermal_zone12
+<7>[   39.590407]-(2)[3683:thermal_manager][3683:thermal_manager] sig 17 to [3676:sh] stat=S
+<7>[   39.591077]-(1)[3676:sh][3676:sh] sig 17 to [1:init] stat=S
+<14>[   39.591667] (2)[1:init]init: waitpid returned pid 3676, status = 00000000
+<13>[   39.591716] (2)[1:init]init: process 'htc_thermal', pid 3676 exited
+<14>[   39.591732] (2)[1:init]init: PropSet [init.svc.htc_thermal:stopped] Start>>
+<14>[   39.592056] (2)[1:init]init: PropSet [init.svc.htc_thermal:stopped] Done
+<6>[   39.593122] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]flashlight_open: [flashlight_open] E ~
+<6>[   39.593157] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]my_ioctl_compat: flash my_ioctl_compat2 line=662 cmd=-1073458402 arg=4088420180 
+<6>[   39.593174] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]flashlight_ioctl_core: flashlight_ioctl cmd=0xc004531e(nr=30), senorDev=0x1 ledId=0x1 arg=0x0
+<6>[   39.593187] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]setFlashDrv: setFlashDrv sensorDev=1, strobeId=1, partId=1 ~<6>[   39.593199] (0)[894:Binder_1]strobe_main_sid1_part1constant_flashlight_open: constant_flashlight_open line=358
+<6>[   39.593208] (0)[894:Binder_1]strobe_main_sid1_part1FL_Init:  FL_Init line=156
+<6>[   39.593217] (0)[894:Binder_1]strobe_main_sid1_part1constant_flashlight_open: constant_flashlight_open line=365
+<6>[   39.593225] (0)[894:Binder_1]strobe_main_sid1_part1constant_flashlight_open: constant_flashlight_open line=381
+<6>[   39.593233] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]setFlashDrv: setFlashDrv ok 381
+<6>[   39.593245] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]my_ioctl_compat: flash my_ioctl_compat2 line=662 cmd=-1073458402 arg=4088420180 
+<6>[   39.593257] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]flashlight_ioctl_core: flashlight_ioctl cmd=0xc004531e(nr=30), senorDev=0x1 ledId=0x2 arg=0x0
+<6>[   39.593265] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]setFlashDrv: setFlashDrv sensorDev=1, strobeId=2, partId=1 ~<6>[   39.593277] (0)[894:Binder_1]strobe_main_sid2_part1constant_flashlight_open: constant_flashlight_open line=344
+<6>[   39.593284] (0)[894:Binder_1]strobe_main_sid2_part1FL_Init:  FL_Init line=143
+<6>[   39.593292] (0)[894:Binder_1]strobe_main_sid2_part1constant_flashlight_open: constant_flashlight_open line=351
+<6>[   39.593300] (0)[894:Binder_1]strobe_main_sid2_part1constant_flashlight_open: constant_flashlight_open line=367
+<6>[   39.593307] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]setFlashDrv: setFlashDrv ok 381
+<6>[   39.616659] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]my_ioctl_compat: flash my_ioctl_compat2 line=662 cmd=-2147200141 arg=4088420172 
+<6>[   39.616689] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]flashlight_ioctl_core: flashlight_ioctl cmd=0x80045373(nr=115), senorDev=0x1 ledId=0x1 arg=0x0
+<6>[   39.616705] (0)[894:Binder_1]strobe_main_sid1_part1constant_flashlight_ioctl: constant_flashlight_ioctl() line=252 ior_shift=115, iow_shift=1073741939 iowr_shift=-1073741709 arg=0
+<6>[   39.616717] (0)[894:Binder_1]strobe_main_sid1_part1constant_flashlight_ioctl: FLASHLIGHT_ONOFF: 0
+<6>[   39.616730] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]my_ioctl_compat: flash my_ioctl_compat2 line=662 cmd=-2147200141 arg=4088420172 
+<6>[   39.616739] (0)[894:Binder_1][KD_CAMERA_FLASHLIGHT]flashlight_ioctl_core: flashlight_ioctl cmd=0x80045373(nr=115), senorDev=0x1 ledId=0x2 arg=0x0
+<6>[   39.616751] (0)[894:Binder_1]strobe_main_sid2_part1constant_flashlight_ioctl: constant_flashlight_ioctl() line=238 ior_shift=115, iow_shift=1073741939 iowr_shift=-1073741709 arg=0
+<6>[   39.616763] (0)[894:Binder_1]strobe_main_sid2_part1constant_flashlight_ioctl: FLASHLIGHT_ONOFF: 0
+<6>[   39.676092] (2)[894:Binder_1][KD_CAMERA_FLASHLIGHT]my_ioctl_compat: flash my_ioctl_compat2 line=662 cmd=-2147200141 arg=4088420172 
+<6>[   39.676122] (2)[894:Binder_1][KD_CAMERA_FLASHLIGHT]flashlight_ioctl_core: flashlight_ioctl cmd=0x80045373(nr=115), senorDev=0x1 ledId=0x1 arg=0x0
+<6>[   39.676137] (2)[894:Binder_1]strobe_main_sid1_part1constant_flashlight_ioctl: constant_flashlight_ioctl() line=252 ior_shift=115, iow_shift=1073741939 iowr_shift=-1073741709 arg=0
+<6>[   39.676149] (2)[894:Binder_1]strobe_main_sid1_part1constant_flashlight_ioctl: FLASHLIGHT_ONOFF: 0
+<6>[   39.676160] (2)[894:Binder_1][KD_CAMERA_FLASHLIGHT]my_ioctl_compat: flash my_ioctl_compat2 line=662 cmd=-2147200141 arg=4088420172 
+<6>[   39.676169] (2)[894:Binder_1][KD_CAMERA_FLASHLIGHT]flashlight_ioctl_core: flashlight_ioctl cmd=0x80045373(nr=115), senorDev=0x1 ledId=0x2 arg=0x0
+<6>[   39.676181] (2)[894:Binder_1]strobe_main_sid2_part1constant_flashlight_ioctl: constant_flashlight_ioctl() line=238 ior_shift=115, iow_shift=1073741939 iowr_shift=-1073741709 arg=0
+<6>[   39.676193] (2)[894:Binder_1]strobe_main_sid2_part1constant_flashlight_ioctl: FLASHLIGHT_ONOFF: 0
+<6>[   39.684240] (0)[345:mediaserver][KD_CAMERA_FLASHLIGHT]my_ioctl_compat: flash my_ioctl_compat2 line=662 cmd=-2147200141 arg=4287893548 
+<6>[   39.684269] (0)[345:mediaserver][KD_CAMERA_FLASHLIGHT]flashlight_ioctl_core: flashlight_ioctl cmd=0x80045373(nr=115), senorDev=0x1 ledId=0x1 arg=0x0
+<6>[   39.684285] (0)[345:mediaserver]strobe_main_sid1_part1constant_flashlight_ioctl: constant_flashlight_ioctl() line=252 ior_shift=115, iow_shift=1073741939 iowr_shift=-1073741709 arg=0
+<6>[   39.684297] (0)[345:mediaserver]strobe_main_sid1_part1constant_flashlight_ioctl: FLASHLIGHT_ONOFF: 0
+<6>[   39.684310] (0)[345:mediaserver][KD_CAMERA_FLASHLIGHT]my_ioctl_compat: flash my_ioctl_compat2 line=662 cmd=-2147200141 arg=4287893548 
+<6>[   39.684318] (0)[345:mediaserver][KD_CAMERA_FLASHLIGHT]flashlight_ioctl_core: flashlight_ioctl cmd=0x80045373(nr=115), senorDev=0x1 ledId=0x2 arg=0x0
+<6>[   39.684330] (0)[345:mediaserver]strobe_main_sid2_part1constant_flashlight_ioctl: constant_flashlight_ioctl() line=238 ior_shift=115, iow_shift=1073741939 iowr_shift=-1073741709 arg=0
+<6>[   39.684342] (0)[345:mediaserver]strobe_main_sid2_part1constant_flashlight_ioctl: FLASHLIGHT_ONOFF: 0
+<6>[   39.699141] (0)[345:mediaserver][KD_CAMERA_FLASHLIGHT]my_ioctl_compat: flash my_ioctl_compat2 line=662 cmd=-2147200141 arg=4287893548 
+<6>[   39.699170] (0)[345:mediaserver][KD_CAMERA_FLASHLIGHT]flashlight_ioctl_core: flashlight_ioctl cmd=0x80045373(nr=115), senorDev=0x1 ledId=0x1 arg=0x0
+<6>[   39.699189] (0)[345:mediaserver]strobe_main_sid1_part1constant_flashlight_ioctl: constant_flashlight_ioctl() line=252 ior_shift=115, iow_shift=1073741939 iowr_shift=-1073741709 arg=0
+<6>[   39.699202] (0)[345:mediaserver]strobe_main_sid1_part1constant_flashlight_ioctl: FLASHLIGHT_ONOFF: 0
+<6>[   39.699215] (0)[345:mediaserver][KD_CAMERA_FLASHLIGHT]my_ioctl_compat: flash my_ioctl_compat2 line=662 cmd=-2147200141 arg=4287893548 
+<6>[   39.699224] (0)[345:mediaserver][KD_CAMERA_FLASHLIGHT]flashlight_ioctl_core: flashlight_ioctl cmd=0x80045373(nr=115), senorDev=0x1 ledId=0x2 arg=0x0
+<6>[   39.699236] (0)[345:mediaserver]strobe_main_sid2_part1constant_flashlight_ioctl: constant_flashlight_ioctl() line=238 ior_shift=115, iow_shift=1073741939 iowr_shift=-1073741709 arg=0
+<6>[   39.699248] (0)[345:mediaserver]strobe_main_sid2_part1constant_flashlight_ioctl: FLASHLIGHT_ONOFF: 0
+<6>[   39.715080] (2)[345:mediaserver][ISP] [ISP_release] - E. UserCount: 4.
+<6>[   39.715112] (2)[345:mediaserver][ISP] [ISP_release] Curr UserCount(3), (process, pid, tgid)=(mediaserver, 345, 345), users exist (2)[345:mediaserver][ISP] [ISP_release] - X. UserCount: 3.
+<7>[   39.730235] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.730271] (2)[345:mediaserver][M4U] config_port:CAM_IMGO,v0,s0
+<7>[   39.730291] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.730315] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.730337] (2)[345:mediaserver][M4U] config_port:CAM_RRZO,v0,s0
+<7>[   39.730372] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.730399] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.730421] (2)[345:mediaserver][M4U] config_port:CAM_AAO,v0,s0
+<7>[   39.730454] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.730481] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.730502] (2)[345:mediaserver][M4U] config_port:CAM_LCSO,v0,s0
+<7>[   39.730535] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.730561] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.730582] (2)[345:mediaserver][M4U] config_port:CAM_ESFKO,v0,s0
+<7>[   39.730615] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.730642] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.730664] (2)[345:mediaserver][M4U] config_port:CAM_IMGO_S,v0,s0
+<7>[   39.730698] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.730724] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.730744] (2)[345:mediaserver][M4U] config_port:CAM_LSCI,v0,s0
+<7>[   39.730777] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.730802] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.730823] (2)[345:mediaserver][M4U] config_port:CAM_LSCI_D,v0,s0
+<7>[   39.730857] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.730883] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.730905] (2)[345:mediaserver][M4U] config_port:CAM_BPCI,v0,s0
+<7>[   39.730937] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.730963] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.730984] (2)[345:mediaserver][M4U] config_port:CAM_BPCI_D,v0,s0
+<7>[   39.731018] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.731044] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.731065] (2)[345:mediaserver][M4U] config_port:CAM_UFDI,v0,s0
+<7>[   39.731099] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.731124] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.731144] (2)[345:mediaserver][M4U] config_port:CAM_IMGI,v0,s0
+<7>[   39.731179] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.731204] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.731225] (2)[345:mediaserver][M4U] config_port:CAM_IMG2O,v0,s0
+<7>[   39.731259] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.731284] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.731304] (2)[345:mediaserver][M4U] config_port:CAM_IMG3O,v0,s0
+<7>[   39.731338] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.731364] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.731385] (2)[345:mediaserver][M4U] config_port:CAM_VIPI,v0,s0
+<7>[   39.731418] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.731443] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.731463] (2)[345:mediaserver][M4U] config_port:CAM_VIP2I,v0,s0
+<7>[   39.731497] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.731524] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.731544] (2)[345:mediaserver][M4U] config_port:CAM_VIP3I,v0,s0
+<7>[   39.731578] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<7>[   39.731598] (2)[345:mediaserver][Power/clkmgr] [mt_enable_clock]: id=64, names=smi_common
+<4>[   39.731603] (2)[345:mediaserver][M4U] config_port:CAM_LCEI,v0,s0
+<7>[   39.731616] (2)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=smi_common
+<6>[   39.731650] (2)[345:mediaserver][ISP] [ISP_release] - E. UserCount: 3.
+<6>[   39.731661] (2)[345:mediaserver][ISP] [ISP_release] Curr UserCount(2), (process, pid, tgid)=(mediaserver, 345, 345), users exist (2)[345:mediaserver][ISP] [ISP_release] - X. UserCount: 2.
+<6>[   39.731756] (2)[345:mediaserver][ISP] [ISP_release] - E. UserCount: 2. (2)[345:mediaserver][ISP] [ISP_release] Curr UserCount(1), (process, pid, tgid)=(mediaserver, 345, 345), users exist
+<6>[   39.731778] (2)[345:mediaserver][ISP] [ISP_release] - X. UserCount: 1.<6>[   39.731968] (2)[345:mediaserver][[kd_sensorlist]] [kdCISModulePowerOFF][CAMERA PWR] g_CurrentSensorIdx [1]
+<6>[   39.731980] (2)[345:mediaserver][[kd_sensorlist]] [kdCISModulePowerOFF][CAMERA PWR]  GLOBAL INFO [0][1][1][imx214mipiraw]
+<6>[   39.731988] (2)[345:mediaserver][[kd_sensorlist]] kd_MultiSensorClose: switch I2C BUS1
+<3>[   39.731997] (2)[345:mediaserver]IMX214_camera_sensor[close] E
+<6>[   39.732005] (2)[345:mediaserver][[kd_sensorlist]] [kdCISModulePowerOFF][CAMERA PWR] Real power off[0][1][1][imx214mipiraw]
+<3>[   39.732016] (2)[345:mediaserver][GPIO]    28: GPIO65 HARDCODE warning!!! 
+<3>[   39.732032] (2)[345:mediaserver][GPIO]    28: GPIO65 HARDCODE warning!!! 
+<5>[   39.732046] (2)[345:mediaserver][[kd_camera_hw]] [CAMERA SENSOR][CAMERA PWR] MAIN CAM PWRDWN RST to PWR OFF
+<3>[   39.732054] (2)[345:mediaserver][GPIO]    28: GPIO65 HARDCODE warning!!! 
+<5>[   39.737333] (1)[1057:AlarmManager][Power/Alarm] alarm 2 set 55.235000000
+<3>[   39.743720] (2)[345:mediaserver][GPIO]    28: GPIO56 HARDCODE warning!!! 
+<3>[   39.743891] (2)[345:mediaserver][GPIO]    28: GPIO56 HARDCODE warning!!! 
+<3>[   39.743902] (2)[345:mediaserver][GPIO]    28: GPIO56 HARDCODE warning!!! 
+<3>[   39.744911] (2)[345:mediaserver][GPIO]    28: GPIO54 HARDCODE warning!!! 
+<3>[   39.744921] (2)[345:mediaserver][GPIO]    28: GPIO54 HARDCODE warning!!! 
+<3>[   39.744929] (2)[345:mediaserver][GPIO]    28: GPIO54 HARDCODE warning!!! 
+<6>[   39.745947] (2)[345:mediaserver][Power/PMIC] [hwPowerDown] 0,kd_camera_hw,1
+<5>[   39.745957] (2)[345:mediaserver][Power/PMIC] [hwPowerDown] powerId:4 index:0 mod_name: kd_camera_hw
+<5>[   39.745965] (2)[345:mediaserver][Power/PMIC] [4] PMU LDO Disable
+<6>[   39.745973] (2)[345:mediaserver][Power/PMIC] [hwPowerDown] disable 4 by kd_camera_hw 
+<5>[   39.745982] (2)[345:mediaserver][Power/PMIC] [dct_pmic_VCAMA_enable] 0
+<6>[   39.746001] (2)[345:mediaserver][Power/PMIC] [pmic_ldo_enable] Receive powerId 4, action is 0
+<3>[   39.746008] (2)[345:mediaserver][GPIO]    28: GPIO64 HARDCODE warning!!! 
+<3>[   39.746018] (2)[345:mediaserver][GPIO]    28: GPIO64 HARDCODE warning!!! 
+<3>[   39.746027] (2)[345:mediaserver][GPIO]    28: GPIO64 HARDCODE warning!!! 
+<3>[   39.747036] (2)[345:mediaserver][GPIO]    28: GPIO50 HARDCODE warning!!! 
+<3>[   39.747046] (2)[345:mediaserver][GPIO]    28: GPIO50 HARDCODE warning!!! 
+<3>[   39.747055] (2)[345:mediaserver][GPIO]    28: GPIO50 HARDCODE warning!!! 
+<6>[   39.748071] (2)[345:mediaserver][[kd_sensorlist]] [kdCISModulePowerOFF][CAMERA PWR]  GLOBAL INFO [1][0][0][ov4688mipiraw]
+<6>[   39.748137] (2)[345:mediaserver][[kd_sensorlist]] [CAMERA SENSOR] kdSetSensorMclk on=0, freq= 1
+<6>[   39.748403] (0)[345:mediaserver][[kd_sensorlist]] [CAMERA SENSOR] kdSetSensorGpio enable=0, type=0
+<6>[   39.748502] (0)[345:mediaserver][ISP] [ISP_release] - E. UserCount: 1.
+<6>[   39.748514] (0)[345:mediaserver][ISP] [ISP_release] Curr UserCount(0), (process, pid, tgid)=(mediaserver, 345, 345), last user-(0)[345:mediaserver][ISP] [ISP_EnableClock] - E. En: 0. G_u4EnableClockCount: 1.
+<7>[   39.748557]-(0)[345:mediaserver][Power/clkmgr] [larb_backup]: backup larb2
+<7>[   39.748599] (0)[345:mediaserver][Power/clkmgr] [mt_disable_clock]: id=64, names=CAMERA
+<7>[   39.748607]-(0)[345:mediaserver][Power/clkmgr] [larb_backup]: backup larb0
+<2>[   39.748673] (0)[152:vcorefs][VcoreFS] screen_off = 1, mm_off = 1, index = 3 (0)
+<2>[   39.748682] (0)[152:vcorefs][VcoreFS] 3 request: mask = 0x0, index = 3 (0x8)
+<2>[   39.748689] (0)[152:vcorefs][VcoreFS] delay_ms = 0
+<2>[   39.748698] (0)[152:vcorefs][VcoreFS] 3 kick: lock = 0, index = 3, curr_index = 3 (3)
+<14>[   39.750536] (2)[1:init]init: [PropSet]: pid:333 uid:0 gid:0 set htc.thermal_table=thermal_camera.conf
+<14>[   39.750567] (2)[1:init]init: PropSet [htc.thermal_table:thermal_camera.conf] Start>>
+<14>[   39.750899] (2)[1:init]init: PropSet [htc.thermal_table:thermal_camera.conf] Done
+<14>[   39.750957] (2)[1:init]init: processing action 0x527ba0 (property:htc.thermal_table=*)
+<14>[   39.751137] (2)[1:init]init: computing context for service '/system/bin/sh'
+<13>[   39.751383] (2)[1:init]init: starting 'htc_thermal'
+<14>[   39.751748] (2)[1:init]init: PropSet [init.svc.htc_thermal:running] Start>>
+<14>[   39.752056] (2)[1:init]init: PropSet [init.svc.htc_thermal:running] Done
+<14>[   39.752074] (2)[1:init]init: command 'start htc_thermal' action=property:htc.thermal_table=* status=0 (init.project.rc:234)
+<7>[   39.767570]-(1)[3698:getprop][3698:getprop] sig 17 to [3697:sh] stat=S
+<7>[   39.772003] (2)[3701:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   39.777160]-(1)[1336:Binder_4][1336:Binder_4] sig 9 to [3317:com.htc.cs.pns] stat=S
+<7>[   39.777714]-(1)[1336:Binder_4][1336:Binder_4] sig 9 to [3317:com.htc.cs.pns] stat=x
+<7>[   39.778298]-(1)[1336:Binder_4][1336:Binder_4] sig 9 to [3317:com.htc.cs.pns] stat=x
+<7>[   39.778684]-(1)[3700:getprop][3700:getprop] sig 17 to [3697:sh] stat=S
+<7>[   39.779590]-(2)[1336:Binder_4][1336:Binder_4] sig 9 to [3317:com.htc.cs.pns] stat=x
+<7>[   39.780202]-(2)[1336:Binder_4][1336:Binder_4] sig 9 to [3317:com.htc.cs.pns] stat=x
+<7>[   39.781892]-(2)[1336:Binder_4][1336:Binder_4] sig 9 to [3317:com.htc.cs.pns] stat=x
+<7>[   39.786638]-(2)[1336:Binder_4][1336:Binder_4] sig 9 to [3317:com.htc.cs.pns] stat=x
+<7>[   39.788466]-(0)[3714:getprop][3714:getprop] sig 17 to [3697:sh] stat=S
+<7>[   39.790199]-(0)[1336:Binder_4][1336:Binder_4] sig 9 to [3317:com.htc.cs.pns] stat=x
+<7>[   39.792749]-(2)[3722:thermal_manager][3722:thermal_manager] sig 17 to [3697:sh] stat=S
+<7>[   39.793416]-(2)[3697:sh][3697:sh] sig 17 to [1:init] stat=S
+<14>[   39.793855] (1)[1:init]init: waitpid returned pid 3697, status = 00000000
+<13>[   39.793895] (1)[1:init]init: process 'htc_thermal', pid 3697 exited
+<14>[   39.793914] (1)[1:init]init: PropSet [init.svc.htc_thermal:stopped] Start>>
+<14>[   39.794231] (1)[1:init]init: PropSet [init.svc.htc_thermal:stopped] Done
+<7>[   39.796850]-(1)[1336:Binder_4][1336:Binder_4] sig 9 to [3317:com.htc.cs.pns] stat=x
+<7>[   39.809851]-(2)[1336:Binder_4][1336:Binder_4] sig 9 to [3317:com.htc.cs.pns] stat=x
+<7>[   39.831244]-(0)[3365:pool-3-thread-1][3365:pool-3-thread-1] sig 17 to [381:main] stat=S
+<6>[   39.852636] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=9%, duty 57787919, period 582639700, req_cnt=56 
+<6>[   39.852664] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=3992019 sectors offset, req_cnt=17, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   39.852675] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=2363460 sectors offset, req_cnt=39, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   39.852688] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=18070 kB/s, size: 307200 bytes, time:17 ms
+<6>[   39.852699] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=30720 kB/s, size: 1228800 bytes, time:40 ms
+<6>[   39.852711] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   39.852739] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {03338:00000:00000000:00116:00475136}{03610:00000:00000000:00151:00618496}{03358:00000:00000000:00025:00102400}{03367:00001:00004096:00000:00000000}{00894:00000:00000000:00006:00024576}{03683:00000:00000000:00001:00004096}{03692:00000:00000000:00001:00004096}{01269:00001:00004096:00000:00000000}{00386:00003:00012288:00000:00000000}{00881:00001:00004096:00000:00000000}{01500:00002:00008192:00000:00000000}
+<6>[   39.852754] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:827248)(FD:112)(ND:16572)(WB:0)(NW:16472)
+<7>[   39.904958] (2)[3724:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   39.909954]-(2)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=S
+<7>[   39.910208]-(2)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=x
+<7>[   39.910444]-(1)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=x
+<7>[   39.910762]-(2)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=x
+<7>[   39.911302]-(0)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=x
+<7>[   39.912328]-(2)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=x
+<7>[   39.914243]-(0)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=x
+<7>[   39.917733]-(0)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=x
+<7>[   39.924387]-(1)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=x
+<7>[   39.937329]-(2)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=x
+<7>[   39.963037]-(0)[853:Binder_2][853:Binder_2] sig 9 to [3380:earchbox:search] stat=x
+<7>[   39.971551]-(2)[3387:Heap thread poo][3387:Heap thread poo] sig 17 to [380:main] stat=S
+<5>[   40.012609] (2)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<7>[   40.073562] (1)[3747:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   40.077464]-(2)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=S
+<7>[   40.077690]-(2)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=x
+<7>[   40.077917]-(2)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=x
+<7>[   40.078235]-(0)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=x
+<7>[   40.078790]-(0)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=x
+<7>[   40.079983]-(1)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=x
+<7>[   40.081855]-(2)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=x
+<7>[   40.085296]-(1)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=x
+<7>[   40.091923]-(2)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=x
+<7>[   40.104984]-(0)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=x
+<7>[   40.130857]-(1)[1670:Binder_D][1670:Binder_D] sig 9 to [3268:id.partnersetup] stat=x
+<7>[   40.141330]-(1)[3281:Signal Catcher][3281:Signal Catcher] sig 17 to [380:main] stat=S
+<6>[   40.189962] (0)[57:fuse_log][BLOCK_TAG] FUSEIO {3616:setattr(0,2,488)}{3647:setattr(0,2,1194)}{3610:statfs(0,8,472)}{3701:getattr(0,1,159)}{3701:lookup(0,1,68)}{3701:setattr(0,2,60)}{3724:setattr(0,2,226)}{3747:setattr(0,2,134)}
+<7>[   40.210510]-(0)[1669:Binder_C][Power/PMIC] bat_percent_notify_task is called
+<5>[   40.210543] (1)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[   40.210555] (1)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<5>[   40.457046] (2)[1336:Binder_4][Power/Alarm] alarm 2 set 45.445000000
+<7>[   40.472794] (2)[3774:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<6>[   40.506814] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=2%, duty 17915386, period 654178700, req_cnt=19 
+<6>[   40.506842] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=841948 sectors offset, req_cnt=19, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   40.506854] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=51079 kB/s, size: 868352 bytes, time:17 ms
+<6>[   40.506866] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   40.506882] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {03701:00000:00000000:00189:00774144}{03724:00000:00000000:00022:00090112}{01974:00000:00000000:00001:00004096}
+<6>[   40.506894] (2)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:828048)(FD:232)(ND:16724)(WB:0)(NW:16500)
+<7>[   40.577042] (0)[6:kworker/u16:0]binder: binder_flush: 3774 woke 2 threads
+<6>[   40.629906] (0)[43:kworker/0:1][K][PM] hTC PM Statistic start (11-07 22:04:26)
+<6>[   40.629937] (0)[43:kworker/0:1]wakeup sources: PowerManagerService.WakeLocks
+<6>[   40.635692] (0)[43:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 7920)
+<6>[   40.635708] (0)[43:kworker/0:1][K]       6(40)%	833	system_server		502(205)
+<6>[   40.635719] (0)[43:kworker/0:1][K]       2(100)%	104	kworker/u16:2		192(192)
+<6>[   40.635729] (0)[43:kworker/0:1][K]       1(13)%	3030	aiqidii.mercury		111(15)
+<6>[   40.635739] (0)[43:kworker/0:1][K]       0(14)%	3338	com.htc.camera		78(11)
+<6>[   40.635749] (0)[43:kworker/0:1][K]       0(72)%	3055	d.process.media		65(47)
+<6>[   39.748721] (0)[43:kworker/0:1][ISP] [ISP_release] - X. UserCount: 0.
+<6>[   40.635760] (0)[43:kworker/0:1][K] CPU usage per core:  (0)[43:kworker/0:1][57%][62%][66%][29%][15%][16%][5%][3%]
+<6>[   40.635958] (0)[43:kworker/0:1][K] pon: reboot, poff: NA
+<6>[   40.635964] (0)[43:kworker/0:1][K][PM] hTC PM Statistic done
+<7>[   40.683431] (0)[363:pnpmgr][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[   40.687106] (0)[363:pnpmgr][Power/GPU_DVFS] enable GPU DVFS: g_gpufreq_dvfs_disable_count = 0
+<6>[   41.010441] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=11%, duty 56336079, period 503620900, req_cnt=82 
+<6>[   41.010473] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=4693376 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   41.010489] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=456056 sectors offset, req_cnt=79, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   41.010504] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9216 kB/s, size: 36864 bytes, time:4 ms
+<6>[   41.010518] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=66339 kB/s, size: 3383296 bytes, time:51 ms
+<6>[   41.010533] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   41.010562] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {03774:00000:00000000:00261:01069056}{03795:00000:00000000:00491:02011136}{03799:00000:00000000:00016:00065536}{03798:00000:00000000:00058:00237568}{00818:00004:00016384:00000:00000000}
+<6>[   41.010578] (1)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:831436)(FD:248)(ND:16740)(WB:0)(NW:16500)
+<5>[   41.017816] (2)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[   41.189925] (0)[57:fuse_log][BLOCK_TAG] FUSEIO {3774:setattr(0,2,152)}
+<5>[   41.262708] (0)[438:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<7>[   41.451120]-(0)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=S
+<7>[   41.451438]-(0)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=R
+<7>[   41.451723]-(1)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=R
+<7>[   41.452061]-(1)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=R
+<7>[   41.452652]-(1)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=R
+<7>[   41.453728]-(1)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=R
+<7>[   41.455705]-(1)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=R
+<7>[   41.459309]-(2)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=R
+<7>[   41.466131]-(1)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=R
+<7>[   41.479365]-(0)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=R
+<7>[   41.505409]-(1)[1529:Binder_5][1529:Binder_5] sig 9 to [2984:tc.mediamanager] stat=D
+<7>[   41.542459]-(1)[2984:tc.mediamanager][2984:tc.mediamanager] sig 17 to [381:main] stat=S
+<6>[   41.589925] (0)[43:kworker/0:1][U3D][3]T0,R9216[U3D][4]T396,R0[U3D]T396,R9216
+<6>[   41.680271] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=1%, duty 10804769, period 669838200, req_cnt=9 
+<6>[   41.680300] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=22716 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   41.680315] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=533 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[   41.680330] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=23756 kB/s, size: 118784 bytes, time:5 ms
+<6>[   41.680344] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=61440 kB/s, size: 245760 bytes, time:4 ms
+<6>[   41.680358] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[   41.680388] (2)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00822:00008:00032768:00000:00000000}{00811:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}{00818:00011:00045056:00000:00000000}{03795:00000:00000000:00044:00180224}{03798:00000:00000000:00016:00065536}
+<6>[   41.680405] (2)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:831712)(FD:208)(ND:16784)(WB:0)(NW:16584)
+<5>[   41.686218] (1)[1659:Binder_A][Power/Alarm] alarm 2 set 44.675000000
+<7>[   41.717153]-(2)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=S
+<7>[   41.717512]-(2)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=R
+<7>[   41.717789]-(1)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=R
+<7>[   41.718114]-(1)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=R
+<7>[   41.718690]-(1)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=R
+<7>[   41.719789]-(1)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=R
+<7>[   41.721908]-(2)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=R
+<7>[   41.725699]-(2)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=R
+<7>[   41.732487]-(1)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=D
+<7>[   41.745739]-(2)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=D
+<7>[   41.771765]-(1)[2433:Binder_10][2433:Binder_10] sig 9 to [3419:widget.hmsproc2] stat=D
+<7>[   41.782420]-(1)[3419:widget.hmsproc2][3419:widget.hmsproc2] sig 17 to [380:main] stat=S
+<7>[   41.890322]-(0)[3797:dex2oat watch d][3797:dex2oat watch d] sig 17 to [3774:m.htc.community] stat=S
+<5>[   42.023037] (2)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<7>[   42.027787] (2)[3808:main]SELinux: initialized (dev tmpfs, type tmpfs), uses transition SIDs
+<7>[   42.063885]-(0)[3833:magiskd][3833:magiskd] sig 17 to [314:magiskd] stat=S
