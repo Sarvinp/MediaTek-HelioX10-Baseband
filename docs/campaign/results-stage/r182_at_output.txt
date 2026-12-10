@@ -1,0 +1,1 @@
+exec 3<>/dev/ttyC1; rm -f /data/local/tmp/atr.txt; cat <&3 > /data/local/tmp/atr.txt & sleep 1; echo -e "AT\r" >&3; sleep 2; echo -e "AT+CFUN?\r" >&3; sleep 2; echo -e "AT+CREG?\r" >&3; sleep 2; echo -e "AT+CSQ\r" >&3; sleep 2; echo -e "AT+COPS?\r" >&3; sleep 2; cat /data/local/tmp/atr.txtroot@htc_himaruhl:/ # 

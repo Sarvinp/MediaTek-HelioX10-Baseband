@@ -1,0 +1,38 @@
+{
+  "phase": "phase-297-r222-faulted-reg-capture",
+  "folder": "D:/htc-modem/modem-ver-222/",
+  "claimed_by": "opencode",
+  "claimed_at": "2026-11-09 (CLAIMED_phase297.txt)",
+  "dispatch": "INBOX.md top 2026-11-08 18:0x (phase-296 option A ACCEPTED)",
+  "base": {"path": "modem-ver-220/r220.img", "md5": "feebb97d95391a33f5b917deead3347c", "size": 9001272},
+  "deliverable": {"path": "modem-ver-222/r222.img", "md5": "0bd92905fe4367bdf7c54f75fc0907f0", "size": 9001272},
+  "paired_db": "UNCHANGED (r219.bplgu 1ca5dce3, payload-only law)",
+  "delta": {
+    "class": "ONE: cave payload replace/extend 24B->32B inside SAME dead region UL1D_MIPI_MetaGetTpcCW VA 0x30BEC..0x30C64 (st_size 120)",
+    "diff_bytes": 29,
+    "confined": "[0x30BEC, 0x30C64) verified",
+    "vector_word_va0x30": "0x00030BED UNCHANGED",
+    "walls": "135 @0x1EB424 + 15x EPHY + 387 @0x476CBE + 529 @0x3057A byte-identical"
+  },
+  "cave_v2": {
+    "save_order_law": "faulted r0/r1/r2/LR -> r6/r7/r8/r9 BEFORE first CP15 read",
+    "channel": "kal_fatal_error_handler_int 0x37CA50 (r220-calibrated: code1 prints r0 verbatim, code2 prints r1 verbatim)",
+    "code1": "faulted dst pointer (expected invariant 21 = 0x15 = FAR)",
+    "code2": "faulted length (site discriminator: 63=C3 errc MIM / 16=C1,C4 EMM / 4=C2 / other=new class)",
+    "tail": "pop {r4,r5}; b.w 0x517414 stock Data_Abort_ISR (fallback preserved)"
+  },
+  "datum_law_choice": "r1 = faulted r2 (LENGTH) - LR inside family re-derives no caller info (U-296-1); length constants uniquely fingerprint the phase-296 +0x15 candidate card",
+  "verification": {
+    "verify_r222": "ALL PASS (16 check classes) VERIFIED",
+    "deadness_rescan": "0 branches, 0 literal words into cave region (VA0x30 vector slot excluded by law as the declared redirect)",
+    "stop_check": "no spill toward live UL1D_MIPI_MetaBsiDebug 0x30D10.. (88B spare remains)"
+  },
+  "laws": {
+    "device_contact": "ZERO",
+    "server_contact": "ZERO this phase (all re-derivation local)",
+    "builds": "none (binary-only compose)",
+    "rollback_anchors": "r219b f85ff9a5 + DB 1ca5dce3 + staging /sdcard/r220_staging.img"
+  },
+  "expected_read_for_hermes_soak": "type(6) repeating capture, code1=21 expected invariant, code2=63/16/4 names the phase-296 candidate class; code1 != 21 means the fault moved",
+  "deliverables": ["CLAIMED_phase297.txt", "r222.img", "make_r222.py", "verify_r222.py", "REPORT.md", "index.json", "offline_check_phase297.py", "logs/00_md5s.txt", "checker transcript"]
+}

@@ -1,0 +1,15 @@
+CLAIMED_phase305
+
+Phase: 305-r229-dcl-sim-assert-rca
+Folder: D:/htc-modem/modem-ver-230/
+Claimed by: opencode
+Date: 2026-11-08 ~23:5x local (per INBOX top dispatch 2026-11-08 23:5x)
+Base (on device, UNTOUCHED by this phase): r228.img md5 06997396b24e8e1f487491132718d51e + DB 1ca5dce3
+Task: T1 variant-pin + dcl_sim.c:740 assert-chain decode (server READ-ONLY),
+      T2 causality gate (2563-return-caused vs independent upstream defect),
+      T3 ranked options card. Analysis-only DONE is a valid outcome.
+Laws: zero device contact; server READ-ONLY (self-cleaning /tmp scratch, no tree
+      writes, no builds unless option A won AND gates green); every claim cites
+      real tool output.
+Rollback anchors (recorded, unchanged): r219b f85ff9a5 + DB 1ca5dce3; r226
+      de22ce71 /sdcard staging; r228 06997396 ON DEVICE.

@@ -1,0 +1,29 @@
+{
+  "phase": "phase-350-verno001",
+  "build": "r251",
+  "date": "2026-11-10 19:xx local / build 2026-11-11 03:53 UTC",
+  "law": "source-only single-variable: revert 114 campaign NVRAM verno bumps to stock-served values; libephy.a restored pristine; no binary patches carried",
+  "server_edits": [
+    {
+      "file": "interface/service/nvram/nvram_editor_data_item.h",
+      "backup": ".orig-350 (md5 793505b92f8c0d2be697aebdf305d2ef, pre-edit state preserved)",
+      "new_md5": "16101389abbf41c506cbd88ace5aa0ef",
+      "change": "114 verno constants reverted to stock: PA-CONFIG 8 LIDs 001->000; EL1_MIPI FEATURE+RX_EVENT 14+TX_EVENT 14+TPC_EVENT 14 003->000; PA_TPC_SECTION_DATA 14 003->002; RX_DATA 14+TX_DATA 14 003->001; BYPASS FEATURE+TX_EVENT 5+TPC_EVENT 5+PA_TPC 5 003->000; BYPASS_TX_DATA 1-3 003->001, 4-5 003->000",
+      "verification": "post-edit file normalized-byte-identical to local generic tree reference (0 differing lines)"
+    },
+    {
+      "file": "mtk_rel/LCSH6795_LWT_L/LWG/lib/libephy.a",
+      "action": "restored PRISTINE a64961ae (was phase-347 patched c941ea24; preserved as libephy.a.patched-347)",
+      "reason": ":135 must be ABLE to fire for the experiment to be meaningful; validators ACTIVE"
+    }
+  ],
+  "untouched": {
+    "service/nvram/src/nvram_el1def.c": "ffd18bbd (sizeof-form sizes; r211i regen sizes == r211a stock sizes => already stock-matching, no edit exists)",
+    "custom/modem/el1_rf/.../lte_custom_mipi.c": "bc591ee4 (r247 CW stock rows)",
+    "service/nvram/src/nvram_interface.c": "9631101c (r211c/r211i validation hooks live, LID-range based, verno-agnostic)"
+  },
+  "binary_proof": {
+    "payload_delta_vs_r249": "146 bytes confined to 3 classes: (a) 30 bytes @0x1EC434-0x1EC5E5 = ephy validator heads de-patched (14x07b5 + 1x0023 restored), (b) 114 bytes @0x87A285-0x87B145 0x20-stride ltable band = compiled vernos {000:69, 002:14, 001:31} (was 003/001), (c) 2 build-timestamp digit sites @0x878EA4/0x8957A4",
+    "img": "donor envelope verbatim (hdr64+tail236 from FLASH-VERIFIED r249.img), fresh payload embedded at offset 64, @0x3C=8994188"
+  }
+}

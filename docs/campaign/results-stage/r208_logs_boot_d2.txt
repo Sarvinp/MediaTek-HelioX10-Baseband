@@ -1,0 +1,1493 @@
+<6>[  255.320289] (1)[0:swapper/1][CCCI1-DUMP]000: 0079E000 FFFFFF80 B2000000 00000000
+<6>[  255.320302] (1)[0:swapper/1][CCCI1-DUMP]010: 08000000 00000000 00000000 00000000
+<6>[  255.320314] (1)[0:swapper/1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<6>[  255.320326] (1)[0:swapper/1][CCCI1-DUMP]030: 00800000 FFFFFF80 BA000000 00000000
+<6>[  255.320340] (1)[0:swapper/1][CCCI1-DUMP]040: 00200000 7A000000 00000000 00000000
+<5>[  255.320355] (1)[0:swapper/1]aed_md_exception_api
+<5>[  255.320371] (1)[0:swapper/1]external_exception : [modem] log ptr ffffff8000800800 size 2048, phy ptr           (null) size 0
+<5>[  255.320381] (1)[0:swapper/1]aed_md_exception_api out
+<14>[  255.324888] (0)[1:init]init: [PropSet]: pid:6252 uid:2000 gid:1000 set debug.mdlogger.Running=0
+<14>[  255.324923] (0)[1:init]init: PropSet [debug.mdlogger.Running:0] Start>>
+<14>[  255.325261] (0)[1:init]init: PropSet [debug.mdlogger.Running:0] Done
+<5>[  255.325439] (1)[6252:emdlogger1][ccci0/util]cfg_info_buffer size:87
+<14>[  255.326204] (1)[1:init]init: [PropSet]: pid:6252 uid:2000 gid:1000 set debug.mdlogger.log2sd.path=internal_sd
+<14>[  255.326229] (1)[1:init]init: PropSet [debug.mdlogger.log2sd.path:internal_sd] Start>>
+<14>[  255.326514] (1)[1:init]init: PropSet [debug.mdlogger.log2sd.path:internal_sd] Done
+<5>[  255.326831] (0)[6252:emdlogger1][ccci1/chr]port ccci_md_log_ctrl open with flag 20802 by emdlogger1
+<5>[  255.342939]-(0)[0:swapper/0][ccci1/mcd]MD WDT IRQ
+<5>[  255.342959]-(0)[0:swapper/0][ccci1/mcd]Disable ccif irq in WDT isr_func
+<5>[  255.343016] (0)[36:kworker/0:1][ccci1/mcd]Dump MD RGU registers
+<6>[  255.343036] (0)[36:kworker/0:1][CCCI1-DUMP]Base: ffffff800076e000
+<6>[  255.343053] (0)[36:kworker/0:1][CCCI1-DUMP]000: 0000000D 00000020 00000000 00008000
+<6>[  255.343069] (0)[36:kworker/0:1][CCCI1-DUMP]010: 00000000 00000000 00000FFF 00000000
+<6>[  255.343085] (0)[36:kworker/0:1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<5>[  255.343108] (0)[36:kworker/0:1][ccci1/mcd]CLDMA modem is resetting
+<5>[  255.343151] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from md_cd_wdt_work
+<5>[  255.345860] (0)[36:kworker/0:1][ccci1/mcd]mdlogger closed,reset MD after WDT 0 
+<7>[  255.383282] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  255.383548] (1)[399:ccci_mdinit][ccci1/chr]stop MD ioctl called by ccci_mdinit
+<5>[  255.383564] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off, timeout=0
+<5>[  255.383603] (1)[399:ccci_mdinit][ccci1/mcd]clock buffer, GPIO mode
+<5>[  255.383628] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off done, 1
+<5>[  255.383692] (0)[6253:mdl_ctrl_reader][ccci1/chr]poll error for MD logger at state 1,mask=268
+<14>[  255.384439] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop ccci_fsd
+<13>[  255.384579] (0)[1:init]init: service 'ccci_fsd' is being killed
+<7>[  255.384619]-(0)[1:init][1:init] sig 9 to [6251:ccci_fsd] stat=S
+<14>[  255.384739] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Start>>
+<14>[  255.385094] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Done
+<5>[  255.385311] (1)[6251:ccci_fsd][ccci1/chr]port ccci_fs close rx_len=0 empty=1
+<7>[  255.385382]-(1)[6251:ccci_fsd][6251:ccci_fsd] sig 17 to [1:init] stat=R
+<14>[  255.385528] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop emdlogger1
+<13>[  255.385580] (0)[1:init]init: service 'emdlogger1' is being killed
+<7>[  255.385614]-(0)[1:init][1:init] sig 9 to [6252:emdlogger1] stat=S
+<5>[  255.386473] (0)[6252:emdlogger1][ccci1/chr]port ccci_md_log_ctrl close rx_len=0 empty=1
+<5>[  255.386495] (0)[6252:emdlogger1][ccci1/chr]ready to reset MD in normal mode
+<14>[  255.386569] (1)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Start>>
+<7>[  255.386666]-(0)[6252:emdlogger1][6252:emdlogger1] sig 17 to [1:init] stat=R
+<14>[  255.386989] (1)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Done
+<14>[  255.387331] (1)[1:init]init: waitpid returned pid 6251, status = 00000009
+<13>[  255.387365] (1)[1:init]init: process 'ccci_fsd', pid 6251 exited
+<14>[  255.387392] (1)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Start>>
+<14>[  255.387538] (1)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Done
+<14>[  255.387667] (1)[1:init]init: waitpid returned pid 6252, status = 00000009
+<13>[  255.387695] (1)[1:init]init: process 'emdlogger1', pid 6252 exited
+<14>[  255.387721] (1)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Start>>
+<14>[  255.387814] (1)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Done
+<5>[  255.409021] (1)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<14>[  255.486822] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 set ril.active.md=5
+<14>[  255.486857] (0)[1:init]init: PropSet [ril.active.md:5] Start>>
+<14>[  255.487179] (0)[1:init]init: PropSet [ril.active.md:5] Done
+<14>[  255.487600] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.start ccci_fsd
+<14>[  255.487757] (0)[1:init]init: computing context for service '/system/bin/ccci_fsd'
+<13>[  255.488155] (0)[1:init]init: starting 'ccci_fsd'
+<14>[  255.488615] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Start>>
+<14>[  255.488935] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Done
+<5>[  255.495140] (1)[6254:ccci_fsd][ccci1/chr]port ccci_fs open with flag 20002 by ccci_fsd
+<5>[  255.587764] (0)[399:ccci_mdinit][ccci1/chr]start MD ioctl called by ccci_mdinit
+<5>[  255.587794] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is starting
+<5>[  255.587811] (0)[399:ccci_mdinit][ccci1/plat]Clear MD region protect...
+<5>[  255.587827] (0)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD ROM region<4>
+<5>[  255.587849] (0)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD R/W region<5>
+<3>[  255.587876] (0)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n
+<3>[  255.587894] (0)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n_E1
+<5>[  255.587910] (0)[399:ccci_mdinit][ccci1/util]Find img @CIP
+<5>[  255.587926] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<5>[  255.587980] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n_E1.img
+<5>[  255.588007] (0)[399:ccci_mdinit][ccci1/util]try to open modem.img
+<5>[  255.588031] (0)[399:ccci_mdinit][ccci1/util]Find img @default
+<5>[  255.588046] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<7>[  255.588133] (0)[399:ccci_mdinit][ccci0/util]sec_open fd = (1)!
+<7>[  255.588148] (0)[399:ccci_mdinit][ccci0/util]sec_open file ptr = (ffffffc05b61fe00)!
+<5>[  255.588162] (0)[399:ccci_mdinit][ccci1/util]open /etc/firmware/modem_1_lwg_n.img OK
+<6>[  255.588232] (0)[399:ccci_mdinit][SFMT_V4] read size '0' != '148'
+<6>[  255.588265] (0)[399:ccci_mdinit][SEC_CCCI] file '/etc/firmware/modem_1_lwg_n.img' verify failed
+<5>[  255.588283] (0)[399:ccci_mdinit][ccci1/util]sign check ret value 0x40, 0xfffc4588!
+<5>[  255.588300] (0)[399:ccci_mdinit][ccci1/util]sign check success(0x40, 0xfffc4588)!
+<5>[  255.588318] (0)[399:ccci_mdinit][ccci1/util]signature_check offset:64, tail:-244408
+<6>[  255.588338] (0)[399:ccci_mdinit][CFMT_CORE] magic number is wrong
+<5>[  255.588354] (0)[399:ccci_mdinit][ccci1/util]Not cipher image
+<5>[  255.606260] (0)[399:ccci_mdinit][ccci1/util]/etc/firmware/modem_1_lwg_n.img, image size=0x8d1c78, read size:9003456, tail:-244408
+<5>[  255.606474] (0)[399:ccci_mdinit][ccci1/util]MD image header size = 2097173
+<5>[  255.606540] (0)[399:ccci_mdinit][ccci1/util]**********************MD image check 188***************************
+<3>[  255.606556] (0)[399:ccci_mdinit][ccci1/util]md check header not exist!
+<5>[  255.606572] (0)[399:ccci_mdinit][ccci1/util]**********************MD image check***************************
+<5>[  255.606597] (0)[399:ccci_mdinit][ccci1/util]Load /etc/firmware/modem_1_lwg_n.img (size=0x8961c0) to 0x0x00000000b2000000
+<7>[  255.606614] (0)[399:ccci_mdinit][ccci0/util]sec_close (1)!
+<5>[  255.609820] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD ROM region<4:b2000000:b28dffff> b64
+<7>[  255.610021] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  255.610127] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD R/W region<5:b28e0000:b9ffffff> b45
+<5>[  255.610152] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD Share region<6:ba000000:ba1fffff> b40
+<5>[  255.610175] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 160
+<5>[  255.610199] (0)[399:ccci_mdinit][ccci1/mcd]clock buffer, BSI mode
+<5>[  255.610227] (0)[399:ccci_mdinit][ccci1/mcd]Call start md_power_on()
+<5>[  255.610270] (0)[399:ccci_mdinit][ccci1/mcd]Call end md_power_on() ret=0
+<5>[  255.610290] (0)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[  255.610310] (0)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[  255.610325] (0)[399:ccci_mdinit][ccci1/mcd]set MD boot slave
+<5>[  255.610351] (0)[399:ccci_mdinit][ccci1/mcd]enable ccif irq1
+<5>[  255.610369] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is still off, retry=5
+<5>[  255.851576] (0)[75:hps_main]CPU1: shutdown
+<4>[  255.851683] (0)[75:hps_main]wdk: [WDK]cpu 1 plug off, kick wdt
+<7>[  255.852750] (0)[75:hps_main][HPS] (0200)(1)action end(70)(70)(0)(1) (8)(8)(8)(8)(1) (3)(1) (93)(8)(0) (243)(8)(0) (0)(70)(8)(0)(70)
+<5>[  256.414239] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[  256.617904] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is on, retry=4
+<5>[  256.617933] (0)[399:ccci_mdinit][ccci1/mcd]cldma_reset from dev_char_ioctl
+<5>[  256.617949] (0)[399:ccci_mdinit][ccci1/mcd]cldma_stop from dev_char_ioctl
+<5>[  256.618008] (0)[399:ccci_mdinit][ccci1/mcd]cldma_start from dev_char_ioctl
+<5>[  256.618275] (0)[98:ccci_ctrl][ccci1/ken]control message 0x0,0x5555FFFF
+<5>[  256.618339] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem started 0
+<5>[  256.618698] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 168
+<5>[  256.618792] (0)[399:ccci_mdinit][ccci1/mcd]**********************************************
+<5>[  256.618806] (0)[399:ccci_mdinit][ccci1/mcd]Prefix                      CCIF
+<5>[  256.618819] (0)[399:ccci_mdinit][ccci1/mcd]Platform_L                  MT67
+<5>[  256.618833] (0)[399:ccci_mdinit][ccci1/mcd]Platform_H                  95E1
+<5>[  256.618845] (0)[399:ccci_mdinit][ccci1/mcd]DriverVersion               0x20110118
+<5>[  256.618856] (0)[399:ccci_mdinit][ccci1/mcd]BootChannel                 0
+<5>[  256.618867] (0)[399:ccci_mdinit][ccci1/mcd]BootingStartID(Mode)        0x0
+<5>[  256.618880] (0)[399:ccci_mdinit][ccci1/mcd]BootAttributes              0
+<5>[  256.618891] (0)[399:ccci_mdinit][ccci1/mcd]BootReadyID                 0
+<5>[  256.618903] (0)[399:ccci_mdinit][ccci1/mcd]ExceShareMemBase            0x40000000
+<5>[  256.618915] (0)[399:ccci_mdinit][ccci1/mcd]ExceShareMemSize            0x200000
+<5>[  256.618928] (0)[399:ccci_mdinit][ccci1/mcd]TotalShareMemBase           0x40000000
+<5>[  256.618939] (0)[399:ccci_mdinit][ccci1/mcd]TotalShareMemSize           0x200000
+<5>[  256.618951] (0)[399:ccci_mdinit][ccci1/mcd]CheckSum                    0
+<5>[  256.618962] (0)[399:ccci_mdinit][ccci1/mcd]Postfix                     CCIF
+<5>[  256.618974] (0)[399:ccci_mdinit][ccci1/mcd]**********************************************
+<5>[  256.618987] (0)[399:ccci_mdinit][ccci1/mcd]Prefix                      MISC
+<5>[  256.618998] (0)[399:ccci_mdinit][ccci1/mcd]SupportMask                 0x820
+<5>[  256.619011] (0)[399:ccci_mdinit][ccci1/mcd]Index                       0x0
+<5>[  256.619022] (0)[399:ccci_mdinit][ccci1/mcd]Next                        0x0
+<5>[  256.619036] (0)[399:ccci_mdinit][ccci1/mcd]Feature0  0x0  0x0  0x0  0x0
+<5>[  256.619049] (0)[399:ccci_mdinit][ccci1/mcd]Feature1  0x0  0x0  0x0  0x0
+<5>[  256.619063] (0)[399:ccci_mdinit][ccci1/mcd]Feature2  0xdb75724b  0x0  0x0  0x0
+<5>[  256.619076] (0)[399:ccci_mdinit][ccci1/mcd]Feature3  0x0  0x0  0x0  0x0
+<5>[  256.619089] (0)[399:ccci_mdinit][ccci1/mcd]Feature4  0x0  0x0  0x0  0x0
+<5>[  256.619102] (0)[399:ccci_mdinit][ccci1/mcd]Feature5  0x3  0x0  0x0  0x0
+<5>[  256.619114] (0)[399:ccci_mdinit][ccci1/mcd]Postfix                     MISC
+<5>[  256.619125] (0)[399:ccci_mdinit][ccci1/mcd]----------------------------------------------
+<5>[  256.619256] (0)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<7>[  256.639900] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  256.647871] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=2
+<5>[  256.647891] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 ch40 write fail when md_s=2
+<5>[  255.320392]-(1)[0:swapper/1][ccci1/ken]Enable WDT at exception exit.CPU1: Booted secondary processor
+<7>[  256.653498] (0)[75:hps_main]wdk: [wdk]bind kicker thread[205] to cpu[1]
+<4>[  256.653563] (0)[75:hps_main]wdk: [WDK]cpu 1 plug on kick wdt
+<7>[  256.653900] (0)[75:hps_main][HPS] (0080)(2)action end(92)(95)(0)(0) (8)(8)(8)(8)(1) (3)(1) (191)(2)(0) (0)(0)(0) (0)(95)(2)(0)(95)
+<7>[  256.713586] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  256.857321] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  256.857341] (1)[904:kworker/u17:2]in get_eint_attribute
+<6>[  256.857353] (1)[904:kworker/u17:2][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM1_HOT_PLUG_EINT, type:6, len:23
+<6>[  256.857378] (1)[904:kworker/u17:2]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  256.857393] (1)[904:kworker/u17:2][EINT]srcPin:0
+<5>[  256.857412] (1)[904:kworker/u17:2][ccci1/rpc][0x00004005] OK: name:MD1_SIM1_HOT_PLUG_EINT, len:23, type:6, res:0, res_len:4
+<5>[  256.857458] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg done
+<5>[  256.857517] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  256.857530] (1)[904:kworker/u17:2]in get_eint_attribute
+<6>[  256.857541] (1)[904:kworker/u17:2][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM1_HOT_PLUG_EINT, type:5, len:23
+<6>[  256.857563] (1)[904:kworker/u17:2]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  256.857576] (1)[904:kworker/u17:2][EINT]dedicatedEn:0
+<5>[  256.857594] (1)[904:kworker/u17:2][ccci1/rpc][0x00004005] OK: name:MD1_SIM1_HOT_PLUG_EINT, len:23, type:5, res:0, res_len:4
+<5>[  256.857625] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg done
+<5>[  256.857667] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  256.857680] (1)[904:kworker/u17:2]in get_eint_attribute
+<6>[  256.857691] (1)[904:kworker/u17:2][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM2_HOT_PLUG_EINT, type:6, len:23
+<6>[  256.857713] (1)[904:kworker/u17:2]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  256.857725] (1)[904:kworker/u17:2]compare string:MD1_SIM2_HOT_PLUG_EINT
+<6>[  256.857740] (1)[904:kworker/u17:2][EINT]srcPin:1
+<5>[  256.857758] (1)[904:kworker/u17:2][ccci1/rpc][0x00004005] OK: name:MD1_SIM2_HOT_PLUG_EINT, len:23, type:6, res:1, res_len:4
+<5>[  256.857789] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg done
+<5>[  256.857830] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  256.857844] (1)[904:kworker/u17:2]in get_eint_attribute
+<6>[  256.857855] (1)[904:kworker/u17:2][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM2_HOT_PLUG_EINT, type:5, len:23
+<6>[  256.857877] (1)[904:kworker/u17:2]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  256.857890] (1)[904:kworker/u17:2]compare string:MD1_SIM2_HOT_PLUG_EINT
+<6>[  256.857903] (1)[904:kworker/u17:2][EINT]dedicatedEn:0
+<5>[  256.857921] (1)[904:kworker/u17:2][ccci1/rpc][0x00004005] OK: name:MD1_SIM2_HOT_PLUG_EINT, len:23, type:5, res:0, res_len:4
+<5>[  256.857953] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg done
+<5>[  256.857992] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  256.858005] (1)[904:kworker/u17:2]in get_eint_attribute
+<6>[  256.858016] (1)[904:kworker/u17:2][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM3_HOT_PLUG_EINT, type:6, len:23
+<6>[  256.858039] (1)[904:kworker/u17:2]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  256.858052] (1)[904:kworker/u17:2]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  256.858071] (1)[904:kworker/u17:2][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM3_HOT_PLUG_EINT, len:23, type:6, ret:-11
+<5>[  256.858103] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg done
+<5>[  256.858143] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  256.858158] (1)[904:kworker/u17:2]in get_eint_attribute
+<6>[  256.858167] (1)[904:kworker/u17:2][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM3_HOT_PLUG_EINT, type:5, len:23
+<6>[  256.858190] (1)[904:kworker/u17:2]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  256.858204] (1)[904:kworker/u17:2]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  256.858222] (1)[904:kworker/u17:2][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM3_HOT_PLUG_EINT, len:23, type:5, ret:-11
+<5>[  256.858253] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg done
+<5>[  256.858292] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  256.858306] (1)[904:kworker/u17:2]in get_eint_attribute
+<6>[  256.858316] (1)[904:kworker/u17:2][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM4_HOT_PLUG_EINT, type:6, len:23
+<6>[  256.858339] (1)[904:kworker/u17:2]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  256.858352] (1)[904:kworker/u17:2]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  256.858370] (1)[904:kworker/u17:2][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM4_HOT_PLUG_EINT, len:23, type:6, ret:-11
+<5>[  256.858401] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg done
+<5>[  256.858442] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  256.858456] (1)[904:kworker/u17:2]in get_eint_attribute
+<6>[  256.858466] (1)[904:kworker/u17:2][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM4_HOT_PLUG_EINT, type:5, len:23
+<6>[  256.858489] (1)[904:kworker/u17:2]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  256.858502] (1)[904:kworker/u17:2]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  256.858520] (1)[904:kworker/u17:2][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM4_HOT_PLUG_EINT, len:23, type:5, ret:-11
+<5>[  256.858552] (1)[904:kworker/u17:2][ccci1/ken]kernelspace rpc msg done
+<7>[  256.889948] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  257.051400]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 0
+<5>[  257.051424]-(0)[0:swapper/0][ccci1/mcd]Disable WDT at exception enter.
+<5>[  257.051443]-(0)[0:swapper/0][ccci1/ken]MD exception logical 3->1
+<5>[  257.051457]-(0)[0:swapper/0][ccci1/plat]dbgapb_base value=0x0
+<5>[  257.051486]-(0)[0:swapper/0][ccci1/mcd]cldma_stop_for_ee from md_cd_ccif_isr
+<5>[  257.052583]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 2
+<5>[  257.052594]-(0)[0:swapper/0][ccci1/ken]MD exception logical 1->2
+<5>[  257.052604]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 3
+<7>[  257.099887] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[  257.129896] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  257.419509] (1)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  257.760127] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4065540, period 2461154308, req_cnt=6 
+<6>[  257.760158] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=6901108 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  257.760180] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9216 kB/s, size: 36864 bytes, time:4 ms
+<6>[  257.760201] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  257.760226] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00398:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[  257.760247] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:814996)(FD:72)(ND:34540)(WB:0)(NW:34412)
+<5>[  257.892807] (1)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[  257.895640] (1)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4768 AUX_VCHRIN_AP=4679
+<5>[  257.897241] (1)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[  257.897624] (1)[173:bat_thread_kthr][FGADC] Curr:+754, CC:2, TCC: 0, *(rtc)100
+<5>[  257.897624] 		 Volt:4382, SOC_by_v:100, (hw)95,4299, (sw)62,3963,-5254,179
+<5>[  257.897624] 		 SOC_by_c:86,100,2736, Caging:2736,0,-13,0,0,1000,4401,1000
+<5>[  257.897624] 		 D0:14, D1:14,100,103, BattID:0
+<5>[  257.897651] (1)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[  257.898022] (1)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4768),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4382),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[  257.901679] (1)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[  257.901973] (1)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[  257.902010] (1)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[  257.902138] (1)[173:bat_thread_kthr]Cov = 100
+<5>[  257.902421] (1)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[  257.902435] (1)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[  257.903196] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[  257.904552] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[  257.904576] (0)[385:healthd]healthd: send_already = 0
+<7>[  257.919937] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[  257.979870] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  258.424848] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  258.430289] (1)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[  258.430311] (1)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[  258.430332] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=1%, duty 7578845, period 670169000, req_cnt=9 
+<6>[  258.430353] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2970537 sectors offset, req_cnt=9, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  258.430373] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8777 kB/s, size: 61440 bytes, time:7 ms
+<6>[  258.430394] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  258.430420] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00889:00006:00024576:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[  258.430440] (1)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:815000)(FD:8)(ND:34548)(WB:0)(NW:34484)
+<7>[  258.439908] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[  258.499877] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  258.648405] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=4
+<3>[  259.049988] (0)[36:kworker/0:1]aee_kernel_dal_api : </home/aa/Project/HIMARUHL_Asia_TW_L50_CRC_Sense70_Stable_464157/kernel-3.10/drivers/misc/mediatek/eccci/modem_cldma.c:1236> Modem exception dump start, please wait up to 5 minutes.
+<3>[  259.049988] 
+<5>[  259.050020] (0)[36:kworker/0:1]DAL not allowed (mode 4)
+<5>[  259.050052] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from process_one_work
+<5>[  259.050097] (0)[36:kworker/0:1][ccci1/mcd]send clearq_ack to MD
+<5>[  259.050164]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 5
+<5>[  259.050208] (0)[36:kworker/0:1][ccci1/mcd]cldma_reset from process_one_work
+<5>[  259.050228] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from process_one_work
+<5>[  259.052023]-(0)[36:kworker/0:1][ccci1/ken]MD exception logical 2->3
+<5>[  259.052046] (0)[36:kworker/0:1][ccci1/mcd]cldma_start from process_one_work
+<5>[  259.052294] (1)[98:ccci_ctrl][ccci1/ken]control message 0x4,0x45584350
+<5>[  259.052314] (1)[98:ccci_ctrl][ccci1/plat]dbgapb_base value=0x0
+<5>[  259.053115] (0)[98:ccci_ctrl][ccci1/ken]control message 0x6,0x45524543
+<14>[  259.053385] (1)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.start emdlogger1
+<14>[  259.053538] (1)[1:init]init: computing context for service '/system/bin/emdlogger1'
+<13>[  259.053887] (1)[1:init]init: starting 'emdlogger1'
+<14>[  259.054483] (1)[1:init]init: PropSet [init.svc.emdlogger1:running] Start>>
+<14>[  259.054850] (1)[1:init]init: PropSet [init.svc.emdlogger1:running] Done
+<5>[  259.059910] (0)[6255:emdlogger1][ccci1/ken]MD exception timer 1:disable tracing
+<5>[  259.059945] (0)[6255:emdlogger1][ccci1/ken]MD exception timer 1! ee=23d
+<5>[  259.059966] (0)[6255:emdlogger1][ccci1/ken]Dump MD EX log disabled
+<6>[  259.060458] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3018845, period 630162385, req_cnt=2 
+<6>[  259.060488] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=14307888 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  259.060510] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6826 kB/s, size: 20480 bytes, time:3 ms
+<6>[  259.060531] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  259.060551] (1)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:815008)(FD:20)(ND:34560)(WB:0)(NW:34484)
+<7>[  259.079970] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  259.082239] (1)[98:ccci_ctrl][ccci1/ken]control message 0x8,0x0
+<5>[  259.089881] (1)[0:swapper/1][ccci1/ken]MD exception timer 2! ee=23f
+<5>[  259.089909] (1)[0:swapper/1][ccci1/ken]Sync:20261103 18:44:23.409093(22:14:23.409093(TZone))
+<5>[  259.089921] (1)[0:swapper/1][ccci1/ken]exception type(6):Fatal error (task)
+<5>[  259.089933] (1)[0:swapper/1][ccci1/ken]fatal error code 1 = 19
+<5>[  259.089942] (1)[0:swapper/1][ccci1/ken]fatal error code 2 = 1
+<5>[  259.089952] (1)[0:swapper/1][ccci1/ken]fatal error offender 
+<5>[  259.089965] (1)[0:swapper/1][ccci1/ken]ELM_status: de
+<5>[  259.089976] (1)[0:swapper/1][ccci1/ken]Dump MD EX log disabled
+<5>[  259.089985] (1)[0:swapper/1][ccci1/ken]Dump MD image memory
+<6>[  259.089996] (1)[0:swapper/1][CCCI1-DUMP]Base: ffffff800079e000
+<6>[  259.090011] (1)[0:swapper/1][CCCI1-DUMP]000: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+<6>[  259.090026] (1)[0:swapper/1][CCCI1-DUMP]010: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+<6>[  259.090040] (1)[0:swapper/1][CCCI1-DUMP]020: 00002A89 00517C3B 00517C57 00517C7F
+<6>[  259.090054] (1)[0:swapper/1][CCCI1-DUMP]030: 00030D79 00000000 700309F0 001069A4
+<6>[  259.090067] (1)[0:swapper/1][CCCI1-DUMP]040: 4605B570 4F1DEE19 42662000 EE19E019
+<6>[  259.090081] (1)[0:swapper/1][CCCI1-DUMP]050: 42A00F1D EBC4BF2C 18300000 FF22F0E1
+<6>[  259.090095] (1)[0:swapper/1][CCCI1-DUMP]060: E9D3A309 F2892300 A309F5AB 2300E9D3
+<6>[  259.090109] (1)[0:swapper/1][CCCI1-DUMP]070: FDDCF0E1 E9D3A308 F2892300 F28AF6CB
+<6>[  259.090123] (1)[0:swapper/1][CCCI1-DUMP]080: 42A8F3BD BD70D3E3 A99C22E0 3FF8C48E
+<6>[  259.090137] (1)[0:swapper/1][CCCI1-DUMP]090: A99C22E0 3FE8C48E 00000000 408F4000
+<6>[  259.090151] (1)[0:swapper/1][CCCI1-DUMP]0A0: 41F0E92D 4A424617 460C4606 B9336813
+<6>[  259.090165] (1)[0:swapper/1][CCCI1-DUMP]0B0: 06D84B40 F023BF1C 3320031F 4B3E6013
+<6>[  259.090179] (1)[0:swapper/1][CCCI1-DUMP]0C0: 681B6815 F014B9D3 F025011F D0034570
+<6>[  259.090193] (1)[0:swapper/1][CCCI1-DUMP]0D0: 001FF024 E0013110 21104620 F021311F
+<6>[  259.090207] (1)[0:swapper/1][CCCI1-DUMP]0E0: F002011F F004FE13 F1B34370 D1054F70
+<6>[  259.090220] (1)[0:swapper/1][CCCI1-DUMP]0F0: 4470F024 21014620 FF92F102 22102100
+<5>[  259.090230] (1)[0:swapper/1][ccci1/ken]Dump MD layout struct
+<6>[  259.090240] (1)[0:swapper/1][CCCI1-DUMP]Base: ffffffc0701a3630
+<6>[  259.090252] (1)[0:swapper/1][CCCI1-DUMP]000: 0079E000 FFFFFF80 B2000000 00000000
+<6>[  259.090265] (1)[0:swapper/1][CCCI1-DUMP]010: 08000000 00000000 00000000 00000000
+<6>[  259.090277] (1)[0:swapper/1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<6>[  259.090290] (1)[0:swapper/1][CCCI1-DUMP]030: 00800000 FFFFFF80 BA000000 00000000
+<6>[  259.090303] (1)[0:swapper/1][CCCI1-DUMP]040: 00200000 7A000000 00000000 00000000
+<5>[  259.090318] (1)[0:swapper/1]aed_md_exception_api
+<5>[  259.090334] (1)[0:swapper/1]external_exception : [modem] log ptr ffffff8000800800 size 2048, phy ptr           (null) size 0
+<5>[  259.090345] (1)[0:swapper/1]aed_md_exception_api out
+<14>[  259.095945] (1)[1:init]init: [PropSet]: pid:6255 uid:2000 gid:1000 set debug.mdlogger.Running=0
+<14>[  259.095979] (1)[1:init]init: PropSet [debug.mdlogger.Running:0] Start>>
+<14>[  259.096317] (1)[1:init]init: PropSet [debug.mdlogger.Running:0] Done
+<5>[  259.096502] (0)[6255:emdlogger1][ccci0/util]cfg_info_buffer size:87
+<14>[  259.097199] (1)[1:init]init: [PropSet]: pid:6255 uid:2000 gid:1000 set debug.mdlogger.log2sd.path=internal_sd
+<14>[  259.097222] (1)[1:init]init: PropSet [debug.mdlogger.log2sd.path:internal_sd] Start>>
+<14>[  259.097485] (1)[1:init]init: PropSet [debug.mdlogger.log2sd.path:internal_sd] Done
+<5>[  259.097791] (0)[6255:emdlogger1][ccci1/chr]port ccci_md_log_ctrl open with flag 20802 by emdlogger1
+<5>[  259.113369]-(0)[0:swapper/0][ccci1/mcd]MD WDT IRQ
+<5>[  259.113390]-(0)[0:swapper/0][ccci1/mcd]Disable ccif irq in WDT isr_func
+<5>[  259.113445] (0)[36:kworker/0:1][ccci1/mcd]Dump MD RGU registers
+<6>[  259.113465] (0)[36:kworker/0:1][CCCI1-DUMP]Base: ffffff800076e000
+<6>[  259.113482] (0)[36:kworker/0:1][CCCI1-DUMP]000: 0000000D 00000020 00000000 00008000
+<6>[  259.113497] (0)[36:kworker/0:1][CCCI1-DUMP]010: 00000000 00000000 00000FFF 00000000
+<6>[  259.113513] (0)[36:kworker/0:1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<5>[  259.113535] (0)[36:kworker/0:1][ccci1/mcd]CLDMA modem is resetting
+<5>[  259.113577] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from md_cd_wdt_work
+<5>[  259.116310] (0)[36:kworker/0:1][ccci1/mcd]mdlogger closed,reset MD after WDT 0 
+<7>[  259.153343] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  259.153609] (1)[399:ccci_mdinit][ccci1/chr]stop MD ioctl called by ccci_mdinit
+<5>[  259.153625] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off, timeout=0
+<5>[  259.153664] (1)[399:ccci_mdinit][ccci1/mcd]clock buffer, GPIO mode
+<5>[  259.153688] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off done, 1
+<5>[  259.153726] (0)[6256:mdl_ctrl_reader][ccci1/chr]poll error for MD logger at state 1,mask=268
+<14>[  259.154469] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop ccci_fsd
+<13>[  259.154613] (0)[1:init]init: service 'ccci_fsd' is being killed
+<7>[  259.154652]-(0)[1:init][1:init] sig 9 to [6254:ccci_fsd] stat=S
+<14>[  259.154766] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Start>>
+<14>[  259.155119] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Done
+<5>[  259.155384] (1)[6254:ccci_fsd][ccci1/chr]port ccci_fs close rx_len=0 empty=1
+<7>[  259.155455]-(1)[6254:ccci_fsd][6254:ccci_fsd] sig 17 to [1:init] stat=R
+<14>[  259.155470] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop emdlogger1
+<13>[  259.155573] (0)[1:init]init: service 'emdlogger1' is being killed
+<7>[  259.155606]-(0)[1:init][1:init] sig 9 to [6255:emdlogger1] stat=S
+<14>[  259.155647] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Start>>
+<14>[  259.155917] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Done
+<14>[  259.156172] (0)[1:init]init: waitpid returned pid 6254, status = 00000009
+<13>[  259.156204] (0)[1:init]init: process 'ccci_fsd', pid 6254 exited
+<14>[  259.156231] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Start>>
+<14>[  259.156382] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Done
+<5>[  259.156772] (1)[6255:emdlogger1][ccci1/chr]port ccci_md_log_ctrl close rx_len=0 empty=1
+<5>[  259.156793] (1)[6255:emdlogger1][ccci1/chr]ready to reset MD in normal mode
+<7>[  259.156969]-(1)[6255:emdlogger1][6255:emdlogger1] sig 17 to [1:init] stat=S
+<14>[  259.157321] (1)[1:init]init: waitpid returned pid 6255, status = 00000009
+<13>[  259.157353] (1)[1:init]init: process 'emdlogger1', pid 6255 exited
+<14>[  259.157383] (1)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Start>>
+<14>[  259.157593] (1)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Done
+<14>[  259.256737] (1)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 set ril.active.md=5
+<14>[  259.256779] (1)[1:init]init: PropSet [ril.active.md:5] Start>>
+<14>[  259.257120] (1)[1:init]init: PropSet [ril.active.md:5] Done
+<14>[  259.257517] (1)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.start ccci_fsd
+<14>[  259.257712] (0)[1:init]init: computing context for service '/system/bin/ccci_fsd'
+<13>[  259.258120] (0)[1:init]init: starting 'ccci_fsd'
+<14>[  259.258561] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Start>>
+<14>[  259.258887] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Done
+<5>[  259.265110] (0)[6257:ccci_fsd][ccci1/chr]port ccci_fs open with flag 20002 by ccci_fsd
+<5>[  259.357680] (1)[399:ccci_mdinit][ccci1/chr]start MD ioctl called by ccci_mdinit
+<5>[  259.357710] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is starting
+<5>[  259.357726] (1)[399:ccci_mdinit][ccci1/plat]Clear MD region protect...
+<5>[  259.357742] (1)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD ROM region<4>
+<5>[  259.357765] (1)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD R/W region<5>
+<3>[  259.357791] (1)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n
+<3>[  259.357810] (1)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n_E1
+<5>[  259.357827] (1)[399:ccci_mdinit][ccci1/util]Find img @CIP
+<5>[  259.357843] (1)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<5>[  259.357895] (1)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n_E1.img
+<5>[  259.357921] (1)[399:ccci_mdinit][ccci1/util]try to open modem.img
+<5>[  259.357945] (1)[399:ccci_mdinit][ccci1/util]Find img @default
+<5>[  259.357961] (1)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<7>[  259.358044] (1)[399:ccci_mdinit][ccci0/util]sec_open fd = (1)!
+<7>[  259.358059] (1)[399:ccci_mdinit][ccci0/util]sec_open file ptr = (ffffffc0122d5b00)!
+<5>[  259.358073] (1)[399:ccci_mdinit][ccci1/util]open /etc/firmware/modem_1_lwg_n.img OK
+<6>[  259.358162] (1)[399:ccci_mdinit][SFMT_V4] read size '0' != '148'
+<6>[  259.358195] (1)[399:ccci_mdinit][SEC_CCCI] file '/etc/firmware/modem_1_lwg_n.img' verify failed
+<5>[  259.358213] (1)[399:ccci_mdinit][ccci1/util]sign check ret value 0x40, 0xfffc4588!
+<5>[  259.358231] (1)[399:ccci_mdinit][ccci1/util]sign check success(0x40, 0xfffc4588)!
+<5>[  259.358248] (1)[399:ccci_mdinit][ccci1/util]signature_check offset:64, tail:-244408
+<6>[  259.358269] (1)[399:ccci_mdinit][CFMT_CORE] magic number is wrong
+<5>[  259.358284] (1)[399:ccci_mdinit][ccci1/util]Not cipher image
+<5>[  259.376235] (1)[399:ccci_mdinit][ccci1/util]/etc/firmware/modem_1_lwg_n.img, image size=0x8d1c78, read size:9003456, tail:-244408
+<5>[  259.376463] (1)[399:ccci_mdinit][ccci1/util]MD image header size = 2097173
+<5>[  259.376529] (1)[399:ccci_mdinit][ccci1/util]**********************MD image check 188***************************
+<3>[  259.376546] (1)[399:ccci_mdinit][ccci1/util]md check header not exist!
+<5>[  259.376563] (1)[399:ccci_mdinit][ccci1/util]**********************MD image check***************************
+<5>[  259.376588] (1)[399:ccci_mdinit][ccci1/util]Load /etc/firmware/modem_1_lwg_n.img (size=0x8961c0) to 0x0x00000000b2000000
+<7>[  259.376605] (1)[399:ccci_mdinit][ccci0/util]sec_close (1)!
+<5>[  259.379806] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD ROM region<4:b2000000:b28dffff> b64
+<5>[  259.379832] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD R/W region<5:b28e0000:b9ffffff> b45
+<5>[  259.379995] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD Share region<6:ba000000:ba1fffff> b40
+<7>[  259.380009] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  259.380028] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 160
+<5>[  259.380052] (1)[399:ccci_mdinit][ccci1/mcd]clock buffer, BSI mode
+<5>[  259.380080] (1)[399:ccci_mdinit][ccci1/mcd]Call start md_power_on()
+<5>[  259.380123] (1)[399:ccci_mdinit][ccci1/mcd]Call end md_power_on() ret=0
+<5>[  259.380143] (1)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[  259.380164] (1)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[  259.380178] (1)[399:ccci_mdinit][ccci1/mcd]set MD boot slave
+<5>[  259.380206] (1)[399:ccci_mdinit][ccci1/mcd]enable ccif irq1
+<5>[  259.380223] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is still off, retry=5
+<5>[  259.430147] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[  259.851566] (0)[75:hps_main]CPU1: shutdown
+<4>[  259.851671] (0)[75:hps_main]wdk: [WDK]cpu 1 plug off, kick wdt
+<7>[  259.852769] (0)[75:hps_main][HPS] (0200)(1)action end(100)(100)(0)(1) (8)(8)(8)(8)(1) (3)(1) (151)(8)(0) (242)(8)(0) (0)(100)(8)(0)(100)
+<5>[  260.381030] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is on, retry=4
+<5>[  260.381059] (0)[399:ccci_mdinit][ccci1/mcd]cldma_reset from dev_char_ioctl
+<5>[  260.381075] (0)[399:ccci_mdinit][ccci1/mcd]cldma_stop from dev_char_ioctl
+<5>[  260.381134] (0)[399:ccci_mdinit][ccci1/mcd]cldma_start from dev_char_ioctl
+<5>[  260.381418] (0)[98:ccci_ctrl][ccci1/ken]control message 0x0,0x5555FFFF
+<5>[  260.381486] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem started 0
+<5>[  260.381828] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 168
+<5>[  260.381923] (0)[399:ccci_mdinit][ccci1/mcd]**********************************************
+<5>[  260.381936] (0)[399:ccci_mdinit][ccci1/mcd]Prefix                      CCIF
+<5>[  260.381948] (0)[399:ccci_mdinit][ccci1/mcd]Platform_L                  MT67
+<5>[  260.381961] (0)[399:ccci_mdinit][ccci1/mcd]Platform_H                  95E1
+<5>[  260.381973] (0)[399:ccci_mdinit][ccci1/mcd]DriverVersion               0x20110118
+<5>[  260.381984] (0)[399:ccci_mdinit][ccci1/mcd]BootChannel                 0
+<5>[  260.381996] (0)[399:ccci_mdinit][ccci1/mcd]BootingStartID(Mode)        0x0
+<5>[  260.382007] (0)[399:ccci_mdinit][ccci1/mcd]BootAttributes              0
+<5>[  260.382019] (0)[399:ccci_mdinit][ccci1/mcd]BootReadyID                 0
+<5>[  260.382031] (0)[399:ccci_mdinit][ccci1/mcd]ExceShareMemBase            0x40000000
+<5>[  260.382043] (0)[399:ccci_mdinit][ccci1/mcd]ExceShareMemSize            0x200000
+<5>[  260.382056] (0)[399:ccci_mdinit][ccci1/mcd]TotalShareMemBase           0x40000000
+<5>[  260.382068] (0)[399:ccci_mdinit][ccci1/mcd]TotalShareMemSize           0x200000
+<5>[  260.382079] (0)[399:ccci_mdinit][ccci1/mcd]CheckSum                    0
+<5>[  260.382091] (0)[399:ccci_mdinit][ccci1/mcd]Postfix                     CCIF
+<5>[  260.382102] (0)[399:ccci_mdinit][ccci1/mcd]**********************************************
+<5>[  260.382115] (0)[399:ccci_mdinit][ccci1/mcd]Prefix                      MISC
+<5>[  260.382128] (0)[399:ccci_mdinit][ccci1/mcd]SupportMask                 0x820
+<5>[  260.382140] (0)[399:ccci_mdinit][ccci1/mcd]Index                       0x0
+<5>[  260.382151] (0)[399:ccci_mdinit][ccci1/mcd]Next                        0x0
+<5>[  260.382164] (0)[399:ccci_mdinit][ccci1/mcd]Feature0  0x0  0x0  0x0  0x0
+<5>[  260.382177] (0)[399:ccci_mdinit][ccci1/mcd]Feature1  0x0  0x0  0x0  0x0
+<5>[  260.382191] (0)[399:ccci_mdinit][ccci1/mcd]Feature2  0x8dc40db8  0x0  0x0  0x0
+<5>[  260.382204] (0)[399:ccci_mdinit][ccci1/mcd]Feature3  0x0  0x0  0x0  0x0
+<5>[  260.382218] (0)[399:ccci_mdinit][ccci1/mcd]Feature4  0x0  0x0  0x0  0x0
+<5>[  260.382231] (0)[399:ccci_mdinit][ccci1/mcd]Feature5  0x3  0x0  0x0  0x0
+<5>[  260.382243] (0)[399:ccci_mdinit][ccci1/mcd]Postfix                     MISC
+<5>[  260.382255] (0)[399:ccci_mdinit][ccci1/mcd]----------------------------------------------
+<5>[  260.382381] (0)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<7>[  260.409900] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  260.435641] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<3>[  260.522050] (0)[1236:watchdog]AEEIOCTL_RT_MON_Kick ( 300)
+<3>[  260.522076] (0)[1236:watchdog][Hang_Detect] hang_detect enabled 10
+<7>[  260.577822]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[  260.577883] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[  260.577905] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<5>[  260.620511] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  260.620532] (0)[905:kworker/u17:3]in get_eint_attribute
+<5>[  259.090354] (0)[905:kworker/u17:3][ccci1/ken]Enable WDT at exception exit.
+<6>[  260.620551] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2 (0)[905:kworker/u17:3]query info: name:MD1_SIM1_HOT_PLUG_EINT, type:6, len:23
+<6>[  260.620581] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  260.620596] (0)[905:kworker/u17:3][EINT]srcPin:0
+<5>[  260.620615] (0)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM1_HOT_PLUG_EINT, len:23, type:6, res:0, res_len:4
+<5>[  260.620669] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  260.620728] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  260.620742] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  260.620752] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM1_HOT_PLUG_EINT, type:5, len:23
+<6>[  260.620775] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  260.620788] (0)[905:kworker/u17:3][EINT]dedicatedEn:0
+<5>[  260.620807] (0)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM1_HOT_PLUG_EINT, len:23, type:5, res:0, res_len:4
+<5>[  260.620838] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  260.620878] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  260.620892] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  260.620902] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM2_HOT_PLUG_EINT, type:6, len:23
+<6>[  260.620925] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  260.620938] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<6>[  260.620951] (0)[905:kworker/u17:3][EINT]srcPin:1
+<5>[  260.620969] (0)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM2_HOT_PLUG_EINT, len:23, type:6, res:1, res_len:4
+<5>[  260.621000] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  260.621039] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  260.621053] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  260.621063] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM2_HOT_PLUG_EINT, type:5, len:23
+<6>[  260.621085] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  260.621098] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<6>[  260.621111] (0)[905:kworker/u17:3][EINT]dedicatedEn:0
+<5>[  260.621129] (0)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM2_HOT_PLUG_EINT, len:23, type:5, res:0, res_len:4
+<5>[  260.621160] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  260.621200] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  260.621214] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  260.621224] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM3_HOT_PLUG_EINT, type:6, len:23
+<6>[  260.621246] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  260.621259] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  260.621278] (0)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM3_HOT_PLUG_EINT, len:23, type:6, ret:-11
+<5>[  260.621309] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  260.621348] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  260.621362] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  260.621372] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM3_HOT_PLUG_EINT, type:5, len:23
+<6>[  260.621394] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  260.621406] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  260.621426] (0)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM3_HOT_PLUG_EINT, len:23, type:5, ret:-11
+<5>[  260.621457] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  260.621497] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  260.621511] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  260.621521] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM4_HOT_PLUG_EINT, type:6, len:23
+<6>[  260.621543] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  260.621557] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  260.621575] (0)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM4_HOT_PLUG_EINT, len:23, type:6, ret:-11
+<5>[  260.621606] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  260.621645] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  260.621659] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  260.621668] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM4_HOT_PLUG_EINT, type:5, len:23
+<6>[  260.621691] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  260.621704] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  260.621722] (0)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM4_HOT_PLUG_EINT, len:23, type:5, ret:-11
+<5>[  260.621753] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  260.648938] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=2
+<5>[  260.648970] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 ch40 write fail when md_s=2
+<7>[  260.669995] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[  260.780430] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 5883694, period 1719967461, req_cnt=9 
+<6>[  260.780462] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=4326552 sectors offset, req_cnt=9, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  260.780478] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=10649 kB/s, size: 53248 bytes, time:5 ms
+<6>[  260.780494] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  260.780516] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00889:00002:00008192:00000:00000000}{00398:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[  260.780531] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:815048)(FD:48)(ND:34604)(WB:64)(NW:34500)
+<5>[  260.902419]-(0)[890:logcat][ccci1/mcd]MD exception HIF 0
+<5>[  260.902445]-(0)[890:logcat][ccci1/mcd]Disable WDT at exception enter.
+<5>[  260.902466]-(0)[890:logcat][ccci1/ken]MD exception logical 3->1
+<5>[  260.902480]-(0)[890:logcat][ccci1/plat]dbgapb_base value=0x0
+<5>[  260.902510]-(0)[890:logcat][ccci1/mcd]cldma_stop_for_ee from md_cd_ccif_isr
+<5>[  260.903608]-(0)[890:logcat][ccci1/mcd]MD exception HIF 2
+<5>[  260.903620]-(0)[890:logcat][ccci1/ken]MD exception logical 1->2
+<5>[  260.903634]-(0)[890:logcat][ccci1/mcd]MD exception HIF 3
+<7>[  260.979915] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<6>[  261.229892] (0)[36:kworker/0:1][K][PM] hTC PM Statistic start (11-03 22:14:25)
+<6>[  261.229926] (0)[36:kworker/0:1]wakeup sources: 
+<6>[  261.237255] (0)[36:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8002)
+<6>[  261.237277] (0)[36:kworker/0:1][K]       3(99)%	399	ccci_mdinit		308(307)
+<6>[  261.237295] (0)[36:kworker/0:1][K]       0(60)%	890	logcat		46(28)
+<6>[  261.237313] (0)[36:kworker/0:1][K]       0(90)%	882	htc_ebdlogd		11(10)
+<6>[  261.237331] (0)[36:kworker/0:1][K]       0(45)%	6257	ccci_fsd		11(5)
+<6>[  261.237349] (0)[36:kworker/0:1][K]       0(100)%	904	kworker/u17:2		8(8)
+<6>[  261.237361] (0)[36:kworker/0:1][K] CPU usage per core: [30%][13%][0%][0%][0%][0%][0%][0%]
+<6>[  261.237642] (0)[36:kworker/0:1][K] pon: reboot, poff: NA
+<6>[  261.237654] (0)[36:kworker/0:1][K][PM] hTC PM Statistic done
+<5>[  261.440908] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  262.189889] (0)[36:kworker/0:1][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[  262.446177] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[  262.649437] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=4
+<3>[  262.899921] (0)[36:kworker/0:1]aee_kernel_dal_api : </home/aa/Project/HIMARUHL_Asia_TW_L50_CRC_Sense70_Stable_464157/kernel-3.10/drivers/misc/mediatek/eccci/modem_cldma.c:1236> Modem exception dump start, please wait up to 5 minutes.
+<3>[  262.899921] 
+<5>[  262.899957] (0)[36:kworker/0:1]DAL not allowed (mode 4)
+<5>[  262.899991] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from process_one_work
+<5>[  262.900037] (0)[36:kworker/0:1][ccci1/mcd]send clearq_ack to MD
+<5>[  262.900103]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 5
+<5>[  262.900147] (0)[36:kworker/0:1][ccci1/mcd]cldma_reset from process_one_work
+<5>[  262.900167] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from process_one_work
+<5>[  262.901973]-(0)[36:kworker/0:1][ccci1/ken]MD exception logical 2->3
+<5>[  262.901997] (0)[36:kworker/0:1][ccci1/mcd]cldma_start from process_one_work
+<5>[  262.902256] (0)[98:ccci_ctrl][ccci1/ken]control message 0x4,0x45584350
+<5>[  262.902276] (0)[98:ccci_ctrl][ccci1/plat]dbgapb_base value=0x0
+<14>[  262.903425] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.start emdlogger1
+<14>[  262.903576] (0)[1:init]init: computing context for service '/system/bin/emdlogger1'
+<13>[  262.903900] (0)[1:init]init: starting 'emdlogger1'
+<5>[  262.904844] (0)[98:ccci_ctrl][ccci1/ken]control message 0x6,0x45524543
+<14>[  262.906634] (0)[1:init]init: PropSet [init.svc.emdlogger1:running] Start>>
+<14>[  262.907001] (0)[1:init]init: PropSet [init.svc.emdlogger1:running] Done
+<5>[  262.909936] (0)[6257:ccci_fsd][ccci1/ken]MD exception timer 1:disable tracing
+<5>[  262.909957] (0)[6257:ccci_fsd][ccci1/ken]MD exception timer 1! ee=23d
+<5>[  262.909974] (0)[6257:ccci_fsd][ccci1/ken]Dump MD EX log disabled
+<6>[  262.926776] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4000999, period 2146342462, req_cnt=2 
+<6>[  262.926815] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=9368024 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  262.926836] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=10240 kB/s, size: 40960 bytes, time:4 ms
+<6>[  262.926857] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  262.926879] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00889:00003:00012288:00000:00000000}
+<6>[  262.926899] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:815068)(FD:24)(ND:34628)(WB:0)(NW:34548)
+<7>[  262.930087] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  262.943846] (0)[98:ccci_ctrl][ccci1/ken]control message 0x8,0x0
+<5>[  262.949973] (0)[947:ActivityManager][ccci1/ken]MD exception timer 2! ee=23f
+<5>[  262.950012] (0)[947:ActivityManager][ccci1/ken]Sync:20261103 18:44:27.269196(22:14:27.269196(TZone))
+<5>[  262.950025] (0)[947:ActivityManager][ccci1/ken]exception type(6):Fatal error (task)
+<5>[  262.950037] (0)[947:ActivityManager][ccci1/ken]fatal error code 1 = 19
+<5>[  262.950047] (0)[947:ActivityManager][ccci1/ken]fatal error code 2 = 1
+<5>[  262.950057] (0)[947:ActivityManager][ccci1/ken]fatal error offender 
+<5>[  262.950071] (0)[947:ActivityManager][ccci1/ken]ELM_status: de
+<5>[  262.950081] (0)[947:ActivityManager][ccci1/ken]Dump MD EX log disabled
+<5>[  262.950090] (0)[947:ActivityManager][ccci1/ken]Dump MD image memory
+<6>[  262.950103] (0)[947:ActivityManager][CCCI1-DUMP]Base: ffffff800079e000
+<6>[  262.950119] (0)[947:ActivityManager][CCCI1-DUMP]000: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+<6>[  262.950133] (0)[947:ActivityManager][CCCI1-DUMP]010: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+<6>[  262.950147] (0)[947:ActivityManager][CCCI1-DUMP]020: 00002A89 00517C3B 00517C57 00517C7F
+<6>[  262.950161] (0)[947:ActivityManager][CCCI1-DUMP]030: 00030D79 00000000 700309F0 001069A4
+<6>[  262.950175] (0)[947:ActivityManager][CCCI1-DUMP]040: 4605B570 4F1DEE19 42662000 EE19E019
+<6>[  262.950190] (0)[947:ActivityManager][CCCI1-DUMP]050: 42A00F1D EBC4BF2C 18300000 FF22F0E1
+<6>[  262.950204] (0)[947:ActivityManager][CCCI1-DUMP]060: E9D3A309 F2892300 A309F5AB 2300E9D3
+<6>[  262.950218] (0)[947:ActivityManager][CCCI1-DUMP]070: FDDCF0E1 E9D3A308 F2892300 F28AF6CB
+<6>[  262.950232] (0)[947:ActivityManager][CCCI1-DUMP]080: 42A8F3BD BD70D3E3 A99C22E0 3FF8C48E
+<6>[  262.950246] (0)[947:ActivityManager][CCCI1-DUMP]090: A99C22E0 3FE8C48E 00000000 408F4000
+<6>[  262.950260] (0)[947:ActivityManager][CCCI1-DUMP]0A0: 41F0E92D 4A424617 460C4606 B9336813
+<6>[  262.950275] (0)[947:ActivityManager][CCCI1-DUMP]0B0: 06D84B40 F023BF1C 3320031F 4B3E6013
+<6>[  262.950289] (0)[947:ActivityManager][CCCI1-DUMP]0C0: 681B6815 F014B9D3 F025011F D0034570
+<6>[  262.950303] (0)[947:ActivityManager][CCCI1-DUMP]0D0: 001FF024 E0013110 21104620 F021311F
+<6>[  262.950317] (0)[947:ActivityManager][CCCI1-DUMP]0E0: F002011F F004FE13 F1B34370 D1054F70
+<6>[  262.950331] (0)[947:ActivityManager][CCCI1-DUMP]0F0: 4470F024 21014620 FF92F102 22102100
+<5>[  262.950341] (0)[947:ActivityManager][ccci1/ken]Dump MD layout struct
+<6>[  262.950351] (0)[947:ActivityManager][CCCI1-DUMP]Base: ffffffc0701a3630
+<6>[  262.950364] (0)[947:ActivityManager][CCCI1-DUMP]000: 0079E000 FFFFFF80 B2000000 00000000
+<6>[  262.950377] (0)[947:ActivityManager][CCCI1-DUMP]010: 08000000 00000000 00000000 00000000
+<6>[  262.950390] (0)[947:ActivityManager][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<6>[  262.950403] (0)[947:ActivityManager][CCCI1-DUMP]030: 00800000 FFFFFF80 BA000000 00000000
+<6>[  262.950416] (0)[947:ActivityManager][CCCI1-DUMP]040: 00200000 7A000000 00000000 00000000
+<5>[  262.950431] (0)[947:ActivityManager]aed_md_exception_api
+<5>[  262.950446] (0)[947:ActivityManager]external_exception : [modem] log ptr ffffff8000800800 size 2048, phy ptr           (null) size 0
+<5>[  262.950457] (0)[947:ActivityManager]aed_md_exception_api out
+<5>[  262.950466]-(0)[947:ActivityManager][ccci1/ken]Enable WDT at exception exit.
+<5>[  262.974933]-(0)[947:ActivityManager][ccci1/mcd]MD WDT IRQ
+<5>[  262.974966]-(0)[947:ActivityManager][ccci1/mcd]Disable ccif irq in WDT isr_func
+<5>[  262.975058] (0)[36:kworker/0:1][ccci1/mcd]Dump MD RGU registers
+<6>[  262.975078] (0)[36:kworker/0:1][CCCI1-DUMP]Base: ffffff800076e000
+<6>[  262.975094] (0)[36:kworker/0:1][CCCI1-DUMP]000: 0000000D 00000020 00000000 00008000
+<6>[  262.975109] (0)[36:kworker/0:1][CCCI1-DUMP]010: 00000000 00000000 00000FFF 00000000
+<6>[  262.975123] (0)[36:kworker/0:1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<5>[  262.975150] (0)[36:kworker/0:1][ccci1/mcd]CLDMA modem is resetting
+<5>[  262.975193] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from md_cd_wdt_work
+<5>[  262.977939] (0)[36:kworker/0:1][ccci1/mcd]mdlogger closed,reset MD after WDT 0 
+<14>[  262.990564] (0)[1:init]init: [PropSet]: pid:6258 uid:2000 gid:1000 set debug.mdlogger.Running=0
+<14>[  262.990602] (0)[1:init]init: PropSet [debug.mdlogger.Running:0] Start>>
+<14>[  262.990941] (0)[1:init]init: PropSet [debug.mdlogger.Running:0] Done
+<5>[  262.991478] (0)[6258:emdlogger1][ccci0/util]cfg_info_buffer size:87
+<14>[  262.992651] (0)[1:init]init: [PropSet]: pid:6258 uid:2000 gid:1000 set debug.mdlogger.log2sd.path=internal_sd
+<14>[  262.992674] (0)[1:init]init: PropSet [debug.mdlogger.log2sd.path:internal_sd] Start>>
+<14>[  262.992945] (0)[1:init]init: PropSet [debug.mdlogger.log2sd.path:internal_sd] Done
+<5>[  262.993835] (0)[6258:emdlogger1][ccci1/chr]port ccci_md_log_ctrl open with flag 20802 by emdlogger1
+<5>[  262.999801] (0)[6259:mdl_ctrl_reader][ccci1/chr]poll error for MD logger at state 5,mask=268
+<5>[  263.005818] (0)[399:ccci_mdinit][ccci1/chr]stop MD ioctl called by ccci_mdinit
+<5>[  263.005839] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off, timeout=0
+<5>[  263.005878] (0)[399:ccci_mdinit][ccci1/mcd]clock buffer, GPIO mode
+<5>[  263.005901] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off done, 1
+<14>[  263.006528] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop ccci_fsd
+<13>[  263.006652] (0)[1:init]init: service 'ccci_fsd' is being killed
+<7>[  263.006683]-(0)[1:init][1:init] sig 9 to [6257:ccci_fsd] stat=S
+<14>[  263.006715] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Start>>
+<14>[  263.007039] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Done
+<5>[  263.007626] (0)[6257:ccci_fsd][ccci1/chr]port ccci_fs close rx_len=0 empty=1
+<7>[  263.007683]-(0)[6257:ccci_fsd][6257:ccci_fsd] sig 17 to [1:init] stat=S
+<14>[  263.008503] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop emdlogger1
+<13>[  263.008551] (0)[1:init]init: service 'emdlogger1' is being killed
+<7>[  263.008575]-(0)[1:init][1:init] sig 9 to [6258:emdlogger1] stat=S
+<14>[  263.008607] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Start>>
+<14>[  263.008871] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Done
+<14>[  263.009126] (0)[1:init]init: waitpid returned pid 6257, status = 00000009
+<13>[  263.009148] (0)[1:init]init: process 'ccci_fsd', pid 6257 exited
+<14>[  263.009167] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Start>>
+<14>[  263.009277] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Done
+<5>[  263.011357] (0)[6260:socket_monitor][ccci1/chr]port ccci_md_log_ctrl close rx_len=0 empty=1
+<5>[  263.011378] (0)[6260:socket_monitor][ccci1/chr]ready to reset MD in normal mode
+<7>[  263.011618]-(0)[6260:socket_monitor][6260:socket_monitor] sig 17 to [1:init] stat=S
+<14>[  263.011981] (0)[1:init]init: waitpid returned pid 6258, status = 00000009
+<13>[  263.012005] (0)[1:init]init: process 'emdlogger1', pid 6258 exited
+<14>[  263.012027] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Start>>
+<14>[  263.012316] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Done
+<7>[  263.029925] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<14>[  263.111060] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 set ril.active.md=5
+<14>[  263.111092] (0)[1:init]init: PropSet [ril.active.md:5] Start>>
+<14>[  263.111431] (0)[1:init]init: PropSet [ril.active.md:5] Done
+<14>[  263.112009] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.start ccci_fsd
+<14>[  263.112149] (0)[1:init]init: computing context for service '/system/bin/ccci_fsd'
+<13>[  263.112550] (0)[1:init]init: starting 'ccci_fsd'
+<14>[  263.112978] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Start>>
+<14>[  263.113280] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Done
+<5>[  263.113559] (0)[399:ccci_mdinit][ccci1/chr]start MD ioctl called by ccci_mdinit
+<5>[  263.113576] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is starting
+<5>[  263.113590] (0)[399:ccci_mdinit][ccci1/plat]Clear MD region protect...
+<5>[  263.113605] (0)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD ROM region<4>
+<5>[  263.113628] (0)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD R/W region<5>
+<3>[  263.113653] (0)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n
+<3>[  263.113669] (0)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n_E1
+<5>[  263.113684] (0)[399:ccci_mdinit][ccci1/util]Find img @CIP
+<5>[  263.113697] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<5>[  263.113745] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n_E1.img
+<5>[  263.113768] (0)[399:ccci_mdinit][ccci1/util]try to open modem.img
+<5>[  263.113792] (0)[399:ccci_mdinit][ccci1/util]Find img @default
+<5>[  263.113805] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<7>[  263.113878] (0)[399:ccci_mdinit][ccci0/util]sec_open fd = (1)!
+<7>[  263.113891] (0)[399:ccci_mdinit][ccci0/util]sec_open file ptr = (ffffffc027838d00)!
+<5>[  263.113903] (0)[399:ccci_mdinit][ccci1/util]open /etc/firmware/modem_1_lwg_n.img OK
+<6>[  263.113968] (0)[399:ccci_mdinit][SFMT_V4] read size '0' != '148'
+<6>[  263.113998] (0)[399:ccci_mdinit][SEC_CCCI] file '/etc/firmware/modem_1_lwg_n.img' verify failed
+<5>[  263.114015] (0)[399:ccci_mdinit][ccci1/util]sign check ret value 0x40, 0xfffc4588!
+<5>[  263.114031] (0)[399:ccci_mdinit][ccci1/util]sign check success(0x40, 0xfffc4588)!
+<5>[  263.114047] (0)[399:ccci_mdinit][ccci1/util]signature_check offset:64, tail:-244408
+<6>[  263.114064] (0)[399:ccci_mdinit][CFMT_CORE] magic number is wrong
+<5>[  263.114077] (0)[399:ccci_mdinit][ccci1/util]Not cipher image
+<7>[  263.130026] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  263.136958] (0)[399:ccci_mdinit][ccci1/util]/etc/firmware/modem_1_lwg_n.img, image size=0x8d1c78, read size:9003456, tail:-244408
+<5>[  263.137087] (0)[399:ccci_mdinit][ccci1/util]MD image header size = 2097173
+<5>[  263.137145] (0)[399:ccci_mdinit][ccci1/util]**********************MD image check 188***************************
+<3>[  263.137157] (0)[399:ccci_mdinit][ccci1/util]md check header not exist!
+<5>[  263.137167] (0)[399:ccci_mdinit][ccci1/util]**********************MD image check***************************
+<5>[  263.137184] (0)[399:ccci_mdinit][ccci1/util]Load /etc/firmware/modem_1_lwg_n.img (size=0x8961c0) to 0x0x00000000b2000000
+<7>[  263.137196] (0)[399:ccci_mdinit][ccci0/util]sec_close (1)!
+<5>[  263.143541] (0)[6261:ccci_fsd][ccci1/chr]port ccci_fs open with flag 20002 by ccci_fsd
+<5>[  263.144634] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD ROM region<4:b2000000:b28dffff> b64
+<5>[  263.144661] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD R/W region<5:b28e0000:b9ffffff> b45
+<5>[  263.144677] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD Share region<6:ba000000:ba1fffff> b40
+<5>[  263.144693] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 160
+<5>[  263.144711] (0)[399:ccci_mdinit][ccci1/mcd]clock buffer, BSI mode
+<5>[  263.144734] (0)[399:ccci_mdinit][ccci1/mcd]Call start md_power_on()
+<5>[  263.144773] (0)[399:ccci_mdinit][ccci1/mcd]Call end md_power_on() ret=0
+<5>[  263.144787] (0)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[  263.144804] (0)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[  263.144814] (0)[399:ccci_mdinit][ccci1/mcd]set MD boot slave
+<5>[  263.144836] (0)[399:ccci_mdinit][ccci1/mcd]enable ccif irq1
+<5>[  263.144848] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is still off, retry=5
+<5>[  263.451465] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  263.460224] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[  263.460243] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[  263.460258] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=1%, duty 6931615, period 533466600, req_cnt=6 
+<6>[  263.460274] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=6901049 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  263.460290] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6144 kB/s, size: 36864 bytes, time:6 ms
+<6>[  263.460305] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  263.460325] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00398:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[  263.460340] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:815096)(FD:40)(ND:34656)(WB:0)(NW:34560)
+<5>[  264.151920] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is on, retry=4
+<5>[  264.151953] (0)[399:ccci_mdinit][ccci1/mcd]cldma_reset from dev_char_ioctl
+<5>[  264.151967] (0)[399:ccci_mdinit][ccci1/mcd]cldma_stop from dev_char_ioctl
+<5>[  264.152024] (0)[399:ccci_mdinit][ccci1/mcd]cldma_start from dev_char_ioctl
+<5>[  264.152294] (0)[98:ccci_ctrl][ccci1/ken]control message 0x0,0x5555FFFF
+<5>[  264.152363] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem started 0
+<5>[  264.152693] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 168
+<5>[  264.152784] (0)[399:ccci_mdinit][ccci1/mcd]**********************************************
+<5>[  264.152796] (0)[399:ccci_mdinit][ccci1/mcd]Prefix                      CCIF
+<5>[  264.152807] (0)[399:ccci_mdinit][ccci1/mcd]Platform_L                  MT67
+<5>[  264.152819] (0)[399:ccci_mdinit][ccci1/mcd]Platform_H                  95E1
+<5>[  264.152829] (0)[399:ccci_mdinit][ccci1/mcd]DriverVersion               0x20110118
+<5>[  264.152839] (0)[399:ccci_mdinit][ccci1/mcd]BootChannel                 0
+<5>[  264.152849] (0)[399:ccci_mdinit][ccci1/mcd]BootingStartID(Mode)        0x0
+<5>[  264.152860] (0)[399:ccci_mdinit][ccci1/mcd]BootAttributes              0
+<5>[  264.152869] (0)[399:ccci_mdinit][ccci1/mcd]BootReadyID                 0
+<5>[  264.152880] (0)[399:ccci_mdinit][ccci1/mcd]ExceShareMemBase            0x40000000
+<5>[  264.152891] (0)[399:ccci_mdinit][ccci1/mcd]ExceShareMemSize            0x200000
+<5>[  264.152902] (0)[399:ccci_mdinit][ccci1/mcd]TotalShareMemBase           0x40000000
+<5>[  264.152912] (0)[399:ccci_mdinit][ccci1/mcd]TotalShareMemSize           0x200000
+<5>[  264.152922] (0)[399:ccci_mdinit][ccci1/mcd]CheckSum                    0
+<5>[  264.152932] (0)[399:ccci_mdinit][ccci1/mcd]Postfix                     CCIF
+<5>[  264.152941] (0)[399:ccci_mdinit][ccci1/mcd]**********************************************
+<5>[  264.152952] (0)[399:ccci_mdinit][ccci1/mcd]Prefix                      MISC
+<5>[  264.152963] (0)[399:ccci_mdinit][ccci1/mcd]SupportMask                 0x820
+<5>[  264.152973] (0)[399:ccci_mdinit][ccci1/mcd]Index                       0x0
+<5>[  264.152983] (0)[399:ccci_mdinit][ccci1/mcd]Next                        0x0
+<5>[  264.152994] (0)[399:ccci_mdinit][ccci1/mcd]Feature0  0x0  0x0  0x0  0x0
+<5>[  264.153006] (0)[399:ccci_mdinit][ccci1/mcd]Feature1  0x0  0x0  0x0  0x0
+<5>[  264.153018] (0)[399:ccci_mdinit][ccci1/mcd]Feature2  0x2ca30783  0x0  0x0  0x0
+<5>[  264.153029] (0)[399:ccci_mdinit][ccci1/mcd]Feature3  0x0  0x0  0x0  0x0
+<5>[  264.153041] (0)[399:ccci_mdinit][ccci1/mcd]Feature4  0x0  0x0  0x0  0x0
+<5>[  264.153052] (0)[399:ccci_mdinit][ccci1/mcd]Feature5  0x3  0x0  0x0  0x0
+<5>[  264.153063] (0)[399:ccci_mdinit][ccci1/mcd]Postfix                     MISC
+<5>[  264.153072] (0)[399:ccci_mdinit][ccci1/mcd]----------------------------------------------
+<5>[  264.153202] (0)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<7>[  264.179922] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<4>[  264.309851]-(0)[0:swapper/0][printk_delayed:start]
+<4>[  264.309871]-(0)[0:swapper/0][WDK], local_bit:0x0, cpu:0,RT[264299930861]
+<4>[  264.309871][WDK], local_bit:0x1, cpu:0, check bit0x:1,RT[264299936938]
+<4>[  264.309871][WDK]: kick Ex WDT,RT[264299940168]
+<4>[  264.309871][thread:204][RT:264299990861] 2026-11-03 18:44:28.619187 UTC; android time 2026-11-03 22:14:28.619187
+<4>[  264.309895]-(0)[0:swapper/0][printk_delayed:done]
+<5>[  264.391311] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  264.391334] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  264.391346] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM1_HOT_PLUG_EINT, type:6, len:23
+<6>[  264.391372] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  264.391386] (0)[905:kworker/u17:3][EINT]srcPin:0
+<5>[  264.391406] (0)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM1_HOT_PLUG_EINT, len:23, type:6, res:0, res_len:4
+<5>[  264.391461] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  264.391515] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  264.391529] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  264.391539] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM1_HOT_PLUG_EINT, type:5, len:23
+<6>[  264.391561] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  264.391574] (0)[905:kworker/u17:3][EINT]dedicatedEn:0
+<5>[  264.391593] (0)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM1_HOT_PLUG_EINT, len:23, type:5, res:0, res_len:4
+<5>[  264.391624] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  264.391665] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  264.391679] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  264.391689] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM2_HOT_PLUG_EINT, type:6, len:23
+<6>[  264.391712] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  264.391725] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<6>[  264.391738] (0)[905:kworker/u17:3][EINT]srcPin:1
+<5>[  264.391755] (0)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM2_HOT_PLUG_EINT, len:23, type:6, res:1, res_len:4
+<5>[  264.391787] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  264.391826] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  264.391840] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  264.391850] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM2_HOT_PLUG_EINT, type:5, len:23
+<6>[  264.391872] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  264.391885] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<6>[  264.391898] (0)[905:kworker/u17:3][EINT]dedicatedEn:0
+<5>[  264.391916] (0)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM2_HOT_PLUG_EINT, len:23, type:5, res:0, res_len:4
+<5>[  264.391947] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  264.391986] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  264.391999] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  264.392009] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM3_HOT_PLUG_EINT, type:6, len:23
+<6>[  264.392032] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  264.392045] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  264.392064] (0)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM3_HOT_PLUG_EINT, len:23, type:6, ret:-11
+<5>[  264.392095] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  264.392133] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  264.392147] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  264.392157] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM3_HOT_PLUG_EINT, type:5, len:23
+<6>[  264.392179] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  264.392193] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  264.392210] (0)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM3_HOT_PLUG_EINT, len:23, type:5, ret:-11
+<5>[  264.392241] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  264.392281] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  264.392294] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  264.392304] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM4_HOT_PLUG_EINT, type:6, len:23
+<6>[  264.392326] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  264.392338] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  264.392356] (0)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM4_HOT_PLUG_EINT, len:23, type:6, ret:-11
+<5>[  264.392388] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  264.392427] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  264.392441] (0)[905:kworker/u17:3]in get_eint_attribute
+<6>[  264.392450] (0)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM4_HOT_PLUG_EINT, type:5, len:23
+<6>[  264.392472] (0)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  264.392485] (0)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  264.392503] (0)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM4_HOT_PLUG_EINT, len:23, type:5, ret:-11
+<5>[  264.392534] (0)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<6>[  264.401197] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 8567999, period 940964847, req_cnt=6 
+<6>[  264.401222] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=7609952 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  264.401243] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=7680 kB/s, size: 61440 bytes, time:8 ms
+<6>[  264.401264] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  264.401290] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}{00889:00003:00012288:00000:00000000}
+<6>[  264.401310] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:815108)(FD:16)(ND:34672)(WB:0)(NW:34600)
+<7>[  264.429963] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  264.456627] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[  264.650095] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=2
+<5>[  264.650120] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 ch40 write fail when md_s=2
+<5>[  264.679634]-(0)[890:logcat][ccci1/mcd]MD exception HIF 0
+<5>[  264.679659]-(0)[890:logcat][ccci1/mcd]Disable WDT at exception enter.
+<5>[  264.679680]-(0)[890:logcat][ccci1/ken]MD exception logical 3->1
+<5>[  264.679695]-(0)[890:logcat][ccci1/plat]dbgapb_base value=0x0
+<5>[  264.679722]-(0)[890:logcat][ccci1/mcd]cldma_stop_for_ee from md_cd_ccif_isr
+<5>[  264.680830]-(0)[890:logcat][ccci1/mcd]MD exception HIF 2
+<5>[  264.680841]-(0)[890:logcat][ccci1/ken]MD exception logical 1->2
+<5>[  264.680852]-(0)[890:logcat][ccci1/mcd]MD exception HIF 3
+<7>[  264.749932] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  265.461863] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<7>[  265.759973] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<7>[  265.819894] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  266.467105] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[  266.650602] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=4
+<3>[  266.679905] (0)[36:kworker/0:1]aee_kernel_dal_api : </home/aa/Project/HIMARUHL_Asia_TW_L50_CRC_Sense70_Stable_464157/kernel-3.10/drivers/misc/mediatek/eccci/modem_cldma.c:1236> Modem exception dump start, please wait up to 5 minutes.
+<3>[  266.679905] 
+<5>[  266.679928] (0)[36:kworker/0:1]DAL not allowed (mode 4)
+<5>[  266.679959] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from process_one_work
+<5>[  266.680005] (0)[36:kworker/0:1][ccci1/mcd]send clearq_ack to MD
+<5>[  266.680064]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 5
+<5>[  266.680105] (0)[36:kworker/0:1][ccci1/mcd]cldma_reset from process_one_work
+<5>[  266.680125] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from process_one_work
+<5>[  266.681929]-(0)[36:kworker/0:1][ccci1/ken]MD exception logical 2->3
+<5>[  266.681952] (0)[36:kworker/0:1][ccci1/mcd]cldma_start from process_one_work
+<5>[  266.682224] (0)[98:ccci_ctrl][ccci1/ken]control message 0x4,0x45584350
+<5>[  266.682242] (0)[98:ccci_ctrl][ccci1/plat]dbgapb_base value=0x0
+<14>[  266.683403] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.start emdlogger1
+<14>[  266.683554] (0)[1:init]init: computing context for service '/system/bin/emdlogger1'
+<13>[  266.683875] (0)[1:init]init: starting 'emdlogger1'
+<5>[  266.684818] (0)[98:ccci_ctrl][ccci1/ken]control message 0x6,0x45524543
+<14>[  266.687778] (0)[1:init]init: PropSet [init.svc.emdlogger1:running] Start>>
+<14>[  266.688153] (0)[1:init]init: PropSet [init.svc.emdlogger1:running] Done
+<5>[  266.689940] (0)[890:logcat][ccci1/mcd]traffic: (4/0)(Tx(ff): 6,1414,0,0,0,0,0,0)(Rx(ff): 12,1417,0,0,0,0,0,0)
+<5>[  266.689970] (0)[890:logcat][ccci1/mcd]traffic(ch): [5]0, [4]0, [12]0, [10]0, [15]31125, [14]31192
+<5>[  266.689995] (0)[890:logcat][ccci1/mcd]traffic(net): [22]0, [20]0, [26]0, [24]0, [30]0, [28]0
+<5>[  266.690011] (0)[890:logcat][ccci1/ken]MD exception timer 1:disable tracing
+<5>[  266.690026] (0)[890:logcat][ccci1/ken]MD exception timer 1! ee=23d
+<5>[  266.690043] (0)[890:logcat][ccci1/ken]Dump MD EX log disabled
+<7>[  266.710021] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<6>[  266.726701] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3038539, period 2325495846, req_cnt=2 
+<6>[  266.726731] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=53232 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  266.726747] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8192 kB/s, size: 24576 bytes, time:3 ms
+<6>[  266.726762] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  266.726780] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00889:00002:00008192:00000:00000000}
+<6>[  266.726794] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:815128)(FD:48)(ND:34704)(WB:0)(NW:34600)
+<5>[  266.740031] (0)[98:ccci_ctrl][ccci1/ken]control message 0x8,0x0
+<5>[  266.749907] (0)[6262:emdlogger1][ccci1/ken]MD exception timer 2! ee=23f
+<5>[  266.749944] (0)[6262:emdlogger1][ccci1/ken]Sync:20261103 18:44:31.69127(22:14:31.69127(TZone))
+<5>[  266.749956] (0)[6262:emdlogger1][ccci1/ken]exception type(6):Fatal error (task)
+<5>[  266.749968] (0)[6262:emdlogger1][ccci1/ken]fatal error code 1 = 19
+<5>[  266.749978] (0)[6262:emdlogger1][ccci1/ken]fatal error code 2 = 1
+<5>[  266.749988] (0)[6262:emdlogger1][ccci1/ken]fatal error offender 
+<5>[  266.750001] (0)[6262:emdlogger1][ccci1/ken]ELM_status: de
+<5>[  266.750010] (0)[6262:emdlogger1][ccci1/ken]Dump MD EX log disabled
+<5>[  266.750020] (0)[6262:emdlogger1][ccci1/ken]Dump MD image memory
+<6>[  266.750031] (0)[6262:emdlogger1][CCCI1-DUMP]Base: ffffff800079e000
+<6>[  266.750046] (0)[6262:emdlogger1][CCCI1-DUMP]000: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+<6>[  266.750060] (0)[6262:emdlogger1][CCCI1-DUMP]010: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+<6>[  266.750074] (0)[6262:emdlogger1][CCCI1-DUMP]020: 00002A89 00517C3B 00517C57 00517C7F
+<6>[  266.750089] (0)[6262:emdlogger1][CCCI1-DUMP]030: 00030D79 00000000 700309F0 001069A4
+<6>[  266.750103] (0)[6262:emdlogger1][CCCI1-DUMP]040: 4605B570 4F1DEE19 42662000 EE19E019
+<6>[  266.750117] (0)[6262:emdlogger1][CCCI1-DUMP]050: 42A00F1D EBC4BF2C 18300000 FF22F0E1
+<6>[  266.750131] (0)[6262:emdlogger1][CCCI1-DUMP]060: E9D3A309 F2892300 A309F5AB 2300E9D3
+<6>[  266.750145] (0)[6262:emdlogger1][CCCI1-DUMP]070: FDDCF0E1 E9D3A308 F2892300 F28AF6CB
+<6>[  266.750159] (0)[6262:emdlogger1][CCCI1-DUMP]080: 42A8F3BD BD70D3E3 A99C22E0 3FF8C48E
+<6>[  266.750173] (0)[6262:emdlogger1][CCCI1-DUMP]090: A99C22E0 3FE8C48E 00000000 408F4000
+<6>[  266.750187] (0)[6262:emdlogger1][CCCI1-DUMP]0A0: 41F0E92D 4A424617 460C4606 B9336813
+<6>[  266.750201] (0)[6262:emdlogger1][CCCI1-DUMP]0B0: 06D84B40 F023BF1C 3320031F 4B3E6013
+<6>[  266.750215] (0)[6262:emdlogger1][CCCI1-DUMP]0C0: 681B6815 F014B9D3 F025011F D0034570
+<6>[  266.750229] (0)[6262:emdlogger1][CCCI1-DUMP]0D0: 001FF024 E0013110 21104620 F021311F
+<6>[  266.750243] (0)[6262:emdlogger1][CCCI1-DUMP]0E0: F002011F F004FE13 F1B34370 D1054F70
+<6>[  266.750258] (0)[6262:emdlogger1][CCCI1-DUMP]0F0: 4470F024 21014620 FF92F102 22102100
+<5>[  266.750267] (0)[6262:emdlogger1][ccci1/ken]Dump MD layout struct
+<6>[  266.750277] (0)[6262:emdlogger1][CCCI1-DUMP]Base: ffffffc0701a3630
+<6>[  266.750290] (0)[6262:emdlogger1][CCCI1-DUMP]000: 0079E000 FFFFFF80 B2000000 00000000
+<6>[  266.750303] (0)[6262:emdlogger1][CCCI1-DUMP]010: 08000000 00000000 00000000 00000000
+<6>[  266.750316] (0)[6262:emdlogger1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<6>[  266.750328] (0)[6262:emdlogger1][CCCI1-DUMP]030: 00800000 FFFFFF80 BA000000 00000000
+<6>[  266.750342] (0)[6262:emdlogger1][CCCI1-DUMP]040: 00200000 7A000000 00000000 00000000
+<5>[  266.750357] (0)[6262:emdlogger1]aed_md_exception_api
+<5>[  266.750372] (0)[6262:emdlogger1]external_exception : [modem] log ptr ffffff8000800800 size 2048, phy ptr           (null) size 0
+<5>[  266.750383] (0)[6262:emdlogger1]aed_md_exception_api out
+<14>[  266.751782] (0)[1:init]init: [PropSet]: pid:6262 uid:2000 gid:1000 set debug.mdlogger.Running=0
+<14>[  266.751813] (0)[1:init]init: PropSet [debug.mdlogger.Running:0] Start>>
+<14>[  266.752151] (0)[1:init]init: PropSet [debug.mdlogger.Running:0] Done
+<5>[  266.750393] (0)[6262:emdlogger1][ccci1/ken]Enable WDT at exception exit.
+<5>[  266.752631] (0)[6262:emdlogger1][ccci0/util]cfg_info_buffer size:87
+<14>[  266.753774] (0)[1:init]init: [PropSet]: pid:6262 uid:2000 gid:1000 set debug.mdlogger.log2sd.path=internal_sd
+<14>[  266.753796] (0)[1:init]init: PropSet [debug.mdlogger.log2sd.path:internal_sd] Start>>
+<14>[  266.754058] (0)[1:init]init: PropSet [debug.mdlogger.log2sd.path:internal_sd] Done
+<5>[  266.754921] (0)[6262:emdlogger1][ccci1/chr]port ccci_md_log_ctrl open with flag 20802 by emdlogger1
+<5>[  266.771075]-(0)[0:swapper/0][ccci1/mcd]MD WDT IRQ
+<5>[  266.771096]-(0)[0:swapper/0][ccci1/mcd]Disable ccif irq in WDT isr_func
+<5>[  266.771151] (0)[36:kworker/0:1][ccci1/mcd]Dump MD RGU registers
+<6>[  266.771170] (0)[36:kworker/0:1][CCCI1-DUMP]Base: ffffff800076e000
+<6>[  266.771185] (0)[36:kworker/0:1][CCCI1-DUMP]000: 0000000D 00000020 00000000 00008000
+<6>[  266.771199] (0)[36:kworker/0:1][CCCI1-DUMP]010: 00000000 00000000 00000FFF 00000000
+<6>[  266.771214] (0)[36:kworker/0:1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<5>[  266.771236] (0)[36:kworker/0:1][ccci1/mcd]CLDMA modem is resetting
+<5>[  266.771277] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from md_cd_wdt_work
+<5>[  266.774015] (0)[36:kworker/0:1][ccci1/mcd]mdlogger closed,reset MD after WDT 0 
+<7>[  266.779926] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  266.785859] (0)[399:ccci_mdinit][ccci1/chr]stop MD ioctl called by ccci_mdinit
+<5>[  266.785876] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off, timeout=0
+<5>[  266.785919] (0)[399:ccci_mdinit][ccci1/mcd]clock buffer, GPIO mode
+<5>[  266.785947] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off done, 1
+<14>[  266.786676] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop ccci_fsd
+<13>[  266.786818] (0)[1:init]init: service 'ccci_fsd' is being killed
+<7>[  266.786856]-(0)[1:init][1:init] sig 9 to [6261:ccci_fsd] stat=S
+<14>[  266.786897] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Start>>
+<14>[  266.787260] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Done
+<5>[  266.787964] (0)[6261:ccci_fsd][ccci1/chr]port ccci_fs close rx_len=0 empty=1
+<7>[  266.788035]-(0)[6261:ccci_fsd][6261:ccci_fsd] sig 17 to [1:init] stat=S
+<14>[  266.789055] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop emdlogger1
+<13>[  266.789110] (0)[1:init]init: service 'emdlogger1' is being killed
+<7>[  266.789141]-(0)[1:init][1:init] sig 9 to [6262:emdlogger1] stat=S
+<14>[  266.789179] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Start>>
+<14>[  266.789489] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Done
+<14>[  266.789770] (0)[1:init]init: waitpid returned pid 6261, status = 00000009
+<13>[  266.789801] (0)[1:init]init: process 'ccci_fsd', pid 6261 exited
+<14>[  266.789827] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Start>>
+<14>[  266.791559] (0)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Done
+<5>[  266.791792] (0)[6263:mdl_ctrl_reader][ccci1/chr]poll error for MD logger at state 1,mask=268
+<5>[  266.792750] (0)[6263:mdl_ctrl_reader][ccci1/chr]port ccci_md_log_ctrl close rx_len=0 empty=1
+<5>[  266.792768] (0)[6263:mdl_ctrl_reader][ccci1/chr]ready to reset MD in normal mode
+<7>[  266.793008]-(0)[6263:mdl_ctrl_reader][6263:mdl_ctrl_reader] sig 17 to [1:init] stat=S
+<14>[  266.793381] (0)[1:init]init: waitpid returned pid 6262, status = 00000009
+<13>[  266.793410] (0)[1:init]init: process 'emdlogger1', pid 6262 exited
+<14>[  266.793438] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Start>>
+<14>[  266.793726] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Done
+<14>[  266.892217] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 set ril.active.md=5
+<14>[  266.892258] (0)[1:init]init: PropSet [ril.active.md:5] Start>>
+<14>[  266.892618] (0)[1:init]init: PropSet [ril.active.md:5] Done
+<14>[  266.893379] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.start ccci_fsd
+<14>[  266.893524] (0)[1:init]init: computing context for service '/system/bin/ccci_fsd'
+<13>[  266.893926] (0)[1:init]init: starting 'ccci_fsd'
+<14>[  266.894374] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Start>>
+<14>[  266.894706] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Done
+<5>[  266.902338] (0)[6264:ccci_fsd][ccci1/chr]port ccci_fs open with flag 20002 by ccci_fsd
+<7>[  266.959918] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  266.993326] (0)[399:ccci_mdinit][ccci1/chr]start MD ioctl called by ccci_mdinit
+<5>[  266.993347] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is starting
+<5>[  266.993361] (0)[399:ccci_mdinit][ccci1/plat]Clear MD region protect...
+<5>[  266.993376] (0)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD ROM region<4>
+<5>[  266.993398] (0)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD R/W region<5>
+<3>[  266.993423] (0)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n
+<3>[  266.993440] (0)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n_E1
+<5>[  266.993454] (0)[399:ccci_mdinit][ccci1/util]Find img @CIP
+<5>[  266.993468] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<5>[  266.993515] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n_E1.img
+<5>[  266.993539] (0)[399:ccci_mdinit][ccci1/util]try to open modem.img
+<5>[  266.993561] (0)[399:ccci_mdinit][ccci1/util]Find img @default
+<5>[  266.993575] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<7>[  266.993653] (0)[399:ccci_mdinit][ccci0/util]sec_open fd = (1)!
+<7>[  266.993667] (0)[399:ccci_mdinit][ccci0/util]sec_open file ptr = (ffffffc02cc61300)!
+<5>[  266.993679] (0)[399:ccci_mdinit][ccci1/util]open /etc/firmware/modem_1_lwg_n.img OK
+<6>[  266.993752] (0)[399:ccci_mdinit][SFMT_V4] read size '0' != '148'
+<6>[  266.993783] (0)[399:ccci_mdinit][SEC_CCCI] file '/etc/firmware/modem_1_lwg_n.img' verify failed
+<5>[  266.993801] (0)[399:ccci_mdinit][ccci1/util]sign check ret value 0x40, 0xfffc4588!
+<5>[  266.993816] (0)[399:ccci_mdinit][ccci1/util]sign check success(0x40, 0xfffc4588)!
+<5>[  266.993832] (0)[399:ccci_mdinit][ccci1/util]signature_check offset:64, tail:-244408
+<6>[  266.993850] (0)[399:ccci_mdinit][CFMT_CORE] magic number is wrong
+<5>[  266.993864] (0)[399:ccci_mdinit][ccci1/util]Not cipher image
+<5>[  267.013465] (0)[399:ccci_mdinit][ccci1/util]/etc/firmware/modem_1_lwg_n.img, image size=0x8d1c78, read size:9003456, tail:-244408
+<5>[  267.013614] (0)[399:ccci_mdinit][ccci1/util]MD image header size = 2097173
+<5>[  267.013678] (0)[399:ccci_mdinit][ccci1/util]**********************MD image check 188***************************
+<3>[  267.013693] (0)[399:ccci_mdinit][ccci1/util]md check header not exist!
+<5>[  267.013708] (0)[399:ccci_mdinit][ccci1/util]**********************MD image check***************************
+<5>[  267.013731] (0)[399:ccci_mdinit][ccci1/util]Load /etc/firmware/modem_1_lwg_n.img (size=0x8961c0) to 0x0x00000000b2000000
+<7>[  267.013747] (0)[399:ccci_mdinit][ccci0/util]sec_close (1)!
+<5>[  267.016952] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD ROM region<4:b2000000:b28dffff> b64
+<5>[  267.016978] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD R/W region<5:b28e0000:b9ffffff> b45
+<5>[  267.017001] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD Share region<6:ba000000:ba1fffff> b40
+<5>[  267.017022] (0)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 160
+<5>[  267.017045] (0)[399:ccci_mdinit][ccci1/mcd]clock buffer, BSI mode
+<5>[  267.017073] (0)[399:ccci_mdinit][ccci1/mcd]Call start md_power_on()
+<5>[  267.017115] (0)[399:ccci_mdinit][ccci1/mcd]Call end md_power_on() ret=0
+<5>[  267.017133] (0)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[  267.017155] (0)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[  267.017168] (0)[399:ccci_mdinit][ccci1/mcd]set MD boot slave
+<5>[  267.017195] (0)[399:ccci_mdinit][ccci1/mcd]enable ccif irq1
+<5>[  267.017212] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is still off, retry=5
+<7>[  267.020061] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  267.472333] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  267.852925]-(1)[0:swapper/1]CPU1: Booted secondary processor
+<7>[  267.853238] (0)[75:hps_main]wdk: [wdk]bind kicker thread[205] to cpu[1]
+<4>[  267.853292] (0)[75:hps_main]wdk: [WDK]cpu 1 plug on kick wdt
+<7>[  267.853575] (0)[75:hps_main][HPS] (0080)(2)action end(100)(101)(0)(1) (8)(8)(8)(8)(1) (3)(1) (200)(20)(0) (0)(0)(0) (0)(101)(20)(0)(101)
+<5>[  267.892812] (1)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[  267.895583] (1)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4760 AUX_VCHRIN_AP=4679
+<5>[  267.897330] (1)[173:bat_thread_kthr]soc_by_v_map=100,ll=0
+<5>[  267.897366] (1)[173:bat_thread_kthr][FGADC] Curr:+766, CC:2, TCC: 0, *(rtc)100
+<5>[  267.897366] 		 Volt:4383, SOC_by_v:100, (hw)95,4299, (sw)62,3963,-5254,179
+<5>[  267.897366] 		 SOC_by_c:86,100,2736, Caging:2736,0,-13,0,0,1000,4401,1000
+<5>[  267.897366] 		 D0:14, D1:14,100,103, BattID:0
+<5>[  267.897386] (1)[173:bat_thread_kthr]soc_by_v=100,weight=0
+<5>[  267.897626] (1)[173:bat_thread_kthr]AvgVbat=(4401),bat_vol=(4401),AvgI=(0),I=(0),VChr=(4760),AvgT=(31),T=(31),is_warm=(0),pre_SOC=(100),SOC=(100),UI_SOC=(100),ZCV=(4383),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[  267.901220] (0)[173:bat_thread_kthr][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[  267.901501] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[  267.901530] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[  267.901655] (0)[173:bat_thread_kthr]Cov = 100
+<5>[  267.901920] (0)[173:bat_thread_kthr]htc_battery_limited_power = 31 degC+++
+<5>[  267.901930] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[  267.903056] (0)[385:healthd]healthd: battery p=-1 l=100 l2=50 v=4401 t=31.0 h=2 st=5 st2=4 ext=0 chg=u
+<14>[  267.903077] (0)[385:healthd]healthd: send_already = 0
+<14>[  267.904442] (0)[219:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<5>[  268.030917] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is on, retry=4
+<5>[  268.030948] (1)[399:ccci_mdinit][ccci1/mcd]cldma_reset from dev_char_ioctl
+<5>[  268.030962] (1)[399:ccci_mdinit][ccci1/mcd]cldma_stop from dev_char_ioctl
+<5>[  268.031020] (1)[399:ccci_mdinit][ccci1/mcd]cldma_start from dev_char_ioctl
+<5>[  268.031064] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA modem started 0
+<5>[  268.031280] (0)[98:ccci_ctrl][ccci1/ken]control message 0x0,0x5555FFFF
+<5>[  268.031463] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 168
+<5>[  268.031559] (1)[399:ccci_mdinit][ccci1/mcd]**********************************************
+<5>[  268.031571] (1)[399:ccci_mdinit][ccci1/mcd]Prefix                      CCIF
+<5>[  268.031582] (1)[399:ccci_mdinit][ccci1/mcd]Platform_L                  MT67
+<5>[  268.031593] (1)[399:ccci_mdinit][ccci1/mcd]Platform_H                  95E1
+<5>[  268.031603] (1)[399:ccci_mdinit][ccci1/mcd]DriverVersion               0x20110118
+<5>[  268.031614] (1)[399:ccci_mdinit][ccci1/mcd]BootChannel                 0
+<5>[  268.031624] (1)[399:ccci_mdinit][ccci1/mcd]BootingStartID(Mode)        0x0
+<5>[  268.031634] (1)[399:ccci_mdinit][ccci1/mcd]BootAttributes              0
+<5>[  268.031645] (1)[399:ccci_mdinit][ccci1/mcd]BootReadyID                 0
+<5>[  268.031655] (1)[399:ccci_mdinit][ccci1/mcd]ExceShareMemBase            0x40000000
+<5>[  268.031665] (1)[399:ccci_mdinit][ccci1/mcd]ExceShareMemSize            0x200000
+<5>[  268.031676] (1)[399:ccci_mdinit][ccci1/mcd]TotalShareMemBase           0x40000000
+<5>[  268.031687] (1)[399:ccci_mdinit][ccci1/mcd]TotalShareMemSize           0x200000
+<5>[  268.031696] (1)[399:ccci_mdinit][ccci1/mcd]CheckSum                    0
+<5>[  268.031707] (1)[399:ccci_mdinit][ccci1/mcd]Postfix                     CCIF
+<5>[  268.031716] (1)[399:ccci_mdinit][ccci1/mcd]**********************************************
+<5>[  268.031727] (1)[399:ccci_mdinit][ccci1/mcd]Prefix                      MISC
+<5>[  268.031737] (1)[399:ccci_mdinit][ccci1/mcd]SupportMask                 0x820
+<5>[  268.031748] (1)[399:ccci_mdinit][ccci1/mcd]Index                       0x0
+<5>[  268.031758] (1)[399:ccci_mdinit][ccci1/mcd]Next                        0x0
+<5>[  268.031770] (1)[399:ccci_mdinit][ccci1/mcd]Feature0  0x0  0x0  0x0  0x0
+<5>[  268.031781] (1)[399:ccci_mdinit][ccci1/mcd]Feature1  0x0  0x0  0x0  0x0
+<5>[  268.031793] (1)[399:ccci_mdinit][ccci1/mcd]Feature2  0x4be2935d  0x0  0x0  0x0
+<5>[  268.031805] (1)[399:ccci_mdinit][ccci1/mcd]Feature3  0x0  0x0  0x0  0x0
+<5>[  268.031817] (1)[399:ccci_mdinit][ccci1/mcd]Feature4  0x0  0x0  0x0  0x0
+<5>[  268.031828] (1)[399:ccci_mdinit][ccci1/mcd]Feature5  0x3  0x0  0x0  0x0
+<5>[  268.031838] (1)[399:ccci_mdinit][ccci1/mcd]Postfix                     MISC
+<5>[  268.031848] (1)[399:ccci_mdinit][ccci1/mcd]----------------------------------------------
+<5>[  268.031883] (1)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<7>[  268.059893] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  268.270085] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  268.270116] (1)[32:kworker/u17:0]in get_eint_attribute
+<6>[  268.270128] (1)[32:kworker/u17:0][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM1_HOT_PLUG_EINT, type:6, len:23
+<6>[  268.270154] (1)[32:kworker/u17:0]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  268.270169] (1)[32:kworker/u17:0][EINT]srcPin:0
+<5>[  268.270189] (1)[32:kworker/u17:0][ccci1/rpc][0x00004005] OK: name:MD1_SIM1_HOT_PLUG_EINT, len:23, type:6, res:0, res_len:4
+<5>[  268.270233] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg done
+<5>[  268.270297] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  268.270311] (1)[32:kworker/u17:0]in get_eint_attribute
+<6>[  268.270321] (1)[32:kworker/u17:0][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM1_HOT_PLUG_EINT, type:5, len:23
+<6>[  268.270343] (1)[32:kworker/u17:0]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  268.270357] (1)[32:kworker/u17:0][EINT]dedicatedEn:0
+<5>[  268.270375] (1)[32:kworker/u17:0][ccci1/rpc][0x00004005] OK: name:MD1_SIM1_HOT_PLUG_EINT, len:23, type:5, res:0, res_len:4
+<5>[  268.270407] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg done
+<5>[  268.270449] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  268.270463] (1)[32:kworker/u17:0]in get_eint_attribute
+<6>[  268.270473] (1)[32:kworker/u17:0][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM2_HOT_PLUG_EINT, type:6, len:23
+<6>[  268.270496] (1)[32:kworker/u17:0]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  268.270509] (1)[32:kworker/u17:0]compare string:MD1_SIM2_HOT_PLUG_EINT
+<6>[  268.270522] (1)[32:kworker/u17:0][EINT]srcPin:1
+<5>[  268.270540] (1)[32:kworker/u17:0][ccci1/rpc][0x00004005] OK: name:MD1_SIM2_HOT_PLUG_EINT, len:23, type:6, res:1, res_len:4
+<5>[  268.270571] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg done
+<5>[  268.270610] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  268.270624] (1)[32:kworker/u17:0]in get_eint_attribute
+<6>[  268.270634] (1)[32:kworker/u17:0][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM2_HOT_PLUG_EINT, type:5, len:23
+<6>[  268.270657] (1)[32:kworker/u17:0]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  268.270669] (1)[32:kworker/u17:0]compare string:MD1_SIM2_HOT_PLUG_EINT
+<6>[  268.270682] (1)[32:kworker/u17:0][EINT]dedicatedEn:0
+<5>[  268.270701] (1)[32:kworker/u17:0][ccci1/rpc][0x00004005] OK: name:MD1_SIM2_HOT_PLUG_EINT, len:23, type:5, res:0, res_len:4
+<5>[  268.270732] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg done
+<5>[  268.270771] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  268.270785] (1)[32:kworker/u17:0]in get_eint_attribute
+<6>[  268.270795] (1)[32:kworker/u17:0][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM3_HOT_PLUG_EINT, type:6, len:23
+<6>[  268.270817] (1)[32:kworker/u17:0]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  268.270830] (1)[32:kworker/u17:0]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  268.270849] (1)[32:kworker/u17:0][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM3_HOT_PLUG_EINT, len:23, type:6, ret:-11
+<5>[  268.270880] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg done
+<5>[  268.270918] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  268.270931] (1)[32:kworker/u17:0]in get_eint_attribute
+<6>[  268.270941] (1)[32:kworker/u17:0][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM3_HOT_PLUG_EINT, type:5, len:23
+<6>[  268.270963] (1)[32:kworker/u17:0]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  268.270977] (1)[32:kworker/u17:0]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  268.270994] (1)[32:kworker/u17:0][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM3_HOT_PLUG_EINT, len:23, type:5, ret:-11
+<5>[  268.271026] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg done
+<5>[  268.271066] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  268.271079] (1)[32:kworker/u17:0]in get_eint_attribute
+<6>[  268.271090] (1)[32:kworker/u17:0][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM4_HOT_PLUG_EINT, type:6, len:23
+<6>[  268.271113] (1)[32:kworker/u17:0]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  268.271126] (1)[32:kworker/u17:0]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  268.271144] (1)[32:kworker/u17:0][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM4_HOT_PLUG_EINT, len:23, type:6, ret:-11
+<5>[  268.271175] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg done
+<5>[  268.271214] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  268.271227] (1)[32:kworker/u17:0]in get_eint_attribute
+<6>[  268.271237] (1)[32:kworker/u17:0][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM4_HOT_PLUG_EINT, type:5, len:23
+<6>[  268.271259] (1)[32:kworker/u17:0]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  268.271271] (1)[32:kworker/u17:0]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  268.271289] (1)[32:kworker/u17:0][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM4_HOT_PLUG_EINT, len:23, type:5, ret:-11
+<5>[  268.271320] (1)[32:kworker/u17:0][ccci1/ken]kernelspace rpc msg done
+<7>[  268.299940] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  268.452827]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 0
+<5>[  268.452854]-(0)[0:swapper/0][ccci1/mcd]Disable WDT at exception enter.
+<5>[  268.452873]-(0)[0:swapper/0][ccci1/ken]MD exception logical 3->1
+<5>[  268.452889]-(0)[0:swapper/0][ccci1/plat]dbgapb_base value=0x0
+<5>[  268.452917]-(0)[0:swapper/0][ccci1/mcd]cldma_stop_for_ee from md_cd_ccif_isr
+<5>[  268.454028]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 2
+<5>[  268.454039]-(0)[0:swapper/0][ccci1/ken]MD exception logical 1->2
+<5>[  268.454048]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 3
+<5>[  268.477527] (1)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  268.480173] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 0 
+<6>[  268.480187] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[  268.480203] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 10473154, period 1753489462, req_cnt=13 
+<6>[  268.480219] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=3670776 sectors offset, req_cnt=13, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  268.480235] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8601 kB/s, size: 86016 bytes, time:10 ms
+<6>[  268.480250] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  268.480275] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00398:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}{00889:00003:00012288:00000:00000000}{00439:00001:00004096:00000:00000000}
+<6>[  268.480291] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:815160)(FD:24)(ND:34752)(WB:0)(NW:34672)
+<7>[  268.562211] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  268.651169] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=4
+<5>[  269.482791] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  269.810138] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4176769, period 1329949692, req_cnt=2 
+<6>[  269.810171] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=22728 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  269.810191] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5120 kB/s, size: 20480 bytes, time:4 ms
+<6>[  269.810212] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  269.810235] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00889:00001:00004096:00000:00000000}
+<6>[  269.810255] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:815180)(FD:44)(ND:34772)(WB:0)(NW:34672)
+<3>[  270.449904] (0)[36:kworker/0:1]aee_kernel_dal_api : </home/aa/Project/HIMARUHL_Asia_TW_L50_CRC_Sense70_Stable_464157/kernel-3.10/drivers/misc/mediatek/eccci/modem_cldma.c:1236> Modem exception dump start, please wait up to 5 minutes.
+<3>[  270.449904] 
+<5>[  270.449936] (0)[36:kworker/0:1]DAL not allowed (mode 4)
+<5>[  270.449969] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from process_one_work
+<5>[  270.450015] (0)[36:kworker/0:1][ccci1/mcd]send clearq_ack to MD
+<5>[  270.450073]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 5
+<5>[  270.450114] (0)[36:kworker/0:1][ccci1/mcd]cldma_reset from process_one_work
+<5>[  270.450134] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from process_one_work
+<5>[  270.451959]-(0)[36:kworker/0:1][ccci1/ken]MD exception logical 2->3
+<5>[  270.451985] (0)[36:kworker/0:1][ccci1/mcd]cldma_start from process_one_work
+<5>[  270.452246] (1)[98:ccci_ctrl][ccci1/ken]control message 0x4,0x45584350
+<5>[  270.452265] (1)[98:ccci_ctrl][ccci1/plat]dbgapb_base value=0x0
+<5>[  270.453013] (0)[98:ccci_ctrl][ccci1/ken]control message 0x6,0x45524543
+<14>[  270.453364] (1)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.start emdlogger1
+<14>[  270.453516] (1)[1:init]init: computing context for service '/system/bin/emdlogger1'
+<13>[  270.453869] (1)[1:init]init: starting 'emdlogger1'
+<14>[  270.454515] (0)[1:init]init: PropSet [init.svc.emdlogger1:running] Start>>
+<14>[  270.455096] (0)[1:init]init: PropSet [init.svc.emdlogger1:running] Done
+<5>[  270.459913] (0)[6264:ccci_fsd][ccci1/ken]MD exception timer 1:disable tracing
+<5>[  270.459937] (0)[6264:ccci_fsd][ccci1/ken]MD exception timer 1! ee=23d
+<5>[  270.459954] (0)[6264:ccci_fsd][ccci1/ken]Dump MD EX log disabled
+<6>[  270.464895] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 5634923, period 654750154, req_cnt=7 
+<6>[  270.464932] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=4797873 sectors offset, req_cnt=7, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  270.464953] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9830 kB/s, size: 49152 bytes, time:5 ms
+<6>[  270.464975] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  270.465005] (1)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}{00889:00001:00004096:00000:00000000}{00439:00001:00004096:00000:00000000}
+<6>[  270.465027] (1)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:815188)(FD:16)(ND:34780)(WB:0)(NW:34708)
+<5>[  270.477302] (1)[98:ccci_ctrl][ccci1/ken]control message 0x8,0x0
+<5>[  270.479952] (1)[0:swapper/1][ccci1/ken]MD exception timer 2! ee=23f
+<7>[  270.479968] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  270.480000] (1)[0:swapper/1][ccci1/ken]Sync:20261103 18:44:34.799179(22:14:34.799179(TZone))
+<5>[  270.480017] (1)[0:swapper/1][ccci1/ken]exception type(6):Fatal error (task)
+<5>[  270.480032] (1)[0:swapper/1][ccci1/ken]fatal error code 1 = 19
+<5>[  270.480045] (1)[0:swapper/1][ccci1/ken]fatal error code 2 = 1
+<5>[  270.480058] (1)[0:swapper/1][ccci1/ken]fatal error offender 
+<5>[  270.480081] (1)[0:swapper/1][ccci1/ken]ELM_status: de
+<5>[  270.480108] (1)[0:swapper/1][ccci1/ken]Dump MD EX log disabled
+<5>[  270.480124] (1)[0:swapper/1][ccci1/ken]Dump MD image memory
+<6>[  270.480140] (1)[0:swapper/1][CCCI1-DUMP]Base: ffffff800079e000
+<6>[  270.480159] (1)[0:swapper/1][CCCI1-DUMP]000: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+<6>[  270.480178] (1)[0:swapper/1][CCCI1-DUMP]010: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+<6>[  270.480197] (1)[0:swapper/1][CCCI1-DUMP]020: 00002A89 00517C3B 00517C57 00517C7F
+<6>[  270.480216] (1)[0:swapper/1][CCCI1-DUMP]030: 00030D79 00000000 700309F0 001069A4
+<6>[  270.480235] (1)[0:swapper/1][CCCI1-DUMP]040: 4605B570 4F1DEE19 42662000 EE19E019
+<6>[  270.480253] (1)[0:swapper/1][CCCI1-DUMP]050: 42A00F1D EBC4BF2C 18300000 FF22F0E1
+<6>[  270.480272] (1)[0:swapper/1][CCCI1-DUMP]060: E9D3A309 F2892300 A309F5AB 2300E9D3
+<6>[  270.480291] (1)[0:swapper/1][CCCI1-DUMP]070: FDDCF0E1 E9D3A308 F2892300 F28AF6CB
+<6>[  270.480310] (1)[0:swapper/1][CCCI1-DUMP]080: 42A8F3BD BD70D3E3 A99C22E0 3FF8C48E
+<6>[  270.480329] (1)[0:swapper/1][CCCI1-DUMP]090: A99C22E0 3FE8C48E 00000000 408F4000
+<6>[  270.480348] (1)[0:swapper/1][CCCI1-DUMP]0A0: 41F0E92D 4A424617 460C4606 B9336813
+<6>[  270.480367] (1)[0:swapper/1][CCCI1-DUMP]0B0: 06D84B40 F023BF1C 3320031F 4B3E6013
+<6>[  270.480386] (1)[0:swapper/1][CCCI1-DUMP]0C0: 681B6815 F014B9D3 F025011F D0034570
+<6>[  270.480405] (1)[0:swapper/1][CCCI1-DUMP]0D0: 001FF024 E0013110 21104620 F021311F
+<6>[  270.480424] (1)[0:swapper/1][CCCI1-DUMP]0E0: F002011F F004FE13 F1B34370 D1054F70
+<6>[  270.480443] (1)[0:swapper/1][CCCI1-DUMP]0F0: 4470F024 21014620 FF92F102 22102100
+<5>[  270.480468] (1)[0:swapper/1][ccci1/ken]Dump MD layout struct
+<6>[  270.480492] (1)[0:swapper/1][CCCI1-DUMP]Base: ffffffc0701a3630
+<6>[  270.480519] (1)[0:swapper/1][CCCI1-DUMP]000: 0079E000 FFFFFF80 B2000000 00000000
+<6>[  270.480545] (1)[0:swapper/1][CCCI1-DUMP]010: 08000000 00000000 00000000 00000000
+<6>[  270.480569] (1)[0:swapper/1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<6>[  270.480587] (1)[0:swapper/1][CCCI1-DUMP]030: 00800000 FFFFFF80 BA000000 00000000
+<6>[  270.480605] (1)[0:swapper/1][CCCI1-DUMP]040: 00200000 7A000000 00000000 00000000
+<5>[  270.480625] (1)[0:swapper/1]aed_md_exception_api
+<5>[  270.480645] (1)[0:swapper/1]external_exception : [modem] log ptr ffffff8000800800 size 2048, phy ptr           (null) size 0
+<5>[  270.480659] (1)[0:swapper/1]aed_md_exception_api out
+<5>[  270.488006] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<14>[  270.494412] (0)[1:init]init: [PropSet]: pid:6265 uid:2000 gid:1000 set debug.mdlogger.Running=0
+<14>[  270.494446] (0)[1:init]init: PropSet [debug.mdlogger.Running:0] Start>>
+<14>[  270.494782] (0)[1:init]init: PropSet [debug.mdlogger.Running:0] Done
+<5>[  270.494956] (1)[6265:emdlogger1][ccci0/util]cfg_info_buffer size:87
+<14>[  270.495632] (0)[1:init]init: [PropSet]: pid:6265 uid:2000 gid:1000 set debug.mdlogger.log2sd.path=internal_sd
+<14>[  270.495656] (0)[1:init]init: PropSet [debug.mdlogger.log2sd.path:internal_sd] Start>>
+<14>[  270.495935] (0)[1:init]init: PropSet [debug.mdlogger.log2sd.path:internal_sd] Done
+<5>[  270.496253] (1)[6265:emdlogger1][ccci1/chr]port ccci_md_log_ctrl open with flag 20802 by emdlogger1
+<5>[  270.508360]-(0)[0:swapper/0][ccci1/mcd]MD WDT IRQ
+<5>[  270.508380]-(0)[0:swapper/0][ccci1/mcd]Disable ccif irq in WDT isr_func
+<5>[  270.508436] (0)[36:kworker/0:1][ccci1/mcd]Dump MD RGU registers
+<6>[  270.508457] (0)[36:kworker/0:1][CCCI1-DUMP]Base: ffffff800076e000
+<6>[  270.508473] (0)[36:kworker/0:1][CCCI1-DUMP]000: 0000000D 00000020 00000000 00008000
+<6>[  270.508489] (0)[36:kworker/0:1][CCCI1-DUMP]010: 00000000 00000000 00000FFF 00000000
+<6>[  270.508505] (0)[36:kworker/0:1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+<5>[  270.508530] (0)[36:kworker/0:1][ccci1/mcd]CLDMA modem is resetting
+<5>[  270.508572] (0)[36:kworker/0:1][ccci1/mcd]cldma_stop from md_cd_wdt_work
+<5>[  270.511276] (0)[36:kworker/0:1][ccci1/mcd]mdlogger closed,reset MD after WDT 0 
+<7>[  270.553327] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  270.553610] (1)[399:ccci_mdinit][ccci1/chr]stop MD ioctl called by ccci_mdinit
+<5>[  270.553626] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off, timeout=0
+<5>[  270.553665] (1)[399:ccci_mdinit][ccci1/mcd]clock buffer, GPIO mode
+<5>[  270.553689] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is power off done, 1
+<5>[  270.553730] (0)[6266:mdl_ctrl_reader][ccci1/chr]poll error for MD logger at state 1,mask=268
+<14>[  270.554390] (1)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop ccci_fsd
+<13>[  270.554530] (1)[1:init]init: service 'ccci_fsd' is being killed
+<7>[  270.554570]-(1)[1:init][1:init] sig 9 to [6264:ccci_fsd] stat=S
+<14>[  270.554617] (1)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Start>>
+<14>[  270.554972] (1)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Done
+<7>[  270.555348] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<5>[  270.555472] (0)[6264:ccci_fsd][ccci1/chr]port ccci_fs close rx_len=0 empty=1
+<7>[  270.555541]-(0)[6264:ccci_fsd][6264:ccci_fsd] sig 17 to [1:init] stat=R
+<14>[  270.555628] (1)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.stop emdlogger1
+<13>[  270.555688] (1)[1:init]init: service 'emdlogger1' is being killed
+<7>[  270.555723]-(1)[1:init][1:init] sig 9 to [6265:emdlogger1] stat=S
+<14>[  270.555763] (1)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Start>>
+<14>[  270.556090] (1)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Done
+<14>[  270.556352] (1)[1:init]init: waitpid returned pid 6264, status = 00000009
+<13>[  270.556386] (1)[1:init]init: process 'ccci_fsd', pid 6264 exited
+<14>[  270.556414] (1)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Start>>
+<14>[  270.556602] (1)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Done
+<5>[  270.556835] (0)[6265:emdlogger1][ccci1/chr]port ccci_md_log_ctrl close rx_len=0 empty=1
+<5>[  270.556855] (0)[6265:emdlogger1][ccci1/chr]ready to reset MD in normal mode
+<7>[  270.557033]-(0)[6265:emdlogger1][6265:emdlogger1] sig 17 to [1:init] stat=S
+<14>[  270.557478] (0)[1:init]init: waitpid returned pid 6265, status = 00000009
+<13>[  270.557511] (0)[1:init]init: process 'emdlogger1', pid 6265 exited
+<14>[  270.557541] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Start>>
+<14>[  270.557765] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Done
+<7>[  270.577949]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[  270.577988] (1)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[  270.578009] (1)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=100
+<3>[  270.589892] (0)[76:hang_detect][Hang_Detect] init found pid:1.
+<3>[  270.590022] (0)[76:hang_detect][Hang_Detect] mmcqd/0 found pid:176.
+<3>[  270.590042] (0)[76:hang_detect][Hang_Detect] mmcqd/1 found pid:180.
+<3>[  270.590107] (0)[76:hang_detect][Hang_Detect] surfaceflinger found pid:389.
+<3>[  270.590130] (0)[76:hang_detect][Hang_Detect] debuggerd found pid:405.
+<3>[  270.590147] (0)[76:hang_detect][Hang_Detect] debuggerd64 found pid:406.
+<3>[  270.590220] (0)[76:hang_detect][Hang_Detect] system_server found pid:917.
+<3>[  270.590239] (0)[76:hang_detect][Hang_Detect] ndroid.systemui found pid:1097.
+<3>[  270.590309] (0)[76:hang_detect][Hang_Detect] hang_detect thread counts down 10:10.
+<5>[  270.651687] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<14>[  270.656717] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 set ril.active.md=5
+<14>[  270.656748] (0)[1:init]init: PropSet [ril.active.md:5] Start>>
+<14>[  270.657116] (0)[1:init]init: PropSet [ril.active.md:5] Done
+<14>[  270.657480] (0)[1:init]init: [PropSet]: pid:399 uid:1000 gid:1001 ctl.start ccci_fsd
+<14>[  270.657673] (1)[1:init]init: computing context for service '/system/bin/ccci_fsd'
+<13>[  270.658062] (1)[1:init]init: starting 'ccci_fsd'
+<14>[  270.658505] (1)[1:init]init: PropSet [init.svc.ccci_fsd:running] Start>>
+<14>[  270.658849] (1)[1:init]init: PropSet [init.svc.ccci_fsd:running] Done
+<5>[  270.664965] (0)[6267:ccci_fsd][ccci1/chr]port ccci_fs open with flag 20002 by ccci_fsd
+<5>[  270.757634] (0)[399:ccci_mdinit][ccci1/chr]start MD ioctl called by ccci_mdinit
+<5>[  270.757662] (0)[399:ccci_mdinit][ccci1/mcd]CLDMA modem is starting
+<5>[  270.757680] (0)[399:ccci_mdinit][ccci1/plat]Clear MD region protect...
+<5>[  270.757696] (0)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD ROM region<4>
+<5>[  270.757718] (0)[399:ccci_mdinit][ccci1/plat]Clear MPU protect MD R/W region<5>
+<3>[  270.757744] (0)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n
+<3>[  270.757762] (0)[399:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n_E1
+<5>[  270.757779] (0)[399:ccci_mdinit][ccci1/util]Find img @CIP
+<5>[  270.757794] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<5>[  270.757841] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n_E1.img
+<5>[  270.757867] (0)[399:ccci_mdinit][ccci1/util]try to open modem.img
+<5>[  270.757891] (0)[399:ccci_mdinit][ccci1/util]Find img @default
+<5>[  270.757906] (0)[399:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+<7>[  270.757989] (0)[399:ccci_mdinit][ccci0/util]sec_open fd = (1)!
+<7>[  270.758004] (0)[399:ccci_mdinit][ccci0/util]sec_open file ptr = (ffffffc04fe80200)!
+<5>[  270.758018] (0)[399:ccci_mdinit][ccci1/util]open /etc/firmware/modem_1_lwg_n.img OK
+<6>[  270.758105] (0)[399:ccci_mdinit][SFMT_V4] read size '0' != '148'
+<6>[  270.758138] (0)[399:ccci_mdinit][SEC_CCCI] file '/etc/firmware/modem_1_lwg_n.img' verify failed
+<5>[  270.758156] (0)[399:ccci_mdinit][ccci1/util]sign check ret value 0x40, 0xfffc4588!
+<5>[  270.758175] (0)[399:ccci_mdinit][ccci1/util]sign check success(0x40, 0xfffc4588)!
+<5>[  270.758192] (0)[399:ccci_mdinit][ccci1/util]signature_check offset:64, tail:-244408
+<6>[  270.758211] (0)[399:ccci_mdinit][CFMT_CORE] magic number is wrong
+<5>[  270.758227] (0)[399:ccci_mdinit][ccci1/util]Not cipher image
+<7>[  270.769989] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  270.775617] (1)[399:ccci_mdinit][ccci1/util]/etc/firmware/modem_1_lwg_n.img, image size=0x8d1c78, read size:9003456, tail:-244408
+<5>[  270.775818] (1)[399:ccci_mdinit][ccci1/util]MD image header size = 2097173
+<5>[  270.775877] (1)[399:ccci_mdinit][ccci1/util]**********************MD image check 188***************************
+<3>[  270.775890] (1)[399:ccci_mdinit][ccci1/util]md check header not exist!
+<5>[  270.775903] (1)[399:ccci_mdinit][ccci1/util]**********************MD image check***************************
+<5>[  270.775922] (1)[399:ccci_mdinit][ccci1/util]Load /etc/firmware/modem_1_lwg_n.img (size=0x8961c0) to 0x0x00000000b2000000
+<7>[  270.775936] (1)[399:ccci_mdinit][ccci0/util]sec_close (1)!
+<5>[  270.778668] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD ROM region<4:b2000000:b28dffff> b64
+<5>[  270.778690] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD R/W region<5:b28e0000:b9ffffff> b45
+<5>[  270.778708] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect MD Share region<6:ba000000:ba1fffff> b40
+<5>[  270.778725] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 160
+<5>[  270.778745] (1)[399:ccci_mdinit][ccci1/mcd]clock buffer, BSI mode
+<5>[  270.778769] (1)[399:ccci_mdinit][ccci1/mcd]Call start md_power_on()
+<5>[  270.778807] (1)[399:ccci_mdinit][ccci1/mcd]Call end md_power_on() ret=0
+<5>[  270.778823] (1)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[  270.778843] (1)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<5>[  270.778854] (1)[399:ccci_mdinit][ccci1/mcd]set MD boot slave
+<5>[  270.778878] (1)[399:ccci_mdinit][ccci1/mcd]enable ccif irq1
+<5>[  270.778892] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is still off, retry=5
+<5>[  271.051576] (0)[75:hps_main]CPU1: shutdown
+<4>[  271.051683] (0)[75:hps_main]wdk: [WDK]cpu 1 plug off, kick wdt
+<7>[  271.052640] (0)[75:hps_main][HPS] (0200)(1)action end(78)(78)(0)(1) (8)(8)(8)(8)(1) (3)(1) (102)(8)(0) (241)(8)(0) (0)(78)(8)(0)(78)
+<6>[  271.249976] (0)[36:kworker/0:1][K][PM] hTC PM Statistic start (11-03 22:14:35)
+<6>[  271.250009] (0)[36:kworker/0:1]wakeup sources: 
+<6>[  271.256813] (0)[36:kworker/0:1][K] CPU Usage	PID	Name		CPU Time (Total: 8007)
+<6>[  271.256831] (0)[36:kworker/0:1][K]       3(99)%	399	ccci_mdinit		248(247)
+<6>[  271.256845] (0)[36:kworker/0:1][K]       0(45)%	890	logcat		33(15)
+<6>[  271.256861] (0)[36:kworker/0:1][K]       0(100)%	32	kworker/u17:0		8(8)
+<6>[  271.256875] (0)[36:kworker/0:1][K]       0(100)%	882	htc_ebdlogd		8(8)
+<6>[  271.256889] (0)[36:kworker/0:1][K]       0(83)%	917	system_server		6(5)
+<5>[  270.480672] (0)[36:kworker/0:1][ccci1/ken]Enable WDT at exception exit.
+<6>[  271.256903] (0)[36:kworker/0:1][K] CPU usage per core:  (0)[36:kworker/0:1][30%][5%][0%][0%][0%][0%][0%][0%]
+<6>[  271.257117] (0)[36:kworker/0:1][K] pon: reboot, poff: NA
+<6>[  271.257126] (0)[36:kworker/0:1][K][PM] hTC PM Statistic done
+<5>[  271.493505] (0)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  271.852981]-(1)[0:swapper/1]CPU1: Booted secondary processor
+<7>[  271.853322] (0)[75:hps_main]wdk: [wdk]bind kicker thread[205] to cpu[1]
+<4>[  271.853372] (0)[75:hps_main]wdk: [WDK]cpu 1 plug on kick wdt
+<7>[  271.853657] (0)[75:hps_main][HPS] (0080)(2)action end(100)(237)(0)(2) (8)(8)(8)(8)(1) (3)(1) (199)(2)(0) (0)(0)(0) (0)(237)(2)(0)(237)
+<7>[  272.036715]-(1)[6280:FinalizerDaemon][6280:FinalizerDaemon] sig 17 to [317:magiskd] stat=S
+<7>[  272.039655]-(0)[6287:magiskd][6287:magiskd] sig 17 to [317:magiskd] stat=S
+<5>[  272.153278] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA clock is on, retry=4
+<5>[  272.153323] (1)[399:ccci_mdinit][ccci1/mcd]cldma_reset from dev_char_ioctl
+<5>[  272.153337] (1)[399:ccci_mdinit][ccci1/mcd]cldma_stop from dev_char_ioctl
+<5>[  272.153395] (1)[399:ccci_mdinit][ccci1/mcd]cldma_start from dev_char_ioctl
+<5>[  272.153441] (1)[399:ccci_mdinit][ccci1/mcd]CLDMA modem started 0
+<5>[  272.153738] (1)[98:ccci_ctrl][ccci1/ken]control message 0x0,0x5555FFFF
+<5>[  272.154315] (1)[399:ccci_mdinit][ccci1/plat]MPU Start protect AP region<7:40000000:bfffffff> 168
+<5>[  272.154410] (1)[399:ccci_mdinit][ccci1/mcd]**********************************************
+<5>[  272.154423] (1)[399:ccci_mdinit][ccci1/mcd]Prefix                      CCIF
+<5>[  272.154434] (1)[399:ccci_mdinit][ccci1/mcd]Platform_L                  MT67
+<5>[  272.154445] (1)[399:ccci_mdinit][ccci1/mcd]Platform_H                  95E1
+<5>[  272.154456] (1)[399:ccci_mdinit][ccci1/mcd]DriverVersion               0x20110118
+<5>[  272.154466] (1)[399:ccci_mdinit][ccci1/mcd]BootChannel                 0
+<5>[  272.154476] (1)[399:ccci_mdinit][ccci1/mcd]BootingStartID(Mode)        0x0
+<5>[  272.154487] (1)[399:ccci_mdinit][ccci1/mcd]BootAttributes              0
+<5>[  272.154498] (1)[399:ccci_mdinit][ccci1/mcd]BootReadyID                 0
+<5>[  272.154508] (1)[399:ccci_mdinit][ccci1/mcd]ExceShareMemBase            0x40000000
+<5>[  272.154518] (1)[399:ccci_mdinit][ccci1/mcd]ExceShareMemSize            0x200000
+<5>[  272.154529] (1)[399:ccci_mdinit][ccci1/mcd]TotalShareMemBase           0x40000000
+<5>[  272.154539] (1)[399:ccci_mdinit][ccci1/mcd]TotalShareMemSize           0x200000
+<5>[  272.154549] (1)[399:ccci_mdinit][ccci1/mcd]CheckSum                    0
+<5>[  272.154559] (1)[399:ccci_mdinit][ccci1/mcd]Postfix                     CCIF
+<5>[  272.154569] (1)[399:ccci_mdinit][ccci1/mcd]**********************************************
+<5>[  272.154580] (1)[399:ccci_mdinit][ccci1/mcd]Prefix                      MISC
+<5>[  272.154590] (1)[399:ccci_mdinit][ccci1/mcd]SupportMask                 0x820
+<5>[  272.154600] (1)[399:ccci_mdinit][ccci1/mcd]Index                       0x0
+<5>[  272.154610] (1)[399:ccci_mdinit][ccci1/mcd]Next                        0x0
+<5>[  272.154623] (1)[399:ccci_mdinit][ccci1/mcd]Feature0  0x0  0x0  0x0  0x0
+<5>[  272.154634] (1)[399:ccci_mdinit][ccci1/mcd]Feature1  0x0  0x0  0x0  0x0
+<5>[  272.154646] (1)[399:ccci_mdinit][ccci1/mcd]Feature2  0xcdb2b25f  0x0  0x0  0x0
+<5>[  272.154658] (1)[399:ccci_mdinit][ccci1/mcd]Feature3  0x0  0x0  0x0  0x0
+<5>[  272.154670] (1)[399:ccci_mdinit][ccci1/mcd]Feature4  0x0  0x0  0x0  0x0
+<5>[  272.154682] (1)[399:ccci_mdinit][ccci1/mcd]Feature5  0x3  0x0  0x0  0x0
+<5>[  272.154692] (1)[399:ccci_mdinit][ccci1/mcd]Postfix                     MISC
+<5>[  272.154702] (1)[399:ccci_mdinit][ccci1/mcd]----------------------------------------------
+<5>[  272.154740] (1)[399:ccci_mdinit][ccci1/plat]dbgapb_base value=0x0
+<6>[  272.209985] (0)[36:kworker/0:1][U3D][2]T0,R1024[U3D][3]T24,R5120[U3D][4]T130,R0[U3D]T154,R6144
+<5>[  272.392874] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  272.392904] (1)[905:kworker/u17:3]in get_eint_attribute
+<6>[  272.392914] (1)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM1_HOT_PLUG_EINT, type:6, len:23
+<6>[  272.392932] (1)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  272.392944] (1)[905:kworker/u17:3][EINT]srcPin:0
+<5>[  272.392959] (1)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM1_HOT_PLUG_EINT, len:23, type:6, res:0, res_len:4
+<5>[  272.393001] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  272.393057] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  272.393068] (1)[905:kworker/u17:3]in get_eint_attribute
+<6>[  272.393076] (1)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM1_HOT_PLUG_EINT, type:5, len:23
+<6>[  272.393093] (1)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  272.393104] (1)[905:kworker/u17:3][EINT]dedicatedEn:0
+<5>[  272.393118] (1)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM1_HOT_PLUG_EINT, len:23, type:5, res:0, res_len:4
+<5>[  272.393143] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  272.393174] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  272.393184] (1)[905:kworker/u17:3]in get_eint_attribute
+<6>[  272.393191] (1)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM2_HOT_PLUG_EINT, type:6, len:23
+<6>[  272.393207] (1)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  272.393217] (1)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<6>[  272.393226] (1)[905:kworker/u17:3][EINT]srcPin:1
+<5>[  272.393240] (1)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM2_HOT_PLUG_EINT, len:23, type:6, res:1, res_len:4
+<5>[  272.393264] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  272.393379] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  272.393390] (1)[905:kworker/u17:3]in get_eint_attribute
+<6>[  272.393398] (1)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM2_HOT_PLUG_EINT, type:5, len:23
+<6>[  272.393414] (1)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  272.393424] (1)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<6>[  272.393433] (1)[905:kworker/u17:3][EINT]dedicatedEn:0
+<5>[  272.393446] (1)[905:kworker/u17:3][ccci1/rpc][0x00004005] OK: name:MD1_SIM2_HOT_PLUG_EINT, len:23, type:5, res:0, res_len:4
+<5>[  272.393472] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  272.393502] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  272.393512] (1)[905:kworker/u17:3]in get_eint_attribute
+<6>[  272.393520] (1)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM3_HOT_PLUG_EINT, type:6, len:23
+<6>[  272.393537] (1)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  272.393547] (1)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  272.393561] (1)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM3_HOT_PLUG_EINT, len:23, type:6, ret:-11
+<5>[  272.393586] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  272.393614] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  272.393624] (1)[905:kworker/u17:3]in get_eint_attribute
+<6>[  272.393632] (1)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM3_HOT_PLUG_EINT, type:5, len:23
+<6>[  272.393649] (1)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  272.393658] (1)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  272.393671] (1)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM3_HOT_PLUG_EINT, len:23, type:5, ret:-11
+<5>[  272.393696] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  272.393785] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  272.393796] (1)[905:kworker/u17:3]in get_eint_attribute
+<6>[  272.393803] (1)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM4_HOT_PLUG_EINT, type:6, len:23
+<6>[  272.393820] (1)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  272.393829] (1)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  272.393842] (1)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM4_HOT_PLUG_EINT, len:23, type:6, ret:-11
+<5>[  272.393867] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  272.393896] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg 0x4005
+<6>[  272.393905] (1)[905:kworker/u17:3]in get_eint_attribute
+<6>[  272.393913] (1)[905:kworker/u17:3][EINT]CUST_EINT_MD1_CNT:2query info: name:MD1_SIM4_HOT_PLUG_EINT, type:5, len:23
+<6>[  272.393929] (1)[905:kworker/u17:3]compare string:MD1_SIM1_HOT_PLUG_EINT
+<6>[  272.393938] (1)[905:kworker/u17:3]compare string:MD1_SIM2_HOT_PLUG_EINT
+<3>[  272.393951] (1)[905:kworker/u17:3][ccci1/err/rpc][0x00004005] fail: name:MD1_SIM4_HOT_PLUG_EINT, len:23, type:5, ret:-11
+<5>[  272.393976] (1)[905:kworker/u17:3][ccci1/ken]kernelspace rpc msg done
+<5>[  272.498649] (1)[174:mtk charger_hv_][0x805e]=0x1bc7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<5>[  272.652188] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=2
+<5>[  272.652218] (0)[549:mtk_agpsd][ccci1/chr]port ttyC2 ch40 write fail when md_s=2
+<5>[  272.659048]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 0
+<5>[  272.659074]-(0)[0:swapper/0][ccci1/mcd]Disable WDT at exception enter.
+<5>[  272.659103]-(0)[0:swapper/0][ccci1/ken]MD exception logical 3->1
+<5>[  272.659118]-(0)[0:swapper/0][ccci1/plat]dbgapb_base value=0x0
+<5>[  272.659169]-(0)[0:swapper/0][ccci1/mcd]cldma_stop_for_ee from md_cd_ccif_isr
+<5>[  272.660423]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 2
+<5>[  272.660449]-(0)[0:swapper/0][ccci1/ken]MD exception logical 1->2
+<5>[  272.660467]-(0)[0:swapper/0][ccci1/mcd]MD exception HIF 3
+<7>[  272.669404] (0)[457:pnpmgr][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 0
+<5>[  272.672490] (0)[457:pnpmgr][Power/GPU_DVFS] disable GPU DVFS: g_gpufreq_dvfs_disable_count = 1
+<7>[  272.688408] (1)[102:kworker/u16:1]binder: binder_flush: 6288 woke 2 threads
+<7>[  272.690116]-(1)[6288:main][6288:main] sig 3 to [6296:Signal Catcher] stat=S
+<7>[  272.691884]-(0)[5635:opjohnwu.magisk][5635:opjohnwu.magisk] sig 11 to [5635:opjohnwu.magisk] stat=R
+<7>[  272.729373]-(0)[6306:magiskd][6306:magiskd] sig 17 to [317:magiskd] stat=S
+<7>[  272.735514]-(1)[6305:magisk][6305:magisk] sig 17 to [5802:libbusybox.so] stat=S

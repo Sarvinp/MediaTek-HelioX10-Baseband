@@ -1,0 +1,1460 @@
+<5>[  132.613507] (0)[386:surfaceflinger][DDP/ddp_manager]path deinit on scenario primary_ovl_memout
+<5>[  132.613530] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  ovl0 
+<5>[  132.613537] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_off
+<5>[  132.613547] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  wdma0 
+<5>[  132.613554] (0)[386:surfaceflinger][DDP/WDMA]wdma0_clock_off
+<5>[  132.613565] (0)[386:surfaceflinger][DDP/ddp_manager]destroy path handle ffffffc05a144000 on scenario primary_ovl_memout
+<5>[  132.613572] (0)[386:surfaceflinger][DDP/ddp_manager]release mutex 1 , left mutex 0x1e!
+<5>[  132.613738] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_on
+<5>[  132.613749] (0)[386:surfaceflinger][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_rdma0_color_disp to primary_disp
+<5>[  132.622095] (1)[386:surfaceflinger][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_disp
+<5>[  132.622109] (1)[386:surfaceflinger][DDP/ddp_manager]enable event VSYNC on scenario primary_disp, irtbit 0x4000004
+<5>[  132.622117] (1)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_DONE on scenario primary_disp, irtbit 0x4000004
+<5>[  132.622124] (1)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_START on scenario primary_disp, irtbit 0x4000002
+<5>[  132.622133] (1)[386:surfaceflinger][DDP/ddp_manager]path enable irq on scenario primary_disp, level 0
+<6>[  132.622144] (1)[386:surfaceflinger]scenario primary_disp, module rdma0  enable irq level 0
+<6>[  132.680281] (1)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  132.709540] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  132.709560] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<5>[  133.025034] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  133.104093] (1)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[91] to CMD Q
+<6>[  133.104158] (1)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[91] SET[0] LEN[8]
+<6>[  133.104470] (1)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[91] LEN[40]
+<6>[  133.104483] (1)[6889:tx_thread][wlan] Rssi=-33, NewRssi=-33
+<6>[  133.104496] (1)[6889:tx_thread]TX_CNT[0] HIF_TX[20] ARP_REQ[1] ARP_RSP[0]
+<6>[  133.104562] (1)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[92] to CMD Q
+<6>[  133.104591] (1)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[92] SET[0] LEN[36]
+<6>[  133.104896] (1)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[92] LEN[116]
+<6>[  133.217165] (1)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  133.217291] (1)[6890:hif_thread][wlan] FW OWN
+<6>[  133.220359] (1)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  133.241435] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  133.241456] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<5>[  133.374546] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<5>[  134.021022] (0)[75:hps_main]CPU1: shutdown
+<4>[  134.021114] (0)[75:hps_main]wdk: [WDK]cpu 1 plug off, kick wdt
+<7>[  134.021802] (0)[75:hps_main][HPS] (0200)(1)action end(3)(3)(0)(0) (8)(8)(8)(8)(1) (8)(1) (4)(15)(1) (210)(15)(7) (0)(3)(15)(0)(3)
+<5>[  134.030455] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<4>[  134.149907] (0)[964:kworker/0:2]3[HIF-SDIO][I]wmt_dev_tra_sdio_poll:**poll_during_time = 8030 > 3000, sdio_during_count = 2050 > 200, query
+<4>[  134.179857] (0)[964:kworker/0:2][STP-PSM] [I]_stp_psm_do_wait: STP is waiting state for ACT, i=1, state = 0
+<4>[  134.182958] (0)[835:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<4>[  134.186015] (0)[835:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_READ_CMD command OK!
+<4>[  134.189072] (0)[835:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<6>[  134.255288] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  134.255524] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  134.639877] (0)[111:disp_idlemgr][DDP/ddp_manager]path enable irq on scenario primary_disp, level 2
+<6>[  134.639925] (0)[111:disp_idlemgr]scenario primary_disp, module rdma0  enable irq level 2
+<5>[  134.640049] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<6>[  134.640210] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush add memout mva(0x100000)
+<6>[  134.653932] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush wait wdma sof
+<5>[  134.653992] (0)[111:disp_idlemgr][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_all to primary_rdma0_color_disp
+<5>[  134.670469] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_off
+<5>[  134.670538] (0)[111:disp_idlemgr][DDP/WDMA]wdma0_clock_off
+<5>[  134.670595] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout acquire mutex 1 , left mutex 0x1c!
+<5>[  134.670622] (0)[111:disp_idlemgr][DDP/ddp_manager]assign default irqs table index 0
+<5>[  134.670651] (0)[111:disp_idlemgr][DDP/ddp_manager]create handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  134.670678] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module ovl0 
+<5>[  134.670706] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module wdma0 
+<6>[  134.670732] (0)[111:disp_idlemgr][DISPCHECK]dpmgr create ovl memout path SUCCESS(ffffffc00bfd4000)
+<5>[  134.670760] (0)[111:disp_idlemgr][DDP/ddp_manager]set scenario primary_ovl_memout mode: Cmd_Mode
+<5>[  134.670786] (0)[111:disp_idlemgr][DDP/ddp_manager]path init on scenario primary_ovl_memout
+<5>[  134.670832] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  ovl0 
+<5>[  134.670857] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_on
+<5>[  134.670887] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  wdma0 
+<5>[  134.670912] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<5>[  134.671053] (0)[111:disp_idlemgr][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_rdma0_color_disp
+<5>[  134.671086] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event VSYNC on scenario primary_rdma0_color_disp, irtbit 0x4000004
+<5>[  134.671118] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event FRAME_START on scenario primary_rdma0_color_disp, irtbit 0x4000002
+<4>[  134.671152] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0
+<4>[  134.671180] (0)[111:disp_idlemgr][MMDVFS][pid=111]CMD 0 0 0
+<4>[  134.671206] (0)[111:disp_idlemgr][MMDVFS][pid=111]INFO VR 0 0
+<4>[  134.671237] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  134.671262] (0)[111:disp_idlemgr][MMDVFS][pid=111]FHD 0
+<2>[  134.671292] (0)[111:disp_idlemgr][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  134.671324] (0)[111:disp_idlemgr][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  135.036256] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  135.140685] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 2222 
+<6>[  135.140730] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[  135.140768] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 9581309, period 3009921001, req_cnt=12 
+<6>[  135.140807] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=1084292 sectors offset, req_cnt=12, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  135.140844] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=10012 kB/s, size: 90112 bytes, time:9 ms
+<6>[  135.140881] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  135.140935] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00428:00001:00004096:00000:00000000}{00900:00001:00004096:00000:00000000}{00923:00001:00004096:00000:00000000}
+<6>[  135.140973] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:764972)(FD:0)(ND:33204)(WB:0)(NW:32984)
+<5>[  135.375352] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  135.477232] (0)[386:surfaceflinger][DISP]
+<4>[  135.477286] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0
+<4>[  135.477323] (0)[386:surfaceflinger][MMDVFS][pid=386]CMD 0 0 0
+<4>[  135.477349] (0)[386:surfaceflinger][MMDVFS][pid=386]INFO VR 0 0
+<4>[  135.477381] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  135.477407] (0)[386:surfaceflinger][MMDVFS][pid=386]FHD 0
+<2>[  135.477438] (0)[386:surfaceflinger][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  135.477470] (0)[386:surfaceflinger][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  135.477504] (0)[386:surfaceflinger][DDP/ddp_manager]path deinit on scenario primary_ovl_memout
+<5>[  135.477561] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  ovl0 
+<5>[  135.477588] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_off
+<5>[  135.477619] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  wdma0 
+<5>[  135.477645] (0)[386:surfaceflinger][DDP/WDMA]wdma0_clock_off
+<5>[  135.477681] (0)[386:surfaceflinger][DDP/ddp_manager]destroy path handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  135.477709] (0)[386:surfaceflinger][DDP/ddp_manager]release mutex 1 , left mutex 0x1e!
+<5>[  135.478133] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_on
+<5>[  135.478171] (0)[386:surfaceflinger][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_rdma0_color_disp to primary_disp
+<5>[  135.486411] (0)[386:surfaceflinger][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_disp
+<5>[  135.486448] (0)[386:surfaceflinger][DDP/ddp_manager]enable event VSYNC on scenario primary_disp, irtbit 0x4000004
+<5>[  135.486514] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_DONE on scenario primary_disp, irtbit 0x4000004
+<5>[  135.486545] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_START on scenario primary_disp, irtbit 0x4000002
+<5>[  135.486577] (0)[386:surfaceflinger][DDP/ddp_manager]path enable irq on scenario primary_disp, level 0
+<6>[  135.486612] (0)[386:surfaceflinger]scenario primary_disp, module rdma0  enable irq level 0
+<5>[  136.042256] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  136.114675] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4115306, period 973979000, req_cnt=5 
+<6>[  136.114727] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2222776 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  136.114765] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9216 kB/s, size: 36864 bytes, time:4 ms
+<6>[  136.114802] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  136.114848] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00923:00001:00004096:00000:00000000}{00895:00001:00004096:00000:00000000}
+<6>[  136.114886] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:764976)(FD:16)(ND:33220)(WB:0)(NW:33040)
+<6>[  136.118335] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[93] to CMD Q
+<6>[  136.118578] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  136.129916] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[93] SET[0] LEN[8]
+<6>[  136.130449] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[93] LEN[40]
+<6>[  136.130482] (0)[6889:tx_thread][wlan] Rssi=-33, NewRssi=-33
+<6>[  136.130514] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[23] ARP_REQ[1] ARP_RSP[0]
+<6>[  136.130684] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[94] to CMD Q
+<6>[  136.130761] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[94] SET[0] LEN[36]
+<6>[  136.131271] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[94] LEN[116]
+<6>[  136.142716] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  136.142955] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  136.489846] (0)[111:disp_idlemgr][DDP/ddp_manager]path enable irq on scenario primary_disp, level 2
+<6>[  136.489894] (0)[111:disp_idlemgr]scenario primary_disp, module rdma0  enable irq level 2
+<5>[  136.490019] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<6>[  136.490177] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush add memout mva(0x100000)
+<6>[  136.502330] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush wait wdma sof
+<5>[  136.502376] (0)[111:disp_idlemgr][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_all to primary_rdma0_color_disp
+<5>[  136.518828] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_off
+<5>[  136.518867] (0)[111:disp_idlemgr][DDP/WDMA]wdma0_clock_off
+<5>[  136.518957] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout acquire mutex 1 , left mutex 0x1c!
+<5>[  136.518984] (0)[111:disp_idlemgr][DDP/ddp_manager]assign default irqs table index 0
+<5>[  136.519014] (0)[111:disp_idlemgr][DDP/ddp_manager]create handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  136.519042] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module ovl0 
+<5>[  136.519068] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module wdma0 
+<6>[  136.519094] (0)[111:disp_idlemgr][DISPCHECK]dpmgr create ovl memout path SUCCESS(ffffffc00bfd4000)
+<5>[  136.519121] (0)[111:disp_idlemgr][DDP/ddp_manager]set scenario primary_ovl_memout mode: Cmd_Mode
+<5>[  136.519147] (0)[111:disp_idlemgr][DDP/ddp_manager]path init on scenario primary_ovl_memout
+<5>[  136.519195] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  ovl0 
+<5>[  136.519220] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_on
+<5>[  136.519250] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  wdma0 
+<5>[  136.519274] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<5>[  136.519406] (0)[111:disp_idlemgr][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_rdma0_color_disp
+<5>[  136.519439] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event VSYNC on scenario primary_rdma0_color_disp, irtbit 0x4000004
+<5>[  136.519470] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event FRAME_START on scenario primary_rdma0_color_disp, irtbit 0x4000002
+<4>[  136.519505] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0
+<4>[  136.519533] (0)[111:disp_idlemgr][MMDVFS][pid=111]CMD 0 0 0
+<4>[  136.519559] (0)[111:disp_idlemgr][MMDVFS][pid=111]INFO VR 0 0
+<4>[  136.519591] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  136.519617] (0)[111:disp_idlemgr][MMDVFS][pid=111]FHD 0
+<2>[  136.519646] (0)[111:disp_idlemgr][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  136.519679] (0)[111:disp_idlemgr][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<6>[  137.030325] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4792231, period 915657231, req_cnt=2 
+<6>[  137.030375] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=8820488 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  137.030413] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6144 kB/s, size: 24576 bytes, time:4 ms
+<6>[  137.030450] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  137.030489] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00001:00001:00004096:00000:00000000}
+<6>[  137.030524] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:764976)(FD:16)(ND:33220)(WB:0)(NW:33040)
+<5>[  137.048117] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<5>[  137.376184] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  137.685611] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  137.702016] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  137.702052] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<5>[  138.054021] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  138.070445] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3014385, period 1040117923, req_cnt=2 
+<6>[  138.070498] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=9374368 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  138.070536] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=17749 kB/s, size: 53248 bytes, time:3 ms
+<6>[  138.070660] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  138.070789] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00428:00001:00004096:00000:00000000}
+<6>[  138.070826] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765000)(FD:80)(ND:33284)(WB:0)(NW:33040)
+<7>[  138.083196]-(0)[7219:getprop][7219:getprop] sig 17 to [7217:sh] stat=S
+<7>[  138.095419]-(0)[7220:getprop][7220:getprop] sig 17 to [7217:sh] stat=S
+<7>[  138.103490]-(0)[7221:getprop][7221:getprop] sig 17 to [7217:sh] stat=S
+<7>[  138.111321]-(0)[7222:getprop][7222:getprop] sig 17 to [7217:sh] stat=S
+<7>[  138.111849]-(0)[7217:sh][7217:sh] sig 1 to [7217:sh] stat=R
+<7>[  138.111890]-(0)[7217:sh][7217:sh] sig 17 to [809:adbd] stat=S
+<6>[  138.210358] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  138.210758] (0)[6890:hif_thread][wlan] FW OWN
+<6>[  138.225852] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  138.242870] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  138.242904] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<6>[  138.487419] (0)[386:surfaceflinger][DISP]
+<4>[  138.487473] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0
+<4>[  138.487509] (0)[386:surfaceflinger][MMDVFS][pid=386]CMD 0 0 0
+<4>[  138.487536] (0)[386:surfaceflinger][MMDVFS][pid=386]INFO VR 0 0
+<4>[  138.487567] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  138.487594] (0)[386:surfaceflinger][MMDVFS][pid=386]FHD 0
+<2>[  138.487624] (0)[386:surfaceflinger][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  138.487655] (0)[386:surfaceflinger][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  138.487689] (0)[386:surfaceflinger][DDP/ddp_manager]path deinit on scenario primary_ovl_memout
+<5>[  138.487746] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  ovl0 
+<5>[  138.487773] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_off
+<5>[  138.487805] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  wdma0 
+<5>[  138.487831] (0)[386:surfaceflinger][DDP/WDMA]wdma0_clock_off
+<5>[  138.487868] (0)[386:surfaceflinger][DDP/ddp_manager]destroy path handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  138.487896] (0)[386:surfaceflinger][DDP/ddp_manager]release mutex 1 , left mutex 0x1e!
+<5>[  138.488317] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_on
+<5>[  138.488355] (0)[386:surfaceflinger][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_rdma0_color_disp to primary_disp
+<5>[  138.500422] (0)[386:surfaceflinger][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_disp
+<5>[  138.500461] (0)[386:surfaceflinger][DDP/ddp_manager]enable event VSYNC on scenario primary_disp, irtbit 0x4000004
+<5>[  138.500526] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_DONE on scenario primary_disp, irtbit 0x4000004
+<5>[  138.500558] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_START on scenario primary_disp, irtbit 0x4000002
+<5>[  138.500590] (0)[386:surfaceflinger][DDP/ddp_manager]path enable irq on scenario primary_disp, level 0
+<6>[  138.500623] (0)[386:surfaceflinger]scenario primary_disp, module rdma0  enable irq level 0
+<6>[  138.750609] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  138.750848] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  139.031433] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[  139.035013] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4944 AUX_VCHRIN_AP=4851
+<5>[  139.037054] (0)[173:bat_thread_kthr]soc_by_v_map=82,ll=0
+<5>[  139.037139] (0)[173:bat_thread_kthr][FGADC] Curr:+1332, CC:-2, TCC: -2, *(rtc)98
+<5>[  139.037139] 		 Volt:4150, SOC_by_v:82, (hw)99,4344, (sw)75,4086,-5362,169
+<5>[  139.037139] 		 SOC_by_c:98,98,2740, Caging:2740,0,-23,0,0,1000,4273,1000
+<5>[  139.037139] 		 D0:2, D1:2,100,103, BattID:0
+<5>[  139.037185] (0)[173:bat_thread_kthr]soc_by_v=82,weight=92
+<5>[  139.037534] (0)[173:bat_thread_kthr]AvgVbat=(4259),bat_vol=(4273),AvgI=(0),I=(0),VChr=(4944),AvgT=(35),T=(35),is_warm=(0),pre_SOC=(97),SOC=(96),UI_SOC=(98),ZCV=(4150),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[  139.041458] (0)[173:bat_thread_kthr][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<5>[  139.041942] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[  139.041998] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[  139.042189] (0)[173:bat_thread_kthr]Cov = 100
+<5>[  139.042461] (0)[173:bat_thread_kthr]htc_battery_limited_power = 35 degC+++
+<5>[  139.042484] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<5>[  139.059904] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  139.131107] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  139.145807] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[95] to CMD Q
+<6>[  139.150655] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[73]
+<6>[  139.150693] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 51
+<6>[  139.150723] (0)[6889:tx_thread][wlan] StatsLog CNT[2]TIME_P/N[3969865/4266706]DUR[3000]
+<6>[  139.150723]
+<6>[  139.150760] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[108]
+<6>[  139.150792] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 86
+<6>[  139.150822] (0)[6889:tx_thread][wlan] MDRDY[4819/5882]SLOT_ID[571127/636662]MACPHY[591616]FCS_E[591616/2202]FIFO_F[2685/0]
+<6>[  139.150822]
+<6>[  139.150859] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[48]
+<6>[  139.150890] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 26
+<6>[  139.150916] (0)[6889:tx_thread][wlan] BCN TO[0] PS_P[0] TRI[0]
+<6>[  139.150916]
+<6>[  139.150950] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[58]
+<6>[  139.150982] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 36
+<6>[  139.151009] (0)[6889:tx_thread][wlan] TXM_TQCR0~1[0x7FFF7FFF 0x7FFF7FFF]
+<6>[  139.151009]
+<6>[  139.151044] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[79]
+<6>[  139.151099] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 57
+<6>[  139.151130] (0)[6889:tx_thread][wlan] ROAMING CNT[0]INT[0]INT_H_T[0]RTY[0]NO_CAND[0]NO_EVT[0]
+<6>[  139.151130]
+<6>[  139.151166] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[92]
+<6>[  139.151197] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 70
+<6>[  139.151227] (0)[6889:tx_thread][wlan] ABT[0]LastTH[0]LastRCPI[0]LastStart[0]LastExpense[114945]TxErrCnt[0]
+<6>[  139.151227]
+<6>[  139.151263] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[63]
+<6>[  139.151294] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 41
+<6>[  139.151321] (0)[6889:tx_thread][wlan] STA[0]BSS[0]type[0x41]ST[2]PS[0]WTBL[2]
+<6>[  139.151321]
+<6>[  139.151356] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[35]
+<6>[  139.151387] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 13
+<6>[  139.151413] (0)[6889:tx_thread][wlan] Dump WTBL[2]
+<6>[  139.151441] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[59]
+<6>[  139.151472] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 2 Fg 0x0 Val 0x0 Size 36
+<6>[  139.151498] (0)[6889:tx_thread][wlan] (SW4 INFO) Dump "pucMsg" in nicRxProcessEventPacket
+<6>[  139.151530] (0)[6889:tx_thread][wlan] DUMP32 ADDRESS: 2675c0d4, Length: 36
+<6>[  139.151567] (0)[6889:tx_thread][wlan] (2675c0d4) 364194ca 8f27d128 181041a0 30200001
+<6>[  139.151599] (0)[6889:tx_thread][wlan] (2675c0e4) 00040011 00000000 00000000 00000000
+<6>[  139.151629] (0)[6889:tx_thread][wlan] (2675c0f4) 36ce94ca
+<6>[  139.151658] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[78]
+<6>[  139.151689] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 56
+<6>[  139.151717] (0)[6889:tx_thread][wlan] STA[0] PER_C/A[0/255] LS[650] PWR_OFT[0] RSP_RCPI[155]
+<6>[  139.151717]
+<6>[  139.151753] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[81]
+<6>[  139.151783] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 59
+<6>[  139.151812] (0)[6889:tx_thread][wlan] R_IDX N/P[15/128] PS[0] HL[0] HC[0] LC[0] Fade[0] SgiP[0]
+<6>[  139.151812]
+<6>[  139.151847] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  139.151877] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  139.151905] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  139.151905]
+<6>[  139.151940] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  139.151970] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  139.151998] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  139.151998]
+<6>[  139.152033] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  139.152064] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  139.152092] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  139.152092]
+<6>[  139.152127] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  139.152158] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  139.152185] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  139.152185]
+<6>[  139.152220] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[65]
+<6>[  139.152251] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 43
+<6>[  139.152278] (0)[6889:tx_thread][wlan] B[2407000] C[10] BW[0] SCO[0] S1:S2[10:0]
+<6>[  139.152278]
+<6>[  139.152477] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[95] SET[0] LEN[8]
+<6>[  139.153008] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[81]
+<6>[  139.153042] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 59
+<6>[  139.153072] (0)[6889:tx_thread][wlan] CNT SCN_R[0] CH_SW[0] PS1/0[2/2] DRV/FW OWN[2/3] SLP_N[3]
+<6>[  139.153072]
+<6>[  139.153108] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[35]
+<6>[  139.153139] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 13
+<6>[  139.153165] (0)[6889:tx_thread][wlan] OpChNum=1: 
+<6>[  139.153165]
+<6>[  139.153199] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[87]
+<6>[  139.153230] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 65
+<6>[  139.153259] (0)[6889:tx_thread][wlan] Only one OpCn: Cur=0x071f994c, CATT=0x06a4b635, CPTT=0x06a44105
+<6>[  139.153259]
+<6>[  139.153295] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[109]
+<6>[  139.153326] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 87
+<6>[  139.153356] (0)[6889:tx_thread][wlan] Cnm STATE 3/0 Cnters IDL/As/Ps/Gnt/Abrt/T8I/T8IExcepA/T8IExcepB /12/12/12/12/12/6/0/0 
+<6>[  139.153388] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[83]
+<6>[  139.153419] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 61
+<6>[  139.153448] (0)[6889:tx_thread][wlan] LP_TFRSR=0x0003a947 , LP_WIS0R=0x00000400  systime 71f9b1f 
+<6>[  139.153448]
+<6>[  139.153483] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[72]
+<6>[  139.153514] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 50
+<6>[  139.153542] (0)[6889:tx_thread][wlan]  ISR/IER 0[400|101300c0],1[0|40408],2[400001|40]
+<6>[  139.153542]
+<6>[  139.153577] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[41]
+<6>[  139.153608] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 19
+<6>[  139.153634] (0)[6889:tx_thread][wlan] THERMO T[40],R[0]
+<6>[  139.153634]
+<6>[  139.153667] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[95] LEN[40]
+<6>[  139.153698] (0)[6889:tx_thread][wlan] Rssi=-33, NewRssi=-33
+<6>[  139.153728] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[25] ARP_REQ[1] ARP_RSP[0]
+<6>[  139.153877] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[96] to CMD Q
+<6>[  139.153950] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[96] SET[0] LEN[36]
+<6>[  139.154456] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[96] LEN[116]
+<6>[  139.157550] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  139.157779] (0)[6890:hif_thread][wlan] FW OWN
+<4>[  139.189790] (0)[0:swapper/0][STP-PSM] [I]_stp_psm_stp_is_idle: **IDLE is over 5000 msec, go to sleep!!!**
+<5>[  139.377057] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<3>[  140.054974] (0)[1198:watchdog]AEEIOCTL_RT_MON_Kick ( 300)
+<3>[  140.055012] (0)[1198:watchdog][Hang_Detect] hang_detect enabled 10
+<5>[  140.066216] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<7>[  140.211992]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[  140.212085] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[  140.212120] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=98
+<5>[  140.519998] (0)[111:disp_idlemgr][DDP/ddp_manager]path enable irq on scenario primary_disp, level 2
+<6>[  140.520045] (0)[111:disp_idlemgr]scenario primary_disp, module rdma0  enable irq level 2
+<5>[  140.520170] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<6>[  140.520337] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush add memout mva(0x100000)
+<6>[  140.532094] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush wait wdma sof
+<5>[  140.532143] (0)[111:disp_idlemgr][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_all to primary_rdma0_color_disp
+<5>[  140.548624] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_off
+<5>[  140.548664] (0)[111:disp_idlemgr][DDP/WDMA]wdma0_clock_off
+<5>[  140.548755] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout acquire mutex 1 , left mutex 0x1c!
+<5>[  140.548782] (0)[111:disp_idlemgr][DDP/ddp_manager]assign default irqs table index 0
+<5>[  140.548812] (0)[111:disp_idlemgr][DDP/ddp_manager]create handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  140.548840] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module ovl0 
+<5>[  140.548867] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module wdma0 
+<6>[  140.548894] (0)[111:disp_idlemgr][DISPCHECK]dpmgr create ovl memout path SUCCESS(ffffffc00bfd4000)
+<5>[  140.548920] (0)[111:disp_idlemgr][DDP/ddp_manager]set scenario primary_ovl_memout mode: Cmd_Mode
+<5>[  140.548947] (0)[111:disp_idlemgr][DDP/ddp_manager]path init on scenario primary_ovl_memout
+<5>[  140.548997] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  ovl0 
+<5>[  140.549021] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_on
+<5>[  140.549052] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  wdma0 
+<5>[  140.549076] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<5>[  140.549208] (0)[111:disp_idlemgr][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_rdma0_color_disp
+<5>[  140.549241] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event VSYNC on scenario primary_rdma0_color_disp, irtbit 0x4000004
+<5>[  140.549272] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event FRAME_START on scenario primary_rdma0_color_disp, irtbit 0x4000002
+<4>[  140.549306] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0
+<4>[  140.549334] (0)[111:disp_idlemgr][MMDVFS][pid=111]CMD 0 0 0
+<4>[  140.549360] (0)[111:disp_idlemgr][MMDVFS][pid=111]INFO VR 0 0
+<4>[  140.549392] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  140.549417] (0)[111:disp_idlemgr][MMDVFS][pid=111]FHD 0
+<2>[  140.549447] (0)[111:disp_idlemgr][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  140.549479] (0)[111:disp_idlemgr][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<6>[  140.829832] (0)[964:kworker/0:2][K][PM] hTC PM Statistic start (09-16 20:03:17)
+<6>[  140.829878] (0)[964:kworker/0:2]wakeup sources: PowerManagerService.Display
+<6>[  140.837257] (0)[964:kworker/0:2][K] CPU Usage	PID	Name		CPU Time (Total: 7963)
+<6>[  140.837296] (0)[964:kworker/0:2][K]       0(14)%	6719	opjohnwu.magisk		55(8)
+<6>[  140.837330] (0)[964:kworker/0:2][K]       0(37)%	900	system_server		43(16)
+<6>[  140.837363] (0)[964:kworker/0:2][K]       0(47)%	386	surfaceflinger		17(8)
+<6>[  140.837396] (0)[964:kworker/0:2][K]       0(33)%	1075	ndroid.systemui		9(3)
+<6>[  140.837429] (0)[964:kworker/0:2][K]       0(0)%	2373	rocess.location		8(0)
+<6>[  140.837448] (0)[964:kworker/0:2][K] CPU usage per core: [10%][6%][0%][0%][0%][0%][0%][0%]
+<6>[  140.837978] (0)[964:kworker/0:2][K] pon: reboot, poff: NA
+<6>[  140.837999] (0)[964:kworker/0:2][K][PM] hTC PM Statistic done
+<5>[  141.072075] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  141.170705] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 2222 
+<6>[  141.170752] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[  141.170790] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 7937999, period 3100263231, req_cnt=5 
+<6>[  141.170829] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2377720 sectors offset, req_cnt=5, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  141.170865] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5266 kB/s, size: 36864 bytes, time:7 ms
+<6>[  141.170901] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  141.170948] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00895:00001:00004096:00000:00000000}{00923:00001:00004096:00000:00000000}
+<6>[  141.170984] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765028)(FD:16)(ND:33320)(WB:64)(NW:33076)
+<5>[  141.377871] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  141.789851] (0)[964:kworker/0:2][U3D][2]T0,R4608[U3D][3]T216,R5120[U3D][4]T130,R0[U3D]T346,R9728
+<5>[  142.077864] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  142.168897] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[97] to CMD Q
+<6>[  142.169164] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  142.179899] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[97] SET[0] LEN[8]
+<6>[  142.180612] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[97] LEN[40]
+<6>[  142.180646] (0)[6889:tx_thread][wlan] Rssi=-33, NewRssi=-33
+<6>[  142.180678] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[25] ARP_REQ[1] ARP_RSP[0]
+<6>[  142.180886] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[98] to CMD Q
+<6>[  142.180964] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[98] SET[0] LEN[36]
+<6>[  142.181474] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[98] LEN[116]
+<6>[  142.193046] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  142.193286] (0)[6890:hif_thread][wlan] FW OWN
+<6>[  142.690199] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  142.714665] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  142.714702] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<5>[  143.083637] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  143.234794] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  143.234836] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<5>[  143.378716] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  143.526475] (0)[386:surfaceflinger][DISP]
+<4>[  143.526528] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0
+<4>[  143.526563] (0)[386:surfaceflinger][MMDVFS][pid=386]CMD 0 0 0
+<4>[  143.526590] (0)[386:surfaceflinger][MMDVFS][pid=386]INFO VR 0 0
+<4>[  143.526622] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  143.526648] (0)[386:surfaceflinger][MMDVFS][pid=386]FHD 0
+<2>[  143.526678] (0)[386:surfaceflinger][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  143.526711] (0)[386:surfaceflinger][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  143.526745] (0)[386:surfaceflinger][DDP/ddp_manager]path deinit on scenario primary_ovl_memout
+<5>[  143.526803] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  ovl0 
+<5>[  143.526829] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_off
+<5>[  143.526861] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  wdma0 
+<5>[  143.526886] (0)[386:surfaceflinger][DDP/WDMA]wdma0_clock_off
+<5>[  143.526922] (0)[386:surfaceflinger][DDP/ddp_manager]destroy path handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  143.526950] (0)[386:surfaceflinger][DDP/ddp_manager]release mutex 1 , left mutex 0x1e!
+<5>[  143.527380] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_on
+<5>[  143.527419] (0)[386:surfaceflinger][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_rdma0_color_disp to primary_disp
+<5>[  143.529314] (0)[386:surfaceflinger][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_disp
+<5>[  143.529348] (0)[386:surfaceflinger][DDP/ddp_manager]enable event VSYNC on scenario primary_disp, irtbit 0x4000004
+<5>[  143.529379] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_DONE on scenario primary_disp, irtbit 0x4000004
+<5>[  143.529444] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_START on scenario primary_disp, irtbit 0x4000002
+<5>[  143.529476] (0)[386:surfaceflinger][DDP/ddp_manager]path enable irq on scenario primary_disp, level 0
+<6>[  143.529509] (0)[386:surfaceflinger]scenario primary_disp, module rdma0  enable irq level 0
+<6>[  143.534017] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 9025846, period 2363312538, req_cnt=13 
+<6>[  143.534065] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=4807748 sectors offset, req_cnt=13, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  143.534103] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=11377 kB/s, size: 102400 bytes, time:9 ms
+<6>[  143.534139] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  143.534192] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00428:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}{00895:00001:00004096:00000:00000000}
+<6>[  143.534230] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765044)(FD:32)(ND:33352)(WB:0)(NW:33156)
+<6>[  143.745024] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  143.745261] (0)[6890:hif_thread][wlan] FW OWN
+<4>[  144.079763]-(0)[0:swapper/0][printk_delayed:start]
+<4>[  144.079806]-(0)[0:swapper/0][WDK], local_bit:0x0, cpu:0,RT[144069874854]
+<4>[  144.079806][WDK], local_bit:0x1, cpu:0, check bit0x:1,RT[144069886392]
+<4>[  144.079806][WDK]: kick Ex WDT,RT[144069892623]
+<4>[  144.079806][thread:201][RT:144069955007] 2026-09-16 15:33:20.314583 UTC; android time 2026-09-16 20:03:20.314583
+<4>[  144.079851]-(0)[0:swapper/0][printk_delayed:done]
+<5>[  144.089419] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  144.180333] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4171923, period 646311077, req_cnt=4 
+<6>[  144.180382] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2965981 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  144.180420] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8192 kB/s, size: 32768 bytes, time:4 ms
+<6>[  144.180457] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  144.180503] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00895:00003:00012288:00000:00000000}{00407:00001:00004096:00000:00000000}
+<6>[  144.180540] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765060)(FD:52)(ND:33380)(WB:0)(NW:33164)
+<5>[  145.095293] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  145.195961] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[99] to CMD Q
+<6>[  145.196221] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  145.209988] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[99] SET[0] LEN[8]
+<6>[  145.210589] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[99] LEN[40]
+<6>[  145.210623] (0)[6889:tx_thread][wlan] Rssi=-34, NewRssi=-34
+<6>[  145.210749] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[27] ARP_REQ[1] ARP_RSP[0]
+<6>[  145.211093] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[100] to CMD Q
+<6>[  145.211278] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[100] SET[0] LEN[36]
+<6>[  145.211914] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[100] LEN[116]
+<6>[  145.220961] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  145.221195] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  145.379597] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<5>[  145.539817] (0)[111:disp_idlemgr][DDP/ddp_manager]path enable irq on scenario primary_disp, level 2
+<6>[  145.539866] (0)[111:disp_idlemgr]scenario primary_disp, module rdma0  enable irq level 2
+<5>[  145.539990] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<6>[  145.540154] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush add memout mva(0x100000)
+<6>[  145.544373] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush wait wdma sof
+<5>[  145.544417] (0)[111:disp_idlemgr][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_all to primary_rdma0_color_disp
+<5>[  145.560905] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_off
+<5>[  145.561043] (0)[111:disp_idlemgr][DDP/WDMA]wdma0_clock_off
+<5>[  145.561181] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout acquire mutex 1 , left mutex 0x1c!
+<5>[  145.561209] (0)[111:disp_idlemgr][DDP/ddp_manager]assign default irqs table index 0
+<5>[  145.561239] (0)[111:disp_idlemgr][DDP/ddp_manager]create handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  145.561267] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module ovl0 
+<5>[  145.561293] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module wdma0 
+<6>[  145.561319] (0)[111:disp_idlemgr][DISPCHECK]dpmgr create ovl memout path SUCCESS(ffffffc00bfd4000)
+<5>[  145.561346] (0)[111:disp_idlemgr][DDP/ddp_manager]set scenario primary_ovl_memout mode: Cmd_Mode
+<5>[  145.561372] (0)[111:disp_idlemgr][DDP/ddp_manager]path init on scenario primary_ovl_memout
+<5>[  145.561417] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  ovl0 
+<5>[  145.561441] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_on
+<5>[  145.561470] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  wdma0 
+<5>[  145.561587] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<5>[  145.561807] (0)[111:disp_idlemgr][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_rdma0_color_disp
+<5>[  145.561840] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event VSYNC on scenario primary_rdma0_color_disp, irtbit 0x4000004
+<5>[  145.561871] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event FRAME_START on scenario primary_rdma0_color_disp, irtbit 0x4000002
+<4>[  145.561905] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0
+<4>[  145.561933] (0)[111:disp_idlemgr][MMDVFS][pid=111]CMD 0 0 0
+<4>[  145.561960] (0)[111:disp_idlemgr][MMDVFS][pid=111]INFO VR 0 0
+<4>[  145.561991] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  145.562017] (0)[111:disp_idlemgr][MMDVFS][pid=111]FHD 0
+<2>[  145.562135] (0)[111:disp_idlemgr][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  145.562169] (0)[111:disp_idlemgr][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  146.101009] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  146.496979] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 2222 
+<6>[  146.497026] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[  146.497064] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3247384, period 2316650077, req_cnt=2 
+<6>[  146.497102] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=52624 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  146.497139] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6826 kB/s, size: 20480 bytes, time:3 ms
+<6>[  146.497177] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  146.497223] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00899:00002:00008192:00000:00000000}{00895:00003:00012288:00000:00000000}
+<6>[  146.497260] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765064)(FD:28)(ND:33392)(WB:0)(NW:33200)
+<5>[  147.106920] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  147.190263] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4454999, period 693280693, req_cnt=4 
+<6>[  147.190314] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=3637 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  147.190352] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9216 kB/s, size: 36864 bytes, time:4 ms
+<6>[  147.190389] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  147.190443] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00895:00002:00008192:00000:00000000}{00899:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[  147.190481] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765072)(FD:36)(ND:33412)(WB:0)(NW:33212)
+<5>[  147.380926] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  147.693492] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  147.712565] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  147.712600] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<5>[  148.112734] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  148.213867] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[73]
+<6>[  148.213913] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 51
+<6>[  148.213943] (0)[6889:tx_thread][wlan] StatsLog CNT[3]TIME_P/N[4266706/4564251]DUR[3000]
+<6>[  148.213943]
+<6>[  148.213981] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[109]
+<6>[  148.214013] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 87
+<6>[  148.214044] (0)[6889:tx_thread][wlan] MDRDY[8358/10825]SLOT_ID[702197/767732]MACPHY[591624]FCS_E[591616/3730]FIFO_F[4537/0]
+<6>[  148.214044]
+<6>[  148.214080] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[48]
+<6>[  148.214111] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 26
+<6>[  148.214138] (0)[6889:tx_thread][wlan] BCN TO[0] PS_P[0] TRI[0]
+<6>[  148.214138]
+<6>[  148.214173] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[58]
+<6>[  148.214203] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 36
+<6>[  148.214231] (0)[6889:tx_thread][wlan] TXM_TQCR0~1[0x7FFF7FFF 0x7FFF7FFF]
+<6>[  148.214231]
+<6>[  148.214265] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[79]
+<6>[  148.214296] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 57
+<6>[  148.214325] (0)[6889:tx_thread][wlan] ROAMING CNT[0]INT[0]INT_H_T[0]RTY[0]NO_CAND[0]NO_EVT[0]
+<6>[  148.214325]
+<6>[  148.214360] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[92]
+<6>[  148.214392] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 70
+<6>[  148.214421] (0)[6889:tx_thread][wlan] ABT[0]LastTH[0]LastRCPI[0]LastStart[0]LastExpense[114945]TxErrCnt[0]
+<6>[  148.214421]
+<6>[  148.214457] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[63]
+<6>[  148.214488] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 41
+<6>[  148.214515] (0)[6889:tx_thread][wlan] STA[0]BSS[0]type[0x41]ST[2]PS[0]WTBL[2]
+<6>[  148.214515]
+<6>[  148.214550] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[35]
+<6>[  148.214580] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 13
+<6>[  148.214606] (0)[6889:tx_thread][wlan] Dump WTBL[2]
+<6>[  148.214635] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[59]
+<6>[  148.214666] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 2 Fg 0x0 Val 0x0 Size 36
+<6>[  148.214692] (0)[6889:tx_thread][wlan] (SW4 INFO) Dump "pucMsg" in nicRxProcessEventPacket
+<6>[  148.214724] (0)[6889:tx_thread][wlan] DUMP32 ADDRESS: 5b8b15d4, Length: 36
+<6>[  148.214761] (0)[6889:tx_thread][wlan] (5b8b15d4) 364194ca 8f27d128 181001a0 30200001
+<6>[  148.214793] (0)[6889:tx_thread][wlan] (5b8b15e4) 00040011 00000000 00000000 00000000
+<6>[  148.214822] (0)[6889:tx_thread][wlan] (5b8b15f4) 36ce94ca
+<6>[  148.214851] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[78]
+<6>[  148.214882] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 56
+<6>[  148.214910] (0)[6889:tx_thread][wlan] STA[0] PER_C/A[0/255] LS[722] PWR_OFT[0] RSP_RCPI[155]
+<6>[  148.214910]
+<6>[  148.214946] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[81]
+<6>[  148.214977] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 59
+<6>[  148.215006] (0)[6889:tx_thread][wlan] R_IDX N/P[15/128] PS[0] HL[0] HC[0] LC[0] Fade[0] SgiP[0]
+<6>[  148.215006]
+<6>[  148.215041] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  148.215072] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  148.215100] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  148.215100]
+<6>[  148.215135] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  148.215166] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  148.215194] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[1/0] R/R2[1/0]
+<6>[  148.215194]
+<6>[  148.215229] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  148.215260] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  148.215288] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  148.215288]
+<6>[  148.215323] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  148.215354] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  148.215382] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  148.215382]
+<6>[  148.215417] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[65]
+<6>[  148.215448] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 43
+<6>[  148.215476] (0)[6889:tx_thread][wlan] B[2407000] C[10] BW[0] SCO[0] S1:S2[10:0]
+<6>[  148.215476]
+<6>[  148.215510] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[81]
+<6>[  148.215541] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 59
+<6>[  148.215570] (0)[6889:tx_thread][wlan] CNT SCN_R[0] CH_SW[0] PS1/0[1/0] DRV/FW OWN[1/1] SLP_N[1]
+<6>[  148.215570]
+<6>[  148.215605] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[35]
+<6>[  148.215636] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 13
+<6>[  148.215662] (0)[6889:tx_thread][wlan] OpChNum=1: 
+<6>[  148.215662]
+<6>[  148.215695] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[87]
+<6>[  148.215726] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 65
+<6>[  148.215755] (0)[6889:tx_thread][wlan] Only one OpCn: Cur=0x07aa26da, CATT=0x06a4b635, CPTT=0x06a44105
+<6>[  148.215755]
+<6>[  148.216154] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[109]
+<6>[  148.216187] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 87
+<6>[  148.216218] (0)[6889:tx_thread][wlan] Cnm STATE 3/0 Cnters IDL/As/Ps/Gnt/Abrt/T8I/T8IExcepA/T8IExcepB /12/12/12/12/12/6/0/0 
+<6>[  148.216250] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[83]
+<6>[  148.216281] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 61
+<6>[  148.216310] (0)[6889:tx_thread][wlan] LP_TFRSR=0x0003a947 , LP_WIS0R=0x00000400  systime 7aa28ad 
+<6>[  148.216310]
+<6>[  148.216346] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[72]
+<6>[  148.216377] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 50
+<6>[  148.216405] (0)[6889:tx_thread][wlan]  ISR/IER 0[400|101300c0],1[0|40408],2[400001|40]
+<6>[  148.216405]
+<6>[  148.216440] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[41]
+<6>[  148.216471] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 19
+<6>[  148.216497] (0)[6889:tx_thread][wlan] THERMO T[40],R[0]
+<6>[  148.216497]
+<6>[  148.224006] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  148.224236] (0)[6890:hif_thread][wlan] FW OWN
+<6>[  148.232702] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[101] to CMD Q
+<6>[  148.232960] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  148.249992] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[101] SET[0] LEN[8]
+<6>[  148.250622] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[101] LEN[40]
+<6>[  148.250656] (0)[6889:tx_thread][wlan] Rssi=-34, NewRssi=-34
+<6>[  148.250688] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[29] ARP_REQ[1] ARP_RSP[0]
+<6>[  148.250827] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[102] to CMD Q
+<6>[  148.250904] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[102] SET[0] LEN[36]
+<6>[  148.251694] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[102] LEN[116]
+<6>[  148.290328] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  148.290369] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<6>[  148.532283] (0)[386:surfaceflinger][DISP]
+<4>[  148.532335] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0
+<4>[  148.532372] (0)[386:surfaceflinger][MMDVFS][pid=386]CMD 0 0 0
+<4>[  148.532399] (0)[386:surfaceflinger][MMDVFS][pid=386]INFO VR 0 0
+<4>[  148.532431] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  148.532458] (0)[386:surfaceflinger][MMDVFS][pid=386]FHD 0
+<2>[  148.532488] (0)[386:surfaceflinger][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  148.532520] (0)[386:surfaceflinger][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  148.532555] (0)[386:surfaceflinger][DDP/ddp_manager]path deinit on scenario primary_ovl_memout
+<5>[  148.532611] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  ovl0 
+<5>[  148.532638] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_off
+<5>[  148.532671] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  wdma0 
+<5>[  148.532697] (0)[386:surfaceflinger][DDP/WDMA]wdma0_clock_off
+<5>[  148.532733] (0)[386:surfaceflinger][DDP/ddp_manager]destroy path handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  148.532760] (0)[386:surfaceflinger][DDP/ddp_manager]release mutex 1 , left mutex 0x1e!
+<5>[  148.533199] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_on
+<5>[  148.533238] (0)[386:surfaceflinger][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_rdma0_color_disp to primary_disp
+<5>[  148.541642] (0)[386:surfaceflinger][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_disp
+<5>[  148.541711] (0)[386:surfaceflinger][DDP/ddp_manager]enable event VSYNC on scenario primary_disp, irtbit 0x4000004
+<5>[  148.541743] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_DONE on scenario primary_disp, irtbit 0x4000004
+<5>[  148.541773] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_START on scenario primary_disp, irtbit 0x4000002
+<5>[  148.541805] (0)[386:surfaceflinger][DDP/ddp_manager]path enable irq on scenario primary_disp, level 0
+<6>[  148.541839] (0)[386:surfaceflinger]scenario primary_disp, module rdma0  enable irq level 0
+<6>[  148.543882] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 5119923, period 1353627538, req_cnt=6 
+<6>[  148.543927] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=19504 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  148.543964] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4915 kB/s, size: 24576 bytes, time:5 ms
+<6>[  148.544001] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  148.544055] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00895:00003:00012288:00000:00000000}{00407:00001:00004096:00000:00000000}{00899:00001:00004096:00000:00000000}
+<6>[  148.544093] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765076)(FD:24)(ND:33424)(WB:0)(NW:33236)
+<6>[  148.798048] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  148.798285] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  149.031349] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[  149.034571] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4947 AUX_VCHRIN_AP=4859
+<5>[  149.036634] (0)[173:bat_thread_kthr]soc_by_v_map=83,ll=0
+<5>[  149.036720] (0)[173:bat_thread_kthr][FGADC] Curr:+1320, CC:-2, TCC: -2, *(rtc)98
+<5>[  149.036720] 		 Volt:4160, SOC_by_v:83, (hw)99,4344, (sw)75,4086,-5362,169
+<5>[  149.036720] 		 SOC_by_c:98,98,2740, Caging:2740,0,-23,0,0,1000,4284,1000
+<5>[  149.036720] 		 D0:2, D1:2,100,103, BattID:0
+<5>[  149.036765] (0)[173:bat_thread_kthr]soc_by_v=83,weight=88
+<5>[  149.037109] (0)[173:bat_thread_kthr]AvgVbat=(4268),bat_vol=(4284),AvgI=(0),I=(0),VChr=(4947),AvgT=(35),T=(35),is_warm=(0),pre_SOC=(96),SOC=(96),UI_SOC=(98),ZCV=(4160),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[  149.041325] (0)[173:bat_thread_kthr][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<5>[  149.041805] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[  149.041849] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[  149.042048] (0)[173:bat_thread_kthr]Cov = 100
+<5>[  149.042345] (0)[173:bat_thread_kthr]htc_battery_limited_power = 35 degC+++
+<5>[  149.042368] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<5>[  149.118522] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<5>[  149.382063] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<5>[  150.124425] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  150.200226] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3546077, period 1656335462, req_cnt=3 
+<6>[  150.200277] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=26340 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  150.200315] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5461 kB/s, size: 16384 bytes, time:3 ms
+<6>[  150.200351] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  150.200397] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00407:00001:00004096:00000:00000000}{00895:00001:00004096:00000:00000000}
+<6>[  150.200433] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765100)(FD:44)(ND:33448)(WB:0)(NW:33240)
+<7>[  150.212179]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[  150.212259] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[  150.212292] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=98
+<3>[  150.389841] (0)[76:hang_detect][Hang_Detect] init found pid:1.
+<3>[  150.390005] (0)[76:hang_detect][Hang_Detect] mmcqd/0 found pid:176.
+<3>[  150.390120] (0)[76:hang_detect][Hang_Detect] surfaceflinger found pid:386.
+<3>[  150.390156] (0)[76:hang_detect][Hang_Detect] debuggerd found pid:402.
+<3>[  150.390182] (0)[76:hang_detect][Hang_Detect] debuggerd64 found pid:403.
+<3>[  150.390260] (0)[76:hang_detect][Hang_Detect] system_server found pid:900.
+<3>[  150.390290] (0)[76:hang_detect][Hang_Detect] ndroid.systemui found pid:1075.
+<3>[  150.390345] (0)[76:hang_detect][Hang_Detect] mmcqd/1 found pid:2222.
+<3>[  150.390419] (0)[76:hang_detect][Hang_Detect] hang_detect thread counts down 10:10.
+<5>[  150.559842] (0)[111:disp_idlemgr][DDP/ddp_manager]path enable irq on scenario primary_disp, level 2
+<6>[  150.559890] (0)[111:disp_idlemgr]scenario primary_disp, module rdma0  enable irq level 2
+<5>[  150.560014] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<6>[  150.560179] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush add memout mva(0x100000)
+<6>[  150.573286] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush wait wdma sof
+<5>[  150.573334] (0)[111:disp_idlemgr][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_all to primary_rdma0_color_disp
+<5>[  150.589829] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_off
+<5>[  150.589896] (0)[111:disp_idlemgr][DDP/WDMA]wdma0_clock_off
+<5>[  150.589951] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout acquire mutex 1 , left mutex 0x1c!
+<5>[  150.589978] (0)[111:disp_idlemgr][DDP/ddp_manager]assign default irqs table index 0
+<5>[  150.590006] (0)[111:disp_idlemgr][DDP/ddp_manager]create handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  150.590034] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module ovl0 
+<5>[  150.590061] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module wdma0 
+<6>[  150.590088] (0)[111:disp_idlemgr][DISPCHECK]dpmgr create ovl memout path SUCCESS(ffffffc00bfd4000)
+<5>[  150.590115] (0)[111:disp_idlemgr][DDP/ddp_manager]set scenario primary_ovl_memout mode: Cmd_Mode
+<5>[  150.590141] (0)[111:disp_idlemgr][DDP/ddp_manager]path init on scenario primary_ovl_memout
+<5>[  150.590186] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  ovl0 
+<5>[  150.590211] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_on
+<5>[  150.590240] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  wdma0 
+<5>[  150.590263] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<5>[  150.590391] (0)[111:disp_idlemgr][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_rdma0_color_disp
+<5>[  150.590423] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event VSYNC on scenario primary_rdma0_color_disp, irtbit 0x4000004
+<5>[  150.590454] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event FRAME_START on scenario primary_rdma0_color_disp, irtbit 0x4000002
+<4>[  150.590488] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0
+<4>[  150.590516] (0)[111:disp_idlemgr][MMDVFS][pid=111]CMD 0 0 0
+<4>[  150.590542] (0)[111:disp_idlemgr][MMDVFS][pid=111]INFO VR 0 0
+<4>[  150.590573] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  150.590599] (0)[111:disp_idlemgr][MMDVFS][pid=111]FHD 0
+<2>[  150.590629] (0)[111:disp_idlemgr][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  150.590661] (0)[111:disp_idlemgr][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<6>[  150.849850] (0)[964:kworker/0:2][K][PM] hTC PM Statistic start (09-16 20:03:27)
+<6>[  150.849895] (0)[964:kworker/0:2]wakeup sources: PowerManagerService.Display
+<6>[  150.857275] (0)[964:kworker/0:2][K] CPU Usage	PID	Name		CPU Time (Total: 7980)
+<6>[  150.857313] (0)[964:kworker/0:2][K]       0(33)%	900	system_server		9(3)
+<6>[  150.857346] (0)[964:kworker/0:2][K]       0(100)%	174	mtk charger_hv_		6(6)
+<6>[  150.857379] (0)[964:kworker/0:2][K]       0(33)%	1075	ndroid.systemui		6(2)
+<6>[  150.857411] (0)[964:kworker/0:2][K]       0(0)%	1303	m.android.phone		4(0)
+<6>[  150.857443] (0)[964:kworker/0:2][K]       0(33)%	884	htc_ebdlogd		3(1)
+<6>[  150.857463] (0)[964:kworker/0:2][K] CPU usage per core: [4%][0%][0%][0%][0%][0%][0%][0%]
+<6>[  150.857992] (0)[964:kworker/0:2][K] pon: reboot, poff: NA
+<6>[  150.858014] (0)[964:kworker/0:2][K][PM] hTC PM Statistic done
+<5>[  151.130189] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  151.265713] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[103] to CMD Q
+<6>[  151.265973] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  151.279930] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[103] SET[0] LEN[8]
+<6>[  151.280459] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[103] LEN[40]
+<6>[  151.280492] (0)[6889:tx_thread][wlan] Rssi=-34, NewRssi=-34
+<6>[  151.280524] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[29] ARP_REQ[1] ARP_RSP[0]
+<6>[  151.280693] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[104] to CMD Q
+<6>[  151.280769] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[104] SET[0] LEN[36]
+<6>[  151.281277] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[104] LEN[116]
+<6>[  151.290010] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  151.290918] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  151.382953] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  151.516369] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 2222 
+<6>[  151.516415] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[  151.516453] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3406693, period 1316145461, req_cnt=2 
+<6>[  151.516492] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=52624 sectors offset, req_cnt=2, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  151.516528] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9557 kB/s, size: 28672 bytes, time:3 ms
+<6>[  151.516565] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  151.516611] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00899:00002:00008192:00000:00000000}{00895:00005:00020480:00000:00000000}
+<6>[  151.516648] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765108)(FD:24)(ND:33468)(WB:0)(NW:33280)
+<6>[  151.809805] (0)[964:kworker/0:2][U3D][3]T0,R4608[U3D][4]T117,R0[U3D]T117,R4608
+<5>[  152.135989] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  152.699967] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  152.722105] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  152.722143] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<5>[  152.761175] (0)[967:AlarmManager][Power/Alarm] alarm 3 set 164.596000000
+<6>[  152.791791] (0)[6892:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[  152.791893] (0)[6889:tx_thread][wlan] [13] TRANSITION: [11] -> [3]
+<6>[  152.791949] (0)[6889:tx_thread][wlan] [19] TRANSITION: [0] -> [1]
+<6>[  152.791989] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x03] SEQ[105] to CMD Q
+<6>[  152.792073] (0)[6890:hif_thread][wlan] TX CMD: ID[0x03] SEQ[105] SET[1] LEN[388]
+<6>[  152.792822] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  152.792854] (0)[6889:tx_thread][wlan] NAF=0,1,2
+<6>[  152.795723] (0)[6892:wpa_supplicant][wlan] mtk_cfg80211_scan IO start 
+<6>[  152.921847]-(1)[0:swapper/1]CPU1: Booted secondary processor
+<7>[  152.922027] (0)[75:hps_main]wdk: [wdk]bind kicker thread[202] to cpu[1]
+<4>[  152.922061] (0)[75:hps_main]wdk: [WDK]cpu 1 plug on kick wdt
+<7>[  152.922255] (0)[75:hps_main][HPS] (0020)(2)action end(100)(107)(0)(1) (8)(8)(8)(8)(1) (8)(1) (72)(188)(0) (0)(0)(0) (1)(107)(189)(0)(107)
+<5>[  153.141965] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  153.210063] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 4867769, period 1693692000, req_cnt=4 
+<6>[  153.210114] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=3637 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  153.210152] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=10240 kB/s, size: 40960 bytes, time:4 ms
+<6>[  153.210191] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  153.210244] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00895:00003:00012288:00000:00000000}{00899:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[  153.210283] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765124)(FD:36)(ND:33496)(WB:0)(NW:33296)
+<6>[  153.350422] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  153.350464] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<5>[  153.383681] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  153.470496] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  153.470537] (0)[6889:tx_thread][wlan] NAF=0,1,2
+<6>[  153.554852] (0)[386:surfaceflinger][DISP]
+<4>[  153.554905] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0
+<4>[  153.554942] (0)[386:surfaceflinger][MMDVFS][pid=386]CMD 0 0 0
+<4>[  153.554968] (0)[386:surfaceflinger][MMDVFS][pid=386]INFO VR 0 0
+<4>[  153.555000] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  153.555027] (0)[386:surfaceflinger][MMDVFS][pid=386]FHD 0
+<2>[  153.555057] (0)[386:surfaceflinger][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  153.555089] (0)[386:surfaceflinger][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  153.555124] (0)[386:surfaceflinger][DDP/ddp_manager]path deinit on scenario primary_ovl_memout
+<5>[  153.555180] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  ovl0 
+<5>[  153.555207] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_off
+<5>[  153.555239] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  wdma0 
+<5>[  153.555265] (0)[386:surfaceflinger][DDP/WDMA]wdma0_clock_off
+<5>[  153.555301] (0)[386:surfaceflinger][DDP/ddp_manager]destroy path handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  153.555329] (0)[386:surfaceflinger][DDP/ddp_manager]release mutex 1 , left mutex 0x1e!
+<5>[  153.555795] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_on
+<5>[  153.555834] (0)[386:surfaceflinger][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_rdma0_color_disp to primary_disp
+<5>[  153.570450] (1)[386:surfaceflinger][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_disp
+<5>[  153.570489] (1)[386:surfaceflinger][DDP/ddp_manager]enable event VSYNC on scenario primary_disp, irtbit 0x4000004
+<5>[  153.570520] (1)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_DONE on scenario primary_disp, irtbit 0x4000004
+<5>[  153.570550] (1)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_START on scenario primary_disp, irtbit 0x4000002
+<5>[  153.570583] (1)[386:surfaceflinger][DDP/ddp_manager]path enable irq on scenario primary_disp, level 0
+<6>[  153.570618] (1)[386:surfaceflinger]scenario primary_disp, module rdma0  enable irq level 0
+<5>[  153.722257] (0)[75:hps_main]CPU1: shutdown
+<4>[  153.722388] (0)[75:hps_main]wdk: [WDK]cpu 1 plug off, kick wdt
+<7>[  153.723445] (0)[75:hps_main][HPS] (0200)(1)action end(3)(3)(0)(0) (8)(8)(8)(8)(1) (8)(1) (42)(8)(0) (213)(8)(0) (0)(3)(8)(0)(3)
+<6>[  153.991869] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  153.991910] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<6>[  154.111120] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  154.111161] (0)[6889:tx_thread][wlan] NAF=0,1,2
+<5>[  154.147758] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<4>[  154.179851] (0)[964:kworker/0:2]3[HIF-SDIO][I]wmt_dev_tra_sdio_poll:**poll_during_time = 20030 > 3000, sdio_during_count = 2010 > 200, query
+<4>[  154.209811] (0)[964:kworker/0:2][STP-PSM] [I]_stp_psm_do_wait: STP is waiting state for ACT, i=1, state = 0
+<4>[  154.212758] (0)[835:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<4>[  154.215710] (0)[835:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_READ_CMD command OK!
+<4>[  154.218639] (0)[835:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<7>[  154.286348]-(0)[0:swapper/0][Power/swap] dpidle_cnt[0]=0, rgidle_cnt[0]=96100
+<7>[  154.286365]-(0)[0:swapper/0][Power/swap] dpidle_cnt[1]=0, rgidle_cnt[1]=67033
+<7>[  154.286374]-(0)[0:swapper/0][Power/swap] dpidle_cnt[2]=0, rgidle_cnt[2]=41504
+<7>[  154.286384]-(0)[0:swapper/0][Power/swap] dpidle_cnt[3]=0, rgidle_cnt[3]=25186
+<7>[  154.286393]-(0)[0:swapper/0][Power/swap] dpidle_cnt[4]=0, rgidle_cnt[4]=17572
+<7>[  154.286402]-(0)[0:swapper/0][Power/swap] dpidle_cnt[5]=0, rgidle_cnt[5]=19375
+<7>[  154.286412]-(0)[0:swapper/0][Power/swap] dpidle_cnt[6]=0, rgidle_cnt[6]=13039
+<7>[  154.286420]-(0)[0:swapper/0][Power/swap] dpidle_cnt[7]=0, rgidle_cnt[7]=9902
+<7>[  154.286430]-(0)[0:swapper/0][Power/swap] [0]dpidle_block_cnt[by_cpu]=0
+<7>[  154.286439]-(0)[0:swapper/0][Power/swap] [1]dpidle_block_cnt[by_clk]=0
+<7>[  154.286447]-(0)[0:swapper/0][Power/swap] [2]dpidle_block_cnt[by_tmr]=0
+<7>[  154.286456]-(0)[0:swapper/0][Power/swap] [3]dpidle_block_cnt[by_oth]=0
+<7>[  154.286464]-(0)[0:swapper/0][Power/swap] [4]dpidle_block_cnt[by_vtg]=18621
+<7>[  154.286476]-(0)[0:swapper/0][Power/swap] [00]dpidle_condition_mask[CG_PERI ]=0x2ff61ffd		dpidle_block_mask[CG_PERI ]=0x00000000
+<7>[  154.286487]-(0)[0:swapper/0][Power/swap] [01]dpidle_condition_mask[CG_INFRA]=0x0000a080		dpidle_block_mask[CG_INFRA]=0x00000000
+<7>[  154.286498]-(0)[0:swapper/0][Power/swap] [02]dpidle_condition_mask[CG_DISP0]=0xffffffff		dpidle_block_mask[CG_DISP0]=0x00000000
+<7>[  154.286508]-(0)[0:swapper/0][Power/swap] [03]dpidle_condition_mask[CG_DISP1]=0x000003ff		dpidle_block_mask[CG_DISP1]=0x00000000
+<7>[  154.286519]-(0)[0:swapper/0][Power/swap] [04]dpidle_condition_mask[CG_IMAGE]=0x00000be1		dpidle_block_mask[CG_IMAGE]=0x00000000
+<7>[  154.286530]-(0)[0:swapper/0][Power/swap] [05]dpidle_condition_mask[CG_MFG  ]=0x0000000f		dpidle_block_mask[CG_MFG  ]=0x00000000
+<7>[  154.286541]-(0)[0:swapper/0][Power/swap] [06]dpidle_condition_mask[CG_AUDIO]=0x00000000		dpidle_block_mask[CG_AUDIO]=0x00000000
+<7>[  154.286552]-(0)[0:swapper/0][Power/swap] [07]dpidle_condition_mask[CG_VDEC0]=0x00000001		dpidle_block_mask[CG_VDEC0]=0x00000000
+<7>[  154.286562]-(0)[0:swapper/0][Power/swap] [08]dpidle_condition_mask[CG_VDEC1]=0x00000001		dpidle_block_mask[CG_VDEC1]=0x00000000
+<7>[  154.286573]-(0)[0:swapper/0][Power/swap] [09]dpidle_condition_mask[CG_MJC  ]=0x0000000f		dpidle_block_mask[CG_MJC  ]=0x00000000
+<7>[  154.286584]-(0)[0:swapper/0][Power/swap] [10]dpidle_condition_mask[CG_VENC ]=0x00001111		dpidle_block_mask[CG_VENC ]=0x00000000
+<6>[  154.290305] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[106] to CMD Q
+<6>[  154.290376] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[106] SET[0] LEN[8]
+<6>[  154.290691] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[106] LEN[40]
+<6>[  154.290704] (0)[6889:tx_thread][wlan] Rssi=-33, NewRssi=-33
+<6>[  154.290717] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[31] ARP_REQ[1] ARP_RSP[0]
+<6>[  154.290775] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[107] to CMD Q
+<6>[  154.290799] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[107] SET[0] LEN[36]
+<6>[  154.291096] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[107] LEN[116]
+<6>[  154.661151] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  154.661193] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<6>[  154.740418] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  154.740650] (0)[6890:hif_thread][wlan] FW OWN
+<6>[  154.778138] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  154.790164] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  154.790197] (0)[6889:tx_thread][wlan] NAF=0,1,2
+<5>[  155.153739] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  155.327668] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  155.327709] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<6>[  155.327743] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  155.327771] (0)[6889:tx_thread][wlan] NAF=0,1,2
+<5>[  155.384562] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<5>[  155.589815] (0)[111:disp_idlemgr][DDP/ddp_manager]path enable irq on scenario primary_disp, level 2
+<6>[  155.589863] (0)[111:disp_idlemgr]scenario primary_disp, module rdma0  enable irq level 2
+<5>[  155.589989] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<6>[  155.590149] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush add memout mva(0x100000)
+<6>[  155.602204] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush wait wdma sof
+<5>[  155.602251] (0)[111:disp_idlemgr][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_all to primary_rdma0_color_disp
+<5>[  155.618691] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_off
+<5>[  155.618724] (0)[111:disp_idlemgr][DDP/WDMA]wdma0_clock_off
+<5>[  155.618809] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout acquire mutex 1 , left mutex 0x1c!
+<5>[  155.618836] (0)[111:disp_idlemgr][DDP/ddp_manager]assign default irqs table index 0
+<5>[  155.618865] (0)[111:disp_idlemgr][DDP/ddp_manager]create handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  155.618893] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module ovl0 
+<5>[  155.618920] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module wdma0 
+<6>[  155.618947] (0)[111:disp_idlemgr][DISPCHECK]dpmgr create ovl memout path SUCCESS(ffffffc00bfd4000)
+<5>[  155.618974] (0)[111:disp_idlemgr][DDP/ddp_manager]set scenario primary_ovl_memout mode: Cmd_Mode
+<5>[  155.619000] (0)[111:disp_idlemgr][DDP/ddp_manager]path init on scenario primary_ovl_memout
+<5>[  155.619044] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  ovl0 
+<5>[  155.619069] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_on
+<5>[  155.619099] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  wdma0 
+<5>[  155.619123] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<5>[  155.619263] (0)[111:disp_idlemgr][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_rdma0_color_disp
+<5>[  155.619297] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event VSYNC on scenario primary_rdma0_color_disp, irtbit 0x4000004
+<5>[  155.619328] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event FRAME_START on scenario primary_rdma0_color_disp, irtbit 0x4000002
+<4>[  155.619362] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0
+<4>[  155.619390] (0)[111:disp_idlemgr][MMDVFS][pid=111]CMD 0 0 0
+<4>[  155.619416] (0)[111:disp_idlemgr][MMDVFS][pid=111]INFO VR 0 0
+<4>[  155.619447] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  155.619473] (0)[111:disp_idlemgr][MMDVFS][pid=111]FHD 0
+<2>[  155.619502] (0)[111:disp_idlemgr][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  155.619534] (0)[111:disp_idlemgr][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<6>[  155.621708] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3706845, period 2411654001, req_cnt=3 
+<6>[  155.621753] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=21256 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  155.621790] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6826 kB/s, size: 20480 bytes, time:3 ms
+<6>[  155.621827] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  155.621880] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00407:00001:00004096:00000:00000000}{00895:00003:00012288:00000:00000000}{00899:00002:00008192:00000:00000000}
+<6>[  155.621919] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765128)(FD:28)(ND:33512)(WB:0)(NW:33320)
+<6>[  155.646222] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x0D] SEQ[0] LEN[24]
+<6>[  155.646270] (0)[6889:tx_thread][wlan] New scnEventScanDone Version[3]!!! size of ScanDone[16], ucCompleteChanCount[38], ucCurrentState[7]  
+<6>[  155.646303] (0)[6889:tx_thread][wlan] New u4ScanDurBcnCnt[10]!!! fgIsPNOenabled[0]  
+<6>[  155.646332] (0)[6889:tx_thread][wlan]  scnEventScanDone at FW_SCAN_STATE_SCAN_DONE state 
+<6>[  155.646368] (0)[6889:tx_thread][wlan] [19] TRANSITION: [1] -> [0]
+<6>[  155.646400] (0)[6889:tx_thread][wlan] ScanDone
+<6>[  155.646567] (0)[6889:tx_thread][wlan] cfg80211_scan_done send event 
+<6>[  155.646612] (0)[6889:tx_thread][wlan] cfg80211_scan_done event done 
+<6>[  155.646739] (0)[6889:tx_thread][wlan] [13] TRANSITION: [3] -> [11]
+<6>[  155.650647] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  155.650686] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<6>[  155.650720] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  155.650772] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  155.650987] (0)[6890:hif_thread][wlan] FW OWN
+<6>[  155.688910] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  155.700358] (0)[6889:tx_thread][wlan] Ch : SwitchIE = 0
+<6>[  155.700389] (0)[6889:tx_thread][wlan] N=0 b=1 c=10 s=0 e=0 h=3 I=0x00 l=1 p=0 w=0 s1=0 s2=0
+<6>[  155.700410] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x19] SEQ[108] to CMD Q
+<6>[  155.700467] (0)[6890:hif_thread][wlan] TX CMD: ID[0x19] SEQ[108] SET[1] LEN[28]
+<6>[  155.712307] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  155.712430] (0)[6890:hif_thread][wlan] FW OWN
+<6>[  156.097693] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  156.110288] (0)[6889:tx_thread][wlan] Ch : SwitchIE = 0
+<6>[  156.110335] (0)[6889:tx_thread][wlan] N=0 b=1 c=10 s=0 e=0 h=0 I=0x00 l=1 p=0 w=0 s1=0 s2=0
+<6>[  156.110373] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x19] SEQ[109] to CMD Q
+<6>[  156.110480] (0)[6890:hif_thread][wlan] TX CMD: ID[0x19] SEQ[109] SET[1] LEN[28]
+<6>[  156.121735] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  156.121959] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  156.159494] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  156.220322] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3444000, period 598610000, req_cnt=3 
+<6>[  156.220372] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=26356 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  156.220409] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=5461 kB/s, size: 16384 bytes, time:3 ms
+<6>[  156.220446] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  156.220492] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00407:00001:00004096:00000:00000000}{00895:00001:00004096:00000:00000000}
+<6>[  156.220529] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765164)(FD:0)(ND:33548)(WB:0)(NW:33324)
+<6>[  156.532254] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 2222 
+<6>[  156.532299] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<5>[  157.165545] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  157.291494] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  157.301426] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[110] to CMD Q
+<6>[  157.310575] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[73]
+<6>[  157.310613] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 51
+<6>[  157.310643] (0)[6889:tx_thread][wlan] StatsLog CNT[4]TIME_P/N[4564251/4861796]DUR[3000]
+<6>[  157.310643]
+<6>[  157.310681] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[111]
+<6>[  157.310713] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 89
+<6>[  157.310744] (0)[6889:tx_thread][wlan] MDRDY[14459/15768]SLOT_ID[946125/1147105]MACPHY[591624]FCS_E[590848/5973]FIFO_F[6385/0]
+<6>[  157.310744]
+<6>[  157.310780] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[48]
+<6>[  157.310811] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 26
+<6>[  157.310838] (0)[6889:tx_thread][wlan] BCN TO[0] PS_P[0] TRI[0]
+<6>[  157.310838]
+<6>[  157.310873] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[58]
+<6>[  157.310904] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 36
+<6>[  157.310931] (0)[6889:tx_thread][wlan] TXM_TQCR0~1[0x7FFF7FFF 0x7FFF7FFF]
+<6>[  157.310931]
+<6>[  157.310966] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[79]
+<6>[  157.310997] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 57
+<6>[  157.311025] (0)[6889:tx_thread][wlan] ROAMING CNT[0]INT[0]INT_H_T[0]RTY[0]NO_CAND[0]NO_EVT[0]
+<6>[  157.311025]
+<6>[  157.311061] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[92]
+<6>[  157.311092] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 70
+<6>[  157.311122] (0)[6889:tx_thread][wlan] ABT[0]LastTH[0]LastRCPI[0]LastStart[0]LastExpense[114945]TxErrCnt[0]
+<6>[  157.311122]
+<6>[  157.311158] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[63]
+<6>[  157.311189] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 41
+<6>[  157.311216] (0)[6889:tx_thread][wlan] STA[0]BSS[0]type[0x41]ST[2]PS[0]WTBL[2]
+<6>[  157.311216]
+<6>[  157.311251] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[35]
+<6>[  157.311282] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 13
+<6>[  157.311308] (0)[6889:tx_thread][wlan] Dump WTBL[2]
+<6>[  157.311337] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[59]
+<6>[  157.311368] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 2 Fg 0x0 Val 0x0 Size 36
+<6>[  157.311394] (0)[6889:tx_thread][wlan] (SW4 INFO) Dump "pucMsg" in nicRxProcessEventPacket
+<6>[  157.311426] (0)[6889:tx_thread][wlan] DUMP32 ADDRESS: 23ab15d4, Length: 36
+<6>[  157.311463] (0)[6889:tx_thread][wlan] (23ab15d4) 364194ca 8f27d128 181041a0 30200001
+<6>[  157.311495] (0)[6889:tx_thread][wlan] (23ab15e4) 00040011 00000000 00000000 00000000
+<6>[  157.311524] (0)[6889:tx_thread][wlan] (23ab15f4) 36ce94ca
+<6>[  157.311554] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[78]
+<6>[  157.311585] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 56
+<6>[  157.311613] (0)[6889:tx_thread][wlan] STA[0] PER_C/A[0/255] LS[722] PWR_OFT[0] RSP_RCPI[155]
+<6>[  157.311613]
+<6>[  157.311648] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[81]
+<6>[  157.311680] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 59
+<6>[  157.311708] (0)[6889:tx_thread][wlan] R_IDX N/P[15/128] PS[0] HL[0] HC[0] LC[0] Fade[0] SgiP[0]
+<6>[  157.311708]
+<6>[  157.311744] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  157.311775] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  157.311803] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  157.311803]
+<6>[  157.311838] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  157.311869] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  157.311897] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  157.311897]
+<6>[  157.311931] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  157.311962] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  157.311990] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  157.311990]
+<6>[  157.312026] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  157.312057] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  157.312085] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  157.312085]
+<6>[  157.312120] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[65]
+<6>[  157.312151] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 43
+<6>[  157.312178] (0)[6889:tx_thread][wlan] B[2407000] C[10] BW[0] SCO[0] S1:S2[10:0]
+<6>[  157.312178]
+<6>[  157.312379] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[110] SET[0] LEN[8]
+<6>[  157.312885] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[81]
+<6>[  157.312918] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 59
+<6>[  157.312947] (0)[6889:tx_thread][wlan] CNT SCN_R[0] CH_SW[0] PS1/0[1/1] DRV/FW OWN[3/4] SLP_N[5]
+<6>[  157.312947]
+<6>[  157.312983] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[35]
+<6>[  157.313014] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 13
+<6>[  157.313039] (0)[6889:tx_thread][wlan] OpChNum=1: 
+<6>[  157.313039]
+<6>[  157.313073] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[87]
+<6>[  157.313104] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 65
+<6>[  157.313134] (0)[6889:tx_thread][wlan] Only one OpCn: Cur=0x0834b505, CATT=0x081fef61, CPTT=0x081f7a31
+<6>[  157.313134]
+<6>[  157.313169] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[110]
+<6>[  157.313200] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 88
+<6>[  157.313230] (0)[6889:tx_thread][wlan] Cnm STATE 3/0 Cnters IDL/As/Ps/Gnt/Abrt/T8I/T8IExcepA/T8IExcepB /17/17/17/17/17/11/0/0 
+<6>[  157.313262] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[83]
+<6>[  157.313292] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 61
+<6>[  157.313321] (0)[6889:tx_thread][wlan] LP_TFRSR=0x000877b5 , LP_WIS0R=0x00000400  systime 834b6de 
+<6>[  157.313321]
+<6>[  157.313355] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[72]
+<6>[  157.313386] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 50
+<6>[  157.313414] (0)[6889:tx_thread][wlan]  ISR/IER 0[400|101300c0],1[0|40408],2[400001|40]
+<6>[  157.313414]
+<6>[  157.313448] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[41]
+<6>[  157.313479] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 19
+<6>[  157.313505] (0)[6889:tx_thread][wlan] THERMO T[40],R[0]
+<6>[  157.313505]
+<6>[  157.313538] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[110] LEN[40]
+<6>[  157.313569] (0)[6889:tx_thread][wlan] Rssi=-34, NewRssi=-34
+<6>[  157.313599] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[31] ARP_REQ[1] ARP_RSP[0]
+<6>[  157.313746] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[111] to CMD Q
+<6>[  157.313819] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[111] SET[0] LEN[36]
+<6>[  157.314397] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[111] LEN[116]
+<6>[  157.318628] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  157.318860] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  157.385517] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  157.702693] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  157.721736] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  157.721771] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<5>[  158.171484] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  158.249318] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  158.249359] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<6>[  158.577178] (0)[386:surfaceflinger][DISP]
+<4>[  158.577232] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0
+<4>[  158.577267] (0)[386:surfaceflinger][MMDVFS][pid=386]CMD 0 0 0
+<4>[  158.577293] (0)[386:surfaceflinger][MMDVFS][pid=386]INFO VR 0 0
+<4>[  158.577325] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  158.577352] (0)[386:surfaceflinger][MMDVFS][pid=386]FHD 0
+<2>[  158.577381] (0)[386:surfaceflinger][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  158.577413] (0)[386:surfaceflinger][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  158.577447] (0)[386:surfaceflinger][DDP/ddp_manager]path deinit on scenario primary_ovl_memout
+<5>[  158.577504] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  ovl0 
+<5>[  158.577531] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_off
+<5>[  158.577564] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  wdma0 
+<5>[  158.577589] (0)[386:surfaceflinger][DDP/WDMA]wdma0_clock_off
+<5>[  158.577625] (0)[386:surfaceflinger][DDP/ddp_manager]destroy path handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  158.577653] (0)[386:surfaceflinger][DDP/ddp_manager]release mutex 1 , left mutex 0x1e!
+<5>[  158.578110] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_on
+<5>[  158.578149] (0)[386:surfaceflinger][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_rdma0_color_disp to primary_disp
+<5>[  158.582765] (0)[386:surfaceflinger][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_disp
+<5>[  158.582802] (0)[386:surfaceflinger][DDP/ddp_manager]enable event VSYNC on scenario primary_disp, irtbit 0x4000004
+<5>[  158.582867] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_DONE on scenario primary_disp, irtbit 0x4000004
+<5>[  158.582897] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_START on scenario primary_disp, irtbit 0x4000002
+<5>[  158.582929] (0)[386:surfaceflinger][DDP/ddp_manager]path enable irq on scenario primary_disp, level 0
+<6>[  158.582964] (0)[386:surfaceflinger]scenario primary_disp, module rdma0  enable irq level 0
+<6>[  158.757049] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  158.757285] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  159.031443] (0)[173:bat_thread_kthr][BAT_thread]Cable in, CHR_Type_num=1
+<5>[  159.034966] (0)[173:bat_thread_kthr][read_adc_v_charger] AUX_VUSB_AP = 4944 AUX_VCHRIN_AP=4851
+<5>[  159.036934] (0)[173:bat_thread_kthr]soc_by_v_map=85,ll=0
+<5>[  159.037020] (0)[173:bat_thread_kthr][FGADC] Curr:+1258, CC:-2, TCC: -2, *(rtc)98
+<5>[  159.037020] 		 Volt:4170, SOC_by_v:85, (hw)99,4344, (sw)75,4086,-5362,169
+<5>[  159.037020] 		 SOC_by_c:98,98,2740, Caging:2740,0,-22,0,0,1000,4285,1000
+<5>[  159.037020] 		 D0:2, D1:2,100,103, BattID:0
+<5>[  159.037066] (0)[173:bat_thread_kthr]soc_by_v=85,weight=80
+<5>[  159.037456] (0)[173:bat_thread_kthr]AvgVbat=(4280),bat_vol=(4285),AvgI=(0),I=(0),VChr=(4944),AvgT=(35),T=(35),is_warm=(0),pre_SOC=(96),SOC=(95),UI_SOC=(98),ZCV=(4170),bat_charging_state=(0x1001),ftm_chg_ctrl=(0),chg_ctrl=(-1),overload=(0),mhl=(0),chg_internal=(-1),gap=(0)
+<5>[  159.041523] (0)[173:bat_thread_kthr][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<5>[  159.042007] (0)[173:bat_thread_kthr][BATTERY] Default CC mode charging : 50000, input current = 50000
+<5>[  159.042052] (0)[173:bat_thread_kthr][BATTERY] i_chr = 50000, g_chg_limit_reason = 0, i_aicl_done = 0
+<5>[  159.042256] (0)[173:bat_thread_kthr]Cov = 100
+<5>[  159.042575] (0)[173:bat_thread_kthr]htc_battery_limited_power = 35 degC+++
+<5>[  159.042599] (0)[173:bat_thread_kthr]htc_battery_limited_power---
+<14>[  159.043826] (0)[216:ueventd]init: restorecon_recursive: /sys/devices/platform/battery/power_supply/battery
+<14>[  159.046557] (0)[382:healthd]healthd: battery p=-1 l=98 l2=50 v=4280 t=35.0 h=2 st=2 st2=4 ext=0 chg=u
+<14>[  159.046603] (0)[382:healthd]healthd: send_already = 0
+<14>[  159.083874] (0)[1:init]init: [PropSet]: pid:900 uid:1000 gid:1000 set sys.psaver.stat=normal
+<14>[  159.083902] (0)[1:init]init: PropSet [sys.psaver.stat:normal] Start>>
+<14>[  159.084157] (0)[1:init]init: PropSet [sys.psaver.stat:normal] Done
+<14>[  159.084903] (0)[1:init]init: [PropSet]: pid:900 uid:1000 gid:1000 set sys.psaver.gap=16
+<14>[  159.084925] (0)[1:init]init: PropSet [sys.psaver.gap:16] Start>>
+<14>[  159.085124] (0)[1:init]init: PropSet [sys.psaver.gap:16] Done
+<14>[  159.086575] (0)[1:init]init: [PropSet]: pid:900 uid:1000 gid:1000 set sys.psaver.stat=normal
+<14>[  159.086601] (0)[1:init]init: PropSet [sys.psaver.stat:normal] Start>>
+<14>[  159.086824] (0)[1:init]init: PropSet [sys.psaver.stat:normal] Done
+<5>[  159.177288] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<4>[  159.219818] (0)[0:swapper/0][STP-PSM] [I]_stp_psm_stp_is_idle: **IDLE is over 5000 msec, go to sleep!!!**
+<6>[  159.230623] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 7604000, period 3010304923, req_cnt=6 
+<6>[  159.230667] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=12704 sectors offset, req_cnt=6, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  159.230705] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=10532 kB/s, size: 73728 bytes, time:7 ms
+<6>[  159.230741] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  159.230795] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00899:00007:00028672:00000:00000000}{00895:00005:00020480:00000:00000000}{00001:00001:00004096:00000:00000000}
+<6>[  159.230833] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765188)(FD:0)(ND:33596)(WB:0)(NW:33384)
+<5>[  159.386436] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<5>[  160.183172] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<7>[  160.212352]-(0)[0:swapper/0][Power/PMIC] bat_percent_notify_task is called
+<5>[  160.212432] (0)[40:bat_percent_not][charging_get_charger_det_status] CHRDET status = 1
+<7>[  160.212466] (0)[40:bat_percent_not][Power/PMIC] bat_per_level=0,bat_per_val=98
+<6>[  160.327992] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[112] to CMD Q
+<6>[  160.328258] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  160.339937] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[112] SET[0] LEN[8]
+<6>[  160.340474] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[112] LEN[40]
+<6>[  160.340508] (0)[6889:tx_thread][wlan] Rssi=-35, NewRssi=-35
+<6>[  160.340540] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[33] ARP_REQ[1] ARP_RSP[0]
+<6>[  160.340695] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[113] to CMD Q
+<6>[  160.340773] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[113] SET[0] LEN[36]
+<6>[  160.341353] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[113] LEN[116]
+<6>[  160.352760] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  160.352997] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  160.599829] (0)[111:disp_idlemgr][DDP/ddp_manager]path enable irq on scenario primary_disp, level 2
+<6>[  160.599878] (0)[111:disp_idlemgr]scenario primary_disp, module rdma0  enable irq level 2
+<5>[  160.600003] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<6>[  160.600150] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush add memout mva(0x100000)
+<6>[  160.614436] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush wait wdma sof
+<5>[  160.614488] (0)[111:disp_idlemgr][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_all to primary_rdma0_color_disp
+<5>[  160.630969] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_off
+<5>[  160.631004] (0)[111:disp_idlemgr][DDP/WDMA]wdma0_clock_off
+<5>[  160.631093] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout acquire mutex 1 , left mutex 0x1c!
+<5>[  160.631120] (0)[111:disp_idlemgr][DDP/ddp_manager]assign default irqs table index 0
+<5>[  160.631149] (0)[111:disp_idlemgr][DDP/ddp_manager]create handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  160.631177] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module ovl0 
+<5>[  160.631202] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module wdma0 
+<6>[  160.631229] (0)[111:disp_idlemgr][DISPCHECK]dpmgr create ovl memout path SUCCESS(ffffffc00bfd4000)
+<5>[  160.631255] (0)[111:disp_idlemgr][DDP/ddp_manager]set scenario primary_ovl_memout mode: Cmd_Mode
+<5>[  160.631282] (0)[111:disp_idlemgr][DDP/ddp_manager]path init on scenario primary_ovl_memout
+<5>[  160.631328] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  ovl0 
+<5>[  160.631352] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_on
+<5>[  160.631382] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  wdma0 
+<5>[  160.631406] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<5>[  160.631550] (0)[111:disp_idlemgr][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_rdma0_color_disp
+<5>[  160.631583] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event VSYNC on scenario primary_rdma0_color_disp, irtbit 0x4000004
+<5>[  160.631614] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event FRAME_START on scenario primary_rdma0_color_disp, irtbit 0x4000002
+<4>[  160.631648] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0
+<4>[  160.631677] (0)[111:disp_idlemgr][MMDVFS][pid=111]CMD 0 0 0
+<4>[  160.631703] (0)[111:disp_idlemgr][MMDVFS][pid=111]INFO VR 0 0
+<4>[  160.631734] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  160.631760] (0)[111:disp_idlemgr][MMDVFS][pid=111]FHD 0
+<2>[  160.631790] (0)[111:disp_idlemgr][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  160.631822] (0)[111:disp_idlemgr][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<6>[  160.869824] (0)[964:kworker/0:2][K][PM] hTC PM Statistic start (09-16 20:03:37)
+<6>[  160.869871] (0)[964:kworker/0:2]wakeup sources: PowerManagerService.Display
+<6>[  160.877125] (0)[964:kworker/0:2][K] CPU Usage	PID	Name		CPU Time (Total: 7975)
+<6>[  160.877162] (0)[964:kworker/0:2][K]       0(56)%	900	system_server		51(29)
+<6>[  160.877195] (0)[964:kworker/0:2][K]       0(90)%	896	logcat		10(9)
+<6>[  160.877228] (0)[964:kworker/0:2][K]       0(100)%	174	mtk charger_hv_		6(6)
+<6>[  160.877260] (0)[964:kworker/0:2][K]       0(83)%	386	surfaceflinger		6(5)
+<6>[  160.877293] (0)[964:kworker/0:2][K]       0(50)%	1075	ndroid.systemui		6(3)
+<6>[  160.877312] (0)[964:kworker/0:2][K] CPU usage per core: [8%][0%][0%][0%][0%][0%][0%][0%]
+<6>[  160.877841] (0)[964:kworker/0:2][K] pon: reboot, poff: NA
+<6>[  160.877862] (0)[964:kworker/0:2][K][PM] hTC PM Statistic done
+<6>[  161.070164] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3287231, period 1839534000, req_cnt=3 
+<6>[  161.070214] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=4513936 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  161.070252] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9557 kB/s, size: 28672 bytes, time:3 ms
+<6>[  161.070290] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  161.070336] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00899:00001:00004096:00000:00000000}{00895:00005:00020480:00000:00000000}
+<6>[  161.070372] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765196)(FD:20)(ND:33612)(WB:0)(NW:33428)
+<5>[  161.188411] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  161.208864] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  161.232359] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  161.232584] (0)[6890:hif_thread][wlan] FW OWN
+<5>[  161.387276] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  161.549455] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 2222 
+<6>[  161.549501] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[  161.829823] (0)[964:kworker/0:2][U3D][3]T0,R5120[U3D][4]T130,R0[U3D]T130,R5120
+<5>[  162.194214] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  162.240165] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=1%, duty 12637155, period 1170005200, req_cnt=10 
+<6>[  162.240212] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2521261 sectors offset, req_cnt=10, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  162.240251] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=8874 kB/s, size: 106496 bytes, time:12 ms
+<6>[  162.240288] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  162.240349] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00428:00001:00004096:00000:00000000}{00001:00001:00004096:00000:00000000}{00899:00001:00004096:00000:00000000}{00895:00003:00012288:00000:00000000}
+<6>[  162.240389] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765220)(FD:64)(ND:33676)(WB:0)(NW:33448)
+<6>[  162.269111] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  162.292700] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  162.292928] (0)[6890:hif_thread][wlan] FW OWN
+<6>[  162.707915] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  162.709850] (0)[0:swapper/0][wlan] ARP REQ PKT[0xffffffc01d87c300] TAR MAC/IP[00:00:00:00:00:00]/[192.168.20.1]
+<6>[  162.730680] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  162.730719] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<6>[  162.736836] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x0F] SEQ[0] LEN[24]
+<6>[  162.736878] (0)[6889:tx_thread][wlan] EVENT_ID_TX_DONE WIDX:PID[2:7] Status[0] SN[36] CNT[5] RATE[0x0000]
+<6>[  162.736913] (0)[6889:tx_thread][wlan] ARP PKT TX DONE STAIDX:WIDX:PID[0:2:7] Status[0]
+<6>[  162.738036] (0)[6891:rx_thread][wlan] <rx> OS rx a arp rsp from 192.168.20.161
+<6>[  162.852652] (0)[7190:GCMWriter][socket_conn]IPV4 socket[35070] sport:52645 
+<5>[  163.200149] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  163.356642] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[114] to CMD Q
+<6>[  163.356753] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[114] SET[0] LEN[8]
+<6>[  163.357325] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[114] LEN[40]
+<6>[  163.357359] (0)[6889:tx_thread][wlan] Rssi=-34, NewRssi=-34
+<6>[  163.357390] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[42] ARP_REQ[2] ARP_RSP[0]
+<6>[  163.357768] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[115] to CMD Q
+<6>[  163.357841] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[115] SET[0] LEN[36]
+<6>[  163.358358] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[115] LEN[116]
+<5>[  163.387707] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  163.583054] (0)[386:surfaceflinger][DISP]
+<4>[  163.583108] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0
+<4>[  163.583145] (0)[386:surfaceflinger][MMDVFS][pid=386]CMD 0 0 0
+<4>[  163.583172] (0)[386:surfaceflinger][MMDVFS][pid=386]INFO VR 0 0
+<4>[  163.583204] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  163.583230] (0)[386:surfaceflinger][MMDVFS][pid=386]FHD 0
+<2>[  163.583260] (0)[386:surfaceflinger][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  163.583293] (0)[386:surfaceflinger][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  163.583327] (0)[386:surfaceflinger][DDP/ddp_manager]path deinit on scenario primary_ovl_memout
+<5>[  163.583384] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  ovl0 
+<5>[  163.583410] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_off
+<5>[  163.583443] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  wdma0 
+<5>[  163.583468] (0)[386:surfaceflinger][DDP/WDMA]wdma0_clock_off
+<5>[  163.583505] (0)[386:surfaceflinger][DDP/ddp_manager]destroy path handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  163.583532] (0)[386:surfaceflinger][DDP/ddp_manager]release mutex 1 , left mutex 0x1e!
+<5>[  163.583998] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_on
+<5>[  163.584036] (0)[386:surfaceflinger][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_rdma0_color_disp to primary_disp
+<6>[  163.591469] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 3407001, period 1351307231, req_cnt=3 
+<6>[  163.591512] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=21356 sectors offset, req_cnt=3, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  163.591587] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=4096 kB/s, size: 12288 bytes, time:3 ms
+<6>[  163.591624] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  163.591678] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00895:00002:00008192:00000:00000000}{00899:00001:00004096:00000:00000000}{00407:00001:00004096:00000:00000000}
+<6>[  163.591717] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765224)(FD:64)(ND:33688)(WB:0)(NW:33460)
+<5>[  163.595034] (0)[386:surfaceflinger][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_disp
+<5>[  163.595067] (0)[386:surfaceflinger][DDP/ddp_manager]enable event VSYNC on scenario primary_disp, irtbit 0x4000004
+<5>[  163.595132] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_DONE on scenario primary_disp, irtbit 0x4000004
+<5>[  163.595163] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_START on scenario primary_disp, irtbit 0x4000002
+<5>[  163.595195] (0)[386:surfaceflinger][DDP/ddp_manager]path enable irq on scenario primary_disp, level 0
+<6>[  163.595229] (0)[386:surfaceflinger]scenario primary_disp, module rdma0  enable irq level 0
+<5>[  163.695188] (0)[920:Binder_2][Power/Alarm] alarm 3 set 164.597000000
+<5>[  163.695800] (0)[920:Binder_2][Power/Alarm] alarm 2 set 176.843000000
+<4>[  164.089785]-(0)[930:ActivityManager][printk_delayed:start]
+<4>[  164.089808]-(0)[930:ActivityManager][WDK], local_bit:0x0, cpu:0,RT[164079975393]
+<4>[  164.089808][WDK], local_bit:0x1, cpu:0, check bit0x:1,RT[164079985855]
+<4>[  164.089808][WDK]: kick Ex WDT,RT[164079991855]
+<4>[  164.089808][thread:201][RT:164080053701] 2026-09-16 15:33:40.324682 UTC; android time 2026-09-16 20:03:40.324682
+<4>[  164.089824]-(0)[930:ActivityManager][printk_delayed:done]
+<5>[  164.205989] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<4>[  164.210117] (0)[964:kworker/0:2]3[HIF-SDIO][I]wmt_dev_tra_sdio_poll:**poll_during_time = 10030 > 3000, sdio_during_count = 2020 > 200, query
+<4>[  164.239845] (0)[964:kworker/0:2][STP-PSM] [I]_stp_psm_do_wait: STP is waiting state for ACT, i=1, state = 0
+<4>[  164.242788] (0)[835:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<6>[  164.246004] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  164.246229] (0)[6890:hif_thread][wlan] FW OWN
+<4>[  164.246430] (0)[835:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_READ_CMD command OK!
+<4>[  164.249891] (0)[835:mtk_wmtd]3[WMT-CORE][I]opfunc_therm_ctrl:Send WMT_THERM_CTRL_CMD command OK!
+<5>[  164.599906] (0)[111:disp_idlemgr][DDP/ddp_manager]path enable irq on scenario primary_disp, level 2
+<6>[  164.599955] (0)[111:disp_idlemgr]scenario primary_disp, module rdma0  enable irq level 2
+<5>[  164.600080] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<6>[  164.600246] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush add memout mva(0x100000)
+<6>[  164.610923] (0)[111:disp_idlemgr][DISP]dl_to_dc capture:Flush wait wdma sof
+<5>[  164.610977] (0)[111:disp_idlemgr][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_all to primary_rdma0_color_disp
+<5>[  164.627453] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_off
+<5>[  164.627489] (0)[111:disp_idlemgr][DDP/WDMA]wdma0_clock_off
+<5>[  164.627577] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout acquire mutex 1 , left mutex 0x1c!
+<5>[  164.627604] (0)[111:disp_idlemgr][DDP/ddp_manager]assign default irqs table index 0
+<5>[  164.627633] (0)[111:disp_idlemgr][DDP/ddp_manager]create handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  164.627660] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module ovl0 
+<5>[  164.627687] (0)[111:disp_idlemgr][DDP/ddp_manager] scenario primary_ovl_memout include module wdma0 
+<6>[  164.627713] (0)[111:disp_idlemgr][DISPCHECK]dpmgr create ovl memout path SUCCESS(ffffffc00bfd4000)
+<5>[  164.627740] (0)[111:disp_idlemgr][DDP/ddp_manager]set scenario primary_ovl_memout mode: Cmd_Mode
+<5>[  164.627766] (0)[111:disp_idlemgr][DDP/ddp_manager]path init on scenario primary_ovl_memout
+<5>[  164.627813] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  ovl0 
+<5>[  164.627838] (0)[111:disp_idlemgr][DDP/OVL]ovl0_clock_on
+<5>[  164.627868] (0)[111:disp_idlemgr][DDP/ddp_manager]scenario primary_ovl_memout init module  wdma0 
+<5>[  164.627892] (0)[111:disp_idlemgr][DDP/WDMA]wmda0_clock_on 
+<5>[  164.628035] (0)[111:disp_idlemgr][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_rdma0_color_disp
+<5>[  164.628068] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event VSYNC on scenario primary_rdma0_color_disp, irtbit 0x4000004
+<5>[  164.628099] (0)[111:disp_idlemgr][DDP/ddp_manager]enable event FRAME_START on scenario primary_rdma0_color_disp, irtbit 0x4000002
+<4>[  164.628133] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0
+<4>[  164.628162] (0)[111:disp_idlemgr][MMDVFS][pid=111]CMD 0 0 0
+<4>[  164.628188] (0)[111:disp_idlemgr][MMDVFS][pid=111]INFO VR 0 0
+<4>[  164.628220] (0)[111:disp_idlemgr][MMDVFS][pid=111]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  164.628246] (0)[111:disp_idlemgr][MMDVFS][pid=111]FHD 0
+<2>[  164.628275] (0)[111:disp_idlemgr][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  164.628307] (0)[111:disp_idlemgr][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  165.211862] (0)[174:mtk charger_hv_][0x805e]=0x11c7,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xff88,[0x807a]=0x4
+<6>[  165.250441] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 10117463, period 1658967308, req_cnt=11 
+<6>[  165.250488] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=2690859 sectors offset, req_cnt=11, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  165.250527] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9011 kB/s, size: 90112 bytes, time:10 ms
+<6>[  165.250564] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  165.250640] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00407:00001:00004096:00000:00000000}{00895:00001:00004096:00000:00000000}{01922:00004:00016384:00000:00000000}{03549:00001:00004096:00000:00000000}{00924:00001:00004096:00000:00000000}{00445:00001:00004096:00000:00000000}
+<6>[  165.250682] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765252)(FD:24)(ND:33744)(WB:64)(NW:33492)
+<5>[  165.388299] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  165.407452] (0)[6890:hif_thread][wlan] DRIVER OWN
+<6>[  165.423910] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  165.423947] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<5>[  166.217074] (0)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<6>[  166.359171] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[73]
+<6>[  166.359215] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 51
+<6>[  166.359246] (0)[6889:tx_thread][wlan] StatsLog CNT[5]TIME_P/N[4861796/5158896]DUR[3000]
+<6>[  166.359246]
+<6>[  166.359284] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[112]
+<6>[  166.359350] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 90
+<6>[  166.359382] (0)[6889:tx_thread][wlan] MDRDY[22222/24669]SLOT_ID[1212640/1278175]MACPHY[591616]FCS_E[591616/8949]FIFO_F[9640/0]
+<6>[  166.359382]
+<6>[  166.359420] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[48]
+<6>[  166.359451] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 26
+<6>[  166.359478] (0)[6889:tx_thread][wlan] BCN TO[0] PS_P[0] TRI[0]
+<6>[  166.359478]
+<6>[  166.359512] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[58]
+<6>[  166.359544] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 36
+<6>[  166.359571] (0)[6889:tx_thread][wlan] TXM_TQCR0~1[0x7FFF7FFF 0x7FFF7FFF]
+<6>[  166.359571]
+<6>[  166.359606] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[79]
+<6>[  166.359637] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 57
+<6>[  166.359666] (0)[6889:tx_thread][wlan] ROAMING CNT[0]INT[0]INT_H_T[0]RTY[0]NO_CAND[0]NO_EVT[0]
+<6>[  166.359666]
+<6>[  166.359701] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[92]
+<6>[  166.359732] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 70
+<6>[  166.359815] (0)[6889:tx_thread][wlan] ABT[0]LastTH[0]LastRCPI[0]LastStart[0]LastExpense[114945]TxErrCnt[0]
+<6>[  166.359815]
+<6>[  166.361347] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[63]
+<6>[  166.361381] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 41
+<6>[  166.361409] (0)[6889:tx_thread][wlan] STA[0]BSS[0]type[0x41]ST[2]PS[0]WTBL[2]
+<6>[  166.361409]
+<6>[  166.361445] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[35]
+<6>[  166.361476] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 13
+<6>[  166.361502] (0)[6889:tx_thread][wlan] Dump WTBL[2]
+<6>[  166.361713] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[59]
+<6>[  166.361746] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 2 Fg 0x0 Val 0x0 Size 36
+<6>[  166.361772] (0)[6889:tx_thread][wlan] (SW4 INFO) Dump "pucMsg" in nicRxProcessEventPacket
+<6>[  166.361805] (0)[6889:tx_thread][wlan] DUMP32 ADDRESS: 2421c0d4, Length: 36
+<6>[  166.361842] (0)[6889:tx_thread][wlan] (2421c0d4) 364194ca 8f27d128 181001a0 30200001
+<6>[  166.361875] (0)[6889:tx_thread][wlan] (2421c0e4) 00040011 00000000 00000000 00000000
+<6>[  166.361904] (0)[6889:tx_thread][wlan] (2421c0f4) 36ce94ca
+<6>[  166.361934] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[78]
+<6>[  166.361966] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 56
+<6>[  166.361994] (0)[6889:tx_thread][wlan] STA[0] PER_C/A[0/255] LS[722] PWR_OFT[0] RSP_RCPI[155]
+<6>[  166.361994]
+<6>[  166.362030] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[81]
+<6>[  166.362061] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 59
+<6>[  166.362089] (0)[6889:tx_thread][wlan] R_IDX N/P[15/128] PS[0] HL[0] HC[0] LC[0] Fade[0] SgiP[0]
+<6>[  166.362089]
+<6>[  166.362125] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  166.362156] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  166.362184] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  166.362184]
+<6>[  166.362219] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  166.362249] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  166.362277] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  166.362277]
+<6>[  166.362311] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  166.362342] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  166.362370] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  166.362370]
+<6>[  166.362405] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[71]
+<6>[  166.362435] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 49
+<6>[  166.362463] (0)[6889:tx_thread][wlan] TX BSS RTS R/OK[0/0] ACK/BA MISS[0/0] R/R2[0/0]
+<6>[  166.362463]
+<6>[  166.362498] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[65]
+<6>[  166.362528] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 43
+<6>[  166.362556] (0)[6889:tx_thread][wlan] B[2407000] C[10] BW[0] SCO[0] S1:S2[10:0]
+<6>[  166.362556]
+<6>[  166.362590] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[81]
+<6>[  166.362621] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 59
+<6>[  166.362650] (0)[6889:tx_thread][wlan] CNT SCN_R[0] CH_SW[0] PS1/0[1/1] DRV/FW OWN[1/1] SLP_N[1]
+<6>[  166.362650]
+<6>[  166.362685] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[35]
+<6>[  166.362716] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 13
+<6>[  166.362741] (0)[6889:tx_thread][wlan] OpChNum=1: 
+<6>[  166.362741]
+<6>[  166.362774] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[87]
+<6>[  166.362805] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 65
+<6>[  166.362835] (0)[6889:tx_thread][wlan] Only one OpCn: Cur=0x08bf0d16, CATT=0x081fef61, CPTT=0x081f7a31
+<6>[  166.362835]
+<6>[  166.362870] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[110]
+<6>[  166.362901] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 88
+<6>[  166.362931] (0)[6889:tx_thread][wlan] Cnm STATE 3/0 Cnters IDL/As/Ps/Gnt/Abrt/T8I/T8IExcepA/T8IExcepB /17/17/17/17/17/11/0/0 
+<6>[  166.362962] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[83]
+<6>[  166.362993] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 61
+<6>[  166.363021] (0)[6889:tx_thread][wlan] LP_TFRSR=0x000877b5 , LP_WIS0R=0x00000400  systime 8bf0ef0 
+<6>[  166.363021]
+<6>[  166.363056] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[72]
+<6>[  166.363087] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 50
+<6>[  166.363115] (0)[6889:tx_thread][wlan]  ISR/IER 0[400|101300c0],1[0|40408],2[400001|40]
+<6>[  166.363115]
+<6>[  166.363149] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x27] SEQ[0] LEN[41]
+<6>[  166.363180] (0)[6889:tx_thread][wlan] DEBUG_MSG Id 1 Type 3 Fg 0x0 Val 0x0 Size 19
+<6>[  166.363205] (0)[6889:tx_thread][wlan] THERMO T[40],R[0]
+<6>[  166.363205]
+<6>[  166.375541] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x81] SEQ[116] to CMD Q
+<6>[  166.375836] (0)[6890:hif_thread][wlan] TX CMD: ID[0x81] SEQ[116] SET[0] LEN[8]
+<6>[  166.376433] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x02] SEQ[116] LEN[40]
+<6>[  166.376466] (0)[6889:tx_thread][wlan] Rssi=-33, NewRssi=-33
+<6>[  166.376498] (0)[6889:tx_thread]TX_CNT[0] HIF_TX[47] ARP_REQ[2] ARP_RSP[0]
+<6>[  166.376791] (0)[6889:tx_thread][wlan] EN-Q CMD TYPE[1] ID[0x85] SEQ[117] to CMD Q
+<6>[  166.376865] (0)[6890:hif_thread][wlan] TX CMD: ID[0x85] SEQ[117] SET[0] LEN[36]
+<6>[  166.377380] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x21] SEQ[117] LEN[116]
+<6>[  166.448214] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x07] SEQ[0] LEN[12]
+<6>[  166.448453] (0)[6890:hif_thread][wlan] FW OWN
+<6>[  166.563325] (0)[176:mmcqd/0][BLOCK_TAG] MMC Queue Thread:176, 178, 177, 180, 2222 
+<6>[  166.563371] (0)[176:mmcqd/0][BLOCK_TAG] MMC CID: fe343253 44313647 20000000 47018837 
+<6>[  166.563409] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload < 1%, duty 10164769, period 1312883769, req_cnt=10 
+<6>[  166.563448] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=1879660 sectors offset, req_cnt=10, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  166.563486] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6553 kB/s, size: 65536 bytes, time:10 ms
+<6>[  166.563522] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  166.563584] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00428:00001:00004096:00000:00000000}{00899:00002:00008192:00000:00000000}{00895:00004:00016384:00000:00000000}{00923:00001:00004096:00000:00000000}
+<6>[  166.563624] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:765256)(FD:20)(ND:33756)(WB:0)(NW:33572)
+<6>[  166.610135] (0)[386:surfaceflinger][DISP]
+<4>[  166.610189] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0
+<4>[  166.610224] (0)[386:surfaceflinger][MMDVFS][pid=386]CMD 0 0 0
+<4>[  166.610251] (0)[386:surfaceflinger][MMDVFS][pid=386]INFO VR 0 0
+<4>[  166.610283] (0)[386:surfaceflinger][MMDVFS][pid=386]MMDVFS set voltage scen 9 step 0 final 0 (0)
+<4>[  166.610309] (0)[386:surfaceflinger][MMDVFS][pid=386]FHD 0
+<2>[  166.610339] (0)[386:surfaceflinger][VcoreFS] 4 request: mask = 0x0, index = -1 (0x0)
+<2>[  166.610372] (0)[386:surfaceflinger][VcoreFS] 4 kick: lock = 0, index = 2, curr_index = 2 (2)
+<5>[  166.610406] (0)[386:surfaceflinger][DDP/ddp_manager]path deinit on scenario primary_ovl_memout
+<5>[  166.610463] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  ovl0 
+<5>[  166.610490] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_off
+<5>[  166.610523] (0)[386:surfaceflinger][DDP/ddp_manager]scenario primary_ovl_memout deinit module  wdma0 
+<5>[  166.610548] (0)[386:surfaceflinger][DDP/WDMA]wdma0_clock_off
+<5>[  166.610584] (0)[386:surfaceflinger][DDP/ddp_manager]destroy path handle ffffffc00bfd4000 on scenario primary_ovl_memout
+<5>[  166.610612] (0)[386:surfaceflinger][DDP/ddp_manager]release mutex 1 , left mutex 0x1e!
+<5>[  166.611087] (0)[386:surfaceflinger][DDP/OVL]ovl0_clock_on
+<5>[  166.611126] (0)[386:surfaceflinger][DDP/ddp_manager]modify handle ffffffc06fc88000 from primary_rdma0_color_disp to primary_disp
+<5>[  166.625688] (0)[386:surfaceflinger][DDP/ddp_manager]map event VSYNC to irq 0x4000004 on scenario primary_disp
+<5>[  166.625724] (0)[386:surfaceflinger][DDP/ddp_manager]enable event VSYNC on scenario primary_disp, irtbit 0x4000004
+<5>[  166.625788] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_DONE on scenario primary_disp, irtbit 0x4000004
+<5>[  166.625819] (0)[386:surfaceflinger][DDP/ddp_manager]enable event FRAME_START on scenario primary_disp, irtbit 0x4000002
+<5>[  166.625851] (0)[386:surfaceflinger][DDP/ddp_manager]path enable irq on scenario primary_disp, level 0
+<6>[  166.625885] (0)[386:surfaceflinger]scenario primary_disp, module rdma0  enable irq level 0
+<6>[  167.066689] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=12%, duty 65109685, period 503379900, req_cnt=106 
+<6>[  167.066707] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=4482 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  167.066716] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=140000 sectors offset, req_cnt=102, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  167.066724] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=9011 kB/s, size: 45056 bytes, time:5 ms
+<6>[  167.066732] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=52206 kB/s, size: 3080192 bytes, time:59 ms
+<6>[  167.066741] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  167.066778] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {00895:00004:00016384:00003:00012288}{00924:00001:00004096:00008:00032768}{00899:00001:00004096:00000:00000000}{00001:00001:00004096:00001:00004096}{07236:00000:00000000:00752:03080192}{00439:00000:00000000:00002:00008192}{00925:00000:00000000:00019:00077824}{00857:00000:00000000:00001:00004096}{00440:00000:00000000:00003:00012288}{00923:00000:00000000:00011:00045056}{00900:00000:00000000:00012:00049152}{00411:00000:00000000:00001:00004096}{00922:00000:00000000:00016:00065536}{00404:00000:00000000:00002:00008192}{00443:00000:00000000:00001:00004096}{00314:00000:00000000:00002:00008192}{00405:00000:00000000:00004:00016384}{00892:00000:00000000:00001:00004096}{00407:00000:00000000:00001:00004096}{00309:00000:00000000:00001:00004096}
+<6>[  167.066792] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:768304)(FD:28)(ND:33784)(WB:0)(NW:33592)
+<6>[  167.121628]-(1)[0:swapper/1]CPU1: Booted secondary processor
+<7>[  167.121777] (0)[75:hps_main]wdk: [wdk]bind kicker thread[202] to cpu[1]
+<4>[  167.121810] (0)[75:hps_main]wdk: [WDK]cpu 1 plug on kick wdt
+<7>[  167.121982] (0)[75:hps_main][HPS] (0080)(2)action end(100)(96)(0)(1) (8)(8)(8)(8)(1) (8)(1) (200)(134)(0) (0)(0)(0) (2)(96)(134)(0)(96)
+<5>[  167.222199] (1)[174:mtk charger_hv_][0x805e]=0x11c6,[0x8056]=0x4,[0x80e2]=0x0,[0x8062]=0x84e2,[0x8078]=0x5,[0x8178]=0xa80,[0x8054]=0xef88,[0x807a]=0x4
+<7>[  167.363254]-(1)[7251:Binder_2][7251:Binder_2] sig 17 to [6799:magiskd] stat=S
+<7>[  167.364864]-(1)[7253:magiskd][7253:magiskd] sig 17 to [6799:magiskd] stat=S
+<5>[  167.388783] (0)[462:mtk_agpsd][ccci1/chr]port ttyC2 write: md_s=1
+<6>[  167.651333] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Workload=15%, duty 92288081, period 584644700, req_cnt=259 
+<6>[  167.651353] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Diversity=221576 sectors offset, req_cnt=259, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  167.651364] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Read Throughput=39980 kB/s, size: 3678208 bytes, time:92 ms
+<6>[  167.651375] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  167.651421] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd pid:176 {07236:00000:00000000:00898:03678208}{00923:00000:00000000:00021:00086016}{00850:00000:00000000:00001:00004096}{00900:00000:00000000:00013:00053248}{00424:00000:00000000:00001:00004096}{00443:00000:00000000:00002:00008192}{00402:00000:00000000:00001:00004096}{00498:00000:00000000:00001:00004096}{00922:00000:00000000:00008:00032768}{00386:00000:00000000:00003:00012288}{00925:00000:00000000:00024:00098304}{00405:00000:00000000:00005:00020480}{00891:00000:00000000:00001:00004096}{00404:00000:00000000:00003:00012288}{00440:00000:00000000:00002:00008192}{00407:00000:00000000:00001:00004096}{00924:00000:00000000:00004:00016384}{00001:00000:00000000:00002:00008192}{00439:00000:00000000:00001:00004096}{00387:00000:00000000:00001:00004096}
+<6>[  167.651438] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:771844)(FD:28)(ND:33784)(WB:0)(NW:33592)
+<5>[  167.659199] (0)[414:pnpmgr][Power/GPU_DVFS] disable GPU DVFS: g_gpufreq_dvfs_disable_count = 1
+<7>[  167.676132] (1)[5788:kworker/u16:6]binder: binder_flush: 7254 woke 2 threads
+<6>[  167.677330] (1)[7269:Binder_2]name:dev/ashmem/dalvik-main space unmap vm_start 7f9688d000  end: 7f9688e000
+<7>[  167.680768]-(1)[7254:main][7254:main] sig 3 to [7262:Signal Catcher] stat=S
+<6>[  167.683992] (0)[6890:hif_thread][wlan] DRIVER OWN
+<7>[  167.702499]-(0)[6719:opjohnwu.magisk][6719:opjohnwu.magisk] sig 11 to [6719:opjohnwu.magisk] stat=R
+<6>[  167.746711] (0)[6889:tx_thread][wlan] RX EVENT: ID[0x11] SEQ[0] LEN[12]
+<6>[  167.746728] (0)[6889:tx_thread][wlan] NAF=0,0,0
+<7>[  167.783624]-(0)[7274:magiskd][7274:magiskd] sig 17 to [6799:magiskd] stat=S
+<7>[  167.785238]-(0)[7275:magisk][7275:magisk] sig 17 to [6750:libbusybox.so] stat=S

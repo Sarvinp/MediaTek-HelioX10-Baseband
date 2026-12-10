@@ -1,0 +1,13 @@
+The evidence points to a modem/RIL initialization failure, not merely poor network coverage:
+
+gsm.version.baseband is empty.
+ro.baseband is unknown.
+gsm.sim.state is NOT_READY.
+gsm.network.type is Unknown.
+mServiceState=3 indicates out of service in telephony-registry.txt, line 9.
+Signal strength is 99, meaning unknown/invalid, in telephony-registry.txt, line 11.
+radio-after-boot.txt, from approximately line 55 onward, repeatedly reports that RILD initialization has not completed.
+kernel-after-boot.txt, including lines 7, 73, and 119, shows repeated mtk_agpsd writes to ttyC2 with md_s=1, but no clear modem-ready or successful initialization message.
+The NOT_READY SIM state is probably a consequence of the RIL/modem not starting. This does not currently look like a simple SIM or carrier-registration problem.
+
+Also, the matching SHA-256 proves that the patched file was copied correctly, but it does not prove that the modem firmware accepted it or that /system/etc/firmware/ is the actual firmware source used by the modem loader.

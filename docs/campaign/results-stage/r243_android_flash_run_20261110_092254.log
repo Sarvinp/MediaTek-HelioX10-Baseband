@@ -1,0 +1,17 @@
+[STEP] PC-side payload re-hash
+[OK] r243.img 64c6f18748d3df2d897ee705adf2c134
+[OK] DB fb94cf1e6a8802ebad848dcab016ac2a
+[STEP] device guard: Android up
+[OK] Android up
+[STEP] stage payloads
+[OK] staged to /sdcard/hermes_r243/
+[STEP] CAPTURE PRE-STATE FIRST (rollback evidence)
+[OK] boot p40 prefix (8704000B) captured
+[WARN] prestate pull failed (kept on /sdcard)
+[OK] pre-state pulled to modem-ver-243/prestate_pull_20261110_092254/
+[STEP] write r243 img (su dd, file-level)
+[OK] img readback EXACT 64c6f18748d3df2d897ee705adf2c134
+[STEP] write PAIRED DB
+[OK] DB readback EXACT fb94cf1e6a8802ebad848dcab016ac2a
+[STEP] sync + marker + reboot (user flash order 09:5x)
+[OK] writes verified - rebooting into r243 life

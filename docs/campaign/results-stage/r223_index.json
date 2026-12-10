@@ -1,0 +1,44 @@
+{
+  "phase": "phase-298-r223-targeted-guard",
+  "folder": "D:/htc-modem/modem-ver-223/",
+  "claimed_by": "opencode",
+  "claimed_at": "2026-11-08 (INBOX top 18:3x dispatch; CLAIMED_phase298.txt)",
+  "dispatch_context": "r222 0bd92905 capture decisive: code1=21 (faulted dst=0x15 EXACT), code2=0 (faulted r2 consumed); r220 FAR=0x15 combined -> phase-296 census selected C3 errc_mob_imim_sby_set_mim_tbl @0x2560FC (claimed dst=mla+0xe0+0x15 wraparound)",
+  "outcome": "T1 STOP: decode CONTRADICTS the C3 model. NO r223.img, NO make_r223.py/verify_r223.py (dispatch STOP law: 'if decode contradicts C3, STOP + document + options card - do NOT improvise'). T2/T3 MOOT, not executed.",
+  "t1_verdict": {
+    "shape_present": true,
+    "shape_detail": "mla r0,r9,r5,r8 (r9=0xd4 const, r5 bounded 0..7 by bls guard, r8=caller table base) + 4 pre-stores [r0,#0xe8/0xea/0xec/0xed] + adds #0xe0 + cbnz + adds #0x15 + movs #0x3f + blx #0x3fac30",
+    "family_identity": "0x3FAC30 = ARM ldr pc -> 0x70038DE8 __wrap_memcpy family (MEMCPY, not memset - census card imprecision)",
+    "site_placement": "function [0x25607C,0x256128) and call site [0x2560FC,0x256100) DISJOINT from 135/15EPHY/387/529 walls + capture cave 0x30BEC..0x30C64 (checker gate 9)",
+    "arithmetic_ground_truth": "dst==0x15 => M==0xFFFFFF20 (phase-296 card constant 0xFFFFF720 falsified: 0xFFFFF720+0xF5=0xFFFFF815, no wrap)",
+    "contradiction": "with M=0xFFFFFF20 the four pre-stores execute BEFORE the family call at VAs 0x8/0xA/0xC/0xD (page 0); r220 FAR=0x15 permission fault proves page 0 non-writable => first fault would be FAR=0x8 with abort-r0=0xFFFFFF20 => r222 would print code1=4294967072, measured 21; page-0-writable counterfactual => no fault at all",
+    "escape_routes": "ZERO branch edges into tail [0x2560F0,0x256100) (payload 9MB + function capstone + fnraw); sole edge into block = guarded bls 0x2560C6->0x2560D6; ZERO literal/jump-table words into [0x2560D6,0x256100)",
+    "verdict": "C3 EXONERATED - measured (FAR=0x15, family-entry r0=0x15, r2 consumed) unreachable through this function under any M or entry route"
+  },
+  "options_card": {
+    "A": "RECOMMENDED r224 wrap-entry capture (ONE delta class on r222 base 0bd92905): 4B ARM b-trampoline at __wrap_memset/__rt_memset 0x70038F48 head (displaced: and r3,r1,#0xff / mov r1,r2) into dead-cave wrapper cmp r0,#0x1000 / bhs pass / kal_fatal(code1=r0=dst, code2=LR=CALLER RETURN) / pass. Datum law: Thumb veneer 0x3FA3D0 -> 0x70038F48 is ldr pc = LR-preserving, so at wrap entry task LR = the Thumb caller's return address -> symtab names the site; r225 targeted guard then evidence-based. Risks: global hot path trampoline byte-exactness; ARM-direct __aeabi_memset callers bypass (U-298-2); INTSRAM-file region class new but mechanically identical byte surgery (PT3 off 0x768000)",
+    "B": "FALLBACK r224-simple: 2B swap in existing 32B cave (mov r1,r8 -> mov r1,r9) prints faulted LR_abt = faulting-insn+4 = family-internal PC; worker identity only, does NOT name the caller",
+    "C": "PAUSE on r222 0bd92905 + DB 1ca5dce3 (capture keeps cycling, zero new info per cycle)"
+  },
+  "residual_unknowns": [
+    "U-298-1 actual faulting family caller unnamed (loaded/indirect dst class or site outside the phase-296 +0x15 census); r222 datums stand",
+    "U-298-2 ARM-direct callers into __aeabi_memset 0x70038F68 bypass the wrap entry (evade option-A capture)",
+    "U-298-3 caller's original length argument obtainable only at wrap entry (r2), spent in favor of LR in option A"
+  ],
+  "laws": {
+    "device_contact": "ZERO (phone untouched on r222 0bd92905 + DB 1ca5dce3)",
+    "server_contact": "ZERO this phase (all local on r219.elf 27e6aa3a + r222.img 0bd92905)",
+    "builds": "none",
+    "tree_writes": "none",
+    "rollback_anchors": "r219b f85ff9a545907e10f36040ca5f7a5d57 + DB 1ca5dce3; r220 feebb97d one-swap; r222 staging /sdcard"
+  },
+  "deliverables": {
+    "REPORT.md": "this phase (STOP + options card)",
+    "index.json": "this file",
+    "offline_check_phase298.py": "checker",
+    "scripts": ["t1_decode_2560fc.py", "t1_wrap_entry_decode.py"],
+    "artifacts": ["t1_decode_2560fc.txt", "t1_wrap_entry_decode.txt"],
+    "logs": ["00_md5s.txt"],
+    "not_delivered_by_law": ["r223.img", "make_r223.py", "verify_r223.py"]
+  }
+}

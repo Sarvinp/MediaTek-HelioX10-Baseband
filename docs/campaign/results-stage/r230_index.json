@@ -1,0 +1,64 @@
+{
+  "phase": "phase-305-r229-dcl-sim-assert-rca",
+  "folder": "D:/htc-modem/modem-ver-230",
+  "date": "2026-11-08",
+  "executor": "opencode (zai/glm-5.3-flash)",
+  "phase_type": "ANALYSIS-ONLY RCA + OPTIONS CARD (no build delivered; analysis-only DONE per dispatch, phase-296 precedent)",
+  "device_state": {
+    "img_on_device": "r228.img 06997396b24e8e1f487491132718d51e",
+    "paired_db": "1ca5dce3 UNCHANGED",
+    "device_contact": "ZERO (no adb/COM/reboots this phase)"
+  },
+  "server": {
+    "mode": "READ-ONLY (find/grep/sed/nl/nm/cat only; no tree writes; no builds)",
+    "tree": "/root/MediaTek-HelioX10-Baseband/(FDD)MT6795.MOLY.LR9.W1423.MD.LWTG.MP.V24"
+  },
+  "live_signature": {
+    "exception": "type(5):ASSERT filename=dcl_sim.c line=740 para0=0 para1=0 para2=0, ee=23d/23f",
+    "evidence": "agent-bridge/soak-r228/d1..d5.txt (5/5 files carry full signature; checker-verified)",
+    "first_event": "kernel t=127.579s (d1); WDT reset pairs ~11.5s apart; re-lives assert ~10-11s after MD restart",
+    "negative_discriminator": "DclSIM_Control NULL-handle print 'Invalid handle param' ABSENT in soaks -> handle NON-NULL at assert"
+  },
+  "t1_variant_pin": {
+    "linked_variant": "driver/devdrv/usim/src/dcl_sim.c",
+    "evidence_1_elf_string": "assert calls pass r1 = VA 0x6D4E5E = 'driver/devdrv/usim/src/dcl_sim.c' (r219.elf pool 0x109F7C/0x109F80)",
+    "evidence_2_line_constants": "ELF mov.w r2,#0x2E4/0x2E8/0x2F0 = 740/744/752 == devdrv/usim ASSERT(0) lines 740/744/752 (nl+sed transcript logs/t1_server_line_slices.txt); storage/sim line 740 = prRst assignment (NOT an assert, excluded); INBOX '747/755 neighbors' off by 3 vs tree - ELF constants authoritative",
+    "evidence_3_build_link": "make/module/driver/devdrv/usim.mak SRC_LIST; build/LCSH6795_LWT_L/LWG/bin/dep/devdrv.dep:345 dcl_sim.obj <- driver/devdrv/usim/src/dcl_sim.c; nm libdevdrv.a dcl_sim.obj exports DclSIM_Control + 11 DCL_SIM_CTRL_API_*",
+    "constants": "SIM_RESOURCE_HEAD 0x5a5a5a5a (:220) / SIM_RESOURCE_TAIL 0xa5a5a5a5 (:221) / SIM_RSC_HANDLE_UDEF 0xffffffff (:223) == ELF guard compares b3f15a3f/b3f1a53f"
+  },
+  "t1_chain": {
+    "DclSIM_Control": "0x109EFC|1 sz 0x8C; NULL->print+return -6; guards @+0x00/+0x18 -> ASSERT(0) LINE 740 (observed); UDEF -> 744; cmd>10 -> 752; dispatch DclSIM_APITbl 0xF277CEC0",
+    "pool": "simResource[5] BSS 0xF295B86C sz 0x8C (0x1C/rec); fgSIMInit 0xF295B8F8; dclSimArb(sem) 0xF295B8FC; usim_cb 0xF295B900",
+    "initialize": "0x109D60 sole caller Drv_Init_Phase2 @0x104D6E; calls sim_init_all_cb @0x109DA8 (sanity 1 caller); NOTE fgSIMInit never set TRUE (source anomaly, benign for guards)",
+    "open": "0x109DC8; dev==DCL_SIM=0x1401 (dcl.h:532-533); returns &simResource[i] / INVALID(-1) / NONE(0); SOLE caller sim_al_reset @0x4F475C; result stored UNCONDITIONALLY to ctx->sim_hd (+0x484, sim_private_struct.h:613); gate is_sim_hd_valid (+0xA64, :686)",
+    "control_callers": "exactly 6 BL: the sim_driver_*_api wrappers cmd 0/1/3/6/8/9 @0x4F1C76/9E/B8/D2/D36/DBE; cmd value uniquely identifies wrapper at runtime",
+    "assert_candidate_chain": "sim_initialization @0x4E3E94 bl sim_get_ps_info -> movw r3,#0xA01 (2563) @0x4E3E98 -> unconditional fall-through @0x4E3F58 -> bl sim_al_queryspeed @0x4E3F5A -> bl sim_driver_get_speed_api @0x4F1D48 -> ldr r0,[ctx+0x484] @0x4F1D30 cmd=8 -> bl DclSIM_Control @0x4F1D36 -> ASSERT 740"
+  },
+  "t2_verdict": {
+    "answer": "(a) CAUSED by the r228 2563 graceful return; (b) independent-upstream-defect REFUTED as primary",
+    "reach_level": "pre-r228 builds (pulls-218 r218/r219b, soak-r226) show ZERO type(5)/dcl_sim ever - every MD life died at the hook's NULL-arg sim_read_service_table (first fire t=33.3s r226; pulls-218 captures late-attached at t~297.6 so their t~306 type(4) pairs are MID-CYCLE); r228 lets the MD survive past the hook stage -> DCL Control stage first-ever live execution at t=127.6s",
+    "mechanism_level": "NULL-ctx body of sim_get_ps_info now RUNS: this_sim=arg1 (mov r4,r1 @0x4E391A); memcpy(sl+5, r4+0x490, 9) @0x4E3A04 (reads VA 0x490 IMAGE bytes as fake IMSI); ldrb [r4+0x480] @0x4E3A08; five 0x4DF948 posts with r3=NULL @0x4E3A8E et al.; VA 0x0..0x7506F8 is MAPPED PT_LOAD -> derefs do NOT fault (VA0x484 word=0xF1B24270, VA0x490=0x68212C04, non-zero image bytes); bogus ctx/slot/IMSI reaches sim_al_reset/wrappers -> [ctx+0x484] loads non-null garbage -> DclSIM_Control guard fail -> exactly line-740/para000/no-print/no-abort (all four observed properties; alternatives excluded: 0->-6+print, -1->abort, fresh record->no assert, UDEF->744)",
+    "honest_limit": "WHICH wrapper first carries the bogus handle statically undecidable (closed libsim dynamic dispatch; zero static callers/literal pointers); sim_initialization->queryspeed is the only NEWLY-REACHED Control path and primary suspect; runtime datum = one capture away (T3-B)"
+  },
+  "t3_options_card": {
+    "B_rank1_capture": "redirect DclSIM_Control guard-fail join 0x109F2C to a dead-cave stub: code1=r4(handle), code2=r5(cmd - uniquely names the wrapper), via kal_fatal_error_handler_int 0x37CA50 (r226-proven printable class-21, code1/code2 verbatim), then b.w back to 0x109F2C so the original assert still fires (behavior preserved, datum re-prints each WDT cycle); est ~24-32B; CAVE LAW: phase-301 window [0x30C40,0x30C64) consumed by W2+W3 with ~8B slack -> FRESH deadness census on r228 base REQUIRED, else STOP -> C; expected reads: code2=8 confirms queryspeed chain; code1 small-VA => NULL+K sub-path, BSS-ptr => ctx/record corruption, 0xF295B8xx => simResource record corrupted after real open; ONE delta class on r228 base 06997396, verify_r229 19-check law, img r229.img",
+    "A_not_offered": "no concrete byte-level ROOT fix exists yet; the 2563-join queryspeed-skip (beq @0x4E3EA4 / b @0x4E3EAE -> pop @0x4E3F5E) would suppress THIS assert but leaves the NULL-ctx cascade (fake-IMSI memcpy @0x4E3A04 + NULL posts) live -> next wall; re-offer only after B names the first corrupter",
+    "C_fallback": "keep r228: Android stable, ZERO 3661119, r226 capture cycle eliminated; cost: MD WDT-cycles ~300s, SIM NOT_READY, baseband EMPTY",
+    "recommendation": "B, adjudicate next fix on its capture; this phase closes ANALYSIS-ONLY"
+  },
+  "verification": {
+    "offline_gate": "offline_check_phase305.py rc=0 58/58 PASS ALL (one-shot transcript logs/offline_check_phase305.out.txt; CHECKER-LAW honored: re-executes pyelftools/capstone decodes + raw soak/dmesg greps + saved raw server transcripts; self-cite ban - zero citation of REPORT.md/STATUS.md)"
+  },
+  "rollback_anchors": {
+    "r219b": "f85ff9a545907e10f36040ca5f7a5d57 + DB 1ca5dce3",
+    "r226": "de22ce719f27b0006b120772c032757c /sdcard/r226_staging.img (one-swap fallback)",
+    "r228": "06997396b24e8e1f487491132718d51e ON DEVICE",
+    "paired_db": "1ca5dce3 UNCHANGED"
+  },
+  "residual_unknowns": [
+    "U-305-1 exact bogus-handle VALUE at the 740 assert (code1 datum) - one capture away",
+    "U-305-2 which wrapper/handler first carries the bogus handle (code2/cmd datum names it)",
+    "U-305-3 exact first-writer of the DCL-visible corruption inside the NULL-ctx cascade (decidable after U-305-1/2)",
+    "U-305-4 whether DclSIM_Open ever succeeded in the asserting MD life (record-corrupted vs never-opened sub-case; capture discriminates)"
+  ]
+}

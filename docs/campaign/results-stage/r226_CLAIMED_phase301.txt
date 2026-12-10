@@ -1,0 +1,19 @@
+CLAIMED_phase301.txt
+====================
+
+Phase   : phase-301-r225-sim-entry-guard (INBOX 2026-11-08 20:4x TOP dispatch)
+Folder  : D:/htc-modem/modem-ver-226/
+Claimed : 2026-11-08 20:5x by opencode (zai/glm-5.3-flash session)
+Base    : D:/htc-modem/modem-ver-224/r224.img md5 c396cd05f5e6d13c9d53e293a4c15c76
+          (ON DEVICE + /sdcard staging)
+Decode  : D:/htc-modem/modem-ver-219/r219.elf md5 27e6aa3a3618f75cf66c61eebd9a0e8e
+Deliver : r225.img (make_r225.py + verify_r225.py + REPORT.md + index.json +
+          offline_check_phase301.py + logs/00_md5s.txt + STATUS append)
+Scope   : EXACTLY ONE new delta class on r224 = entry-guard on
+          sim_read_service_table 0x4E2279|1 (cmp r0,#0x1000 / bhs pass /
+          capture code1=r0 + code2=LR via kal_fatal 0x37CA50|1 / pass executes
+          displaced 8B then returns to entry+8). Wrapper first candidate =
+          spare [VA 0x30C40, 0x30C64); fresh deadness census REQUIRED; if it
+          cannot fit or deadness fails: STOP + options card.
+Laws    : zero device contact, server READ-ONLY, no tree writes, every claim
+          cites real tool output. PAIRED DB unchanged 1ca5dce3 (payload-only).

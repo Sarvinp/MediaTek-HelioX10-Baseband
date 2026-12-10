@@ -1,0 +1,58 @@
+[SUPERSEDED - DRAFT-HOLD 2026-11-11: r260 clearance REVOKED by user directive. DO NOT EXECUTE. See modem-ver-261/ + PHASE-361-STATUS.md]
+FLASH_CLEARANCE — r260 (phase-360 Package A: PA-CONFIG stock transfer) — DRAFT for Hermes
+=========================================================================================
+STATUS: build+proof complete; NO flash performed by opencode. Hermes flashes per standing law.
+
+DELIVERABLES (modem-ver-260/, local md5s re-verified end-to-end)
+  modem_1_lwg_n.img        31d25b404c651601333337d89054162c  9001400 B
+  PAIR DB                  BPLGUInfoCustomAppSrcP_MT6795_S00_1_1506V24P59_2508_1112_HTW_1_lwg_n.stock
+                           5353d505bee56ff8e70e47a8fd96d09f  7973673 B (STOCK HTW DB — anchors-pair)
+  r260.payload.mdbin       ea3236902e1d764f33c35fd7a26ee7eb  9001100 B
+  r260.elf                 102cd919c9dbc3c574bf830846151734  14814272 B
+  PACKAGE-A.md / REPORT (phase-360-stock-transfer-map/) / offline_check_phase360.py rc=0 (23 PASS / 0 FAIL)
+CONTAINER LAW: img = hdr64 + payload + tail236; donor envelope = FLASH-VERIFIED r253.img 89b2bfeb
+  (hdr64+tail236 verbatim, @0x3C=8994188); img==hdr+payload+tail byte-exact (checker C2-C5).
+
+PRESTATE GATE (S0 — verify on device BEFORE write, toolbox md5)
+  - current img == 89b2bfeb (r253 life, device-anchored per STATUS 06:2x) and DB == 5353d505.
+  - If prestate differs: STOP, record, do not flash.
+
+FLASH SEQUENCE (Hermes-only, standing law)
+  1. adb push img to /data/local/tmp, on-device md5 EXACT 31d25b40... before write.
+  2. root chain (proven form): su -c (fully inner-quoted): rm -f modem partition file; dd bs=1048576;
+     chmod 644; sync — one chain (bare su -c multi-token elevates only first token under MSYS).
+  3. md5 readback EXACT x2. DB target == on-device (5353d505 already resident) => DB NOT re-written
+     per duplicate-write guard.
+  4. COLD reboot (setprop sys.powerctl reboot). Capture armed BEFORE reboot per boot_capture law.
+  5. Verdict at /proc/uptime >= 600s per PLAN sec 5 three-verdict system (below).
+
+CHMOD 644 LAW: dd-created /system files MUST be 644 (phase-356 tooling law — 0600 wedges mdinit).
+
+EXPECTED SIGNATURES (r260 vs r253 life)
+  S1 PA-CONFIG SERVE-FLIP (the consumption proof — PLAN sec 5 requirement):
+     post-boot CALIBRAT EL2U_001 md5 == 0444c486... (stock-class 0444c4868ca5b3d398054916c8804546)
+     or equivalent stock-class EL2T/2U/2V/2W _00x records appear (regen writes new defaults at
+     the served verno): EL2T-class 4d42203a, EL2V-class 18a5eab8, EL2W-class 87c8605f.
+     ABSENCE of any stock-class PA-CONFIG record after boot = serve never saw the new defaults =
+     INCONCLUSIVE (consumption not proven).
+  S2 :135 verdict classes (the single-variable readout):
+     - Limited PASS route: :135 (0,1,3) class CHANGES/dies AND 3661119 stays ZERO AND md_s=4 stable
+       AND (SIM init progress beyond r253 class = bars/registration appearing).
+     - FAIL: any NEW assert family, or 3661119 returns, or FAIL-BOOT (md_s=1 wedge) => anchors
+       r206b cbddd922 + 5353d505 restore law.
+     - INCONCLUSIVE: :135 byte-identical AND S1 flip ABSENT (serve never consumed the transfer).
+       Note: :135 byte-identical WITH S1 flip present = content changed, consumption proven,
+       wall NOT moved => FAIL-class for this package (bank; Package B next).
+  S3 :387/:529 stay ZERO (r247 CW law; r253 already zero).
+  S4 MT3K family untouched (r253 serve law); MT77/MT80/MT79/MT3S untouched-class law.
+  S5 EL31-family quiet law: 16155c32/13cae8e6 baseline md5s unchanged (Package A does not touch
+     the EL1_MIPI EVENT family).
+ROLLBACK: r206b cbddd922 + stock DB 5353d505 (byte-exact anchors, proven restore path).
+STOP RULES: S0 prestate mismatch = no flash; any FAIL-BOOT = anchors restore immediately;
+  mid-flash md5 mismatch = re-push once, then STOP.
+
+PLAN SEC 5 VERDICT CARD (to be filled by Hermes post-flash)
+  [ ] Limited PASS  = S1 flip + :135 changed/died + zero 3661119 + md_s=4 + no new family
+  [ ] FAIL          = :135 byte-identical WITH S1 flip consumed (wall internal to synthesis)
+                      or any new assert family or 3661119 return
+  [ ] INCONCLUSIVE  = :135 byte-identical WITHOUT S1 flip (serve never consumed the transfer)

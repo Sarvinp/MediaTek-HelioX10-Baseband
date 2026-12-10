@@ -1,0 +1,50 @@
+{
+  "phase": "phase-296-r221-write-dst-fix",
+  "folder": "D:/htc-modem/modem-ver-221/",
+  "claimed_by": "opencode",
+  "claimed_at": "2026-11-09 02:02 UTC",
+  "dispatch": "INBOX.md top 2026-11-08 17:2x",
+  "outcome": "ANALYSIS-ONLY: T1 cannot statically name the faulting site; T2 NOT executed; no r221.img per dispatch law (blind-patch bar, phase-294-A precedent)",
+  "fault_model": {
+    "far": "0x15",
+    "dfsr": "0x80D (SD=1 WnR=1 write permission fault, short descriptor)",
+    "class": "memset-family WRITE, dst = zero base + small constant (0x00-0x40 window, prime 0x15)",
+    "r219b_code2_datum": "0x70038F60 = __rt_memset+0x18 (pop {r0,lr}); LR-datum reading recorded as U-296-1"
+  },
+  "t1": {
+    "census_sites": "5465 Thumb + 103 ARM bl/blx into 26-entry memset/memclr/memcpy family (veneer-aware)",
+    "literal_near_null_hits": "130 pattern -> 0 confirmed / 130 rejected by capstone ground-truth",
+    "movw_class": 0,
+    "computed_base_plus_0x15": {
+      "total": 7,
+      "stack_excluded": 2,
+      "object_base": 5,
+      "first_write_consistent_with_far_0x15": ["C3 errc_mob_imim_sby_set_mim_tbl 0x2560FC (wraparound arithmetic, closed liberrc.a)"],
+      "smaller_first_write_contradictions": ["C1 0x1BF98A", "C2 0x1DC066", "C4 0x276CA4", "C5 0x39324A"]
+    },
+    "unnameable_class": "pointer-loaded dst (ldr r0,[rX]) + blx-register indirect family calls",
+    "verdict": "NOT STATICALLY NAMEABLE"
+  },
+  "options_card": {
+    "A": "RECOMMENDED r221 faulted-register capture variant: one delta class on r220 base, extend cave in same dead region UL1D_MIPI_MetaGetTpcCW 0x30BEC..0x30C68 (120B capacity), print faulted-task r0 (dst pointer) + second datum through the r220-proven verbatim-decimal code1/code2 channel",
+    "B": "blind NULL-guard C1..C5: REJECTED BY LAW",
+    "C": "pause on r220 feebb97d + DB 1ca5dce3"
+  },
+  "wall_region_check": "all enumerated candidate addresses disjoint from 135/EPHY/387/529/1211 wall regions (checker gate)",
+  "residual_unknowns": ["U-296-1 r219b code2 datum semantics (closed code; LR reading = inference)", "U-296-2 faulted dst runtime value (literal vs base+0x15 vs wraparound)", "U-296-3 blx-register indirect family calls uncensused"],
+  "laws": {
+    "device_contact": "ZERO",
+    "server_contact": "READ-ONLY grep/ls/find (evidence/t1_tree_grep.txt)",
+    "builds": "none",
+    "r220_base_untouched": "feebb97d95391a33f5b917deead3347c"
+  },
+  "deliverables": {
+    "REPORT.md": "this phase",
+    "index.json": "this file",
+    "offline_check_phase296.py": "checker",
+    "scripts": ["p296_t1_nearnull_census.py", "p296_t1_verify.py"],
+    "artifacts": ["t1_nearnull_census.txt", "t1_verify_windows.txt", "t1_candidates_0x15.txt", "t1_movw_scan.txt"],
+    "evidence": ["t1_tree_grep.txt"],
+    "not_delivered_by_law": ["r221.img", "make_r221.py", "verify_r221.py"]
+  }
+}

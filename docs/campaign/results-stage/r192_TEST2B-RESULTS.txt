@@ -1,0 +1,60 @@
+[2026-10-26T07:53:07.722609] === Test 2b: MDLogger + Deep CCCI Probe ===
+[2026-10-26T07:53:07.722635] 
+--- MDLogger services ---
+[2026-10-26T07:53:07.774011] emdlogger1 status: running
+[2026-10-26T07:53:07.815299] mdlogger status: 
+[2026-10-26T07:53:07.859975] ccci_mdinit: running
+[2026-10-26T07:53:07.859992] 
+--- Attempt MDLogger enablement (setprop, non-destructive) ---
+[2026-10-26T07:53:11.155379] mdlogger.Running after set: 1
+[2026-10-26T07:53:12.711415] Set ccci debug properties
+[2026-10-26T07:53:12.711446] 
+--- Kernel debug interfaces ---
+[2026-10-26T07:53:12.832713] Debug FS: aat
+
+boot
+
+debug
+
+kcfg_setting
+
+md_en
+
+mdsys1
+
+version
+
+
+[2026-10-26T07:53:13.574983] 
+--- ccci_monitor read ---
+[2026-10-26T07:53:13.693115] Monitor: 
+[2026-10-26T07:53:13.693135] 
+--- Modem state via ccci_mdinit ---
+[2026-10-26T07:53:13.984657] CCCI processes: running
+
+root      96    2     0      0     005573f8 00000000 S ccci_ipc_3
+
+root      97    2     0      0     005573f8 00000000 S ccci_ipc_5
+
+root      98    2     0      0     005561c8 00000000 S ccci_ctrl
+
+root      99    2     0      0     005561c8 00000000 S ccci_sys
+
+root      100   2     0      0     005561c8 00000000 S ccci_poll
+
+system    397   1     2544   1236  005523d0 f739c278 S /system/bin/ccci_mdinit
+
+radio     6372  1     1628   748   005523d0 f73aa278 S /system/bin/ccci_fsd
+
+
+[2026-10-26T07:53:13.984727] 
+--- ttyC0 extended probe ---
+[2026-10-26T07:53:32.385927] ttyC0 extended: OPEN_OK
+
+CAPTURED_BYTES: 0
+
+
+[2026-10-26T07:53:32.386009] 
+--- EMDLogger buffer ---
+[2026-10-26T07:53:33.727366] MTK log dir: aee_exp_backup
+

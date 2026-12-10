@@ -1,0 +1,48 @@
+{
+  "phase": "phase-299-r224-wrap-entry-capture",
+  "date": "2026-11-08",
+  "executor": "opencode",
+  "deliverable": {
+    "img": "r224.img",
+    "md5": "c396cd05f5e6d13c9d53e293a4c15c76",
+    "size": 9001272,
+    "base": "modem-ver-222/r222.img",
+    "base_md5": "0bd92905fe4367bdf7c54f75fc0907f0",
+    "delta_class": "ONE: entry-guard trampoline @VA 0x70038F48 (8B ldr pc absolute-literal veneer) + 52B ARM wrapper in proven-dead spare [VA 0x30C0C, VA 0x30C64)",
+    "diff_bytes": 60,
+    "windows": {
+      "W1_trampoline": {"va": "0x70038F48", "img": [0x789684, 0x78968C], "bytes": "04f01fe5040c3070", "semantics": "ldr pc,[pc,#-4]; .word 0x00030C0C"},
+      "W2_wrapper": {"va": "0x30C0C", "img": [0x30C4C, 0x30C80], "size": 52, "semantics": "push r4 / mrs r4,APSR / cmp r0,#0x1000 / bhs pass / mov r1,lr / blx kal_fatal(0x37CA50|1) code1=r0=dst code2=LR=caller / b . unreachable / msr APSR_nzcvq,r4 / pop r4 / and r3,r1,#0xff / mov r1,r2 / ldr pc,[pc,#-4] -> 0x70038F50"}
+    }
+  },
+  "t1_facts": {
+    "elf": "modem-ver-219/r219.elf",
+    "elf_md5": "27e6aa3a3618f75cf66c61eebd9a0e8e",
+    "displaced_pair": ["and r3,r1,#0xff @0x70038F48", "mov r1,r2 @0x70038F4C"],
+    "internal_call": "bl @0x70038F5C -> _memset_8 @0x70038F7C",
+    "aeabi_memset": "0x70038F68 tail-b worker, 0 static call routes (U-298-2 resolved: 0 static)",
+    "routes": {"veneerA_0x3FA3D0": 3666, "direct_blx_0x70038F48": 20, "mid_entry_0x70038F4C": 0, "aeabi": 0, "worker_direct": 2_internal_only, "literal_xrefs": ["0x3FA3D4", "0x3FB118"]},
+    "lr_model": "HOLDS - trampoline+veneers never write LR; task LR at entry = caller return; no STOP",
+    "reachability": "VA delta 0x7000833C = 1.750 GiB >> +-32MB; bare b impossible; ldr pc absolute veneer REQUIRED; img-file delta 7.35MB trap documented (VA-space is what counts)",
+    "fall_in": "NONE (bx lr terminator 0xE12FFF1E @0x70038F44)",
+    "img_packing_law": "PT0@0x40 + PT1@0x750738 + PT3@0x75073C; 4/4 unique byte signatures; trampoline img offset 0x789684",
+    "disjointness": "ALL True vs walls 135/15EPHY/387/529 + 0x2560FC site + vector pool + r222 cave payload",
+    "worked_example": {"site": "blx 0x3FA3D1 @0x1DC8E2 (emm_errc_data_req_adt_translator+0x1E)", "code2_decimal": 1951975, "decoded": "0x1DC8E6 -> emm_errc_data_req_adt_translator+0x22"}
+  },
+  "expected_soak_read": "type(6) fires with code1=21 (dst=0x15 invariant) + code2 = Thumb .text VA|1 -> symtab names the faulting memset caller for r225 targeted guard; type(6) gone entirely = wrap-entry-specific anomaly (document+adjudicate); other code1 = fault moved (adjudicate; first suspect U-299-1 aeabi bypass)",
+  "residual_unknowns": {
+    "U-299-1": "runtime-computed/indirect calls into __aeabi_memset/_memset_8 bypass the guard (0 static routes; runtime indirection not excludable)",
+    "U-299-2": "printed exception classification of the new fatal path (kal_fatal direct vs data-abort cycle)",
+    "U-299-3": "img packing law beyond PT3 (0x200B slack in filesz sum) - untouched regions, limitation recorded"
+  },
+  "rollback": {"r219b": "f85ff9a545907e10f36040ca5f7a5d57", "db_paired": "1ca5dce3 (UNCHANGED, payload-only law)", "r220_staging": "feebb97d95391a33f5b917deead3347c", "r222_on_device": "0bd92905fe4367bdf7c54f75fc0907f0"},
+  "files": {
+    "make_r224.py": "see logs/00_md5s.txt",
+    "verify_r224.py": "14-check law ALL PASS rc=0",
+    "offline_check_phase299.py": "one-shot transcript cited in STATUS after ALL writes",
+    "scripts/t1_decode_r224.py": "T1 decode + census + reachability + disjointness + worked example",
+    "scripts/probe_img_layout.py": "img packing law derivation",
+    "scripts/probe_msr_encoding.py": "capstone encoding ground truth (msr APSR_nzcvq = E128F004)"
+  },
+  "laws": "zero device contact; zero server contact; every claim cites real tool output"
+}

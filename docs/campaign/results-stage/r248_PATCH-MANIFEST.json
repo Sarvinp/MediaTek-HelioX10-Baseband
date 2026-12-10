@@ -1,0 +1,42 @@
+{
+  "phase": "phase-346-r248-ephy135",
+  "route": "SERVER TREE LIB PATCH + FULL REBUILD (S3 law; r211n validator-success precedent scoped to :135)",
+  "file": "mtk_rel/LCSH6795_LWT_L/LWG/lib/libephy.a",
+  "pre_md5": "a64961ae577b566b9b4d3903604c4894 (preserved as libephy.a.orig-346; == phase-319 local artifact copy)",
+  "post_md5": "84875ae5fc1fa736b1bf5e0808324f2f",
+  "edit_kind": "exact-byte patch x1: member ephy_rf_error_check.obj .text.EPHY_ErrorCheck_TRx_Event_Type head (obj 0x130, archive abs 0x24ba2) 07b5 -> 7047 (bx lr); archive diff = exactly 2 bytes",
+  "mechanism": "EPHY_ErrorCheck_TRx_Event_Type (= ephy_rf_error_check.c line 135 validator) returns success immediately; pure reporter, callers never consume return (phase-321 sec 1.1); walk resumes at 0x1eb428 = next 12B outer row (skip-with-parity, r211n law)",
+  "linked_coordinates": {
+    "wrapper_VA": "0x001EC530",
+    "elf_file": "VA+0x8000 = 0x1F4530",
+    "payload": "VA = 0x1EC530",
+    "img": "VA+64 = 0x1EC570",
+    "call_site": "bl 0x1EC530 @VA 0x1EB424 in mipi_sch_trx_subband_evt_data_configure_process (only caller; census logs/04)"
+  },
+  "rebuild": {
+    "command": "PERL5LIB=\"$PWD:$PWD/tools/perl\" perl make.sh new",
+    "log": "/root/r248_new.log",
+    "gate": "Done. 2026/11/11 01:07:05 UTC; Check DB result: 0; zero error census",
+    "map_provenance": "0x001ec530 EPHY_ErrorCheck_TRx_Event_Type <- ./mtk_rel/LCSH6795_LWT_L/LWG/lib/libephy.a(ephy_rf_error_check.obj)"
+  },
+  "artifact_delta_vs_r247": {
+    "elf": "5 bytes: 2 patch (0x1F4530/31) + 3 ASCII build-stamp digits (0x89B164/66/67, timestamp 00:18->01:05)",
+    "payload": "8 bytes: 2 patch (0x1EC530/31) + 6 ASCII build-stamp digits (0x878EA4/A6/A7 version-info + 0x8957A4/A6/A7 CHECK_HEADER)",
+    "img": "8 bytes at payload offsets +64 (donor envelope hdr64+tail236 donor-verbatim, @0x3C=8994188)",
+    "adjudication": "all code/data byte-identical to r247; stamps are pure build metadata (logs/13)"
+  },
+  "not_shipped": {
+    "fresh_build_DB": "4e66bbd5f28ca2f21f07df751f90186f (embeds build timestamp; PAIR LAW ships fb94cf1e campaign pair per dispatch + phase-345 precedent)"
+  },
+  "binary_lineage_patches_NOT_carried": [
+    "r244 Gen_Data :387 nop @VA 0x476D00 (source build: :387 literal ARMED 40f28312 @0x476CFA)",
+    "r245 walk tolerant cave @VA 0x1EB3B8",
+    "r246 :529 bhi retarget @VA 0x3057A (source build: native bhi #0x305ce 28d8 @0x30578)",
+    "r243 23-row transplant (CW rows now stock via lte_custom_mipi.c source, bc591ee4)",
+    "phase-340 T4-B DFSR cave"
+  ],
+  "decision_basis": {
+    "option_a_data_fix": "NO-GO: check data = runtime .bss EVENT rows synthesized by closed lib from populated PA-CONFIG records; invariant to all falsified sources (phase-288 r211g/h/i/k + r215 factory + r247 fresh source); no tree table carries it",
+    "option_b_validator_bypass": "GO minimal: :135 only; census proof = r247 verdict probes (logs/01): :135 (0,1,3) is the ONLY assert class firing (3x+4x @8s cadence), zero 85/92/99/105/111/117/129/171/483/486/387/529/3661119/type(6), md_s=4 dominant"
+  }
+}

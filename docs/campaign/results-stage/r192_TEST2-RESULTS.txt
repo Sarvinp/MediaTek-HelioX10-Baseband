@@ -1,0 +1,119 @@
+[2026-10-26T07:52:15.508683] === Test 2: CCCI Debug Channel Probe ===
+[2026-10-26T07:52:15.545529] Phone uptime: 1353.37 1351.68
+[2026-10-26T07:52:16.885204] Modem MD5: 446572bf0c58e99cab6f7c77f8f9e78b  /syste
+[2026-10-26T07:52:16.885228] 
+--- Step 1: Device node inventory ---
+[2026-10-26T07:52:17.013651] CCCI/ttyC nodes:
+crw-rw---- radio    radio    184,   3 2026-10-26 17:59 ttyC0
+
+crw-rw---- radio    radio    184,   7 2026-10-26 17:59 ttyC1
+
+crw-rw---- radio    radio    184,   5 2026-10-26 17:59 ttyC2
+
+crw-rw---- radio    radio    184,   6 2026-10-26 17:59 ttyC3
+
+crw-rw---- media    media    184,   1 2026-10-26 17:59 ccci_aud
+
+crw-rw---- radio    radio    184,   4 2026-10-26 17:59 ccci_fs
+
+crw-rw---- radio    radio    184,  10 2026-10-26 17:59 ccci_imsa
+
+crw-rw---- radio    radio    184,   9 2026-10-26 17:59 ccci_imsc
+
+crw-rw---- radio    radio    184,  11 2026-10-26 17:59 ccci_imsdc
+
+crw-rw---- radio    radio    184,   8 2026-10-26 17:59 ccci_imsv
+
+crw-rw---- radio    radio    184,  12 2026-10-26 17:59 ccci_ioctl0
+
+crw-rw---- radio    radio    184,  13 2026-10-26 17:59 ccci_ioctl1
+
+crw-rw---- radio    radio    184,  14 2026-10-26 17:59 ccci_ioctl2
+
+crw-rw---- radio    radio    184,  15 2026-10-26 17:59 ccci_ioctl3
+
+crw-rw---- radio    radio    184,  16 2026-10-26 17:59 ccci_ioctl4
+
+crw-rw---- radio    radio    184, 100 2026-10-26 17:59 ccci_ipc_1220_0
+
+crw-rw---- radio    radio    184, 102 2026-10-26 17:59 ccci_ipc_2
+
+crw-rw---- radio    radio    184, 104 2026-10-26 17:59 ccci_ipc_4
+
+crw-rw---- radio    radio    184,  17 2026-10-26 17:59 ccci_it
+
+crw-rw---- radio    radio    184,  18 2026-10-26 17:59 ccci_lb_it
+
+crw-rw---- radio    radio    184,   2 2026-10-26 17:59 ccci_md_log_ctrl
+
+crw-rw---- radio    radio    184,   0 2026-10-26 17:59 ccci_monitor
+
+crw-rw---- radio    radio    184,  19 2026-10-26 17:59 ccci_rpc
+
+
+[2026-10-26T07:52:17.013700] 
+--- Step 1b: Process holders ---
+[2026-10-26T07:52:17.377380] FD holders:
+lrwx------ system   radio             2026-10-26 18:22 7 -> /dev/ccci_monitor
+
+lrwx------ media    audio             2026-10-26 18:22 17 -> /dev/ccci_aud
+
+lrwx------ gps      gps               2026-10-26 18:22 25 -> /dev/ttyC2
+
+lrwx------ radio    radio             2026-10-26 18:22 7 -> /dev/ccci_fs
+
+lrwx------ shell    system            2026-10-26 18:22 7 -> /dev/ccci_md_log_ctrl
+
+
+[2026-10-26T07:52:17.377407] 
+--- Step 2: CCCI channel enumeration ---
+[2026-10-26T07:52:17.420198]   /dev/ttyC0: MISSING
+[2026-10-26T07:52:17.459473]   /dev/ttyC1: MISSING
+[2026-10-26T07:52:17.499387]   /dev/ttyC2: MISSING
+[2026-10-26T07:52:17.543986]   /dev/ttyC3: MISSING
+[2026-10-26T07:52:17.591173]   /dev/ccci_md_init: MISSING
+[2026-10-26T07:52:17.623734]   /dev/ccci_ulog: MISSING
+[2026-10-26T07:52:17.658594]   /dev/ccci_md: MISSING
+[2026-10-26T07:52:17.695561]   /dev/ccci0: MISSING
+[2026-10-26T07:52:17.723192]   /dev/ccci1: MISSING
+[2026-10-26T07:52:17.723208] 
+--- Step 3: AT probe on accessible channels ---
+[2026-10-26T07:52:17.925911] Running probe script (non-destructive)...
+[2026-10-26T07:52:25.021281] Probe results:
+=== PROBING /dev/ttyC0 ===
+
+PORT_OPEN_OK
+
+RESPONSE:
+
+=== END /dev/ttyC0 ===
+
+=== PROBING /dev/ttyC2 ===
+
+
+[2026-10-26T07:52:25.021408] 
+--- Step 4: MDLogger availability ---
+[2026-10-26T07:52:26.416644] MDLogger: 
+
+
+[2026-10-26T07:52:26.416722] 
+--- Step 5: MTK debug properties ---
+[2026-10-26T07:52:26.559666] Debug properties:
+[debug.mdlogger.Running]: [0]
+
+[debug.mdlogger.log2sd.path]: [internal_sd]
+
+[init.svc.ccci_fsd]: [running]
+
+[init.svc.ccci_mdinit]: [running]
+
+[init.svc.emdlogger1]: [running]
+
+[ril.current.share_modem]: [1]
+
+[ro.sim_refresh_reset_by_modem]: [1]
+
+
+[2026-10-26T07:52:26.559747] 
+--- Step 6: CCCI filesystem interface ---
+[2026-10-26T07:52:26.694996] CCCI proc:

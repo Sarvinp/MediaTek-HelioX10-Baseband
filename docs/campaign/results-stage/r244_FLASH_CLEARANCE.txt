@@ -1,0 +1,101 @@
+# FLASH_CLEARANCE.txt — r244 (r243 lineage + :387 assert-call bypass, r211m-class 4B nop)
+# FILLED at build completion 2026-11-10 12:5x by phase-337-r244-387-bypass (USER FULL-AUTO
+# direct dispatch; flash authorized when gates green per standing law). Every value below is
+# a real, tool-verified value from this phase's transcripts (phase-337-r244-387-bypass/logs/).
+# G6 discipline rows remain HERMES-VERIFY-AT-FLASH. ZERO device contact was held by opencode;
+# Hermes flashes per standing law.
+
+====================================================================
+IMG IDENTIFICATION (re-hashed from disk, offline_check_phase337r244 G1)
+====================================================================
+img file:        modem-ver-244/r244.img          md5: 4efb7e84faaa18252f9d9f247e1f1803   (9001400 B)
+payload file:    modem-ver-244/r244.payload.mdbin md5: 2ced9f1f1159a968dc30679d29543f69  (9001100 B)
+elf file:        modem-ver-244/r244.elf          md5: f25338fef5e0461f2320d32c06b18c00   (14814272 B)
+PAIRED DB:       BPLGUInfoCustomAppSrcP_MT6795_S00_MOLY_LR9_W1423_MD_LWTG_MP_V24.r244
+                 md5 (must equal fb94cf1e6a8802ebad848dcab016ac2a): fb94cf1e6a8802ebad848dcab016ac2a  [EXACT MATCH]
+provenance:      r243 lineage (img 64c6f187 / payload 1d788150 / elf 26e15a27 — G1 re-hashed
+                 EXACT this phase) + ONE 4-byte patch: the mml1_rf_mipi.c:387 assert call
+                 blx -> kal_assert_fail_line veneer, NOPed (00 bf 00 bf) at VA 0x476D00.
+                 r242 2B argcopy nop @payload 0x1EB2E4 carried (verified in-place).
+route:           BINARY (all-local)  [EXECUTED — BUILD COMPLETE, checker 39 PASS / 0 FAIL rc=0]
+
+====================================================================
+THE PATCH (single 4-byte edit, all 3 layers)
+====================================================================
+site:            MML1_MIPI_Gen_Data @VA 0x476C4C (symtab), :387 default-case assert block:
+                 0x476CF8 ldr r0,[pc]('0' literal 0x006CD1F5) / 0x476CFA movw r2,#0x183 (=387)
+                 / 0x476CFE ldr r1,[pc]('mml1_rf_mipi.c' 0x0072E578) / 0x476D00 blx 0x3FB458
+                 / 0x476D04 movs r0,#0 / 0x476D06 pop {r3-r7,pc}
+chain:           blx -> __kal_assert_fail_line_veneer @0x3FB458 (ARM ldr pc,[pc,#-4] = 0xE51FF004)
+                 -> literal 0x700397AD = kal_assert_fail_line (symtab; the UN-ringed entry —
+                 the V1 ring patch covers kal_assert_fail_ext @0x700397C0/1 only, so the r241
+                 log-ring never intercepted :387; this nop removes the call at its only :387 site)
+patch bytes:     84 f7 aa eb (blx) -> 00 bf 00 bf (nop; nop)
+effect:          numData-invalid rows no longer raise the type(5) fatal; Gen_Data falls through
+                 to movs r0,#0; pop = return 0 -> callers write length slot 0xFFFF -> row skipped.
+                 rf bring-up proceeds past the wall that reset the MD in the r243 lives
+                 (md_s 4->exception->1->2->4 loop, 3x :387 para0=0 trips, CCCI1-DUMP 81 lines).
+coordinates:     payload_off = VA (seg1, 5-landmark derivation, delta=0); ELF off = VA+0x8000;
+                 img off = VA+64; seg2: payload base 0x75071C, ELF base 0x768000 (G-MAP checks M.1-M.4)
+NO-GO honored:   needle RE-DERIVED on r243 lineage per dispatch (the dispatched coordinate
+                 "payload 0x1EB464" was r211-era and WRONG for this lineage — actual site is
+                 payload 0x476D00; blind-patch at the dispatched coordinate was NOT performed).
+                 Needle verified: 12B sequence unique in r243 ELF (1) AND r243 payload (1).
+
+====================================================================
+GATE CHECKLIST — ALL PASS (offline_check_phase337r244.py, 39 PASS / 0 FAIL rc=0)
+====================================================================
+[G1] lineage pins: r243.elf 26e15a27bf765cd9eb023f12dad1f245 EXACT ........... PASS (G1.1)
+     r243.payload.mdbin 1d7881503e2181e829e76d57ebfbe035 EXACT ............... PASS (G1.2)
+     r243.img 64c6f18748d3df2d897ee705adf2c134 EXACT ......................... PASS (G1.3)
+     PAIRED DB fb94cf1e byte-identical copy .................................. PASS (G1.4)
+[G2] needle-verify :387 site (r211m precedent re-derived on THIS lineage) .... PASS (G2.1-G2.11:
+     12B needle at VA 0x476CF8..0x476D04 all 3 layers, unique x2, blx->veneer->
+     kal_assert_fail_line chain decoded; :384 sibling blx @0x476CF0 untouched)
+[G3] whole-image diff confined to the 4B nop ................................. PASS (G3.1-G3.5:
+     payload diff == 0x476D00..04; elf diff == 0x47ED00..04; img diff == 0x476D40..44;
+     total 12 bytes = 3 x 4B; nop bytes verified all 3 layers)
+[G4] feeder span 0x1EB000-0x1EBA00 untouched ................................. PASS (G4.1)
+     transplant manifest rows untouched (transplanted rows keep stock bytes) . PASS (G4.2: 82/82
+     rows byte-identical r243->r244: 28 NOOP + 23 REPLACE_SAMESIZE + 31 SOURCE_ROUTE)
+     r242 argcopy 2B nop @payload 0x1EB2E4 carried ........................... PASS (G4.3)
+[G5] ring 0x700397C0 / 0x7003ECA8 / 0x7003ECD0 untouched ..................... PASS (G5 x3 + M.2/M.3
+     mapping-proven in all layers; assert machinery kal_assert_fail_line/ext + veneer intact
+     for all OTHER assert families — only the :387 call is removed)
+[G6] discipline:  (rows below are HERMES-VERIFY-AT-FLASH — not opencode-passable)
+     - FLASH-0644 LAW: chmod 644 img+DB at flash + mode readback FIRST
+       verdict gate (0600 => MD never loads, matrix VOID) .................... HERMES-VERIFY-AT-FLASH
+     - RESTART-BOOT LAW: boot4 recipe (stop/start ccci_mdinit + start
+       ccci_fsd + setprop ril.active.md 5) before any MD-fail verdict ........ HERMES-VERIFY-AT-FLASH
+     - PAIR LAW: DB fb94cf1e flashes WITH r244.img (same file-level op) ....... HERMES-VERIFY-AT-FLASH
+     - rollback anchor: r243.img 64c6f187 + DB fb94cf1e (one dd revert) ....... [PASS-BANKED, on disk]
+     - emdlogger DISARMED on first verdict boot (avoid AED-export terminal
+       power-off path per phase-340 sec-4) .................................... HERMES-VERIFY-AT-FLASH
+
+====================================================================
+VERIFICATION PROTOCOL AFTER FLASH (Hermes; RESTART-BOOT LAW active)
+====================================================================
+0. FLASH-0644 first: chmod 644 img+DB + mode readback BEFORE any boot retry.
+1. boot capture: dmesg md_s matrix + assert-frame scan (t~250s + >=600s).
+2. EXPECT: ZERO 'mml1_rf_mipi.c :387' frames (the call no longer exists);
+   md_s progresses past the r243 loop (4->exception->1->2->4) toward stable 4.
+3. verdict classes:
+   - :387 gone + md_s=4 stable + no new assert => BYPASS CONFIRMED, proceed RF/SIM fronts.
+   - ANY OTHER assert family (e.g. ephy :135/:85/:105, nvram_io 1211) => STOP rule
+     (phase-323): no piecemeal patching; the named line decides the next step.
+   - md_s=1 frozen => 0600-artifact check FIRST (mode readback) before any verdict.
+4. NO chained flashes. NO reboot without capture armed. ZERO /dev/mem ever.
+
+====================================================================
+BUILD NOTES (deviations, all logged)
+====================================================================
+1. COLLISION: the phase-341-mipi387-tolerant instance (INBOX 12:1x, R2 imm_bsi tolerance)
+   wrote its artifacts into modem-ver-244/ at 12:50:57, overwriting this build's first write.
+   Per the USER DIRECT DISPATCH (newest instruction wins), modem-ver-244/ is owned by
+   phase-337-r244-387-bypass; the R2 build is preserved UNTOUCHED in
+   modem-ver-244/alt-R2-immbsi-tolerant/ (README-SUPERSEDED.txt + PATCH-MANIFEST.json,
+   img f9b8f03a / payload 5719e499 / elf 84215a5e, their checker 12 PASS). No bytes deleted.
+2. checker v1 had 4 verifier-side expression bugs (needle tested against the PATCHED r244
+   layers; ARM word endianness) — fixed in the checker, build bytes never affected;
+   re-run clean 39/0. Same verifier-vs-build discipline as r243 A4 note 2.
+====================================================================

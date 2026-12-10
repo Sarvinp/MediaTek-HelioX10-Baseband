@@ -1,0 +1,49 @@
+{
+  "phase": "phase-345-cw-restore",
+  "route": "SERVER SOURCE REBUILD (S3 law)",
+  "file": "custom/modem/el1_rf/MT6795_LTE_MT6169_CUSTOM/lte_custom_mipi.c",
+  "pre_md5": "a70eb62e8fc7536938a3c9782e578d56 (preserved as lte_custom_mipi.c.orig-345)",
+  "post_md5": "bc591ee4d42421ca1ac870091a142abc",
+  "edit_kind": "exact-byte line replacement x12 (binary-mode patcher; CRLF lines 497-507 untouched; diff = exactly 12- 12+ lines)",
+  "replacements": [
+    {
+      "blocks": ["LTE_MIPI_INITIAL_CW@66", "LTE_MIPI_INITIAL_CW_Set1@3657", "LTE_MIPI_INITIAL_CW_Set2@6199"],
+      "old_rows": [
+        "{LTE_MIPI_ASM , LTE_MIPI_PORT0, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }",
+        "{LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }"
+      ],
+      "new_rows": [
+        "{LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }  (htc345 stock row: PORT1)",
+        "{LTE_MIPI_ANT , LTE_MIPI_PORT1, LTE_REG_W, 0x0007           , {0x1C, 0x38} , WAITUSCNT(0) }  (htc345 stock row: ANT elm, USID 7)"
+      ]
+    },
+    {
+      "blocks": ["LTE_MIPI_SLEEP_CW@74", "LTE_MIPI_SLEEP_CW_Set1@3665", "LTE_MIPI_SLEEP_CW_Set2@6207"],
+      "old_rows": [
+        "{LTE_MIPI_ASM , LTE_MIPI_PORT0, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }",
+        "{LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }"
+      ],
+      "new_rows": [
+        "{LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }  (htc345 stock row: PORT1)",
+        "{LTE_MIPI_ANT , LTE_MIPI_PORT1, LTE_REG_W, 0x0007           , {0x1C, 0xB8} , WAITUSCNT(0) }  (htc345 stock row: ANT elm, USID 7)"
+      ]
+    }
+  ],
+  "untouched": [
+    "LTE_MIPI_ASM_ISOLATION_DATA (+Set1/Set2) — already byte-identical to stock (aux1=0xB/USID_ASM0/0x7F)",
+    "CRLF lines 497-507 (LTE_Band5_MIPI_TX_DATA block)",
+    "all other tree files (single-variable law)"
+  ],
+  "target_rows": {
+    "INITIAL/SLEEP (60B each)": "01 00 03 00 02 00 00 00 1c 00 00 00 38|b8 00 00 00 00 00 00 00 | 02 00 03 00 02 00 07 00 1c 00 00 00 38|b8 00 00 00 00 00 00 00 | ff ff ...",
+    "ASM (40B, unchanged)": "01 00 03 00 02 00 0b 00 00 00 00 00 7f 00 00 00 00 00 00 00 ff ff ..."
+  },
+  "ground_truth": "stock img 60ec997c tables @img 0x8A8174 (INITIAL) / 0x8AA6FC (SLEEP) / 0x8A4394 (ASM), phase-345 logs/07-09",
+  "binary_lineage_patches_NOT_carried": [
+    "r244 Gen_Data :387 nop @VA 0x476D00",
+    "r245 walk tolerant cave @VA 0x1EB3B8",
+    "r246 :529 bhi retarget @VA 0x3057A",
+    "r243 23-row transplant",
+    "phase-340 T4-B DFSR cave"
+  ]
+}

@@ -1,0 +1,82 @@
+FLASH_CLEARANCE.txt — r248 (phase-346-r248-ephy135; SERVER TREE PATCH + FULL REBUILD)
+=====================================================================================
+
+BUILD IDENTITY (verify EXACT vs 00_md5s.txt before ANY device write):
+  r248.img md5                 : aa4efc18ed51282d50c748e0f637d38f (9001400B)
+  r248.payload.mdbin md5       : 69bb3c37a52f46d3fea9b65d0185703b (9001100B)
+  r248.elf md5                 : bc7c0159fca3cdc2b935700502cc072b (14814272B)
+  PAIRED DB md5                : fb94cf1e6a8802ebad848dcab016ac2a (byte-identical campaign pair; PAIR LAW)
+  build log                    : /root/r248_new.log (server) -> r248_new.log (local); Done. gate
+                                 2026/11/11 01:07:05 UTC, Check DB result: 0, zero error census.
+
+WHAT CHANGED (single variable vs r247):
+  Server tree patch: mtk_rel/LCSH6795_LWT_L/LWG/lib/libephy.a member
+  ephy_rf_error_check.obj, .text.EPHY_ErrorCheck_TRx_Event_Type head (obj 0x130,
+  archive abs 0x24ba2): 07 b5 (push {r0,r1,r2,lr}) -> 70 47 (bx lr).
+  = the :135 validator (EPHY_ErrorCheck_TRx_Event_Type) RETURNS SUCCESS immediately
+  (r211n precedent mechanism, scoped to ONE validator). Callers never consume wrapper
+  returns (pure reporter); walk continues at 0x1eb428 = next 12B row (skip-with-parity).
+  Backup: libephy.a.orig-346 (md5 a64961ae577b566b9b4d3903604c4894 = pristine, verified).
+  Archive diff = EXACTLY 2 bytes. FULL rebuild consumed the patched archive (map-file
+  provenance: 0x001ec530 <- ./mtk_rel/.../libephy.a(ephy_rf_error_check.obj)).
+  r248 vs r247 artifact delta = 2 patch bytes + 3 benign build-timestamp stamp sites
+  ("2026/11/11 00:18" -> "01:05"; ASCII digits only; adjudicated phase-346 logs/13).
+  NO binary lineage patches carried (r247 source-only law preserved; :387 movw#0x183
+  armed @0x476CFA = 40f28312; :529 native bhi #0x305ce = 28d8 @0x30578; walk bl
+  01f084f8 @0x1EB424 intact; CW stock tables identical).
+
+DECISION BASIS (why bypass, not data fix):
+  ephy_rf_error_check.c has NO tree source (fresh find = zero hits; closed lib).
+  The failing :135 check data = per-band 25x12B MIPI subband EVENT rows (whitelist
+  {1,2}; offending word0=3 PA-class row) living in runtime .bss synthesized by the
+  closed lib from populated PA-CONFIG NVRAM records — NOT identifiable in any tree
+  table (banked falsification chain: phase-288 r211g/h/i/k + r215 factory RF data +
+  r247 fresh-source rebuild all trip byte-identical (0,1,3)). Census proof: r247
+  verdict probes show :135 (0,1,3) is the ONLY assert class firing (3x probe1 +
+  4x probe2 @8s cadence; ZERO :85/:92/:99/:105/:111/:117/:129/:171/:387/:529/
+  3661119/type(6); md_s=4 dominant). => option (a) NO-GO, option (b) GO minimal.
+
+FLASH LAWS (Hermes-only; opencode NEVER flashes):
+  1. FLASH-BY-EXACT-MD5: verify r248.img + DB md5 EXACT vs 00_md5s.txt before ANY
+     device write; refuse on any mismatch.
+  2. FLASH-0644 LAW: after dd, chmod 644 img+DB and read modes back; mode check is
+     the FIRST verdict gate (0600 => NO-BOOT artifact, md_s matrix void).
+  3. TOOLING LAW: adb push always native D:/htc-modem/... paths (never /d/...);
+     verify push md5 BEFORE any rm; never rm-then-fail.
+  4. PAIR LAW: flash img + DB as a pair (r248.img + fb94cf1e).
+  5. RESTART-BOOT LAW (amended): post-type(5/6) EE restart is kernel-silent; verdict
+     boots require COLD reboot (setprop sys.powerctl reboot).
+  6. emdlogger DISARMED on first verdict boot.
+  7. ONSET LAW: verdict capture at >=600s uptime.
+  8. CURRENT-ON-DEVICE (post-r247-verdict): rollback anchors r206b cbddd922ef5e8ceb5d
+     7ddba6e47a0943 + stock HTW DB 5353d505bee56ff8e70e47a8fd96d09f (Hermes rolled back
+     after r247 verdict; re-verify on disk before flash).
+
+STOP RULES (any hit => cold-rollback to anchors immediately):
+  S0. :135 (0,1,3) still fires => bypass not reached or ineffective; bank frames, stop.
+  S1. ANY OTHER ephy_rf_error_check.c line (85/92/99/105/111/117/129/171/483/486 or
+      new) => census prediction falsified; bank frames (RCA data for the next sibling),
+      stop. Do NOT iterate to a broader bypass without fresh dispatch.
+  S2. :387 returns (any paras) => wall re-exposed; bank frames, stop.
+  S3. :529 returns (any paras) => wall re-exposed; bank frames, stop.
+  S4. 3661119 data-abort class => bank (stock baseline class), stop.
+  S5. CLDMA power-off / mdinit exhausted terminal chain.
+  S6. Type(6) Fatal-error-task (521/5109977 SIM class) => bank (phase-344 wall), stop.
+
+EXPECTED SIGNATURES:
+  FIXED (predicted): ZERO :135 frames all boot; ZERO :387/:529/type(6)/3661119;
+  no WDT reassert loop; md_s reaches 4 and STAYS (RF init completes past the ephy
+  event-table walk); SIM init gets its 3-4min window (md_s=4 stable, no assert reset);
+  SIM fronts per r246 precedent possible (gsm.ril.uicctype / ril.iccid.sim1 props).
+  KNOWN RESIDUAL RISK (declared): after bypass the walk proceeds past the type-3
+  outer row into inner-entry processing; the r215a precedent (:135-nop + factory RF
+  data) saw :85 (Data_Seq_Type) fire on unpopulated inner entries. The CW data fix
+  (r247) cleared the zero-CW row class legitimately, but the inner-entry array is
+  synthesized from PA-CONFIG records (unchanged) — if :85 fires, that is STOP S1,
+  decisive RCA data for the next validator, NOT a patch failure.
+  NOT-FIXED: S0-S6 classes — each is banked RCA data; NO further builds without
+  fresh dispatch.
+
+VERDICT MATRIX ROW: phase-346 (:135 validator bypass = the re-exposed FIRST wall of
+the old ladder, now the ONLY remaining trip on the r247 lineage). All analysis
+evidence: D:/htc-modem/phase-346-r248-ephy135/.

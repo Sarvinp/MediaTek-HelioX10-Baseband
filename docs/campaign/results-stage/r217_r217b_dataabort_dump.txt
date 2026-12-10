@@ -1,0 +1,259 @@
+<5>[  261.449872] (1)[0:swapper/1][ccci1/ken]exception type(4):Fatal error (data abort)
+
+<5>[  261.449883] (1)[0:swapper/1][ccci1/ken]fatal error code 1 = 4
+
+<5>[  261.449894] (1)[0:swapper/1][ccci1/ken]fatal error code 2 = 1879281504
+
+<5>[  261.449903] (1)[0:swapper/1][ccci1/ken]fatal error offender 
+
+<5>[  261.449916] (1)[0:swapper/1][ccci1/ken]ELM_status: de
+
+<5>[  261.449927] (1)[0:swapper/1][ccci1/ken]Dump MD EX log disabled
+
+<5>[  261.449936] (1)[0:swapper/1][ccci1/ken]Dump MD image memory
+
+<6>[  261.449947] (1)[0:swapper/1][CCCI1-DUMP]Base: ffffff800079e000
+
+<6>[  261.449962] (1)[0:swapper/1][CCCI1-DUMP]000: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+
+<6>[  261.449976] (1)[0:swapper/1][CCCI1-DUMP]010: F01CF8DF F01CF8DF F01CF8DF F01CF8DF
+
+<6>[  261.449989] (1)[0:swapper/1][CCCI1-DUMP]020: 00002A89 005173B3 005173CF 005173F7
+
+<6>[  261.450004] (1)[0:swapper/1][CCCI1-DUMP]030: 00517415 00000000 700309F0 0010634C
+
+<6>[  261.450018] (1)[0:swapper/1][CCCI1-DUMP]040: 4605B570 4F1DEE19 42662000 EE19E019
+
+<6>[  261.450036] (1)[0:swapper/1][CCCI1-DUMP]050: 42A00F1D EBC4BF2C 18300000 FF22F0E1
+
+<6>[  261.450057] (1)[0:swapper/1][CCCI1-DUMP]060: E9D3A309 F2892300 A309F167 2300E9D3
+
+<6>[  261.450082] (1)[0:swapper/1][CCCI1-DUMP]070: FDDCF0E1 E9D3A308 F2892300 F289F287
+
+<6>[  261.450098] (1)[0:swapper/1][CCCI1-DUMP]080: 42A8F779 BD70D3E3 A99C22E0 3FF8C48E
+
+<6>[  261.450112] (1)[0:swapper/1][CCCI1-DUMP]090: A99C22E0 3FE8C48E 00000000 408F4000
+
+<6>[  261.450126] (1)[0:swapper/1][CCCI1-DUMP]0A0: 41F0E92D 4A424617 460C4606 B9336813
+
+<6>[  261.450139] (1)[0:swapper/1][CCCI1-DUMP]0B0: 06D84B40 F023BF1C 3320031F 4B3E6013
+
+<6>[  261.450153] (1)[0:swapper/1][CCCI1-DUMP]0C0: 681B6815 F014B9D3 F025011F D0034570
+
+<6>[  261.450168] (1)[0:swapper/1][CCCI1-DUMP]0D0: 001FF024 E0013110 21104620 F021311F
+
+<6>[  261.450182] (1)[0:swapper/1][CCCI1-DUMP]0E0: F002011F F004FE13 F1B34370 D1054F70
+
+<6>[  261.450196] (1)[0:swapper/1][CCCI1-DUMP]0F0: 4470F024 21014620 FF92F102 22102100
+
+<5>[  261.450206] (1)[0:swapper/1][ccci1/ken]Dump MD layout struct
+
+<6>[  261.450216] (1)[0:swapper/1][CCCI1-DUMP]Base: ffffffc0700bb630
+
+<6>[  261.450229] (1)[0:swapper/1][CCCI1-DUMP]000: 0079E000 FFFFFF80 B2000000 00000000
+
+<6>[  261.450242] (1)[0:swapper/1][CCCI1-DUMP]010: 08000000 00000000 00000000 00000000
+
+<6>[  261.450254] (1)[0:swapper/1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+
+<6>[  261.450267] (1)[0:swapper/1][CCCI1-DUMP]030: 00800000 FFFFFF80 BA000000 00000000
+
+<6>[  261.450280] (1)[0:swapper/1][CCCI1-DUMP]040: 00200000 7A000000 00000000 00000000
+
+<5>[  261.450295] (1)[0:swapper/1]aed_md_exception_api
+
+<5>[  261.450310] (1)[0:swapper/1]external_exception : [modem] log ptr ffffff8000800800 size 2048, phy ptr           (null) size 0
+
+<5>[  261.450320] (1)[0:swapper/1]aed_md_exception_api out
+
+<5>[  261.473413]-(0)[0:swapper/0][ccci1/mcd]MD WDT IRQ
+
+<5>[  261.473428]-(0)[0:swapper/0][ccci1/mcd]Disable ccif irq in WDT isr_func
+
+<5>[  261.473459] (0)[43:kworker/0:1][ccci1/mcd]Dump MD RGU registers
+
+<6>[  261.473478] (0)[43:kworker/0:1][CCCI1-DUMP]Base: ffffff800076e000
+
+<6>[  261.473494] (0)[43:kworker/0:1][CCCI1-DUMP]000: 0000000D 00000020 00000000 00008000
+
+<6>[  261.473510] (0)[43:kworker/0:1][CCCI1-DUMP]010: 00000000 00000000 00000FFF 00000000
+
+<6>[  261.473526] (0)[43:kworker/0:1][CCCI1-DUMP]020: 00000000 00000000 00000000 00000000
+
+<5>[  261.473547] (0)[43:kworker/0:1][ccci1/mcd]CLDMA modem is resetting
+
+<5>[  261.473584] (0)[43:kworker/0:1][ccci1/mcd]cldma_stop from md_cd_wdt_work
+
+<5>[  261.476063] (0)[43:kworker/0:1][ccci1/mcd]reset MD after WDT 0
+
+<5>[  261.476271] (1)[338:ccci_mdinit][ccci1/chr]stop MD ioctl called by ccci_mdinit
+
+<5>[  261.476286] (1)[338:ccci_mdinit][ccci1/mcd]CLDMA modem is power off, timeout=0
+
+<5>[  261.476324] (1)[338:ccci_mdinit][ccci1/mcd]clock buffer, GPIO mode
+
+<5>[  261.476348] (1)[338:ccci_mdinit][ccci1/mcd]CLDMA modem is power off done, 1
+
+<5>[  261.476545] (0)[8624:mdl_ctrl_reader][ccci1/chr]poll error for MD logger at state 1,mask=268
+
+<14>[  261.477108] (1)[1:init]init: [PropSet]: pid:338 uid:1000 gid:1001 ctl.stop ril-daemon-mtk
+
+<13>[  261.477226] (1)[1:init]init: service 'ril-daemon-mtk' is being killed
+
+<7>[  261.477259]-(1)[1:init][1:init] sig 9 to [8641:mtkrild] stat=S
+
+<14>[  261.477464] (1)[1:init]init: PropSet [init.svc.ril-daemon-mtk:stopping] Start>>
+
+<14>[  261.477794] (1)[1:init]init: PropSet [init.svc.ril-daemon-mtk:stopping] Done
+
+<14>[  261.478060] (1)[1:init]init: [PropSet]: pid:338 uid:1000 gid:1001 ctl.stop ccci_fsd
+
+<13>[  261.478131] (1)[1:init]init: service 'ccci_fsd' is being killed
+
+<7>[  261.478158]-(1)[1:init][1:init] sig 9 to [8621:ccci_fsd] stat=S
+
+<14>[  261.478188] (1)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Start>>
+
+<14>[  261.478406] (1)[1:init]init: PropSet [init.svc.ccci_fsd:stopping] Done
+
+<5>[  261.478988] (1)[8621:ccci_fsd][ccci1/chr]port ccci_fs close rx_len=0 empty=1
+
+<7>[  261.479042]-(1)[8621:ccci_fsd][8621:ccci_fsd] sig 17 to [1:init] stat=S
+
+<7>[  261.479635]-(0)[8732:mtkrild][8732:mtkrild] sig 17 to [1:init] stat=S
+
+<14>[  261.479704] (1)[1:init]init: waitpid returned pid 8621, status = 00000009
+
+<13>[  261.479731] (1)[1:init]init: process 'ccci_fsd', pid 8621 exited
+
+<14>[  261.479753] (1)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Start>>
+
+<14>[  261.480152] (1)[1:init]init: PropSet [init.svc.ccci_fsd:stopped] Done
+
+<14>[  261.480353] (1)[1:init]init: waitpid returned pid 8641, status = 00000009
+
+<13>[  261.480382] (1)[1:init]init: process 'ril-daemon-mtk', pid 8641 exited
+
+<13>[  261.480406] (1)[1:init]init: process 'ril-daemon-mtk' killing any children in process group
+
+<14>[  261.480561] (1)[1:init]init: PropSet [init.svc.ril-daemon-mtk:stopped] Start>>
+
+<14>[  261.480794] (1)[1:init]init: PropSet [init.svc.ril-daemon-mtk:stopped] Done
+
+<7>[  261.580129] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+
+<14>[  261.581076] (0)[1:init]init: [PropSet]: pid:338 uid:1000 gid:1001 ctl.stop gsm0710muxd
+
+<13>[  261.581210] (0)[1:init]init: service 'gsm0710muxd' is being killed
+
+<7>[  261.581249]-(0)[1:init][1:init] sig 9 to [8623:gsm0710muxd] stat=S
+
+<14>[  261.581403] (0)[1:init]init: PropSet [init.svc.gsm0710muxd:stopping] Start>>
+
+<14>[  261.582032] (0)[1:init]init: PropSet [init.svc.gsm0710muxd:stopping] Done
+
+<5>[  261.582411] (1)[8750:gsm0710muxd][ccci1/chr]port ttyC0 close rx_len=0 empty=1
+
+<7>[  261.583521]-(1)[8750:gsm0710muxd][8750:gsm0710muxd] sig 17 to [1:init] stat=S
+
+<14>[  261.583884] (0)[1:init]init: waitpid returned pid 8623, status = 00000009
+
+<13>[  261.583918] (0)[1:init]init: process 'gsm0710muxd', pid 8623 exited
+
+<14>[  261.583948] (0)[1:init]init: PropSet [init.svc.gsm0710muxd:stopped] Start>>
+
+<14>[  261.584275] (0)[1:init]init: PropSet [init.svc.gsm0710muxd:stopped] Done
+
+<14>[  261.607067] (0)[1:init]init: [PropSet]: pid:1579 uid:1001 gid:1001 set sys.under_silent_reset=0
+
+<14>[  261.607107] (0)[1:init]init: PropSet [sys.under_silent_reset:0] Start>>
+
+<14>[  261.607472] (0)[1:init]init: PropSet [sys.under_silent_reset:0] Done
+
+<14>[  261.881830] (0)[1:init]init: [PropSet]: pid:338 uid:1000 gid:1001 ctl.stop emdlogger1
+
+<13>[  261.881941] (0)[1:init]init: service 'emdlogger1' is being killed
+
+<7>[  261.881982]-(0)[1:init][1:init] sig 9 to [8622:emdlogger1] stat=S
+
+<14>[  261.882047] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Start>>
+
+<14>[  261.882412] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopping] Done
+
+<5>[  261.883123] (1)[8625:socket_monitor][ccci1/chr]port ccci_md_log_ctrl close rx_len=0 empty=1
+
+<5>[  261.883148] (1)[8625:socket_monitor][ccci1/chr]ready to reset MD in normal mode
+
+<7>[  261.883418]-(1)[8625:socket_monitor][8625:socket_monitor] sig 17 to [1:init] stat=S
+
+<14>[  261.883820] (0)[1:init]init: waitpid returned pid 8622, status = 00000009
+
+<13>[  261.883852] (0)[1:init]init: process 'emdlogger1', pid 8622 exited
+
+<14>[  261.883883] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Start>>
+
+<14>[  261.884239] (0)[1:init]init: PropSet [init.svc.emdlogger1:stopped] Done
+
+<14>[  261.982804] (0)[1:init]init: [PropSet]: pid:338 uid:1000 gid:1001 set ril.active.md=5
+
+<14>[  261.982843] (0)[1:init]init: PropSet [ril.active.md:5] Start>>
+
+<14>[  261.983196] (0)[1:init]init: PropSet [ril.active.md:5] Done
+
+<14>[  261.983635] (0)[1:init]init: [PropSet]: pid:338 uid:1000 gid:1001 ctl.start ccci_fsd
+
+<14>[  261.983833] (0)[1:init]init: computing context for service '/system/bin/ccci_fsd'
+
+<13>[  261.984241] (0)[1:init]init: starting 'ccci_fsd'
+
+<14>[  261.984672] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Start>>
+
+<14>[  261.985022] (0)[1:init]init: PropSet [init.svc.ccci_fsd:running] Done
+
+<5>[  261.991215] (1)[8751:ccci_fsd][ccci1/chr]port ccci_fs open with flag 20002 by ccci_fsd
+
+<5>[  261.450330] (0)[43:kworker/0:1][ccci1/ken]Enable WDT at exception exit.
+
+<6>[  262.029879] (0)[43:kworker/0:1][U3D][3]T0,R5120 (0)[43:kworker/0:1][U3D][4]T130,R0[U3D]T130,R5120
+
+<5>[  262.083792] (0)[338:ccci_mdinit][ccci1/chr]start MD ioctl called by ccci_mdinit
+
+<5>[  262.083809] (0)[338:ccci_mdinit][ccci1/mcd]CLDMA modem is starting
+
+<5>[  262.083823] (0)[338:ccci_mdinit][ccci1/plat]Clear MD region protect...
+
+<5>[  262.083838] (0)[338:ccci_mdinit][ccci1/plat]Clear MPU protect MD ROM region<4>
+
+<5>[  262.083858] (0)[338:ccci_mdinit][ccci1/plat]Clear MPU protect MD R/W region<5>
+
+<3>[  262.083883] (0)[338:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n
+
+<3>[  262.083899] (0)[338:ccci_mdinit][ccci1/util]MD1 image postfix=1_lwg_n_E1
+
+<5>[  262.083914] (0)[338:ccci_mdinit][ccci1/util]Find img @CIP
+
+<5>[  262.083928] (0)[338:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+
+<5>[  262.083974] (0)[338:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n_E1.img
+
+<5>[  262.083998] (0)[338:ccci_mdinit][ccci1/util]try to open modem.img
+
+<5>[  262.084021] (0)[338:ccci_mdinit][ccci1/util]Find img @default
+
+<5>[  262.084035] (0)[338:ccci_mdinit][ccci1/util]try to open modem_1_lwg_n.img
+
+<7>[  262.084161] (0)[338:ccci_mdinit][ccci0/util]sec_open fd = (1)!
+
+<7>[  262.084174] (0)[338:ccci_mdinit][ccci0/util]sec_open file ptr = (ffffffc03452e600)!
+
+<5>[  262.084186] (0)[338:ccci_mdinit][ccci1/util]open /etc/firmware/modem_1_lwg_n.img OK
+
+<6>[  262.084260] (0)[338:ccci_mdinit]0x53,0x53,0x53,0x53,0x1,0x94,0x40,0xba,0x37,0x68,0x65,0x8c,0x3d,0x89,
+
+<6>[  262.084351] (0)[338:ccci_mdinit]0xb0,0x3a,0xa4,0xc0,0xff,0xff,0xff,
+
+<6>[  262.084401] (0)[338:ccci_mdinit]
+
+<6>[  262.084411] (0)[338:ccci_mdinit]0x53,0x53,0x53,0x53,0x1,0x94,0x40,0xba,0x37,0x68,0x65,0x8c,0x3d,0x89,0xdf,0xf8,0x1c,0xf0,0xdf,0xf8,0x1c,0xf0,
+
+<6>[  262.084545] (0)[338:ccci_mdinit]0xdf,0xf8,0x1c,0xf0,0xdf,0xf8,0x1c,0xf0,

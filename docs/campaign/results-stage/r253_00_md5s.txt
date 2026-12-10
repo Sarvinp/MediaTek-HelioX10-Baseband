@@ -1,0 +1,38 @@
+modem_1_lwg_n.img                                             89b2bfebde6ddc37cffd41f23bb02444  9001400
+BPLGUInfoCustomAppSrcP_MT6795_S00_1_1506V24P59_2508_1112_HTW_1_lwg_n.stock (PAIR stock) 5353d505bee56ff8e70e47a8fd96d09f  7973673
+r253.payload.mdbin                                            e1a4ea64ce2459beb3ce7ff9a6dd34ef  9001100
+r253.elf                                                      bb2140a4cd308e6b31a95bbadce0cc92  14814272
+logs/make_new_r253.log                                        d876e47b14487c1e57ca24d7c710995d  131505
+offline_check_phase358.py                                     (self; see file)                  
+scripts/p358_edit.py (b64 channel md5)                        b9d2ee2106cd81a8b52fc32f2cbea343  
+scripts/p358_pipeline.py                                      (see file)                        
+scripts/p358_build_launch.sh                                  (see file)                        
+scripts/p358_poll.sh                                          (see file)                        
+scripts/p358_stage.sh                                         (see file)                        
+scripts/p358_prestate.sh                                      (see file)                        
+scripts/p358_poststate.sh                                     (see file)                        
+scripts/p358_pack_bcheck.py                                   (see file)                        
+scripts/p358_b1_refined.py                                    (see file)                        
+logs/02_checker_final.txt                                     (transcript; see file)            
+REPORT.md                                                     (see file)                        
+
+BANKED SERVER-SIDE FACTS (verified via SSH BatchMode this phase):
+nvram_data_items.c (post-P1)            = 41ffc3b6646430ff85bd68f498440bd8  (byte-exact .orig-353 revert; 0 AUTO_RECOVER)
+nvram_data_items.c.orig-353             = 41ffc3b6646430ff85bd68f498440bd8
+nvram_data_items.c.orig-357 (backup)    = 6851a072e534c62f85f667407dbf73b6  (pre-revert r252 state)
+nvram_editor_data_item.h (post-P2)      = 29a950851f6ad497cbdf58baaed3f87b  (4 verno 000->002 at :1357-:1360)
+nvram_editor_data_item.h.orig-357       = 16101389abbf41c506cbd88ace5aa0ef  (pre-edit header)
+lte_custom_mipi.c                       = bc591ee4d42421ca1ac870091a142abc  (lineage untouched)
+nvram_interface.c                       = 9631101c742f5b38badfb66dad2f5e23  (lineage untouched)
+nvram_el1def.c                          = ffd18bbda0494908c5b00e714ff88a5a  (lineage untouched)
+libephy.a (mtk_rel/LCSH6795_LWT_L/LWG)  = a64961ae577b566b9b4d3903604c4894  (lineage pristine)
+alignment_spec_r253.md (authority)      = c649a7dc07a42bdcc4e17439af50258c
+
+BINARY PROOF SUMMARY:
+B1 PASS payload delta 10 B = 4 verno sites (0x87B245 MT3K / 0x87B265 MT3M / 0x87B285 MT3O / 0x87B2A5 MT3Q, 000->002, 0x20-stride ltable band) + 6 ts digits (03:53->13:26 banked class); 0 unclassified
+B2 PASS 57 EL attr sites zero delta r253-vs-r251 (all 0x00; zero 0x8000 bits -> AUTO_RECOVER not compiled -> designed checkpoint NOT triggered)
+B3 PASS ELF delta 7 B = 4 verno bytes (0x8A4171/91/B1/D1 near MT3 names) + 3 ts digits (0x89B163/66/67); 0 other
+B4 PASS offline_check_phase358.py rc=0 (logs/02_checker_final.txt)
+
+IMG LAW: donor envelope FLASH-VERIFIED r251.img (hdr64 verbatim + 236B trailer verbatim; @0x3C=8994188) + fresh MDBIN payload; img == hdr+payload+tail byte-exact self-check PASS.
+FLASH LAW: Hermes-only, EXACT md5 img 89b2bfebde6ddc37cffd41f23bb02444 + PAIR DB 5353d505..., sandbox/prestate gates + chmod 644 law; verdict S1-S7 >=600s. ZERO device contact by opencode.

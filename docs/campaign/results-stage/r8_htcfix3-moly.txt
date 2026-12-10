@@ -1,0 +1,26 @@
+<14>[  143.077417] (0)[1:init]init: waitpid returned pid 7159, status = 00000000
+<7>[  143.354757] (0)[170:kworker/u16:4]binder: binder_flush: 7180 woke 2 threads
+<7>[  143.573720]-(1)[7197:GCDaemon][7197:GCDaemon] sig 17 to [7179:magiskd] stat=S
+<7>[  143.575152]-(0)[7179:magiskd][7179:magiskd] sig 17 to [1:init] stat=S
+<14>[  143.575634] (1)[1:init]init: waitpid returned pid 7179, status = 00000000
+<11>[  143.575661] (1)[1:init]init: untracked pid 7179 exited with status 0
+<7>[  143.823973] (0)[461:pnpmgr][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 5
+<5>[  143.827383] (0)[461:pnpmgr][Power/GPU_DVFS] enable GPU DVFS: g_gpufreq_dvfs_disable_count = 0
+<5>[  143.849404] (1)[968:AlarmManager][Power/Alarm] alarm 3 set 323.839000000
+<7>[  143.879831] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<7>[  143.881773] (0)[41:cfinteractive][Power/cpufreq] _calc_new_opp_idx(): for early suspend, idx = 6
+<4>[  144.079788]-(1)[0:swapper/1][printk_delayed:start]
+<4>[  144.079793]-(0)[0:swapper/0][printk_delayed:start]
+<4>[  144.079808]-(0)[0:swapper/0][WDK], local_bit:0x2, cpu:0,RT[144069885084]
+<4>[  144.079808][WDK], local_bit:0x3, cpu:0, check bit0x:3,RT[144069889238]
+<4>[  144.079808][WDK]: kick Ex WDT,RT[144069892392]
+<4>[  144.079808][thread:201][RT:144069943546] 2026-09-16 15:26:00.221792 UTC; android time 2026-09-16 19:56:00.221792
+<4>[  144.079814]-(0)[0:swapper/0][printk_delayed:done]
+<4>[  144.079848]-(1)[0:swapper/1][WDK], local_bit:0x0, cpu:1,RT[144069821700]
+<4>[  144.079848][WDK], local_bit:0x2, cpu:1, check bit0x:3,RT[144069831007]
+<4>[  144.079848][thread:202][RT:144069837084] 2026-09-16 15:26:00.221685 UTC; android time 2026-09-16 19:56:00.221685
+<4>[  144.079867]-(1)[0:swapper/1][printk_delayed:done]
+<6>[  144.090092] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Diversity=3442069 sectors offset, req_cnt=4, break_cnt=0, tract_cnt=0, bit_cnt=0
+<6>[  144.090133] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd:176 Write Throughput=6436 kB/s, size: 45056 bytes, time:7 ms
+<6>[  144.090173] (0)[176:mmcqd/0][BLOCK_TAG] mmcqd metarw WR:0 NWR:0 HR:0 WDR:0 HDR:0 WW:0 NWW:0 HW:0
+<6>[  144.090248] (0)[176:mmcqd/0][BLOCK_TAG] vmstat (FP:737064)(FD:96)(ND:33296)(WB:0)(NW:33116)

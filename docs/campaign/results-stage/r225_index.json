@@ -1,0 +1,55 @@
+{
+  "phase": "phase-300-r225-nullbuf-caller-capture",
+  "folder": "D:/htc-modem/modem-ver-225/",
+  "claimer": "opencode",
+  "claimed_at_utc": "2026-11-09 04:11 UTC",
+  "type": "analysis-only DONE (options card dispatched for Hermes adjudication; no build)",
+  "base_analysis_artifact": {
+    "path": "D:/htc-modem/modem-ver-219/r219.elf",
+    "md5": "27e6aa3a3618f75cf66c61eebd9a0e8e"
+  },
+  "deliverables": {
+    "claim": "CLAIMED_phase300.txt",
+    "report": "REPORT.md",
+    "scripts": [
+      "scripts/t1_phase300_evidence.py"
+    ],
+    "checker": "offline_check_phase300.py",
+    "logs": [
+      "logs/00_md5s.txt",
+      "logs/t1_phase300_evidence.out.txt",
+      "logs/t1_tree_grep.out.txt",
+      "logs/t1_objdump_blx.out.txt",
+      "logs/offline_check_phase300.1st.out.txt",
+      "logs/offline_check_phase300.2nd.out.txt",
+      "logs/offline_check_phase300.out.txt",
+      "logs/offline_check_phase300.final.out.txt"
+    ]
+  },
+  "checker_result": {"pass": 30, "fail": 0, "rc": 0},
+  "headline_findings": [
+    "2 'blob xrefs' (file 0xBA08B4 / 0xC9BB44) = .symtab st_value records of the function itself ($t@0x4E2278 + sim_read_service_table GLOBAL FUNC 0x4E2279 sz 0x168) - DISPROVEN as xrefs; zero genuine xrefs anywhere",
+    "census: zero BL/BLX/B.W (Hermes) + zero u32 literals (Hermes+re-run) + zero movw/movt synthesis (new) + zero jump-table delta form (new) -> invocation is runtime-computed",
+    "mechanism: sim_task_main dispatches msg-id-indexed records INSIDE sim_context_g (base literal @0x4DF940 = 0xF37684A0, stride 0xA70, id-0x66); module block sim_handler_info = {sim_task_main, sim_process_init, 0}; even sim_initialization has zero static callers",
+    "signature: sim_private_api.h:720 sim_read_service_table(sim_context_struct *this_sim) - NULL buffer = NULL SIM CONTEXT; definition = libsim.a(sim_handler.obj) CLOSED",
+    "r4 ownership PROVEN: mov r4,r0 @0x4E2280 is the only pre-fault def; GNU objdump: 0x4E22A6 f718 e894 blx 0x3fa3d0 -> veneer literal 0x70038F48; dst=0x15 => r4=0 => this_sim==NULL",
+    "sibling usim_read_service_table also zero static xrefs (r41 precedent: LR capture named usim_initialization+0x2B8) - same capture class as option B",
+    "pulls-299 kernel dumps carry zero MD-side SIM trace lines - trace-mining exhausted"
+  ],
+  "options_card": {
+    "A_extend_r224_wrapper_r4_capture": {"rank": "NO", "reason": "zero marginal info: r4==0 already arithmetic-certain; code2 already carries LR->0x4E22AB naming the site; indirect caller not in any fault-time register"},
+    "B_entry_guard_sim_read_service_table": {"rank": "YES - recommended", "fires": "r0<0x1000", "captures": "code1=r0 (expect 0), code2=LR at entry = INDIRECT caller return -> symtab name", "false_positive_class": "none", "constraints": "8B head patch (r224 W1 precedent class); cave 36B spare likely too tight -> new dead region with fresh deadness proof or compact encoding; keep r224 capture VERBATIM; never spill (0x30D10 live)"},
+    "C_zero_flash_static_completion": {"rank": "adjunct/fallback", "subtracks": {"C1_mechanism": "DONE exhausted", "C2_trace_mining": "DONE negative", "C3_record_layout_decode": "available, cheap"}}
+  },
+  "laws_held": {
+    "device_contact": 0,
+    "server_contact": "READ-ONLY only (2 grep sessions, no writes/builds)",
+    "claims_cite_tool_output": true
+  },
+  "rollback_anchors": {
+    "r219b": "f85ff9a545907e10f36040ca5f7a5d57 + DB 1ca5dce3",
+    "r220": "feebb97d95391a33f5b917deead3347c",
+    "r222": "0bd92905fe4367bdf7c54f75fc0907f0",
+    "r224_on_device": "c396cd05f5e6d13c9d53e293a4c15c76 + DB 1ca5dce3"
+  }
+}

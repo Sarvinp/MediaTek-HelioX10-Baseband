@@ -1,0 +1,336 @@
+
+D:\htc-modem\modem-ver-173\source_snapshot\r173g.elf:     file format elf32-littlearm
+
+
+Disassembly of section ROM:
+
+001ebb5d <mipi_sch_trx_subband_evt_data_configure_process+0x1>:
+  1ebb5d:	f0e9 9f4f 	b.w	ad59ff <Image$$EXTSRAM$$Limit+0x357ff>
+  1ebb61:	9db0      	ldr	r5, [sp, #704]	; 0x2c0
+  1ebb63:	b0f8      	sub	sp, #480	; 0x1e0
+  1ebb65:	9d50      	ldr	r5, [sp, #320]	; 0x140
+  1ebb67:	b4f8      	push	{r3, r4, r5, r6, r7}
+  1ebb69:	1180      	asrs	r0, r0, #6
+  1ebb6b:	1093      	asrs	r3, r2, #2
+  1ebb6d:	1292      	asrs	r2, r2, #10
+  1ebb6f:	0468      	lsls	r0, r5, #17
+  1ebb71:	1195      	asrs	r5, r2, #6
+  1ebb73:	2a9d      	cmp	r2, #157	; 0x9d
+  1ebb75:	129b      	asrs	r3, r3, #10
+  1ebb77:	0568      	lsls	r0, r5, #21
+  1ebb79:	2a92      	cmp	r2, #146	; 0x92
+  1ebb7b:	0368      	lsls	r0, r5, #13
+  1ebb7d:	10f1      	asrs	r1, r6, #3
+  1ebb7f:	a605      	add	r6, pc, #20	; (adr r6, 1ebb94 <mipi_sch_trx_subband_evt_data_configure_process+0x38>)
+  1ebb81:	0c33      	lsrs	r3, r6, #16
+  1ebb83:	0095      	lsls	r5, r2, #2
+  1ebb85:	1225      	asrs	r5, r4, #8
+  1ebb87:	1893      	adds	r3, r2, r2
+  1ebb89:	4323      	orrs	r3, r4
+  1ebb8b:	0b43      	lsrs	r3, r0, #13
+  1ebb8d:	0993      	lsrs	r3, r2, #6
+  1ebb8f:	9595      	str	r5, [sp, #596]	; 0x254
+  1ebb91:	0b4b      	lsrs	r3, r1, #13
+  1ebb93:	d29d      	bcs.n	1ebad1 <ephy_check_subband_MipiDataTable+0x79>
+  1ebb95:	00f8      	lsls	r0, r7, #3
+  1ebb97:	28b0      	cmp	r0, #176	; 0xb0
+  1ebb99:	5b9c      	ldrh	r4, [r3, r6]
+  1ebb9b:	0a19      	lsrs	r1, r3, #8
+  1ebb9d:	1390      	asrs	r0, r2, #14
+  1ebb9f:	1491      	asrs	r1, r2, #18
+  1ebba1:	e393      	b.n	1ec2cb <mipi_imm_bsi_table_post_process.constprop.8+0x8b>
+  1ebba3:	0088      	lsls	r0, r1, #2
+  1ebba5:	002b      	movs	r3, r5
+  1ebba7:	0af0      	lsrs	r0, r6, #11
+  1ebba9:	2b81      	cmp	r3, #129	; 0x81
+  1ebbab:	ab9d      	add	r3, sp, #628	; 0x274
+  1ebbad:	4042      	eors	r2, r0
+  1ebbaf:	f5f0 6580 			; <UNDEFINED> instruction: 0xf5f06580
+  1ebbb3:	0788      	lsls	r0, r1, #30
+  1ebbb5:	2995      	cmp	r1, #149	; 0x95
+  1ebbb7:	a598      	add	r5, pc, #608	; (adr r5, 1ebe18 <mipi_sch_tx_con_table_post_process+0x18>)
+  1ebbb9:	0d88      	lsrs	r0, r1, #22
+  1ebbbb:	3095      	adds	r0, #149	; 0x95
+  1ebbbd:	0723      	lsls	r3, r4, #28
+  1ebbbf:	069d      	lsls	r5, r3, #26
+  1ebbc1:	1f22      	subs	r2, r4, #4
+  1ebbc3:	8bfa      	ldrh	r2, [r7, #30]
+  1ebbc5:	03f1      	lsls	r1, r6, #15
+  1ebbc7:	05fb      	lsls	r3, r7, #23
+  1ebbc9:	0503      	lsls	r3, r0, #20
+  1ebbcb:	6a9d      	ldr	r5, [r3, #40]	; 0x28
+  1ebbcd:	0c43      	lsrs	r3, r0, #17
+  1ebbcf:	089d      	lsrs	r5, r3, #2
+  1ebbd1:	ab93      	add	r3, sp, #588	; 0x24c
+  1ebbd3:	0d18      	lsrs	r0, r3, #20
+  1ebbd5:	689d      	ldr	r5, [r3, #8]
+  1ebbd7:	0718      	lsls	r0, r3, #28
+  1ebbd9:	409d      	lsls	r5, r3
+  1ebbdb:	0c1b      	lsrs	r3, r3, #16
+  1ebbdd:	419d      	sbcs	r5, r3
+  1ebbdf:	00ea      	lsls	r2, r5, #3
+  1ebbe1:	a921      	add	r1, sp, #132	; 0x84
+  1ebbe3:	0852      	lsrs	r2, r2, #1
+  1ebbe5:	6a9d      	ldr	r5, [r3, #40]	; 0x28
+  1ebbe7:	0488      	lsls	r0, r1, #18
+  1ebbe9:	129d      	asrs	r5, r3, #10
+  1ebbeb:	5a03      	ldrh	r3, [r0, r0]
+  1ebbed:	2580      	movs	r5, #128	; 0x80
+  1ebbef:	a2b9      	add	r2, pc, #740	; (adr r2, 1ebed4 <mipi_sch_tx_con_table_post_process+0xd4>)
+  1ebbf1:	c268      	stmia	r2!, {r3, r5, r6}
+  1ebbf3:	6af5      	ldr	r5, [r6, #44]	; 0x2c
+  1ebbf5:	1a62      	subs	r2, r4, r1
+  1ebbf7:	1532      	asrs	r2, r6, #20
+  1ebbf9:	04e0      	lsls	r0, r4, #19
+  1ebbfb:	019d      	lsls	r5, r3, #6
+  1ebbfd:	0a2d      	lsrs	r5, r5, #8
+  1ebbff:	04d0      	lsls	r0, r2, #19
+  1ebc01:	029d      	lsls	r5, r3, #10
+  1ebc03:	042d      	lsls	r5, r5, #16
+  1ebc05:	a2d1      	add	r2, pc, #836	; (adr r2, 1ebf4c <mipi_tpc_pa_con_post_process.constprop.7+0x64>)
+  1ebc07:	c268      	stmia	r2!, {r3, r5, r6}
+  1ebc09:	6ef5      	ldr	r5, [r6, #108]	; 0x6c
+  1ebc0b:	0e62      	lsrs	r2, r4, #25
+  1ebc0d:	0a32      	lsrs	r2, r6, #8
+  1ebc0f:	04e0      	lsls	r0, r4, #19
+  1ebc11:	039d      	lsls	r5, r3, #14
+  1ebc13:	012d      	lsls	r5, r5, #4
+  1ebc15:	a2d1      	add	r2, pc, #836	; (adr r2, 1ebf5c <mipi_tpc_pa_con_post_process.constprop.7+0x74>)
+  1ebc17:	0568      	lsls	r0, r5, #21
+  1ebc19:	04e0      	lsls	r0, r4, #19
+  1ebc1b:	049d      	lsls	r5, r3, #18
+  1ebc1d:	032d      	lsls	r5, r5, #12
+  1ebc1f:	a2d1      	add	r2, pc, #836	; (adr r2, 1ebf64 <mipi_tpc_pa_con_post_process.constprop.7+0x7c>)
+  1ebc21:	c268      	stmia	r2!, {r3, r5, r6}
+  1ebc23:	8ff5      	ldrh	r5, [r6, #62]	; 0x3e
+  1ebc25:	9a62      	ldr	r2, [sp, #392]	; 0x188
+  1ebc27:	0880      	lsrs	r0, r0, #2
+  1ebc29:	4798      	blx	r3
+  1ebc2b:	1246      	asrs	r6, r0, #9
+  1ebc2d:	0599      	lsls	r1, r3, #22
+  1ebc2f:	011d      	lsls	r5, r3, #4
+  1ebc31:	cbeb      	ldmia	r3, {r0, r1, r3, r5, r6, r7}
+  1ebc33:	cd0a      	ldmia	r5!, {r1, r3}
+  1ebc35:	18f8      	adds	r0, r7, r3
+  1ebc37:	15b0      	asrs	r0, r6, #22
+  1ebc39:	9f94      	ldr	r7, [sp, #592]	; 0x250
+  1ebc3b:	27e0      	movs	r7, #224	; 0xe0
+  1ebc3d:	6bb9      	ldr	r1, [r7, #56]	; 0x38
+  1ebc3f:	174c      	asrs	r4, r1, #29
+  1ebc41:	0bae      	lsrs	r6, r5, #14
+  1ebc43:	a49a      	add	r4, pc, #616	; (adr r4, 1ebeac <mipi_sch_tx_con_table_post_process+0xac>)
+  1ebc45:	0518      	lsls	r0, r3, #20
+  1ebc47:	01e0      	lsls	r0, r4, #7
+  1ebc49:	0a2f      	lsrs	r7, r5, #8
+  1ebc4b:	68d1      	ldr	r1, [r2, #12]
+  1ebc4d:	174c      	asrs	r4, r1, #29
+  1ebc4f:	0bae      	lsrs	r6, r5, #14
+  1ebc51:	e49b      	b.n	1eb58b <EPHY_CUSTOM_DynamicSetMPRAMPRData+0x9f>
+  1ebc53:	0f18      	lsrs	r0, r3, #28
+  1ebc55:	0fcc      	lsrs	r4, r1, #31
+  1ebc57:	94c6      	str	r4, [sp, #792]	; 0x318
+  1ebc59:	03e8      	lsls	r0, r5, #15
+  1ebc5b:	8600      	strh	r0, [r0, #48]	; 0x30
+  1ebc5d:	03e8      	lsls	r0, r5, #15
+  1ebc5f:	1f00      	subs	r0, r0, #4
+  1ebc61:	02e0      	lsls	r0, r4, #11
+  1ebc63:	142f      	asrs	r7, r5, #16
+  1ebc65:	63d1      	str	r1, [r2, #60]	; 0x3c
+  1ebc67:	0348      	lsls	r0, r1, #13
+  1ebc69:	0188      	lsls	r0, r1, #6
+  1ebc6b:	082b      	lsrs	r3, r5, #32
+  1ebc6d:	14d1      	asrs	r1, r2, #19
+  1ebc6f:	179e      	asrs	r6, r3, #30
+  1ebc71:	0fac      	lsrs	r4, r5, #30
+  1ebc73:	0fce      	lsrs	r6, r1, #31
+  1ebc75:	96c4      	str	r6, [sp, #784]	; 0x310
+  1ebc77:	03e8      	lsls	r0, r5, #15
+  1ebc79:	8400      	strh	r0, [r0, #32]
+  1ebc7b:	03e8      	lsls	r0, r5, #15
+  1ebc7d:	1000      	asrs	r0, r0, #32
+  1ebc7f:	00e0      	lsls	r0, r4, #3
+  1ebc81:	5d23      	ldrb	r3, [r4, r4]
+  1ebc83:	4048      	eors	r0, r1
+  1ebc85:	e3f2      	b.n	1ec46d <mipi_dram_addr_composite+0xb9>
+  1ebc87:	0012      	movs	r2, r2
+  1ebc89:	0193      	lsls	r3, r2, #6
+  1ebc8b:	5b93      	ldrh	r3, [r2, r6]
+  1ebc8d:	0649      	lsls	r1, r1, #25
+  1ebc8f:	59e0      	ldr	r0, [r4, r7]
+  1ebc91:	0048      	lsls	r0, r1, #1
+  1ebc93:	5923      	ldr	r3, [r4, r4]
+  1ebc95:	4f49      	ldr	r7, [pc, #292]	; (1ebdbc <mipi_sch_trx_subband_evt_data_configure_process+0x260>)
+  1ebc97:	f3f4 0072 			; <UNDEFINED> instruction: 0xf3f40072
+  1ebc9b:	0193      	lsls	r3, r2, #6
+  1ebc9d:	0e93      	lsrs	r3, r2, #26
+  1ebc9f:	1cf2      	adds	r2, r6, #3
+  1ebca1:	13ec      	asrs	r4, r5, #15
+  1ebca3:	1e99      	subs	r1, r3, #2
+  1ebca5:	02aa      	lsls	r2, r5, #10
+  1ebca7:	41eb      	rors	r3, r5
+  1ebca9:	3303      	adds	r3, #3
+  1ebcab:	1cf8      	adds	r0, r7, #3
+  1ebcad:	004c      	lsls	r4, r1, #1
+  1ebcaf:	5e2c      	ldrsh	r4, [r5, r0]
+  1ebcb1:	68d0      	ldr	r0, [r2, #12]
+  1ebcb3:	0e88      	lsrs	r0, r1, #26
+  1ebcb5:	0790      	lsls	r0, r2, #30
+  1ebcb7:	6f98      	ldr	r0, [r3, #120]	; 0x78
+  1ebcb9:	2ff0      	cmp	r7, #240	; 0xf0
+  1ebcbb:	2909      	cmp	r1, #9
+  1ebcbd:	0f88      	lsrs	r0, r1, #30
+  1ebcbf:	2991      	cmp	r1, #145	; 0x91
+  1ebcc1:	2b99      	cmp	r3, #153	; 0x99
+  1ebcc3:	091f      	lsrs	r7, r3, #4
+  1ebcc5:	00fb      	lsls	r3, r7, #3
+  1ebcc7:	0af9      	lsrs	r1, r7, #11
+  1ebcc9:	059a      	lsls	r2, r3, #22
+  1ebccb:	04f1      	lsls	r1, r6, #19
+  1ebccd:	c108      	stmia	r1!, {r3}
+  1ebccf:	09eb      	lsrs	r3, r5, #7
+  1ebcd1:	0809      	lsrs	r1, r1, #32
+  1ebcd3:	a998      	add	r1, sp, #608	; 0x260
+  1ebcd5:	9644      	str	r6, [sp, #272]	; 0x110
+  1ebcd7:	00b2      	lsls	r2, r6, #2
+  1ebcd9:	09eb      	lsrs	r3, r5, #7
+  1ebcdb:	9202      	str	r2, [sp, #8]
+  1ebcdd:	a288      	add	r2, pc, #544	; (adr r2, 1ebf00 <mipi_tpc_pa_con_post_process.constprop.7+0x18>)
+  1ebcdf:	0642      	lsls	r2, r0, #25
+  1ebce1:	38d9      	subs	r0, #217	; 0xd9
+  1ebce3:	3146      	adds	r1, #70	; 0x46
+  1ebce5:	2246      	movs	r2, #70	; 0x46
+  1ebce7:	0346      	lsls	r6, r0, #13
+  1ebce9:	0193      	lsls	r3, r2, #6
+  1ebceb:	77f0      	strb	r0, [r6, #31]
+  1ebced:	03f8      	lsls	r0, r7, #15
+  1ebcef:	019b      	lsls	r3, r3, #6
+  1ebcf1:	b822      			; <UNDEFINED> instruction: 0xb822
+  1ebcf3:	08f8      	lsrs	r0, r7, #3
+  1ebcf5:	8c10      	ldrh	r0, [r2, #32]
+  1ebcf7:	0042      	lsls	r2, r0, #1
+  1ebcf9:	41d3      	rors	r3, r2
+  1ebcfb:	03b9      	lsls	r1, r7, #14
+  1ebcfd:	c2eb      	stmia	r2!, {r0, r1, r3, r5, r6, r7}
+  1ebcff:	5a03      	ldrh	r3, [r0, r0]
+  1ebd01:	0f88      	lsrs	r0, r1, #30
+  1ebd03:	8d98      	ldrh	r0, [r3, #44]	; 0x2c
+  1ebd05:	c0e8      	stmia	r0!, {r3, r5, r6, r7}
+  1ebd07:	0e00      	lsrs	r0, r0, #24
+  1ebd09:	5b99      	ldrh	r1, [r3, r6]
+  1ebd0b:	1468      	asrs	r0, r5, #17
+  1ebd0d:	01e0      	lsls	r0, r4, #7
+  1ebd0f:	0532      	lsls	r2, r6, #20
+  1ebd11:	082a      	lsrs	r2, r5, #32
+  1ebd13:	08f1      	lsrs	r1, r6, #3
+  1ebd15:	ec08 5cd1 	stc	12, cr5, [r8], {209}	; 0xd1
+  1ebd19:	38e0      	subs	r0, #224	; 0xe0
+  1ebd1b:	3146      	adds	r1, #70	; 0x46
+  1ebd1d:	2246      	movs	r2, #70	; 0x46
+  1ebd1f:	0346      	lsls	r6, r0, #13
+  1ebd21:	0193      	lsls	r3, r2, #6
+  1ebd23:	6bf0      	ldr	r0, [r6, #60]	; 0x3c
+  1ebd25:	03f8      	lsls	r0, r7, #15
+  1ebd27:	389b      	subs	r0, #155	; 0x9b
+  1ebd29:	02f8      	lsls	r0, r7, #11
+  1ebd2b:	0f2c      	lsrs	r4, r5, #28
+  1ebd2d:	8d98      	ldrh	r0, [r3, #44]	; 0x2c
+  1ebd2f:	c0e8      	stmia	r0!, {r3, r5, r6, r7}
+  1ebd31:	0e00      	lsrs	r0, r0, #24
+  1ebd33:	5999      	ldr	r1, [r3, r6]
+  1ebd35:	03f8      	lsls	r0, r7, #15
+  1ebd37:	ff30 54f7 	vqshl.u64	<illegal reg q2.5>, <illegal reg q11.5>, q8
+  1ebd3b:	1efe      	subs	r6, r7, #3
+  1ebd3d:	08ab      	lsrs	r3, r5, #2
+  1ebd3f:	2922      	cmp	r1, #34	; 0x22
+  1ebd41:	4388      	bics	r0, r1
+  1ebd43:	04f8      	lsls	r0, r7, #19
+  1ebd45:	180d      	adds	r5, r1, r0
+  1ebd47:	8b46      	ldrh	r6, [r0, #26]
+  1ebd49:	44f2      	add	sl, lr
+  1ebd4b:	1dfc      	adds	r4, r7, #7
+  1ebd4d:	aa9b      	add	r2, sp, #620	; 0x26c
+  1ebd4f:	00f8      	lsls	r0, r7, #3
+  1ebd51:	1b30      	subs	r0, r6, r4
+  1ebd53:	aa0c      	add	r2, sp, #48	; 0x30
+  1ebd55:	02f8      	lsls	r0, r7, #11
+  1ebd57:	0130      	lsls	r0, r6, #4
+  1ebd59:	aa38      	add	r2, sp, #224	; 0xe0
+  1ebd5b:	04f8      	lsls	r0, r7, #19
+  1ebd5d:	2b00      	cmp	r3, #0
+  1ebd5f:	0388      	lsls	r0, r1, #14
+  1ebd61:	9b3b      	ldr	r3, [sp, #236]	; 0xec
+  1ebd63:	01b2      	lsls	r2, r6, #6
+  1ebd65:	8c2b      	ldrh	r3, [r5, #32]
+  1ebd67:	00bf      	lsls	r7, r7, #2
+  1ebd69:	0123      	lsls	r3, r4, #4
+  1ebd6b:	aa23      	add	r2, sp, #140	; 0x8c
+  1ebd6d:	06f8      	lsls	r0, r7, #27
+  1ebd6f:	0630      	lsls	r0, r6, #24
+  1ebd71:	3099      	adds	r0, #153	; 0x99
+  1ebd73:	0a35      	lsrs	r5, r6, #8
+  1ebd75:	08f1      	lsrs	r1, r6, #3
+  1ebd77:	010a      	lsls	r2, r1, #4
+  1ebd79:	0631      	lsls	r1, r6, #24
+  1ebd7b:	0791      	lsls	r1, r2, #30
+  1ebd7d:	069a      	lsls	r2, r3, #26
+  1ebd7f:	cb98      	ldmia	r3, {r3, r4, r7}
+  1ebd81:	02eb      	lsls	r3, r5, #11
+  1ebd83:	0d03      	lsrs	r3, r0, #20
+  1ebd85:	1b99      	subs	r1, r3, r6
+  1ebd87:	8b18      	ldrh	r0, [r3, #24]
+  1ebd89:	7f42      	ldrb	r2, [r0, #29]
+  1ebd8b:	57f6      	ldrsb	r6, [r6, r7]
+  1ebd8d:	05af      	lsls	r7, r5, #22
+  1ebd8f:	b89d      			; <UNDEFINED> instruction: 0xb89d
+  1ebd91:	1546      	asrs	r6, r0, #21
+  1ebd93:	839c      	strh	r4, [r3, #28]
+  1ebd95:	0146      	lsls	r6, r0, #5
+  1ebd97:	0535      	lsls	r5, r6, #20
+  1ebd99:	0995      	lsrs	r5, r2, #6
+  1ebd9b:	01e0      	lsls	r0, r4, #7
+  1ebd9d:	9b3b      	ldr	r3, [sp, #236]	; 0xec
+  1ebd9f:	01b2      	lsls	r2, r6, #6
+  1ebda1:	052b      	lsls	r3, r5, #20
+  1ebda3:	0ad9      	lsrs	r1, r3, #11
+  1ebda5:	229d      	movs	r2, #157	; 0x9d
+  1ebda7:	0088      	lsls	r0, r1, #2
+  1ebda9:	a920      	add	r1, sp, #128	; 0x80
+  1ebdab:	01b2      	lsls	r2, r6, #6
+  1ebdad:	84f0      	strh	r0, [r6, #38]	; 0x26
+  1ebdaf:	09f8      	lsrs	r0, r7, #7
+  1ebdb1:	0c9d      	lsrs	r5, r3, #18
+  1ebdb3:	0134      	lsls	r4, r6, #4
+  1ebdb5:	1935      	adds	r5, r6, r4
+  1ebdb7:	092d      	lsrs	r5, r5, #4
+  1ebdb9:	7f95      	ldrb	r5, [r2, #30]
+  1ebdbb:	f2f4 10ae 			; <UNDEFINED> instruction: 0xf2f410ae
+  1ebdbf:	2b9d      	cmp	r3, #157	; 0x9d
+  1ebdc1:	0568      	lsls	r0, r5, #21
+  1ebdc3:	1d9d      	adds	r5, r3, #6
+  1ebdc5:	1160      	asrs	r0, r4, #5
+  1ebdc7:	2b9d      	cmp	r3, #157	; 0x9d
+  1ebdc9:	c368      	stmia	r3!, {r3, r5, r6}
+  1ebdcb:	00f8      	lsls	r0, r7, #3
+  1ebdcd:	1fb0      	subs	r0, r6, #6
+  1ebdcf:	bdb0      	pop	{r4, r5, r7, pc}
+  1ebdd1:	f0e8 088f 			; <UNDEFINED> instruction: 0xf0e8088f
+  1ebdd5:	0098      	lsls	r0, r3, #2
+  1ebdd7:	28f1      	cmp	r0, #241	; 0xf1
+  1ebdd9:	0903      	lsrs	r3, r0, #4
+  1ebddb:	03eb      	lsls	r3, r5, #15
+  1ebddd:	3808      	subs	r0, #8
+  1ebddf:	04f8      	lsls	r0, r7, #19
+  1ebde1:	a22c      	add	r2, pc, #176	; (adr r2, 1ebe94 <mipi_sch_tx_con_table_post_process+0x94>)
+  1ebde3:	9942      	ldr	r1, [sp, #264]	; 0x108
+  1ebde5:	9fd1      	ldr	r7, [sp, #836]	; 0x344
+  1ebde7:	e4e7      	b.n	1eb7b9 <EPHY_CUSTOM_DynamicSetRfParams+0x105>
+  1ebde9:	79          	.byte	0x79
+  1ebdea:	f31c      	.short	0xf31c
+  1ebdec:	f31e0dcc 	.word	0xf31e0dcc
+  1ebdf0:	f31e0b50 	.word	0xf31e0b50
+  1ebdf4:	f31e1cc6 	.word	0xf31e1cc6
+  1ebdf8:	006cdf15 	.word	0x006cdf15
+  1ebdfc:	006fd385 	.word	0x006fd385
+
+001ebe00 <mipi_sch_tx_con_table_post_process>:
+  1ebe00:	e92d 4ff0 	stmdb	sp!, {r4, r5, r6, r7, r8, r9, sl, fp, lr}

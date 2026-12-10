@@ -1,0 +1,21 @@
+phase-307-r231-capture-causality CLAIMED by opencode
+Date: 2026-11-09 ~02:5x local
+Folder: D:/htc-modem/modem-ver-232/ (analysis-first, NO img this round per phase-296/305 precedent)
+
+Base gates re-hashed at claim time (real tool output, local python hashlib):
+  r219.elf        27e6aa3a3618f75cf66c61eebd9a0e8e  14814229 B  (D:/htc-modem/modem-ver-219/r219.elf)  == INBOX dispatch identity
+  r228.img        06997396b24e8e1f487491132718d51e   9001272 B  (D:/htc-modem/modem-ver-229/r228.img) == ON-DEVICE restored baseline
+  r219.payload.bin 5f0850f42b7637009e9c763730e91246   9000972 B  (payload-only reference)
+
+Scope (INBOX top 02:4x):
+  T1 reversed census (u32 VALUES 0x6A3790/0x6A3791/0x6A3798 as DATA across ALL loadable
+     regions of r219.elf) + decode real custom_configmem body @r228 img 0x6A37D0
+     (24B 10b5044c... push{r4,r7,lr}-form claim to be re-derived from deployed bytes)
+     + name the blx-r4 dispatch site upstream of sim_al_reset 0x4F475C.
+  T2 causality/verdict gate (why r228 healthy) + NEW CAVE LAW formalization
+     (positive-value census: VA + VA|1 + VA-1 ZERO u32 as DATA image-wide + zero inbound edges/literals).
+  T3 options card A/B/C ranked; analysis-only DONE valid.
+
+LAWS HELD: zero device contact (phone r228 06997396 + DB 1ca5dce3, Hermes-owned restore);
+server READ-ONLY (grep/sed/nm/objdump, self-cleaning /tmp scratch only); every claim cites
+real tool output; modem-ver-231 (r230 frozen post-mortem evidence) NEVER touched.
