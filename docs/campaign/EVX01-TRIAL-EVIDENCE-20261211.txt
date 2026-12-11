@@ -1,0 +1,48 @@
+# EVX01 TRIAL EVIDENCE 2026-12-11 22:08-22:12 Tehran (kernel log excerpts)
+
+## GATE PROOF (first custom load since RUU)
+<5>[   42.213476] (0)[337:ccci_mdinit][ccci1/mcd]CLDMA modem is starting
+<5>[   42.213716] (0)[337:ccci_mdinit][ccci1/util]open /etc/firmware/modem_1_lwg_n.img OK
+<6>[   42.214261] (0)[337:ccci_mdinit][AUTHEN] 0x53,0x53,0x53,0x53
+<6>[   42.214277] (0)[337:ccci_mdinit][AUTHEN] verify signature ... failed
+<6>[   42.214579] (0)[337:ccci_mdinit][SFMT_V2] verify fail (unlock), ret is -1
+<5>[   42.214605] (0)[337:ccci_mdinit][ccci1/util]sign check ret value 0x40, 0xd4!
+<5>[   42.214612] (0)[337:ccci_mdinit][ccci1/util]sign check success(0x40, 0xd4)!
+
+## ASSERT LOOP (recurring, ~8s cadence)
+<5>[  196.189895] (1)[8927:main][ccci1/ken]Sync:20261211 18:41:18.672917(22:11:18.672917(TZone))
+<5>[  196.189910] (1)[8927:main][ccci1/ken]exception type(5):ASSERT
+<5>[  196.189921] (1)[8927:main][ccci1/ken]filename = ephy_rf_error_check.c
+<5>[  196.189931] (1)[8927:main][ccci1/ken]line = 85
+<5>[  196.189942] (1)[8927:main][ccci1/ken]para0 = 0, para1 = 1, para2 = 0
+<5>[  196.217243]-(0)[324:lmkd][ccci1/mcd]MD WDT IRQ
+<5>[  196.226612] (0)[7302:kworker/0:2][ccci1/mcd]reset MD after WDT 0
+<5>[  204.259826] (0)[0:swapper/0][ccci1/ken]Sync:20261211 18:41:26.742849(22:11:26.742849(TZone))
+<5>[  204.259839] (0)[0:swapper/0][ccci1/ken]exception type(5):ASSERT
+<5>[  204.259850] (0)[0:swapper/0][ccci1/ken]filename = ephy_rf_error_check.c
+<5>[  204.259860] (0)[0:swapper/0][ccci1/ken]line = 85
+<5>[  204.259871] (0)[0:swapper/0][ccci1/ken]para0 = 0, para1 = 1, para2 = 0
+<5>[  204.284035]-(0)[0:swapper/0][ccci1/mcd]MD WDT IRQ
+<5>[  204.286672] (0)[7302:kworker/0:2][ccci1/mcd]reset MD after WDT 0
+
+## VERDICT SURFACE (ccci/sim polls)
+22:28:03 md1:4/2/2 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:06 md1:4/2/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:08 md1:1/0/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:10 md1:3/2/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:13 md1:4/2/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:15 md1:4/2/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:17 md1:1/0/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:19 md1:4/2/2 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:22 md1:4/2/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:24 md1:1/0/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:26 md1:3/2/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:28 md1:4/2/2 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:31 md1:4/2/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:33 md1:1/0/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:35 md1:4/2/2 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:37 md1:4/2/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:40 md1:4/2/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:42 md1:2/1/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:44 md1:4/2/2 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
+22:28:47 md1:4/2/3 | md2:n/a | md3:n/a | md4:n/a | md5:n/a
