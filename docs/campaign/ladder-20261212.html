@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTC M9e custom modem — road to SIM READY (Dec 12 sweep state)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 16px 0; font-family: inherit; color: var(--foreground); }
+  .wrap { max-width: 940px; }
+  h1 { font-size: 18px; margin: 0 0 4px; font-weight: 650; }
+  .sub { color: var(--muted-foreground); font-size: 12.5px; margin-bottom: 18px; }
+  .ladder { display: flex; flex-direction: column; gap: 0; }
+  .stage { display: grid; grid-template-columns: 200px 1fr 210px; gap: 14px; align-items: stretch; }
+  .blk { border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; background: var(--card); }
+  .num { font-size: 11px; color: var(--muted-foreground); letter-spacing: .4px; }
+  .name { font-weight: 650; font-size: 14px; margin: 2px 0 4px; }
+  .det { font-size: 12px; color: var(--muted-foreground); line-height: 1.45; }
+  .badge { font-size: 10.5px; font-weight: 700; letter-spacing: .6px; padding: 2px 8px; border-radius: 999px; display: inline-block; margin-top: 6px; }
+  .ok   { border-left: 3px solid #22c55e; }
+  .ok .badge { background: rgba(34,197,94,.14); color: #4ade80; }
+  .cur  { border-left: 3px solid #ef4444; box-shadow: 0 0 0 1px rgba(239,68,68,.35); }
+  .cur .badge { background: rgba(239,68,68,.16); color: #f87171; }
+  .next { border-left: 3px solid #f59e0b; }
+  .next .badge { background: rgba(245,158,11,.15); color: #fbbf24; }
+  .arrow { display: flex; align-items: center; justify-content: center; height: 26px; color: var(--muted-foreground); font-size: 16px; }
+  .side { display: flex; flex-direction: column; gap: 8px; }
+  .sideb { border: 1px dashed var(--border); border-radius: 10px; padding: 9px 12px; font-size: 11.5px; color: var(--muted-foreground); line-height: 1.5; background: transparent; }
+  .sideb b { color: var(--foreground); font-size: 12px; }
+  .legend { display: flex; gap: 16px; margin: 14px 0 18px; font-size: 11.5px; color: var(--muted-foreground); flex-wrap: wrap; }
+  .dot { display: inline-block; width: 9px; height: 9px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  code { font-family: ui-monospace, Consolas, monospace; font-size: 11px; background: rgba(127,127,127,.12); padding: 1px 4px; border-radius: 4px; }
+  .rung { font-size: 11.5px; margin: 3px 0 0; color: var(--muted-foreground); }
+  .rung b { color: #4ade80; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HTC One M9e — self-built MOLY modem → SIM READY</h1>
+  <div class="sub">State after r8+r9 (Dec 12, flashes #5-6: nvram_io:1314 + SML:3384 nops) — ZERO kal_asserts for the first time; new blocker: a silent data-abort crash loop</div>
+
+  <div class="legend">
+    <span><span class="dot" style="background:#22c55e"></span>SOLVED — proven live</span>
+    <span><span class="dot" style="background:#ef4444"></span>WE ARE HERE — current blocker</span>
+    <span><span class="dot" style="background:#f59e0b"></span>REMAINS</span>
+  </div>
+
+  <div class="ladder">
+
+    <div class="stage">
+      <div class="blk ok"><div class="num">STAGE 1 · R2</div><div class="name">Signature gate</div><div class="det">12-byte kernel bypass (htcfix6) — live on boot partition, permanent.</div><span class="badge">✓ PASSED</span></div>
+      <div class="blk ok"><div class="name">Envelope + load</div><div class="det">donor hdr64 + payload + tail236 · CCCI/CLDMA up · md_s=4.</div></div>
+      <div class="sideb"><b>No keys exist.</b> verify fails honestly → loader continues anyway. Every boot, verified.</div>
+    </div>
+    <div class="arrow">▼</div>
+
+    <div class="stage">
+      <div class="blk ok"><div class="num">STAGE 2 · R8→EVX01</div><div class="name">CCCI / DSP boot + MIPI tables</div><div class="det">Modem executes; EVFIX <b>300B-terminated tables</b> — Band-1 held, zero wrevent Band-1 asserts.</div><span class="badge">✓ PROVEN</span></div>
+      <div class="blk ok"><div class="name">MIPI table terminator law</div><div class="det">EVFIX tree fix carried into EVX01 — the tables end with proper terminators (not the open-ended 2015 form). <b>Zero MIPI-table asserts on this build.</b></div></div>
+      <div class="sideb"><b>Tree fixes carry</b> — only image-line patches on closed libs had to be re-ported.</div>
+    </div>
+    <div class="arrow">▼</div>
+
+    <div class="stage">
+      <div class="blk ok"><div class="num">STAGE 3 · SOLVED DEC 12</div><div class="name">Assert ladder — ENTIRE FAMILY DEAD</div><div class="det">
+        <div class="rung"><b>✓ :85</b> ePHY Data_Seq_Type — nop @img 0x1eb102</div>
+        <div class="rung"><b>✓ :387</b> mml1 MIPI_Gen_Data — 10B nop @img 0x476d3a</div>
+        <div class="rung"><b>✓ :529</b> wrevent — 10B nop @img 0x30610 (site decoded: <code>kal_assert_fail_line</code>, MOVW law imm16=(h2[15:12]&lt;&lt;8)|h2[7:0])</div>
+        <div class="rung"><b>✓ ALL 15</b> EPHY_ErrorCheck thunks → <code>bx lr</code> (incl. :135 :171 :177) — 40-byte total diff, one flash</div>
+      </div><span class="badge">✓ SWEEP R7 — DEAD</span></div>
+      <div class="blk ok"><div class="name">NVRAM record check (A-route)</div><div class="det">All 8 ULM* records verified <b>byte-identical to stock pins</b> — not re-poisoned. The empty rows came from the custom config path, not record corruption. A-route = no-op.</div></div>
+      <div class="sideb"><b>Whack-a-mole is over.</b> Zero ephy/mml1/wrevent asserts across the 18-min window — the modem now runs past every table gate.</div>
+    </div>
+    <div class="arrow">▼</div>
+
+    <div class="stage">
+      <div class="blk ok"><div class="num">STAGE 3b · SOLVED DEC 12 (r8+r9)</div><div class="name">NVRAM assert rungs</div><div class="det">
+        <div class="rung"><b>✓ nvram_io.c:1314</b> — the important-data read assert: LID 164 = <b>MP33</b> (IMPORTANT_L4), IMPORTNT dir EMPTY, records missing → 10B nop @img 0x4842f0</div>
+        <div class="rung"><b>✓ SML :3384</b> magic check (SIM-ME-Lock object, zeros → magic fail) — 10B nop @img 0x6a4efa; MOVW law extended (h1=0xF640, imm≥0x800)</div>
+        <div class="rung"><b>✓ ZERO kal_asserts</b> — first boot ever with no assert banner</div>
+      </div><span class="badge">✓ R8+R9 DEAD</span></div>
+      <div class="blk ok"><div class="name">Data-side laws banked</div><div class="det">On-disk record = LDI size + 2 bytes (ULMB 288+2, ULMP 192+2) · LDI table walkable in ELF (32-byte stride, prefix@+18) · the custom table's important items have no AP-side records anywhere (stock never created them).</div></div>
+      <div class="sideb"><b>One site = whole class:</b> every important-read failure funnels through the :1314 site → falls into the reset-to-default path.</div>
+    </div>
+    <div class="arrow">▼</div>
+
+    <div class="stage">
+      <div class="blk cur"><div class="num">WE ARE HERE · STAGE 3c</div><div class="name">Silent data-abort crash loop</div><div class="det">~11.5 s cadence, NO assert banner — the exception region's assert fields are UNFILLED (F01CF8DF markers) ⇒ hardware fault (data abort), not kal_assert. Fires ~4 ms after RILD's SIM-init trigger. Prime suspects: the zeroed SML object propagating past the (nopped) magic check, or the <b>SMU family</b> (R93–96 "SMU read path dead") reading garbage.</div><span class="badge">✗ CURRENT BLOCKER</span></div>
+      <div class="blk next"><div class="name">Next moves</div><div class="det"><b>1:</b> capture the crash PC (exception-region decode / live catch) · <b>2:</b> make the SML object valid (stamp magics / create the record with the +2 wrapper law) · <b>3:</b> audit the SMU walk (smu_match/update :1594–1963) for garbage dereferences.</div></div>
+      <div class="sideb"><b>Progress signal:</b> the CCCI channels + muxd frames flow between crashes — the modem runs, exchanges data with RILD, then faults in the SIM/NVRAM init path.</div>
+    </div>
+    <div class="arrow">▼</div>
+
+    <div class="stage">
+      <div class="blk next"><div class="num">STAGE 4</div><div class="name">Stable modem → RILD → SIM READY</div><div class="det">Modem stays up → RILD completes init → USIM detect + EF_IMSI read → <code>gsm.sim.state=READY</code>.</div><span class="badge">◻ NEXT</span></div>
+      <div class="blk next"><div class="name">The SIM wall after that</div><div class="det">R93–R96 verdict: <i>SMU READ PATH DEAD</i> — getIMSI→CIMI→GENERIC_FAILURE. Banked: <code>rea-evfix-nwsel.json</code>.</div></div>
+      <div class="sideb"><b>Note:</b> the empty-table asserts that used to mask this stage are gone — the data wall now shows its true face at the I/O layer.</div>
+    </div>
+    <div class="arrow">▼</div>
+
+    <div class="stage">
+      <div class="blk next"><div class="num">STAGE 5</div><div class="name">Registration → bars → data</div><div class="det">Operator 43211, CSQ&gt;0, LTE, ccmni0 data — mechanics proven on stock (R167). RF table deltas (Band-1 TX PA, Bands 38/40 RX) = live questions.</div><span class="badge">◻ REMAINS</span></div>
+      <div class="blk ok"><div class="name">Banked</div><div class="det">Live image r9: md5 <code>55c95d6b…</code> · reports + byte-laws on GitHub · rollback = pinned stock trio.</div></div>
+      <div class="sideb"><b>Pushed:</b> master + campaign-results at ac32c07 (r7, r8, r9 reports live).</div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
