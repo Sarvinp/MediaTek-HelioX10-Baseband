@@ -1,0 +1,37 @@
+Input:
+./build/LCSH6795_LWT_L/LWG/bin/LCSH6795_LWT_L_MDBIN_PCB01_MT6795_S00.map
+./build/LCSH6795_LWT_L/LWG/bin/LCSH6795_LWT_L_MDBIN_PCB01_MT6795_S00.sym
+./build/LCSH6795_LWT_L/LWG/custom/system/ldsLCSH6795_LWT_L.txt
+./build/LCSH6795_LWT_L/LWG/custom/system
+build/LCSH6795_LWT_L/LWG/bin/~LCSH6795_LWT_L(LWG).mak
+./build/LCSH6795_LWT_L/LWG/tmp/~ModemReservedSize_AutoConfig.tmp
+./build/LCSH6795_LWT_L/LWG/tmp/AAPMC.log
+./build/LCSH6795_LWT_L/LWG/bin/log/infomake.log
+./build/LCSH6795_LWT_L/LWG/tmp/~copro_info.tmp
+-----------------------------------------------------------------
+Check if it's able to adjust(1):
+bEnableAutoConfig      = 1
+bHasHistory            = 0
+SupportedMDAutoConfig  = (LoadView=1 or RamSize=1)
+bSupportedCompiler     = 1
+bTCMOnlyLoad           = 0
+AutoConfig is enabled
+----------------------------Auto Adjust--------------------------
+Actual ROM(Load View) Size = 0x894770
+current ROM Length in LDS= 0x900000
+current RAM Origin in LDS = 0xa00000
+current RAM Length in LDS= 0x3500000
+current 1stER in ram = EXTSRAM, VMA=0xa00000
+current RAM Usage = 0x3364acc
+current RAM Reserved Sizes = 0x40000
+current RAM Margin = 0x15b534
+current at least Margin setting = 0x80000
+expected ROM Sizes = 0x900000
+expected VRAM Base = 0xa00000
+expected RAM Sizes = 0x3500000
+expected MD Sizes to be 1MB aligned:
+expected MD_LV Sizes to be 2MB aligned:
+expected MD Sizes(ROM+RAM) = 0x3f00000 = 63 MB 
+-----------------------------------------------------------------
+-----------------------------------------------------------------
+RESULT = [5]NO_NEED_TO_UPDATE, PASS

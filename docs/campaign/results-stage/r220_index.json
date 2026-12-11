@@ -1,0 +1,79 @@
+{
+  "phase": "phase-295-r220-exframe-capture",
+  "executor": "opencode",
+  "date": "2026-11-08",
+  "folder": "D:/htc-modem/modem-ver-220",
+  "dispatch": "INBOX 2026-11-08 16:5x (phase-294 T4-B2 adjudication executed)",
+  "base": {
+    "path": "D:/htc-modem/modem-ver-219/r219b.img",
+    "md5": "f85ff9a545907e10f36040ca5f7a5d57",
+    "size": 9001272,
+    "state": "current on-phone anchor (r219b verdict 15:1x, walls 135/85/387/529/1211 silent)"
+  },
+  "deliverable": {
+    "path": "D:/htc-modem/modem-ver-220/r220.img",
+    "md5": "feebb97d95391a33f5b917deead3347c",
+    "size": 9001272,
+    "delta_bytes": 25,
+    "delta_regions": [
+      {"va": "0x30..0x33", "what": "vector pool data-abort entry word 00517415 -> 00030BED"},
+      {"va": "0x30BEC..0x30C03", "what": "24B cave (CP15 FAR/DFSR read -> kal_fatal_error_handler_int 0x37CA50 -> b.w stock Data_Abort_ISR 0x517414)"}
+    ],
+    "one_variable": "data-abort vector redirect, r206c instruction class"
+  },
+  "re_derivation": {
+    "law": "every constant re-derived from r219b bytes + r219.elf 27e6aa3a3618f75cf66c61eebd9a0e8e; no r206b value copied",
+    "results": {
+      "vec_word": "0x00517415 (Data_Abort_Addr abs label @0x30; was 0x00517C9D in r206b)",
+      "stock_da": "0x517414 (was 0x517C9C)",
+      "kal_fatal": "0x37CA50 (was 0x37D3D8 - channel address MOVED, re-derivation mandatory)",
+      "cave": "0x30BEC UL1D_MIPI_MetaGetTpcCW st_size 0x78 (r206b cave region 0x30D10..0x30E28 is LIVE CODE in r219b: UL1D_MIPI_MetaBsiDebug st_size 0x118, BL caller @0x35e8e - NOT reused, difference documented)"
+    },
+    "deadness_proof": "0 external branches into [0x30BEC,0x30C64) (T32 BL/B.w + T3 BL/BLX + T1 B census, 9MB payload) + 0 words == entry 0x30BEC/0x30BED in payload and full ELF PT_LOAD space; 8 arbitrary-window data values excluded by law (non-address numeric constants); strictly stronger than r206c precedent (r206b region had live BL aliasing callers)"
+  },
+  "datum_law": {
+    "code2": "FAR (CP15 c6,c0) via r206b-proven kal_fatal channel - decisive for DFAR-write vs PC-pop reading of code2=0x70038F60",
+    "code1": "DFSR passed as fatal info arg (r206c call shape); kernel code1-verbatim print UNPROVEN (r206c never flashed); follow-up r221 variant if code1 stays 4"
+  },
+  "walls_preserved": "18 compose_r219b patches/38 bytes re-derived from r219.payload.bin 5f0850f42b7637009e9c763730e91246 + asserted byte-present pre/post (135 @0x1EB424, 15 EPHY bx-lr, 387 @0x476CBE, 529 @0x3057A)",
+  "verification": {
+    "verify_r220_py": "14-check-class law, ALL PASS rc=0 VERIFIED (logs/verify_r220.out.txt)",
+    "offline_check_phase295_py": "NEW CHECKER LAW one-shot transcript - cite in logs/ after final write (self-cite ban)"
+  },
+  "residual_unknowns": [
+    {
+      "id": "U-r220-1",
+      "question": "Does the kernel print code1 verbatim from the fatal info arg (would surface DFSR)? r206c never flashed, no calibration exists.",
+      "decision": "follow-up r221 DFSR variant if r220 soak shows code1=4 unchanged"
+    },
+    {
+      "id": "U-r220-2",
+      "question": "Runtime-computed call paths into UL1D_MIPI_MetaGetTpcCW cannot be fully excluded statically (runtime-built ops tables); same residual risk class as the r206c precedent.",
+      "decision": "soak decides; rollback anchor r219b f85ff9a5 + DB 1ca5dce3 intact"
+    },
+    {
+      "id": "U-r220-3",
+      "question": "code2=0x70038F60 wall reading (DFAR-write vs PC-pop) - the open phase-294 question r220 is built to decide.",
+      "decision": "resolved by the r220 capture per the REPORT interpretation key"
+    }
+  ],
+  "files": [
+    "r220.img",
+    "make_r220.py",
+    "verify_r220.py",
+    "offline_check_phase295.py",
+    "REPORT.md",
+    "index.json",
+    "CLAIMED_phase295.txt",
+    "logs/00_md5s.txt",
+    "logs/make_r220.out.txt",
+    "logs/verify_r220.out.txt",
+    "logs/t1_probe.out.txt",
+    "logs/t1_cave_probe.out.txt",
+    "logs/t1_dead_census.out.txt",
+    "logs/t1_flow_probe.out.txt",
+    "logs/t1_flow_probe2.out.txt",
+    "logs/t1_channel_probe.out.txt"
+  ],
+  "laws": "zero device contact; zero server contact (no builds, no tree writes); every claim cites real tool output; phone untouched (Hermes flashes after independent verification)"
+}

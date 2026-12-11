@@ -218,6 +218,11 @@ void sim_init_all_cb(void)
 
 kal_uint32 sim_get_logicalNum_from_app(SIM_ICC_APPLICATION application)
 {
+    /* R73: recurring always-on hook -> throttled IMSI cache fill */
+    {
+        extern void htc_imsi_try_fill(void);
+        htc_imsi_try_fill();
+    }
 	kal_uint32 loopIndex, loopMax = iccSlotNum;
 
 	for(loopIndex = 0; loopIndex < loopMax; loopIndex++){

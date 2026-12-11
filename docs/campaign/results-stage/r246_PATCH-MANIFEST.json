@@ -1,0 +1,46 @@
+{
+  "build": "r246",
+  "phase": "phase-340-t4b-dfsr-capture",
+  "base": "r245 lineage",
+  "pins": {
+    "r245.img": "81c8ff834dadfe5ffd7f3787664b3ef5",
+    "r245.elf": "1274c8905adaa88a2e85febe559cac7a",
+    "r245.payload.mdbin": "c0a93083c0b4cc1ddcbfb1d2f58460ed",
+    "BPLGUInfoCustomAppSrcP_MT6795_S00_MOLY_LR9_W1423_MD_LWTG_MP_V24.r245": "fb94cf1e6a8802ebad848dcab016ac2a"
+  },
+  "md5": {
+    "r246.payload.mdbin": "dcad0f507eabb116921425d2a480f866",
+    "r246.img": "812d740db268521123131012e101027a",
+    "r246.elf": "979d698b774a2363c09fa4b1bec27cc5",
+    "DB": "fb94cf1e6a8802ebad848dcab016ac2a"
+  },
+  "sizes": {
+    "payload": 9001100,
+    "img": 9001400,
+    "elf": 14814272
+  },
+  "patches": [
+    {
+      "va": "0x30",
+      "size": 4,
+      "old": "00517415",
+      "new": "7003F141",
+      "why": "vector-pool data-abort word -> cave|1"
+    },
+    {
+      "va": "0x7003F140",
+      "size": 64,
+      "bytes": "f0b516ee104f15ee105f4ff20016c7f2030635607460aef10800b060c6f80ce0204629464cf65123c0f237039847f0bc009eb64601b047f21446c0f251063047",
+      "why": "T4-B cave: mrc DFAR/DFSR; store {DFSR,DFAR,PC(lr-8),lr} to 0x7003F100 (ring+0x430 extent); fatal(DFAR,DFSR) via 0x37CA51; bx stock DA ISR 0x517414 (log-NOT-halt parity)"
+    }
+  ],
+  "slot": {
+    "va": "0x7003F100",
+    "layout": [
+      "+0 DFSR",
+      "+4 DFAR",
+      "+8 PC",
+      "+12 lr"
+    ]
+  }
+}

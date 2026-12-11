@@ -2397,7 +2397,7 @@ RTOS_DEBUG = TRUE
   # Switch-ability:
   #   Non-switchable
 
-SIM_HOT_SWAP = SIM_SLOT_2
+SIM_HOT_SWAP = NONE
   # Description:
   #   support SIM hot swap, only MT6253D enable now
   # Option Values:

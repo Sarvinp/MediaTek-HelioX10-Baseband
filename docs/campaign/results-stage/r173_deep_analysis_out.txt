@@ -1,0 +1,36 @@
+======================================================================
+PART 2: BANDNONE_TX_DATA TABLE ANALYSIS
+======================================================================
+  Symbol: LTE_BandNone_MIPI_TX_DATA
+  Address: 0xf279b950
+  Size: 720 bytes = 15 rows of 48B
+  Section: CACHED_EXTSRAM (type=PROGBITS)
+
+  Row dump (48B stride):
+    row 0 [elm=18876] seq=BAD(seq=18876) freqs=OK f=[3, 15, 56, 28, 8366] a=[2, 8240, 0]
+    row 1 [elm=8490] seq=BAD(seq=56) freqs=HAS_ZEROS f=[3, 15, 12, 0, 8366] a=[2, 8240, 0]
+    row 2 [elm=8490] seq=BAD(seq=12) freqs=OK f=[3, 15, 15, 1, 8366] a=[2, 8240, 0]
+    row 3 [elm=8490] seq=BAD(seq=15) freqs=HAS_ZEROS f=[3, 15, 0, 2, 8366] a=[2, 8240, 0]
+    row 4 [elm=8490] seq=BAD(seq=0) freqs=HAS_ZEROS f=[3, 15, 0, 3, 8366] a=[2, 8240, 0]
+    row 5 [elm=8490] seq=BAD(seq=0) freqs=HAS_ZEROS f=[3, 15, 0, 1, 8366] a=[2, 8240, 0]
+    row 6 [elm=8490] seq=BAD(seq=0) freqs=OK f=[1, 11, 56, 28, 8366] a=[3, 8240, 0]
+    row 7 [elm=8490] seq=BAD(seq=56) freqs=HAS_ZEROS f=[1, 11, 2, 0, 8366] a=[3, 8240, 0]
+    row 8 [elm=8490] seq=OK(seq=2) freqs=OK f=[2, 7, 56, 28, 8366] a=[3, 8240, 0]
+    row 9 [elm=8490] seq=BAD(seq=56) freqs=HAS_ZEROS f=[2, 7, 0, 0, 8366] a=[3, 8240, 0]
+    row10 [elm=8490] seq=BAD(seq=0) freqs=OK f=[2, 7, 52, 1, 8366] a=[3, 8240, 0]
+    row11 [elm=8490] seq=BAD(seq=52) freqs=OK f=[2, 7, 63, 2, 8366] a=[3, 8240, 0]
+    row12 [elm=8490] seq=BAD(seq=63) freqs=HAS_ZEROS f=[2, 0, 0, 0, 8366] a=[0, 8240, 0]
+    row13 [elm=8490] seq=BAD(seq=63) freqs=HAS_ZEROS f=[2, 0, 0, 0, 8366] a=[0, 8240, 0]
+    row14 [NULL  ] seq=BAD(seq=0) freqs=HAS_ZEROS f=[0, 0, 0, 0, 0] a=[0, 0, 0]
+
+  Pre_scan simulation:
+    total unique freqs: 7
+    overflow: NO
+    all freqs: [3, 8240, 8303, 8366, 8429, 1, 2]
+
+======================================================================
+PART 3: ALL TABLES WITH POTENTIAL ISSUES
+======================================================================
+  LTE_BandNone_MIPI_TX_DATA                    valid=14 zero_freq=0 zero_seq=4
+
+DONE

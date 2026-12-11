@@ -1,0 +1,68 @@
+FLASH_CLEARANCE - modem-ver-246/ r246 (phase-340-t4b-dfsr-capture) - 2026-11-10 15:2x
+=====================================================================================
+BUILD: r246 = r245 lineage + phase-294 T4-B2 DFSR/PC capture (data-abort vector-pool
+redirect to seg2 cave; store {DFSR, DFAR, PC(lr-8), lr} into V1-ring-extent slot
+0x7003F100 = 0x7003ECD0+0x430; kal_fatal_error_handler_int(code=DFAR, info=DFSR) via
+symtab @0x37CA51; bx stock Data_Abort_ISR @0x517414 = log-NOT-halt parity, r206c
+27B-delta precedent). Diff = 65 bytes/layer (pool word 4B @VA0x30 + cave 61B nonzero
+inside the 64B cave span @VA0x7003F140), confined, 3 layers.
+
+FLASH-BY-EXACT-MD5 LAW (Hermes):
+  r246.img             812d740db268521123131012e101027a   (9001400 B)
+  r246.payload.mdbin   dcad0f507eabb116921425d2a480f866   (9001100 B, evidence artifact)
+  r246.elf             979d698b774a2363c09fa4b1bec27cc5   (14814272 B, evidence artifact)
+  PAIRED DB (BPLGUInfoCustomAppSrcP_MT6795_S00_MOLY_LR9_W1423_MD_LWTG_MP_V24.r246)
+                       fb94cf1e6a8802ebad848dcab016ac2a   (7930734 B, byte-identical pair)
+  NEVER by filename: alt-r246-phase343-flashed/ and alt-phase343-wrevent529/ also
+  contain r246.* names (the flashed phase-343 bed042af record). Only the four md5s
+  above are THIS build.
+
+PAIR LAW: DB fb94cf1e flashes WITH r246.img (r240-era rebuilt NVRAM mirror, the
+lineage pair; phase-341 R1 proved the :387 trip DB-independent).
+
+FLASH-0644 LAW (mandatory, FIRST verdict gate): after dd, chmod 644 BOTH
+/system/etc/firmware/modem_1_lwg_n.img AND the DB in /system/etc/mddb/, mode readback
+in the flash log BEFORE reboot. (0600 su-dd artifact = MD never loads = void verdict.)
+
+RESTART-BOOT LAW (amended): verdict boot = COLD REBOOT. Post-type(5)/EE stop/start
+ccci_mdinit is a kernel-silent no-op; RESTART-BOOT only from clean kernel state.
+Optional ccci_fsd line if boots stall pre-RF: start ccci_fsd + setprop ril.active.md 5.
+
+emdlogger/AED DISARM for the first verdict boot (ELM_status de expected; keeps the
+CCCI-DUMP window alive without the dump->WDT->power-off terminal path).
+
+ONSET LAW: no verdict before >=600s uptime probes (r211f onset 433s).
+
+EXPECTED SIGNATURE (T4-B capture build on r245 lineage):
+  1. PRIMARY YIELD: any MD data abort now lands (a) in the AP fatal triplet as
+     "code 2 = <DFAR decimal>" via kal_fatal (r206b-proven channel; a large decimal,
+     not 3661119/881/882/883 -> hex it = the FAULTING VIRTUAL ADDRESS) and (b) as a
+     4-word record {DFSR, DFAR, PC, lr} at MD slot VA 0x7003F100 (PA 0xB203F100),
+     last-abort-wins. PC slot = LR_abt-8 (ARM state) or LR_abt-4 (Thumb, SPSR.T=1);
+     the stock ISR prints pc=lr-8 in its own EX frame for cross-check; DFAR names the
+     exact faulting ACCESS (closes U-339-3).
+  2. :387 + walk-side :387 frames: ZERO expected (r244 nop + r245 cave inherited).
+  3. :529 frames: POSSIBLE (armed on the r245 lineage; fired on r245 boot1 at ~9s
+     cadence). :529/:387-family frames are EXPECTED-ARMED, NOT a regression, and do
+     NOT void the capture verdict. The CAPTURE verdict = was any data-abort record
+     produced (slot nonzero / large code2)?
+  4. NEW exception family (e.g. the type(6) Fatal-error-task class seen on the
+     phase-343 build) or FAIL-BOOT = STOP rule.
+  5. Zero fatal + zero data-abort records = capture unexercised; keep observing;
+     do NOT iterate bytes on this build.
+
+STOP RULES / ROLLBACK (Hermes executes):
+  - NEW assert/exception family (not :387/:529/3661119-class) or FAIL-BOOT -> STOP,
+    dd rollback anchors: r206b img cbddd922ef5e8ceb5d7ddba6e47a0943 + stock HTW DB
+    5353d505bee56ff8e70e47a8fd96d09f (both verified on PC 15:1x).
+  - 0600 mode artifact -> verdict VOID, re-run FLASH-0644, no byte iteration.
+  - Gate/needle doubt -> full re-emit; offline_check 40/0 record is the reference.
+
+DEVICE CONTACT: ZERO by opencode for this phase. Hermes flashes + verdicts per the
+standing FULL-AUTO law. After verdict: pull dmesg fatal lines + slot words (CCCI-DUMP
+window PA 0xB203F100, 16 B, if it opens) -> the faulting access inside the QUC engine
+is NAMED -> FINAL fix design (zero 3661119 = END CONDITION).
+
+Verifier: phase-340-t4b-dfsr-capture/logs/03_offline_check.out.txt (40 PASS / 0 FAIL,
+rc=0). Build: logs/02_build.out.txt. Derivation: logs/01_derive.out.txt.
+=====================================================================================

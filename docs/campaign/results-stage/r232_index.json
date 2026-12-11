@@ -1,0 +1,81 @@
+{
+ "phase": "phase-307-r231-capture-causality",
+ "folder": "D:/htc-modem/modem-ver-232",
+ "date": "2026-11-09",
+ "executor": "opencode (zai/glm-5.3-flash)",
+ "phase_type": "ANALYSIS-FIRST: dispatcher naming + causality + NEW CAVE LAW + options card (no img built; analysis-only DONE per dispatch, phase-296/305 precedent)",
+ "device_state": {
+  "img_on_device": "r228.img 06997396b24e8e1f487491132718d51e (Hermes-restored 02:3x, soak parity verified)",
+  "paired_db": "1ca5dce3 UNCHANGED",
+  "device_contact": "ZERO (no adb/COM/reboots this phase)"
+ },
+ "server": {
+  "mode": "NOT USED this round (all artifacts local; zero server contact, zero tree writes, zero builds)"
+ },
+ "frozen_evidence_respected": {
+  "modem-ver-231": "READ-ONLY (r230.img re-hashed 4f52f0ec9d2f9ca43b33bca343b90a16 == declared; never written)",
+  "soak-r230_d1": "READ-ONLY mine (D:/htc-modem/soak-r230/d1.txt)"
+ },
+ "t1_headline": {
+  "dispatcher": "INT_IntializeSystemMemory VA 0x0051B21C sz 0xE8",
+  "mechanism": "movw r3,#0x3791 @0x51B23A (43f29173) + movt r3,#0x6a @0x51B23E (c0f26a03) -> str r3,[r7,#0x14] -> ldr r4,[r7,#0x14] @0x51B254 (7c69) -> blx r4 @0x51B256 (a047) ; LR = 0x51B259",
+  "bit_exact_fault_match": "code1 = 6961041 = 0x6A3791 = the r4 dispatch register at stub entry (stub movs r0,r4 self-identifies)",
+  "why_all_prior_censuses_missed": "constant is SPLIT across two 16-bit immediates: zero u32 data words, zero literal-pool words, zero branch edges, zero relocations (ELF has NO REL/RELA sections at all)",
+  "exhaustiveness": "split-constant census across ALL 7 file-backed PT_LOAD regions (3,242,766 insns): exactly 1 pair image-wide; zero movw #0x3790/#0x3798; zero movt #0x6a elsewhere"
+ },
+ "t1a_reversed_census": {
+  "values_scanned": "0x006A3790 / 0x006A3791 / 0x006A378F / 0x006A3798 (u32 LE byte-find, unaligned included)",
+  "r219_elf": "0 hits across all 8 file-backed PT_LOADs (logs/t1a)",
+  "r228_img": "0 hits payload(9000972B) + 0 hdr64 + 0 trailer236 (logs/t1a)",
+  "relocations": "NO REL/RELA sections in r219.elf (logs/t1c_dispatch_hunt)"
+ },
+ "t1b_real_body": {
+  "symbol": "custom_configmem VA 0x6A3791 sz 0x24 (36B = 20B code + 4-word pool), section ROM",
+  "inbox_24B": "10b5044c04600448086004491960044b136010bdc43c1900 byte-exact in r228.img@0x6A37D0 and r219.elf@VA0x6A3790 (r228==ELF)",
+  "decode": "push{r4,lr}; ldr/str x4 (out-slots); pop{r4,pc}; pool {0x193CC4, 0xF37F87F0, 0xF37C7384, 0x0003146C}",
+  "semantics": "system/debug memory pool declaration: sys_mem_ptr<-System_Mem_Pool(0xF37F87F0), sys_mem_total/left<-0x193CC4(1,650,628B), debug_mem_ptr<-Debug_Mem_Pool(0xF37C7384), debug total/left<-0x3146C(202,092B); consumed by INT_IntializeSystemMemory into globals 0xF326DB8C..0xF326DBC4 (named syms: sys_mem_ptr/sys_mem_total_size/sys_mem_left_size/debug_mem_ptr/debug_mem_total_size/debug_mem_left_size/intram_mem_ptr/intram_stack_min_addr/intram_mem_left_size/intram_stack_max_addr) + intram_stack_max_addr=internal_ram_pool_size_g+0x700530E0"
+ },
+ "t1c_boot_chain": {
+  "chain": "Application_Initialize+0xAE (bl@0x343A) -> kal_initialize_mem (0x37E994 sz0x12) -> systemInitializeMemory (0x51B304 sz0x24, after SSS_Init_Crypto_Drv) -> INT_IntializeSystemMemory (0x51B21C) -> blx r4 -> custom_configmem",
+  "timing": "runs at EARLIEST KAL boot of EVERY MD life incl. stock; ~13s after image load (d1.txt: load ~104.7s, first fatal 117.8s)",
+  "sim_chain_refinement": "sim_al_reset (0x4F46D0 sz0x604) has ZERO register-indirect sites; DclSIM_Open (0x109DC9 sz0x84) zero; dispatch 'upstream of DclSIM_Open' REFIND: it is upstream of ALL sim activity (KAL mem init) -> Hermes 'first sim_al_reset' attribution refined to 'dead at KAL init, never reaches sim'",
+  "sim_chain_banked": "bl DclSIM_Open@0x4F475C (15f434fb, id 0x1401); bl DclSIM_Configure@0x4F4808; DclSIM_Control 0x109EFC with exactly 6 wrapper callers {0x4F1C76 reset, 0x4F1C9E cmd, 0x4F1CB8 get_card_info, 0x4F1CD2 set_clk_stop, 0x4F1D36 get_speed, 0x4F1DBE query_9000OnSelect}; sim_al_reset 9 inbound callers (sim_reset_req_handler+0x2A, sim_plug_in_ind_handler+0x34, sim_connect_with_phone+0x90, sim_start_req_handler+0x66, sim_recovery_timer_expiration+0x30, sim_read_imsi_req_handler+0x6E, sat_procomm_refresh+0x6CA, sat_reissue_refresh_handler+0xDC, usim_recovery_as_sim+0xE)"
+ },
+ "t2_causality": {
+  "r228_healthy_because": "dispatch runs every boot; real 36B body executes harmlessly in place, delivers the memory-pool declaration; KAL init proceeds; MD reaches DCL stage (type(5) dcl_sim.c:740 ~300s pairs signature)",
+  "r230_regret": "same bit-identical dispatch hit the 24B stub; stub never returns (phase-303 terminal law); pool declaration never delivered; KAL init dies ~13s after image load; WDT cycle ~13.2s; zero dcl_sim.c:740 exactly as observed",
+  "fault_datums": "code1=0x6A3791 (r4 alias) x3 lives t=117.81/131.05/144.37; code2=0xF27B311E = stale r5 (.bss+0x12 pointer, deterministic); offender blank",
+  "dump_mining": "CCCI1-DUMP frames 000-0F0 = 64 words MD VA 0x000-0x100 (vector pool); 0 mismatches vs r230 payload AND vs r228 payload; DAbt redirect word 0x00030BED (r222 cave) INTACT; LIMITATION: no CPU register file in banked dump -> return address stands on static evidence (LR 0x51B259)"
+ },
+ "t2b_new_cave_law": [
+  "1. NEGATIVE census (old law retained): zero inbound edges (5-class Thumb + PT3 ARM B/BL + TBB/TBH + CBZ), zero literals-into-window, no live-symbol overlap",
+  "2. POSITIVE-VALUE census (mandated): W / W|1 / W-1 as u32 DATA must have ZERO occurrences in ALL loadable regions, unaligned included (fn-pointer tables live as data)",
+  "3. SPLIT-CONSTANT census (NEW, proven miss class): movw/movt pairs building W / W|1 / W-1 must be ZERO across all loadable regions",
+  "4. RESIDUAL (U-299-1 honesty clause): runtime-written fn-pointer tables remain statically unprovable-absent -> candidate ships runtime-exercised proof or Hermes-accepted residual-risk note",
+  "CONSEQUENCE: custom_configmem @0x6A3790 (36B) PERMANENTLY OFF-LIMITS as cave - boot-dispatched every life via register-held split-constant pointer"
+ ],
+ "t3_options_card": {
+  "rank1": "A' IN-PLACE join capture on r228 base (phase-306 POST-VERDICT P1, strengthened): carry r4=handle/r5=cmd into EXISTING assert-print para slots at join 0x109F2C; zero cave = immune to whole cave-risk class; boot untouched; precondition = next-phase server READ-ONLY decode of print-channel arg slots (blx 0x3FB458 @0x109F32), STOP if decode contradicts",
+  "rank2": "B no-build upstream RCA on r228 soaks + tree (why ctx/sim_hd bogus at first DclSIM_Control); partially banked (phase-305); cannot fully answer without a capture datum",
+  "rank3": "A new-window cave capture ONLY if candidate passes FULL new 4-clause law; no candidate validated this phase; candidate hunt = follow-up phase",
+  "rank4": "C EX-dump mining - EXECUTED to artifact limits this phase (no register file banked); future full EE/ELM register dump would add runtime LR/r4 confirmation",
+  "recommendation": "rank1 if Hermes still wants the guard datum; else rank2; r228 + DB 1ca5dce3 stays on device either way"
+ },
+ "in_phase_honesty": [
+  "sweep-v1 linear-disasm broke at 171 insns + edge filter missed 'bl #0x..' (leading '#') -> fixed resumable + lstrip('#')",
+  "naive movw byte-pattern scan had wrong halfword byte-order (false candidates) -> replaced by capstone-decoded immediate census",
+  "t1c symtab parse used 24B Elf64 stride on 32-bit ELF -> fixed to 16B",
+  "banked dump has NO register file -> return-address reconstruction NOT possible from artifact; stated, not inferred"
+ ],
+ "deliverables": {
+  "REPORT.md": "REPORT.md",
+  "index.json": "index.json",
+  "checker": "offline_check_phase307.py",
+  "claim": "CLAIMED_phase307.txt",
+  "md5_table": "logs/00_md5s.txt",
+  "checker_transcript": "logs/offline_check_phase307.out.txt (cited after ALL writes; excluded from gates + 00_md5s.txt per self-cite ban)",
+  "scripts": ["scripts/t1a_reversed_census.py", "scripts/t1b_body_decode.py", "scripts/t1c_dispatch_hunt.py", "scripts/t1c2_sweep_symbols.py", "scripts/t1c3_full_sweep.py", "scripts/t1c4_dispatcher_named.py", "scripts/t1c5_bootchain_allregions.py", "scripts/t1c6_kal_init_chain.py", "scripts/t2_dump_mine.py"],
+  "evidence_logs": ["logs/t1a_reversed_census.out.txt", "logs/t1b_body_decode.out.txt", "logs/t1c_dispatch_hunt.out.txt", "logs/t1c2_sweep_symbols.out.txt", "logs/t1c3_full_sweep.out.txt", "logs/t1c4_dispatcher_named.out.txt", "logs/t1c5_bootchain_allregions.out.txt", "logs/t1c6_kal_init_chain.out.txt", "logs/t2_dump_mine.out.txt"]
+ },
+ "laws_held": "ZERO device contact; server untouched (all local artifacts); modem-ver-231 read-only; every claim cites real tool output; analysis-only DONE per phase-296 precedent"
+}

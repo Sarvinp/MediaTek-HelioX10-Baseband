@@ -1,0 +1,66 @@
+{
+  "phase": "phase-303-r227-nullctx-graceful-return",
+  "folder": "D:/htc-modem/modem-ver-228",
+  "date": "2026-11-08",
+  "executor": "opencode (zai/glm-5.3-flash)",
+  "deliverable": {
+    "img": "r227.img",
+    "md5": "eb938c7d4617c5e6b15377ccd7c87081",
+    "size": 9001272,
+    "base": "r226.img de22ce719f27b0006b120772c032757c (ON DEVICE + /sdcard/r226_staging.img)",
+    "paired_db": "1ca5dce3 UNCHANGED (payload-only)",
+    "staged": false,
+    "on_device": false
+  },
+  "delta_class": {
+    "name": "W3 wrapper fire path -> report-once-then-graceful-return (DISPATCHED candidate)",
+    "window_va": "[0x30C40, 0x30C64)",
+    "window_img": "[0x30C80, +36)",
+    "len": 36,
+    "fit": "exact (WVA+36 == 0x30C64, zero slack, no spill)",
+    "layout": [
+      "0x30C40 mrs r12, apsr (eff3008c) - flags to AAPCS-scratch r12, no push, no r4",
+      "0x30C44 cmp.w r0, #0x1000 (b0f5805f)",
+      "0x30C48 bhs 0x30C58 normal (06d2)",
+      "0x30C4A movs r0, #21 (1520) - code1 printable class",
+      "0x30C4C mov r1, lr (7146) - code2 = task LR",
+      "0x30C4E bl 0x37CA50 kal_fatal_error_handler_int",
+      "0x30C52 movw r0, #0xa03 (40f60320) - SIM_NO_INSERTED = 2563",
+      "0x30C56 bx lr (4770) - graceful return",
+      "0x30C58 msr apsr_nzcvq, r12 (8cf30088) - normal: flags restored",
+      "0x30C5C push {r4-r7,lr}; sub sp,#36 (f0b589b0 displaced pair VERBATIM)",
+      "0x30C60 b.w 0x4E2280"
+    ],
+    "byte_diffs": 36,
+    "h1_untouched": true,
+    "keep_verbatim": ["r225 H1 4ef7e2b4 + 002508ae", "r224 W1 img[0x789684,+8)", "r224 W2 img[0x30C4C,+52)", "r222 cave payload img[0x30C2C,+32)", "vector word 0x00030BED", "18 wall bytes"]
+  },
+  "t1": {
+    "enum_source": "interface/modem/general/sim_public_enum.h L452-480 typedef block",
+    "decl_return_type": "sim_private_api.h L720: extern sim_cmd_result_enum sim_read_service_table(sim_context_struct *this_sim);",
+    "err_value": "SIM_NO_INSERTED = 2563 = 0xA03 (rank 1; SIM_CMD_FAIL=2561 rank 2; SIM_FATAL_ERROR=2562 rank 3)",
+    "caller_treatment": "DISASM-PROVEN branch-not-fatal: sim_get_ps_info mov r7,r0 @0x4E39BC + cmp/subs.w r7,#2560 (SIM_CMD_SUCCESS) normalize 0/1 @0x4E39E8..F2; sim task .c sources CLOSED (headers + libsim.a only)",
+    "terminal_chain": "DISASM-PROVEN kal_fatal NEVER returns: 0x37CA50 pop+b.w fatal_error_handler 0x37E748 -> no epilogue, bl common_exception_handler 0x37E5F4 @0x37E84A -> b.n 0x37E622 self-loop; INT_ExceptionSwitchSP returns normally (SP switch only); empirical r226 soak: W2 secondary never appeared",
+    "dispatch_premise": "FALSIFIED ('class-21 RETURNS' misread; control never returns -> graceful path unreachable dead code; latent: bl clobbers LR)"
+  },
+  "verification": {
+    "verify_r227": "19/19 PASS rc=0 VERIFIED",
+    "objdump_authority": "logs/t3_objdump_r227_tramp_wrapper.out.txt (deployed bytes, all 12 insns match documented semantics incl. bx lr path)",
+    "offline_gate": "offline_check_phase303.py"
+  },
+  "recommendation": "WITHHOLD r227.img + adjudicate options card (Option A silent graceful return ~28B achieves the dispatched effect; Option B flash as-built = r226-identical observable; Option C keep r226, upstream RCA)",
+  "expected_soak_if_flashed": "r226-identical: one type(6)/code1=21/code2=5126579 per WDT cycle + reset-after-WDT pairs ~300s; SIM NOT_READY; zero 3661119; zero INVALID",
+  "rollback_anchors": {
+    "r219b": "f85ff9a545907e10f36040ca5f7a5d57 + DB 1ca5dce3",
+    "r222": "0bd92905fe4367bdf7c54f75fc0907f0",
+    "r224": "c396cd05f5e6d13c9d53e293a4c15c76",
+    "r225": "863a83ce75bef9fef32a478014ca8a8e",
+    "r226": "de22ce719f27b0006b120772c032757c ON DEVICE",
+    "r227": "eb938c7d4617c5e6b15377ccd7c87081 FILE ONLY"
+  },
+  "residual_unknowns": [
+    "U-303-1 options-card adjudication (A/B/C)",
+    "U-303-2 upstream RCA: why sim_context_g entry is NULL (closed sim task)",
+    "U-303-3 AP-kernel print-table derivation INFERRED (kernel sources absent server-side)"
+  ]
+}

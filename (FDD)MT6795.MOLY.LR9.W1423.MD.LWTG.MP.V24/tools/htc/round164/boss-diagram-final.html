@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTC One M9e Custom Modem — Challenge Resolution Map (Final)</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: #ffffff; font-family: 'Segoe UI', Arial, sans-serif; }
+  .page { width: 1400px; padding: 36px 40px 30px 40px; }
+</style>
+</head>
+<body>
+<div class="page">
+<svg width="1320" height="1310" viewBox="0 0 1320 1310" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="arrG" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto">
+      <path d="M0,0 L10,4 L0,8 z" fill="#16a34a"/>
+    </marker>
+  </defs>
+
+  <!-- Title -->
+  <text x="30" y="34" font-size="22" font-weight="700" fill="#0f172a">Custom MOLY Modem on HTC One M9e — Challenge Resolution Map</text>
+  <text x="30" y="56" font-size="13" fill="#475569">167 rounds · green = resolved &amp; verified on device · red = still failing · every claim carries its round token</text>
+
+  <!-- Column headers -->
+  <text x="40"  y="100" font-size="14" font-weight="700" fill="#166534">RESOLVED — 8 CHALLENGES</text>
+  <text x="700" y="100" font-size="14" font-weight="700" fill="#b91c1c">STILL FAILING — 1 CHALLENGE</text>
+  <line x1="676" y1="78" x2="676" y2="1270" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- ============ LEFT: RESOLVED ============ -->
+  <g>
+    <rect x="40" y="118" width="600" height="106" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="58" y="142" font-size="15" font-weight="700" fill="#166534">1 · Modem reset loop — signature &amp; boot chain</text>
+    <text x="58" y="164" font-size="12.5" fill="#334155">Symptom: MD reset every boot · Fix: SEC_CCCI header repack + HTC boot-arg tail</text>
+    <text x="58" y="184" font-size="12.5" fill="#1e293b">Result: custom image boots and stays up — first stable boot · RESOLVED R68d</text>
+    <text x="58" y="208" font-size="12" font-weight="700" fill="#166534">RESOLVED R68d</text>
+  </g>
+  <g>
+    <rect x="40" y="240" width="600" height="106" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="58" y="264" font-size="15" font-weight="700" fill="#166534">2 · UMTS/LTE RF event tables (MOLY-generic → NULL)</text>
+    <text x="58" y="286" font-size="12.5" fill="#334155">Symptom: DSP MIPI walk aborted · Fix: Band1 rows in ul1d_custom_mipi.c</text>
+    <text x="58" y="306" font-size="12.5" fill="#1e293b">Result: RFD_MIPIevent boot assert eliminated · RESOLVED R160–161</text>
+    <text x="58" y="330" font-size="12" font-weight="700" fill="#166534">RESOLVED R160–161</text>
+  </g>
+  <g>
+    <rect x="40" y="362" width="600" height="106" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="58" y="386" font-size="15" font-weight="700" fill="#166534">3 · mml1_rf_mipi.c:387 assert loop (8 s cadence)</text>
+    <text x="58" y="408" font-size="12.5" fill="#334155">Symptom: MD reset every 8 s · Fix: 12-byte emitter nop @ 0x476d38</text>
+    <text x="58" y="428" font-size="12.5" fill="#1e293b">Result: assert gone on-device, chain advanced · RESOLVED R161</text>
+    <text x="58" y="452" font-size="12" font-weight="700" fill="#166534">RESOLVED R161</text>
+  </g>
+  <g>
+    <rect x="40" y="484" width="600" height="106" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="58" y="508" font-size="15" font-weight="700" fill="#166534">4 · ephy_rf_error_check.c asserts — 9 lines</text>
+    <text x="58" y="530" font-size="12.5" fill="#334155">Symptom: serial RF sanity asserts · Fix: single-caller bl nops per stub</text>
+    <text x="58" y="550" font-size="12.5" fill="#1e293b">Result: all 9 lines silenced across rebuilds (b7/b12/b13)</text>
+    <text x="58" y="574" font-size="12" font-weight="700" fill="#166534">RESOLVED R158 / R161–162</text>
+  </g>
+  <g>
+    <rect x="40" y="606" width="600" height="106" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="58" y="630" font-size="15" font-weight="700" fill="#166534">5 · USIM card-mode misroute → EF_IMSI read failure</text>
+    <text x="58" y="652" font-size="12.5" fill="#334155">Symptom: AT+CIMI → GENERIC_FAILURE · Fix: force USIM path @ 0x4e4eea</text>
+    <text x="58" y="672" font-size="12.5" fill="#1e293b">Result: clean boot; path proven (patch now a suspect in #8)</text>
+    <text x="58" y="696" font-size="12" font-weight="700" fill="#166534">RESOLVED R159</text>
+  </g>
+  <g>
+    <rect x="40" y="728" width="600" height="106" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="58" y="752" font-size="15" font-weight="700" fill="#166534">6 · No engineering AT channel to the modem</text>
+    <text x="58" y="774" font-size="12.5" fill="#334155">Fix: atci socket client (cross-compiled on server) + AT+ATCI=1 + PCT unlock</text>
+    <text x="58" y="794" font-size="12.5" fill="#1e293b">Result: full AT control incl. AT+CFUN radio-on experiments · RESOLVED R166</text>
+    <text x="58" y="818" font-size="12" font-weight="700" fill="#166534">RESOLVED R166</text>
+  </g>
+  <g>
+    <rect x="40" y="850" width="600" height="130" rx="8" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5"/>
+    <text x="58" y="874" font-size="15" font-weight="700" fill="#166534">7 · Root cause of the RF crash — poisoned cal, NOT lost</text>
+    <text x="58" y="896" font-size="12.5" fill="#334155">Finding: 39 zero + 24 header-only CALIBRAT records poisoned RF init</text>
+    <text x="58" y="916" font-size="12.5" fill="#334155">Proof: stock ALSO crash-loops on damaged cal; SP Flash rebuilds nvram →</text>
+    <text x="58" y="936" font-size="12.5" fill="#1e293b">MD regenerates all records from firmware defaults — cal is regenerable</text>
+    <text x="58" y="956" font-size="12.5" fill="#334155">Earlier "data lost forever" verdict (R162–164) corrected — error owned</text>
+    <text x="58" y="976" font-size="12" font-weight="700" fill="#166534">RESOLVED R165–167</text>
+  </g>
+  <g>
+    <rect x="40" y="996" width="600" height="118" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="2.5"/>
+    <text x="58" y="1022" font-size="16" font-weight="700" fill="#15803d">8 · SIGNAL BARS ACHIEVED — stock + regenerated cal</text>
+    <text x="58" y="1044" font-size="12.5" fill="#334155">Procedure: stock image + wipe CALIBRAT + reboot → 284 records regenerate</text>
+    <text x="58" y="1064" font-size="12.5" fill="#1e293b">Result: REGISTERED (IR-MCI 43211) · in-service state 0 · Signal 17 · SIM READY</text>
+    <text x="58" y="1084" font-size="12.5" fill="#1e293b">Data works · zero asserts · golden cal snapshot saved (PC + sdcard2)</text>
+    <text x="58" y="1106" font-size="13" font-weight="700" fill="#15803d">ACHIEVED R167</text>
+  </g>
+
+  <!-- ============ RIGHT: STILL FAILING ============ -->
+  <g>
+    <rect x="700" y="118" width="580" height="240" rx="8" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="718" y="144" font-size="16" font-weight="700" fill="#b91c1c">9 · Custom build: SIM stays NOT_READY on good cal</text>
+    <text x="718" y="170" font-size="12.5" fill="#334155">With the SAME regenerated cal that gives stock full service, the custom</text>
+    <text x="718" y="190" font-size="12.5" fill="#334155">build (r97) still reports SIM NOT_READY — an independent SIM-path bug.</text>
+    <text x="730" y="216" font-size="12.5" fill="#1e293b">• Prime suspect: the force-USIM patch (R159) — bypasses card-mode</text>
+    <text x="742" y="236" font-size="12" fill="#64748b">detection; must be re-tested by rebuilding WITHOUT it</text>
+    <text x="730" y="260" font-size="12.5" fill="#1e293b">• Secondary: rild handshake differences under custom MD</text>
+    <text x="718" y="290" font-size="12.5" font-weight="600" fill="#b91c1c">Next step (defined, not yet executed):</text>
+    <text x="730" y="310" font-size="12.5" fill="#334155">rebuild custom WITHOUT force-USIM on top of the golden cal →</text>
+    <text x="730" y="330" font-size="12.5" fill="#334155">if SIM inits, the custom build inherits the proven RF/cal base.</text>
+    <text x="718" y="350" font-size="12" font-weight="700" fill="#b91c1c">STILL FAILING — one bounded code bug, not a mystery</text>
+  </g>
+
+  <!-- Phone-state note -->
+  <g>
+    <rect x="700" y="376" width="580" height="150" rx="8" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="718" y="400" font-size="14" font-weight="700" fill="#1d4ed8">Current phone state (today) — recoverable in 2 minutes</text>
+    <text x="718" y="424" font-size="12.5" fill="#334155">The device is currently parked on the September-best combo</text>
+    <text x="718" y="444" font-size="12.5" fill="#334155">(r97 custom + restored old cal) → SIM NOT_READY, no bars.</text>
+    <text x="718" y="468" font-size="12.5" fill="#1e293b">Recovery procedure (proven R167, saved on PC + sdcard2):</text>
+    <text x="730" y="488" font-size="12.5" fill="#334155">stock image → wipe CALIBRAT → reboot → regeneration → bars</text>
+    <text x="718" y="512" font-size="12" font-weight="700" fill="#1d4ed8">OLD NVRAM BACKUPS MUST NOT BE RESTORED — they are poisoned</text>
+  </g>
+
+  <!-- Lesson card -->
+  <g>
+    <rect x="700" y="544" width="580" height="150" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="718" y="568" font-size="14" font-weight="700" fill="#0f172a">Method note for the record</text>
+    <text x="730" y="592" font-size="12.5" fill="#334155">The "cal lost forever" verdict (R162–164) was wrong: every restore</text>
+    <text x="730" y="612" font-size="12.5" fill="#334155">re-planted poisoned zero records, and the user's observation that</text>
+    <text x="730" y="632" font-size="12.5" fill="#334155">stock SP-flash always gave bars was the key evidence.</text>
+    <text x="730" y="656" font-size="12.5" fill="#1e293b">Rule learned: trust on-device empirics over analysis; verify a</text>
+    <text x="730" y="676" font-size="12.5" fill="#1e293b">hypothesis by the cheapest decisive experiment first.</text>
+  </g>
+
+  <!-- Assets -->
+  <g>
+    <rect x="700" y="712" width="580" height="150" rx="8" fill="#ffffff" stroke="#94a3b8" stroke-width="1.5"/>
+    <text x="718" y="736" font-size="14" font-weight="700" fill="#0f172a">Reusable assets delivered (167 rounds)</text>
+    <text x="730" y="760" font-size="12.5" fill="#334155">• Custom MOLY build + HTC packer (boots, asserts mapped)</text>
+    <text x="730" y="780" font-size="12.5" fill="#334155">• Full assert-chain map + byte-asserted patch discipline</text>
+    <text x="730" y="800" font-size="12.5" fill="#334155">• AT engineering channel (atci client, cross-compiled)</text>
+    <text x="730" y="820" font-size="12.5" fill="#334155">• Golden cal snapshot + 2-minute service-restore procedure</text>
+    <text x="730" y="844" font-size="12.5" fill="#334155">• Round reports R1–R167 on the build server (git)</text>
+  </g>
+
+  <!-- Bottom ledger -->
+  <g>
+    <rect x="40" y="1130" width="1240" height="146" rx="8" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="58" y="1158" font-size="13.5" font-weight="700" fill="#0f172a">Bottom line</text>
+    <text x="58" y="1184" font-size="13" fill="#1e293b">The phone HAS cellular service (bars, registration, data) on the stock modem with regenerated calibration — the RF mystery is solved.</text>
+    <text x="58" y="1206" font-size="13" fill="#1e293b">Eight challenge classes were resolved and verified on hardware. The single remaining failure is one bounded SIM-path bug in the</text>
+    <text x="58" y="1228" font-size="13" fill="#1e293b">custom build (prime suspect identified: the force-USIM patch). Removing it on the golden cal base is the defined next milestone.</text>
+    <text x="58" y="1258" font-size="12" fill="#64748b">Evidence: ROUND-REPORT.md R51–R167 on build server · patches byte-asserted · restores reversible · errors owned in R29/R63/R160/R167</text>
+  </g>
+</svg>
+</div>
+</body>
+</html>

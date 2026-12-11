@@ -1,0 +1,79 @@
+FLASH_CLEARANCE.txt - modem-ver-252 / phase-353-l2-autorecover
+PROTOCOL: FLASH-0644 (all flashed files mode 0644) + EXACT-md5 prestate/readback
+law + PAIR law + COLD reboot law + ONSET>=600s law (/proc/uptime field 1 seconds).
+opencode had ZERO device contact; Hermes flashes by EXACT md5 only.
+
+== DECLARED MD5S ==
+FLASH img : D:/htc-modem/modem-ver-252/r252.img
+            md5  0e10cce6dc7c1cb05397efc447672319   size 9001400
+PAIR  DB  : D:/htc-modem/modem-ver-252/BPLGUInfoCustomAppSrcP_MT6795_S00_1_1506V24P59_2508_1112_HTW_1_lwg_n.stock
+            md5  5353d505bee56ff8e70e47a8fd96d09f   size 7973673
+            (STOCK HTW pair per dispatch law; DO NOT flash any fresh-build DB)
+RE only   : r252.elf a2ddf7d6e744937e6e900874bb89622e (14814272) - NEVER flash
+            r252.payload.mdbin 0902930eab221d461b7f83cdf0faafe1 (9001100) - NEVER flash raw
+
+== SEQUENCE ==
+1. prestate: on-device md5 of current modem img must equal 0ed6010be4f556ba47e249b8e991ae89
+   and DB 5353d505bee56ff8e70e47a8fd96d09f (device sits at r251 life). Mismatch = STOP.
+2. push r252.img + PAIR DB by EXACT md5, modes 0644, staged + readback md5 EXACT x2.
+3. COLD reboot (setprop sys.powerctl reboot law).
+4. POST-FLASH EXPERIMENT (phase-352 DESIGN Q3/L2 law - Hermes executes AFTER flash,
+   BEFORE verdict): corrupt the EL1_MIPI-family store files in
+   /data/nvram/md/NVRAM/CALIBRAT - flip exactly ONE content byte in EACH file whose
+   name matches the 57-LID family: EL30_* and EL31..EL3E_* and EL3F..EL3S_* and
+   EL3T..EL46_* and EL49..EL4M_* (present vernos, e.g. EL31_000 16155c32,
+   EL30_000 13cae8e6). SCOPE LAW: corrupt ONLY those files - PA-CONFIG
+   (EL2T/EL2U/EL2V/EL2W/EL4N/EL4O/EL4P/EL4Q) and every other store file MUST NOT be
+   touched (they lack the attr; touching them creates error classes outside this
+   single-variable experiment). Record pre-corruption md5s of all corrupted files.
+   Then COLD reboot again into the verdict life.
+5. verdict capture at kernel-uptime >= 600s via /proc/uptime (field 1 seconds):
+   dmesg + logcat -b main + logcat -b radio filtered for
+   nvram_daemon|ccci_fsd|Restore|Bin Region|nvram|checksum + full store re-inventory
+   + pull EL30_000 / EL31_000 (+ one PA-CONFIG control file, untouched) to PC.
+
+== EXPECTED SIGNATURES (decision law) ==
+H-FIX / GO:
+  - corrupted EL1_MIPI reads return NVRAM_DRV_CHECKSUM_ERROR -> Path B fires:
+    nvram_io.c ReadData -> recover_data_item -> MD_FS_Restore -> fsd
+    NVM_RestoreFromBinRegion_OneFile -> mddb bin-region restore from the stock DB
+  - Restore / Bin Region lines present in fsd/nvram logcat
+  - EL31_000 md5 != 16155c32 (DB-derived content, radio re-written post-restore)
+  - :135 (0,1,3) storm CHANGES OR DIES; :387 / :529 stay ZERO (r249 lineage holds)
+  - zero 3661119; md_s reaches 4; SIM init progression
+FAIL BRANCH A (Path B dead):
+  - EL31_000 reappears radio-owned byte-identical 16155c32 despite corruption
+    => Path B dead too => bank verdict + STOP, NO iteration
+FAIL BRANCH B (H-FAIL):
+  - EXT_ASSERT NVRAM_LOC_BIN_REGION_RESTORE_FAIL (nvram_io.c:1257-1261 law: record
+    absent from mddb bin region, U-352-3) or ANY new assert family or boot failure
+    => STOP immediately, Hermes restores anchors
+MASK CAVEATS (from phase-350 banked law): a single-frame :135-zero or :387-zero is
+mask-ambiguous on its own; feed-fix verification requires BOTH a content signature
+(EL31_000 != 16155c32 / Restore lines) AND assert change.
+
+== STOP RULES ==
+S0 prestate md5 mismatch => STOP, no flash.
+S1 any EXT_ASSERT outside the expected NVRAM_LOC_BIN_REGION_RESTORE_FAIL class => STOP.
+S2 NVRAM_LOC_BIN_REGION_RESTORE_FAIL fires => STOP (banked H-FAIL) + anchor restore.
+S3 boot failure / no boot_completed by 300s => STOP + anchor restore.
+S4 corrupted-file scope drift (non-family file modified) => STOP, revert corruption
+   from recorded md5s.
+S5 verdict evidence unverifiable (md5/readback law broken) => STOP, no iteration.
+S6 ANY outcome requires Hermes-side verdict banking; opencode does not iterate
+   without a fresh dispatch.
+
+== ROLLBACK ANCHORS (standing) ==
+img r206b: md5 cbddd922 (modem-ver-207/r206b.img on PC)
+DB  stock HTW: md5 5353d505bee56ff8e70e47a8fd96d09f
+Anchor restore = reflash both by EXACT md5 + COLD reboot (proven procedure).
+
+== PROVENANCE ==
+Base r251 (img 0ed6010b, elf dda6edfa) + verno001 revert (16101389) + CW-restore
+lineage (lte_custom_mipi.c bc591ee4) + libephy pristine a64961ae. Sole source delta:
+NVRAM_ATTR_AUTO_RECOVER (0x8000) added to the 57 EL1_MIPI-family ltable attrs in
+custom/service/nvram/nvram_data_items.c (.orig-353 backup 41ffc3b6 taken BEFORE
+edit; post 6851a072; diff confined to attr lines 57/57/0/0). NO ephy/libephy edits
+(route DEAD 4-deep, banked). FULL rebuild: Done. x1, Check DB result: 0 x8,
+fatal 0 / Error1 0 / Error2 0. Delta vs r251.payload = 61 B fully classified
+(57 attr + 4 timestamp). offline_check_phase353.py: 27 PASS / 0 FAIL rc=0.

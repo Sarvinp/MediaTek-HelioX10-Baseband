@@ -1,0 +1,26 @@
+# modem-ver-245 md5 table — phase-338-r245-walk387 (r244 lineage + walk-path tolerant cave)
+r245.img             81c8ff834dadfe5ffd7f3787664b3ef5  9001400
+r245.payload.mdbin   c0a93083c0b4cc1ddcbfb1d2f58460ed  9001100
+r245.elf             1274c8905adaa88a2e85febe559cac7a  14814272
+# PAIR LAW
+DB                   BPLGUInfoCustomAppSrcP_...MP_V24.r245  fb94cf1e6a8802ebad848dcab016ac2a  (byte-identical copy of the r244-paired DB)
+# base lineage pins (r244, all re-hashed EXACT before build)
+r244.img             4efb7e84faaa18252f9d9f247e1f1803  9001400
+r244.payload.mdbin   2ced9f1f1159a968dc30679d29543f69  9001100
+r244.elf             f25338fef5e0461f2320d32c06b18c00  14814272
+# patch geometry (27 differing bytes/layer, confined head+cave)
+head 4B @VA 0x1EB3B8  298843f8 -> 4ef123b6 (b.w cave; replays ldrh r1,[r5] + str r0,[r3,#-4]!)
+cave 24B @VA 0x73A002 298843f8 040d 0139 0429 02d9 0020 b.w(0x1EB3C4) 1846 b.w(0x1EB3C0)
+  semantics: skip iff (uint32)(numData-1)>4 (Gen_Data :387 reject set {0}U{6..}; accept {1..5})
+  skip -> r0=0 -> post-call block writes out+4=0xFFFF = the r244 return-0 skip, byte-parity
+  legal -> mov r0,r3 -> b.w into the ORIGINAL bl Gen_Data @0x1EB3C0 (never modified)
+# carried r244 patch (POSITIVE gate, verified in r245 all 3 layers)
+Gen_Data :387 nop @VA 0x476D00 = 00bf00bf  (covers ALL 4 Gen_Data callers: walk/tpc_pa/imm_bsi/USID)
+# on-device context (NOT this folder's deliverable)
+r244 img 4efb7e84 flashed 12:55 + DB fb94cf1e; R2 f9b8f03a flashed 13:13 (its :387 lives = sweep2-4 captures)
+# COLLISION HISTORY
+modem-ver-245 root previously held the phase-341-mipi387-tolerant R2 build (f9b8f03a / 84215a5e /
+5719e499) re-homed 13:0x; preserved UNTOUCHED at alt-R2-immbsi-tolerant/ (Hermes flashed it 13:13;
+verdict banked 13:2x). verdict_pulls/ = Hermes-owned, never touched by this build.
+# verification
+offline_check_phase338r245.py  68 PASS / 0 FAIL  rc=0  (logs/offline_check_phase338r245.out.txt)

@@ -1,0 +1,27 @@
+============================================================
+MONITOR RUN START: 2026-10-21 06:12:58
+Pre-reboot state: stock modem md5 60ec997cf1, nvram_io.c:1854 assert loop, no service
+============================================================
+
+--- Capturing pre-reboot dmesg tail ---
+  saved dmesg_pre_reboot_oct21.txt (130639 chars)
+
+--- REBOOTING (1 approved reboot) ---
+  boot_completed=1 after ~20s
+  saved dmesg_boot_oct21.txt (129843 chars)
+  first nvram_io.c:1854 assert in boot dmesg: <5>[   34.739887] (0)[3139:re-initialized>][ccci1/ken]line = 1854
+
+--- Waiting 120s for modem init ---
+
+--- Monitoring: poll every 120s for 20 min ---
+     t  registered  asserts1854  nvram-dir / service
+   2m  False       3            CALIBRAT,IMPORTNT,NVD_CORE,NVD_DATA,NVD_IMEI,SWCHANGE,SWCHANGE.TXT
+      svc: mServiceState=3 3 home null null null  Unknown Unknown CSS not supported -1 -1 RoamInd=-1 DefRoamInd
+   4m  False       4            CALIBRAT,IMPORTNT,NVD_CORE,NVD_DATA,NVD_IMEI,SWCHANGE,SWCHANGE.TXT
+      svc: mServiceState=3 3 home null null null  Unknown Unknown CSS not supported -1 -1 RoamInd=-1 DefRoamInd
+   6m  False       3            CALIBRAT,IMPORTNT,NVD_CORE,NVD_DATA,NVD_IMEI,SWCHANGE,SWCHANGE.TXT
+      svc: mServiceState=3 3 home null null null  Unknown Unknown CSS not supported -1 -1 RoamInd=-1 DefRoamInd
+   8m  False       4            CALIBRAT,IMPORTNT,NVD_CORE,NVD_DATA,NVD_IMEI,SWCHANGE,SWCHANGE.TXT
+      svc: mServiceState=3 3 home null null null  Unknown Unknown CSS not supported -1 -1 RoamInd=-1 DefRoamInd
+  10m  False       4            CALIBRAT,IMPORTNT,NVD_CORE,NVD_DATA,NVD_IMEI,SWCHANGE,SWCHANGE.TXT
+      svc: mServiceState=3 3 home null null null  Unknown Unknown CSS not supported -1 -1 RoamInd=-1 DefRoamInd

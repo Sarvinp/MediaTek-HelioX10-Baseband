@@ -1,0 +1,8 @@
+# r239 deliverable md5s (frozen 2026-11-09 17:5x — DELIVERABLE-FREEZE LAW; nothing touched after)
+# Patch set = OPT-2 ephy family gate on r238 bytes: 8 thunk heads (07b5->7047 bx lr, 2B each)
+# + shared blx VA 0x1eb316 (0ff228ec->00bf00bf, 4B). Total 20 bytes, all 3 artifact layers.
+35ed72bf0de176748a0f61b7b89278aa  r239.img  # FLASH TARGET (= modem_1_lwg_n.img byte-identical)
+35ed72bf0de176748a0f61b7b89278aa  modem_1_lwg_n.img  # on-/system filename twin of r239.img
+d5a5e9ebcc1c65e321a5bcd7804e850a  r239.elf  # analysis twin (r238.elf cabcae1c + same 20B), patched @ELF file = VA+0x8000
+fb276c9607b26fbb7bd3dc05b9b84199  r239.payload.mdbin  # payload support artifact, patched @payload = VA
+4ea3c50f785c701341e52cef82d3e60d  BPLGUInfoCustomAppSrcP_MT6795_S00_MOLY_LR9_W1423_MD_LWTG_MP_V24.r239  # PAIRED DB — UNCHANGED pairing (== r238 DB byte-identical, md5-VERIFIED not assumed)

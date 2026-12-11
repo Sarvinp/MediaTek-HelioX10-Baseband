@@ -1,0 +1,15 @@
+[STEP] PC-side payload re-hash
+[OK] r246.img 812d740db268521123131012e101027a
+[OK] DB fb94cf1e6a8802ebad848dcab016ac2a
+[STEP] device guard: Android up
+[OK] Android up
+[STEP] stage payloads (native D:/ push paths - TOOLING LAW)
+[OK] staged + on-device md5 EXACT x2
+[STEP] CAPTURE PRE-STATE (rollback evidence)
+[OK] pre-state kept on /sdcard/hermes_t4b (pull skipped)
+[STEP] write T4-B img (su dd, file-level) + FLASH-0644
+[OK] img readback EXACT 812d740db268521123131012e101027a mode=-rw-r--r--
+[STEP] write PAIRED DB + FLASH-0644
+[OK] DB readback EXACT fb94cf1e6a8802ebad848dcab016ac2a mode=-rw-r--r--
+[STEP] sync + COLD reboot (verdict-boot law: setprop sys.powerctl reboot)
+[OK] writes verified x2 + 644/644 - COLD reboot into T4-B capture life

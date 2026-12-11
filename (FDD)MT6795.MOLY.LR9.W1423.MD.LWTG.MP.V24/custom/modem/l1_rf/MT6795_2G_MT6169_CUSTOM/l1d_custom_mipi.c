@@ -49,32 +49,32 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_GSM850=
       /* GGE_MIPI_CTRL_TABLE_GSM850.mipi_rx_ctrl_table.mipi_rxctrl_event[] */
       {  /*            element       data idx       event type       ,  event timing  */
          /*    No.      type   ,  { start, stop },                         ( QB )     */
-         {  /*  0 */  GGE_MIPI_ASM ,  {   0  ,  1   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_RX_ON0   },
-         {  /*  1 */  GGE_MIPI_ASM ,  {   2  ,  2   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_RX_ON1   },
-         {  /*  2 */  GGE_MIPI_ASM ,  {   3  ,  4   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_RX_OFF0  },
-         {  /*  3 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  4 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  5 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  6 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  7 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  8 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  9 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 10 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 11 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 12 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
+         {  /*  0 */  GGE_MIPI_ASM   ,  {   0  ,   1  },  GGE_MIPI_TRX_ON   ,    165       },
+         {  /*  1 */  GGE_MIPI_ASM   ,  {   2  ,   2  },  GGE_MIPI_TRX_ON   ,     50       },
+         {  /*  2 */  GGE_MIPI_ANT   ,  {   3  ,   6  },  GGE_MIPI_TRX_ON   ,    155       },
+         {  /*  3 */  GGE_MIPI_ANT   ,  {   7  ,   9  },  GGE_MIPI_TRX_OFF  ,      8       },
+         {  /*  4 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  5 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  6 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  7 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  8 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  9 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 10 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 11 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 12 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
       },
       /* GGE_MIPI_CTRL_TABLE_GSM850.mipi_rx_ctrl_table.mipi_rxctrl_data[] */
       {  	/*    No.    elm type  ,  port select    	   ,  data format      	        ,usid		      ,{  { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data },   */
          {  /*  0 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    251           , 0x1C, 0x38 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  1 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    251           , 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  2 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    251           , 0x00, 0x0B }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  3 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    251           , 0x00, 0x7F }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  4 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    251           , 0x1C, 0xB8 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  5 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  6 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  7 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  8 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  9 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+                  {  /*  3 */  GGE_MIPI_ASM  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ASM0 , {  { 251, 0x00, 0x0000007F }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  4 */  GGE_MIPI_ASM  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ASM0 , {  { 251, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  5 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 128, 0x1C, 0x00000078 }, { 190, 0x1C, 0x00000078 }, { 251, 0x1C, 0x00000078 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  6 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 128, 0x00, 0x00000000 }, { 190, 0x00, 0x00000000 }, { 251, 0x00, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  7 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 128, 0x01, 0x00000034 }, { 190, 0x01, 0x00000034 }, { 251, 0x01, 0x00000034 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  8 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 128, 0x02, 0x0000003F }, { 190, 0x02, 0x0000003F }, { 251, 0x02, 0x0000003F }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  9 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 128, 0x1C, 0x000000B8 }, { 190, 0x1C, 0x000000B8 }, { 251, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 10 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 11 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 12 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
@@ -101,19 +101,19 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_GSM850=
       /* GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_event[] */
       {  /*            element       data idx       event type       ,  event timing  */
          /*    No.      type   ,  { start, stop },                         ( QB )     */
-         {  /*  0 */  GGE_MIPI_PA  ,  {   0  ,  0   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON0   },
-         {  /*  1 */  GGE_MIPI_PA  ,  {   1  ,  1   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_TX_OFF0  },
-         {  /*  2 */  GGE_MIPI_ASM ,  {   2  ,  3   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON1   },
-         {  /*  3 */  GGE_MIPI_ASM ,  {   4  ,  4   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON2   },
-         {  /*  4 */  GGE_MIPI_ASM ,  {   5  ,  6   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_TX_OFF1  },
-         {  /*  5 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  6 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  7 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  8 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  9 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 10 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 11 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 12 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
+         {  /*  0 */  GGE_MIPI_PA    ,  {   0  ,   0  },  GGE_MIPI_TRX_ON   ,     21       },
+         {  /*  1 */  GGE_MIPI_PA    ,  {   1  ,   1  },  GGE_MIPI_TRX_OFF  ,     20       },
+         {  /*  2 */  GGE_MIPI_ASM   ,  {   2  ,   3  },  GGE_MIPI_TRX_ON   ,    246       },
+         {  /*  3 */  GGE_MIPI_ASM   ,  {   4  ,   4  },  GGE_MIPI_TRX_ON   ,     42       },
+         {  /*  4 */  GGE_MIPI_ASM   ,  {   5  ,   6  },  GGE_MIPI_TRX_OFF  ,     27       },
+         {  /*  5 */  GGE_MIPI_ANT   ,  {   7  ,  10  },  GGE_MIPI_TRX_ON   ,    100       },
+         {  /*  6 */  GGE_MIPI_ANT   ,  {  11  ,  11  },  GGE_MIPI_TRX_OFF  ,     46       },
+         {  /*  7 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  8 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  9 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 10 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 11 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 12 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
       },
       /* GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_data[] */
       {     /* No.       elm type  ,  port select        ,  data format                 ,usid		   , {  { subband arfcn    , addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data },   */
@@ -124,11 +124,11 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_GSM850=
          {  /*  4 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    251           , 0x00, 0x0A }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  5 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    251           , 0x00, 0x7F }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  6 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    251           , 0x1C, 0xB8 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  7 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  8 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  9 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /* 10 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /* 11 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+                  {  /*  7 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 128, 0x1C, 0x00000078 }, { 190, 0x1C, 0x00000078 }, { 251, 0x1C, 0x00000078 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  8 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 128, 0x00, 0x00000000 }, { 190, 0x00, 0x00000000 }, { 251, 0x00, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  9 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 128, 0x01, 0x00000034 }, { 190, 0x01, 0x00000034 }, { 251, 0x01, 0x00000034 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /* 10 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 128, 0x02, 0x0000003F }, { 190, 0x02, 0x0000003F }, { 251, 0x02, 0x0000003F }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /* 11 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 128, 0x1C, 0x000000B8 }, { 190, 0x1C, 0x000000B8 }, { 251, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 12 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 13 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 14 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
@@ -212,32 +212,32 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_GSM900=
       /* GGE_MIPI_CTRL_TABLE_GSM900.mipi_rx_ctrl_table.mipi_rxctrl_event[] */
       {  /*            element       data idx       event type       ,  event timing  */
          /*    No.      type   ,  { start, stop },                         ( QB )     */
-         {  /*  0 */  GGE_MIPI_ASM ,  {   0  ,  1   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_RX_ON0   },
-         {  /*  1 */  GGE_MIPI_ASM ,  {   2  ,  2   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_RX_ON1   },
-         {  /*  2 */  GGE_MIPI_ASM ,  {   3  ,  4   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_RX_OFF0  },
-         {  /*  3 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  4 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  5 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  6 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  7 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  8 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  9 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 10 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 11 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 12 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
+         {  /*  0 */  GGE_MIPI_ASM   ,  {   0  ,   1  },  GGE_MIPI_TRX_ON   ,    165       },
+         {  /*  1 */  GGE_MIPI_ASM   ,  {   2  ,   2  },  GGE_MIPI_TRX_ON   ,     50       },
+         {  /*  2 */  GGE_MIPI_ANT   ,  {   3  ,   6  },  GGE_MIPI_TRX_ON   ,    155       },
+         {  /*  3 */  GGE_MIPI_ANT   ,  {   7  ,   9  },  GGE_MIPI_TRX_OFF  ,      8       },
+         {  /*  4 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  5 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  6 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  7 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  8 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  9 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 10 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 11 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 12 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
       },
       /* GGE_MIPI_CTRL_TABLE_GSM900.mipi_rx_ctrl_table.mipi_rxctrl_data[] */
       {  	/*    No.    elm type  ,  port select    	   ,  data format      	        ,usid		      ,{  { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data },   */
          {  /*  0 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    124           , 0x1C, 0x38 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  1 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    124           , 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  2 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    124           , 0x00, 0x03 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  3 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    124           , 0x00, 0x7F }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  4 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    124           , 0x1C, 0xB8 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  5 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  6 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  7 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  8 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  9 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+                  {  /*  3 */  GGE_MIPI_ASM  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ASM0 , {  { 124, 0x00, 0x0000007F }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  4 */  GGE_MIPI_ASM  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ASM0 , {  { 124, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  5 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 38, 0x1C, 0x00000078 }, { 124, 0x1C, 0x00000078 }, { 975, 0x1C, 0x00000078 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  6 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 38, 0x00, 0x00000000 }, { 124, 0x00, 0x00000000 }, { 975, 0x00, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  7 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 38, 0x01, 0x0000004E }, { 124, 0x01, 0x0000004E }, { 975, 0x01, 0x0000004E }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  8 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 38, 0x02, 0x0000004F }, { 124, 0x02, 0x0000004F }, { 975, 0x02, 0x0000004F }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  9 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 38, 0x1C, 0x000000B8 }, { 124, 0x1C, 0x000000B8 }, { 975, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 10 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 11 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 12 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
@@ -264,19 +264,19 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_GSM900=
       /* GGE_MIPI_CTRL_TABLE_GSM900.mipi_tx_ctrl_table.mipi_txctrl_event[] */
       {  /*            element       data idx       event type       ,  event timing  */
          /*    No.      type   ,  { start, stop },                         ( QB )     */
-         {  /*  0 */  GGE_MIPI_PA  ,  {   0  ,  0   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON0   },
-         {  /*  1 */  GGE_MIPI_PA  ,  {   1  ,  1   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_TX_OFF0  },
-         {  /*  2 */  GGE_MIPI_ASM ,  {   2  ,  3   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON1   },
-         {  /*  3 */  GGE_MIPI_ASM ,  {   4  ,  4   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON2   },
-         {  /*  4 */  GGE_MIPI_ASM ,  {   5  ,  6   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_TX_OFF1  },
-         {  /*  5 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  6 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  7 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  8 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  9 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 10 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 11 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 12 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
+         {  /*  0 */  GGE_MIPI_PA    ,  {   0  ,   0  },  GGE_MIPI_TRX_ON   ,     16       },
+         {  /*  1 */  GGE_MIPI_PA    ,  {   1  ,   1  },  GGE_MIPI_TRX_OFF  ,     20       },
+         {  /*  2 */  GGE_MIPI_ASM   ,  {   2  ,   3  },  GGE_MIPI_TRX_ON   ,    246       },
+         {  /*  3 */  GGE_MIPI_ASM   ,  {   4  ,   4  },  GGE_MIPI_TRX_ON   ,     23       },
+         {  /*  4 */  GGE_MIPI_ASM   ,  {   5  ,   6  },  GGE_MIPI_TRX_OFF  ,     27       },
+         {  /*  5 */  GGE_MIPI_ANT   ,  {   7  ,  10  },  GGE_MIPI_TRX_ON   ,    100       },
+         {  /*  6 */  GGE_MIPI_ANT   ,  {  11  ,  11  },  GGE_MIPI_TRX_OFF  ,     46       },
+         {  /*  7 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  8 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  9 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 10 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 11 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 12 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
       },
       /* GGE_MIPI_CTRL_TABLE_GSM900.mipi_tx_ctrl_table.mipi_txctrl_data[] */
       {     /* No.       elm type  ,  port select        ,  data format                 ,usid		  , {  { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data },   */
@@ -287,11 +287,11 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_GSM900=
          {  /*  4 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    124           , 0x00, 0x0A }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  5 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    124           , 0x00, 0x7F }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  6 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    124           , 0x1C, 0xB8 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  7 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  8 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  9 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /* 10 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /* 11 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+                  {  /*  7 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 38, 0x1C, 0x00000078 }, { 124, 0x1C, 0x00000078 }, { 975, 0x1C, 0x00000078 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  8 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 38, 0x00, 0x00000000 }, { 124, 0x00, 0x00000000 }, { 975, 0x00, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  9 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 38, 0x01, 0x0000004E }, { 124, 0x01, 0x0000004E }, { 975, 0x01, 0x0000004E }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /* 10 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 38, 0x02, 0x0000004F }, { 124, 0x02, 0x0000004F }, { 975, 0x02, 0x0000004F }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /* 11 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 38, 0x1C, 0x000000B8 }, { 124, 0x1C, 0x000000B8 }, { 975, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 12 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 13 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 14 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
@@ -538,32 +538,32 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_DCS1800=
       /* GGE_MIPI_CTRL_TABLE_DCS1800.mipi_rx_ctrl_table.mipi_rxctrl_event[] */
       {  /*            element       data idx       event type       ,  event timing  */
          /*    No.      type   ,  { start, stop },                         ( QB )     */
-         {  /*  0 */  GGE_MIPI_ASM ,  {   0  ,  1   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_RX_ON0   },
-         {  /*  1 */  GGE_MIPI_ASM ,  {   2  ,  2   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_RX_ON1   },
-         {  /*  2 */  GGE_MIPI_ASM ,  {   3  ,  4   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_RX_OFF0  },
-         {  /*  3 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  4 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  5 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  6 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  7 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  8 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  9 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 10 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 11 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 12 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
+         {  /*  0 */  GGE_MIPI_ASM   ,  {   0  ,   1  },  GGE_MIPI_TRX_ON   ,    165       },
+         {  /*  1 */  GGE_MIPI_ASM   ,  {   2  ,   2  },  GGE_MIPI_TRX_ON   ,     50       },
+         {  /*  2 */  GGE_MIPI_ANT   ,  {   3  ,   6  },  GGE_MIPI_TRX_ON   ,    155       },
+         {  /*  3 */  GGE_MIPI_ANT   ,  {   7  ,   9  },  GGE_MIPI_TRX_OFF  ,      8       },
+         {  /*  4 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  5 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  6 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  7 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  8 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  9 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 10 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 11 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 12 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
       },
       /* GGE_MIPI_CTRL_TABLE_DCS1800.mipi_rx_ctrl_table.mipi_rxctrl_data[] */
       {  	/*    No.    elm type  ,  port select    	   ,  data format      	        ,usid		      ,{  { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data },   */
          {  /*  0 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    885           , 0x1C, 0x38 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  1 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    885           , 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  2 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    885           , 0x00, 0x02 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  3 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    885           , 0x00, 0x7F }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  4 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    885           , 0x1C, 0xB8 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  5 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  6 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  7 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  8 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  9 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+                  {  /*  3 */  GGE_MIPI_ASM  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ASM0 , {  { 885, 0x00, 0x0000007F }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  4 */  GGE_MIPI_ASM  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ASM0 , {  { 885, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  5 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x1C, 0x00000078 }, { 699, 0x1C, 0x00000078 }, { 885, 0x1C, 0x00000078 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  6 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x00, 0x00000000 }, { 699, 0x00, 0x00000000 }, { 885, 0x00, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  7 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x01, 0x00000003 }, { 699, 0x01, 0x00000003 }, { 885, 0x01, 0x00000003 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  8 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x02, 0x00000000 }, { 699, 0x02, 0x00000000 }, { 885, 0x02, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  9 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x1C, 0x000000B8 }, { 699, 0x1C, 0x000000B8 }, { 885, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 10 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 11 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 12 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
@@ -590,19 +590,19 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_DCS1800=
       /* GGE_MIPI_CTRL_TABLE_DCS1800.mipi_tx_ctrl_table.mipi_txctrl_event[] */
       {  /*            element       data idx       event type       ,  event timing  */
          /*    No.      type   ,  { start, stop },                         ( QB )     */
-         {  /*  0 */  GGE_MIPI_PA  ,  {   0  ,  0   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON0   },
-         {  /*  1 */  GGE_MIPI_PA  ,  {   1  ,  1   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_TX_OFF0  },
-         {  /*  2 */  GGE_MIPI_ASM ,  {   2  ,  3   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON1   },
-         {  /*  3 */  GGE_MIPI_ASM ,  {   4  ,  4   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON2   },
-         {  /*  4 */  GGE_MIPI_ASM ,  {   5  ,  6   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_TX_OFF1  },
-         {  /*  5 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  6 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  7 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  8 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  9 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 10 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 11 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 12 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
+         {  /*  0 */  GGE_MIPI_PA    ,  {   0  ,   0  },  GGE_MIPI_TRX_ON   ,     16       },
+         {  /*  1 */  GGE_MIPI_PA    ,  {   1  ,   1  },  GGE_MIPI_TRX_OFF  ,     20       },
+         {  /*  2 */  GGE_MIPI_ASM   ,  {   2  ,   3  },  GGE_MIPI_TRX_ON   ,    246       },
+         {  /*  3 */  GGE_MIPI_ASM   ,  {   4  ,   4  },  GGE_MIPI_TRX_ON   ,     23       },
+         {  /*  4 */  GGE_MIPI_ASM   ,  {   5  ,   6  },  GGE_MIPI_TRX_OFF  ,     27       },
+         {  /*  5 */  GGE_MIPI_ANT   ,  {   7  ,  10  },  GGE_MIPI_TRX_ON   ,    100       },
+         {  /*  6 */  GGE_MIPI_ANT   ,  {  11  ,  11  },  GGE_MIPI_TRX_OFF  ,     46       },
+         {  /*  7 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  8 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  9 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 10 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 11 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 12 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
       },
       /* GGE_MIPI_CTRL_TABLE_DCS1800.mipi_tx_ctrl_table.mipi_txctrl_data[] */
       {     /* No.       elm type  ,  port select        ,  data format                 ,usid		  , {  { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data },   */
@@ -613,11 +613,11 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_DCS1800=
          {  /*  4 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    885           , 0x00, 0x08 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  5 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    885           , 0x00, 0x7F }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  6 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    885           , 0x1C, 0xB8 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  7 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  8 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  9 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /* 10 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /* 11 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+                  {  /*  7 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x1C, 0x00000078 }, { 699, 0x1C, 0x00000078 }, { 885, 0x1C, 0x00000078 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  8 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x00, 0x00000000 }, { 699, 0x00, 0x00000000 }, { 885, 0x00, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  9 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x01, 0x00000003 }, { 699, 0x01, 0x00000003 }, { 885, 0x01, 0x00000003 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /* 10 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x02, 0x00000000 }, { 699, 0x02, 0x00000000 }, { 885, 0x02, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /* 11 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x1C, 0x000000B8 }, { 699, 0x1C, 0x000000B8 }, { 885, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 12 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 13 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 14 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
@@ -702,32 +702,32 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_PCS1900=
       /* GGE_MIPI_CTRL_TABLE_PCS1900.mipi_rx_ctrl_table.mipi_rxctrl_event[] */
       {  /*            element       data idx       event type       ,  event timing  */
          /*    No.      type   ,  { start, stop },                         ( QB )     */
-         {  /*  0 */  GGE_MIPI_ASM ,  {   0  ,  1   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_RX_ON0   },
-         {  /*  1 */  GGE_MIPI_ASM ,  {   2  ,  2   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_RX_ON1   },
-         {  /*  2 */  GGE_MIPI_ASM ,  {   3  ,  4   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_RX_OFF0  },
-         {  /*  3 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  4 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  5 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  6 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  7 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  8 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /*  9 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 10 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 11 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
-         {  /* 12 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0       },
+         {  /*  0 */  GGE_MIPI_ASM   ,  {   0  ,   1  },  GGE_MIPI_TRX_ON   ,    165       },
+         {  /*  1 */  GGE_MIPI_ASM   ,  {   2  ,   2  },  GGE_MIPI_TRX_ON   ,     50       },
+         {  /*  2 */  GGE_MIPI_ANT   ,  {   3  ,   6  },  GGE_MIPI_TRX_ON   ,    155       },
+         {  /*  3 */  GGE_MIPI_ANT   ,  {   7  ,   9  },  GGE_MIPI_TRX_OFF  ,      8       },
+         {  /*  4 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  5 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  6 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  7 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  8 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  9 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 10 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 11 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 12 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
       },
       /* GGE_MIPI_CTRL_TABLE_PCS1900.mipi_rx_ctrl_table.mipi_rxctrl_data[] */
       {  	/*    No.    elm type  ,  port select    	   ,  data format      	        ,usid		      ,{  { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data },   */
          {  /*  0 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    810           , 0x1C, 0x38 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  1 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    810           , 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  2 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    810           , 0x00, 0x04 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  3 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    810           , 0x00, 0x7F }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  4 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 ,{  {    810           , 0x1C, 0xB8 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  5 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  6 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  7 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  8 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  9 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+                  {  /*  3 */  GGE_MIPI_ASM  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ASM0 , {  { 810, 0x00, 0x0000007F }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  4 */  GGE_MIPI_ASM  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ASM0 , {  { 810, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  5 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x1C, 0x00000078 }, { 661, 0x1C, 0x00000078 }, { 810, 0x1C, 0x00000078 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  6 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x00, 0x00000000 }, { 661, 0x00, 0x00000000 }, { 810, 0x00, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  7 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x01, 0x00000003 }, { 661, 0x01, 0x00000003 }, { 810, 0x01, 0x00000003 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  8 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x02, 0x00000000 }, { 661, 0x02, 0x00000000 }, { 810, 0x02, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  9 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x1C, 0x000000B8 }, { 661, 0x1C, 0x000000B8 }, { 810, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 10 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 11 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 12 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0,{  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
@@ -754,19 +754,19 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_PCS1900=
       /* GGE_MIPI_CTRL_TABLE_PCS1900.mipi_tx_ctrl_table.mipi_txctrl_event[] */
       {  /*            element       data idx       event type       ,  event timing  */
          /*    No.      type   ,  { start, stop },                         ( QB )     */
-         {  /*  0 */  GGE_MIPI_PA  ,  {   0  ,  0   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON0   },
-         {  /*  1 */  GGE_MIPI_PA  ,  {   1  ,  1   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_TX_OFF0  },
-         {  /*  2 */  GGE_MIPI_ASM ,  {   2  ,  3   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON1   },
-         {  /*  3 */  GGE_MIPI_ASM ,  {   4  ,  4   },  GGE_MIPI_TRX_ON      ,   QB_MIPI_TX_ON2   },
-         {  /*  4 */  GGE_MIPI_ASM ,  {   5  ,  6   },  GGE_MIPI_TRX_OFF     ,   QB_MIPI_TX_OFF1  },
-         {  /*  5 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  6 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  7 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  8 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /*  9 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 10 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 11 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
-         {  /* 12 */  GGE_MIPI_NULL,  {   0  ,  0   },  GGE_MIPI_EVENT_NULL  ,        0           },
+         {  /*  0 */  GGE_MIPI_PA    ,  {   0  ,   0  },  GGE_MIPI_TRX_ON   ,     21       },
+         {  /*  1 */  GGE_MIPI_PA    ,  {   1  ,   1  },  GGE_MIPI_TRX_OFF  ,     20       },
+         {  /*  2 */  GGE_MIPI_ASM   ,  {   2  ,   3  },  GGE_MIPI_TRX_ON   ,    246       },
+         {  /*  3 */  GGE_MIPI_ASM   ,  {   4  ,   4  },  GGE_MIPI_TRX_ON   ,     42       },
+         {  /*  4 */  GGE_MIPI_ASM   ,  {   5  ,   6  },  GGE_MIPI_TRX_OFF  ,     27       },
+         {  /*  5 */  GGE_MIPI_ANT   ,  {   7  ,  10  },  GGE_MIPI_TRX_ON   ,    100       },
+         {  /*  6 */  GGE_MIPI_ANT   ,  {  11  ,  11  },  GGE_MIPI_TRX_OFF  ,     46       },
+         {  /*  7 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  8 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /*  9 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 10 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 11 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
+         {  /* 12 */  GGE_MIPI_NULL    ,  {  0  ,  0   },  GGE_MIPI_EVENT_NULL  ,      0       },
       },
       /* GGE_MIPI_CTRL_TABLE_PCS1900.mipi_tx_ctrl_table.mipi_txctrl_data[] */
       {     /* No.       elm type  ,  port select        ,  data format                 ,usid		  , {  { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data }, { subband arfcn, addr, data },   */
@@ -777,11 +777,11 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_PCS1900=
          {  /*  4 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    810           , 0x00, 0x08 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  5 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    810           , 0x00, 0x7F }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /*  6 */  GGE_MIPI_ASM ,  GGE_MIPI_PORT1     ,  GGE_MIPI_REG_W            ,MIPI_USID_ASM0 , {  {    810           , 0x1C, 0xB8 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  7 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  8 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /*  9 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /* 10 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
-         {  /* 11 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+                  {  /*  7 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x1C, 0x00000078 }, { 661, 0x1C, 0x00000078 }, { 810, 0x1C, 0x00000078 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  8 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x00, 0x00000000 }, { 661, 0x00, 0x00000000 }, { 810, 0x00, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /*  9 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x01, 0x00000003 }, { 661, 0x01, 0x00000003 }, { 810, 0x01, 0x00000003 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /* 10 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x02, 0x00000000 }, { 661, 0x02, 0x00000000 }, { 810, 0x02, 0x00000000 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
+         {  /* 11 */  GGE_MIPI_ANT  ,  GGE_MIPI_PORT1    ,  GGE_MIPI_REG_W          ,MIPI_USID_ANT0 , {  { 512, 0x1C, 0x000000B8 }, { 661, 0x1C, 0x000000B8 }, { 810, 0x1C, 0x000000B8 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, { GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 12 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 13 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
          {  /* 14 */  GGE_MIPI_NULL,  GGE_MIPI_DATA_NULL ,  GGE_MIPI_REG_W_NULL       ,MIPI_USID_INIT0, {  {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, {    GGE_NULL_ARFCN, 0x00, 0x00 }, }  },
@@ -861,7 +861,7 @@ sGGE_MIPI_CTRL_TABLE_BAND GGE_MIPI_CTRL_TABLE_PCS1900=
 
 sGGE_MIPIEVENT* GGE_MIPI_CTRL_TABLE_RX_EVENT[] =
 {  
-   0,                                                                                        /* FrequencyBand400  */
+   &GGE_MIPI_CTRL_TABLE_GSM850.mipi_rx_ctrl_table.mipi_rxctrl_event[0], /* R50: Band400 non-NULL */                                                                                        /* FrequencyBand400  */
    &GGE_MIPI_CTRL_TABLE_GSM850.mipi_rx_ctrl_table.mipi_rxctrl_event[0],                      /* FrequencyBand850  */
    &GGE_MIPI_CTRL_TABLE_GSM900.mipi_rx_ctrl_table.mipi_rxctrl_event[0],                      /* FrequencyBand900  */
    &GGE_MIPI_CTRL_TABLE_DCS1800.mipi_rx_ctrl_table.mipi_rxctrl_event[0],                     /* FrequencyBand1800 */
@@ -870,7 +870,7 @@ sGGE_MIPIEVENT* GGE_MIPI_CTRL_TABLE_RX_EVENT[] =
 
 sGGE_MIPIDATA_SUBBAND* GGE_MIPI_CTRL_TABLE_RX_DATA[] =
 {  
-   0,                                                                                        /* FrequencyBand400  */
+   &GGE_MIPI_CTRL_TABLE_GSM850.mipi_rx_ctrl_table.mipi_rxctrl_data[0], /* R50: Band400 non-NULL */                                                                                        /* FrequencyBand400  */
    &GGE_MIPI_CTRL_TABLE_GSM850.mipi_rx_ctrl_table.mipi_rxctrl_data[0],                       /* FrequencyBand850  */
    &GGE_MIPI_CTRL_TABLE_GSM900.mipi_rx_ctrl_table.mipi_rxctrl_data[0],                       /* FrequencyBand900  */
    &GGE_MIPI_CTRL_TABLE_DCS1800.mipi_rx_ctrl_table.mipi_rxctrl_data[0],                      /* FrequencyBand1800 */
@@ -879,7 +879,7 @@ sGGE_MIPIDATA_SUBBAND* GGE_MIPI_CTRL_TABLE_RX_DATA[] =
 
 sGGE_MIPIEVENT* GGE_MIPI_CTRL_TABLE_TX_EVENT[] =
 {  
-   0,                                                                                        /* FrequencyBand400  */
+   &GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_event[0], /* R50: Band400 non-NULL */                                                                                        /* FrequencyBand400  */
    &GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_event[0],                      /* FrequencyBand850  */
    &GGE_MIPI_CTRL_TABLE_GSM900.mipi_tx_ctrl_table.mipi_txctrl_event[0],                      /* FrequencyBand900  */
    &GGE_MIPI_CTRL_TABLE_DCS1800.mipi_tx_ctrl_table.mipi_txctrl_event[0],                     /* FrequencyBand1800 */
@@ -888,7 +888,7 @@ sGGE_MIPIEVENT* GGE_MIPI_CTRL_TABLE_TX_EVENT[] =
 
 sGGE_MIPIDATA_SUBBAND* GGE_MIPI_CTRL_TABLE_TX_DATA_NOTCH_SWITCH[] =
 {  
-   0,                                                                                        /* FrequencyBand400  */
+   &GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_data[0], /* R50: Band400 non-NULL */                                                                                        /* FrequencyBand400  */
    &GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_data[0],                       /* FrequencyBand850  */
    &GGE_MIPI_CTRL_TABLE_GSM900.mipi_tx_ctrl_table.mipi_txctrl_data[0],                       /* FrequencyBand900  */
    &GGE_MIPI_CTRL_TABLE_DCS1800_NOTCH_SWITCH.mipi_tx_ctrl_table.mipi_txctrl_data[0],         /* FrequencyBand1800 */
@@ -897,7 +897,7 @@ sGGE_MIPIDATA_SUBBAND* GGE_MIPI_CTRL_TABLE_TX_DATA_NOTCH_SWITCH[] =
 
 sGGE_MIPIDATA_SUBBAND* GGE_MIPI_CTRL_TABLE_TX_DATA[] =
 {  
-   0,                                                                                        /* FrequencyBand400  */
+   &GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_data[0], /* R50: Band400 non-NULL */                                                                                        /* FrequencyBand400  */
    &GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_data[0],                       /* FrequencyBand850  */
    &GGE_MIPI_CTRL_TABLE_GSM900.mipi_tx_ctrl_table.mipi_txctrl_data[0],                       /* FrequencyBand900  */
    &GGE_MIPI_CTRL_TABLE_DCS1800.mipi_tx_ctrl_table.mipi_txctrl_data[0],                      /* FrequencyBand1800 */
@@ -906,7 +906,7 @@ sGGE_MIPIDATA_SUBBAND* GGE_MIPI_CTRL_TABLE_TX_DATA[] =
 
 sGGE_MIPIPADATA* GGE_MIPI_CTRL_TABLE_PA_DATA[] =
 {
-   0,                                                                                        /* FrequencyBand400  */
+   &GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_pa_data, /* R50: Band400 non-NULL */                                                                                        /* FrequencyBand400  */
    &GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_pa_data,                       /* FrequencyBand850  */
    &GGE_MIPI_CTRL_TABLE_GSM900.mipi_tx_ctrl_table.mipi_txctrl_pa_data,                       /* FrequencyBand900  */
    &GGE_MIPI_CTRL_TABLE_DCS1800.mipi_tx_ctrl_table.mipi_txctrl_pa_data,                      /* FrequencyBand1800 */
@@ -915,7 +915,7 @@ sGGE_MIPIPADATA* GGE_MIPI_CTRL_TABLE_PA_DATA[] =
 
 sGGE_MIPIEVENT* GGE_MIPI_CTRL_TABLE_TXMID_EVENT[] =
 {
-   0,                                                                                        /* FrequencyBand400  */
+   &GGE_MIPI_CTRL_TABLE_GSM850.mipi_tx_ctrl_table.mipi_txctrl_event[0], /* R50 */                                                                                        /* FrequencyBand400  */
 #if IS_MIPI_INTERSLOT_RAMPING_OPTIMIZE_SUPPORT
    &GGE_MIPI_CTRL_TABLE_GSM850.mipi_txmid_ctrl_table.mipi_txmidctrl_event[0][0],             /* FrequencyBand850  */
    &GGE_MIPI_CTRL_TABLE_GSM900.mipi_txmid_ctrl_table.mipi_txmidctrl_event[0][0],             /* FrequencyBand900  */
@@ -931,7 +931,7 @@ sGGE_MIPIEVENT* GGE_MIPI_CTRL_TABLE_TXMID_EVENT[] =
 
 sGGE_MIPIDATA_SUBBAND* GGE_MIPI_CTRL_TABLE_TXMID_DATA[] =
 {
-   0,                                                                                        /* FrequencyBand400  */
+   &GGE_MIPI_CTRL_TABLE_GSM850.mipi_txmid_ctrl_table.mipi_txmidctrl_data[0], /* R50: Band400 non-NULL */                                                                                        /* FrequencyBand400  */
    &GGE_MIPI_CTRL_TABLE_GSM850.mipi_txmid_ctrl_table.mipi_txmidctrl_data[0],                 /* FrequencyBand850  */
    &GGE_MIPI_CTRL_TABLE_GSM900.mipi_txmid_ctrl_table.mipi_txmidctrl_data[0],                 /* FrequencyBand900  */
    &GGE_MIPI_CTRL_TABLE_DCS1800.mipi_txmid_ctrl_table.mipi_txmidctrl_data[0],                /* FrequencyBand1800 */

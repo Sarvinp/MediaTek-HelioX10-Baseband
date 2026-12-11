@@ -1,0 +1,11 @@
+# 00_md5s.txt - modem-ver-262 (r262 EVENT-default sanitation round)
+# Built 2026-11-14 from tree poststate lte_custom_mipi.c d19e76bc (.orig-362 = bc591ee4)
+FLASH img  : D:/htc-modem/modem-ver-262/modem_1_lwg_n.img
+             md5  f40c7d395bc63f122710452ef62ab1df   size 9011864 (hdr64 + payload 9011564 + tail236, donor r253 envelope)
+PAIR  DB   : RESIDENT STOCK DB 5353d505bee56ff8e70e47a8fd96d09f (r253 dispatch law: DO NOT flash any fresh-build DB; no DB write)
+RE only    : r262.elf f214ccf045b64d1c9288ef1cc3e7487d (14814272) - NEVER flash
+RE only    : r262.payload.mdbin 8082443b1110d1eddb14f112f25b810e (9011564) - NEVER flash raw
+Tree refs  : lte_custom_mipi.c.poststate d19e76bcc67f46156f6e9e0380847fa7
+             lte_custom_mipi.c.prestate  bc591ee4d42421ca1ac870091a142abc (== .orig-362 on server)
+Reference  : tree-built BPLGU DB c906697a571a85acd6b8928f223e4db3 (BANKED ONLY, not paired for flash)
+Build log  : server /tmp/r262_new.log ("Done." line 1946; 3 benign boilerplate hits)

@@ -1,0 +1,30 @@
+FLASH_CLEARANCE.txt - modem-ver-253 / phase-358-build-r253
+PROTOCOL: FLASH-0644 (all flashed files mode 0644) + EXACT-md5 prestate/readback
+law + PAIR law + COLD reboot law + ONSET>=600s law (/proc/uptime field 1 seconds).
+opencode had ZERO device contact; Hermes flashes by EXACT md5 only.
+Hermes adjudication 05:4x: B1-B4 PASS, checker rc=0; P2 "8 bytes" spec phrasing
+= arithmetic slip, "000"->"002" is 1 byte/site; B1 binary delta = exactly the 4
+obligated verno sites (+2 banked ts strings), zero unclassified bytes => APPROVED.
+
+== DECLARED MD5S ==
+FLASH img : D:/htc-modem/modem-ver-253/modem_1_lwg_n.img
+            md5  89b2bfebde6ddc37cffd41f23bb02444   size 9001400
+PAIR  DB  : D:/htc-modem/modem-ver-253/BPLGUInfoCustomAppSrcP_MT6795_S00_1_1506V24P59_2508_1112_HTW_1_lwg_n.stock
+            md5  5353d505bee56ff8e70e47a8fd96d09f   size 7973673
+            (STOCK HTW pair per dispatch law; DO NOT flash any fresh-build DB)
+RE only   : r253.elf bb2140a4cd308e6b31a95bbadce0cc92 (14814272) - NEVER flash
+            r253.payload.mdbin e1a4ea64ce2459beb3ce7ff9a6dd34ef (9001100) - NEVER flash raw
+
+== SEQUENCE ==
+1. prestate VERIFIED 05:4x: on-device img md5 cbddd922ef5e8ceb5d7ddba6e47a0943
+   (r206b anchor) and DB 5353d505bee56ff8e70e47a8fd96d09f (stock anchor).
+   DB target == on-device DB EXACT -> per duplicate-write guard law the DB is
+   NOT re-written; img write proceeds (target != prestate).
+2. push r253 img by EXACT md5, mode 0644, staged + readback md5 EXACT.
+3. COLD reboot (setprop sys.powerctl reboot law).
+4. verdict capture at kernel-uptime >= 600s via /proc/uptime (field 1 seconds):
+   S1 EL-quiet (EL31 16155c32, EL30 13cae8e6, EL49 a5c09242),
+   S2 restore-branch ZERO (no nvram_io.c:2818 frame / restore-fail line / new family),
+   S3 MT3K_002/MT3M_002/MT3O_002/MT3Q_002 md5s unchanged (ef85e1fa/10f7872e/1d20c1dc/c7fd390c),
+   S5 fatal-quiet: 3661119 ZERO expected, md_s=4 expected.
+5. FAIL-BOOT => restore anchors cbddd922 + 5353d505 (byte-exact dd law) + COLD reboot.

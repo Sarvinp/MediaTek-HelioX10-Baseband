@@ -1,0 +1,3 @@
+phase-309-r233-thunk-fix CLAIMED by opencode 2026-11-09 07:32
+Task: server edit custom_imsi_thunk.c (.orig-309 backup, comment out sim_get_ps_info(0,0) block ~lines 155-160; KEEP usim_initialization(0,0) + l4c_smu_read_sim_req), FULL rebuild r233.img + paired DB (PERL5LIB env fix, error gate, donor envelope 8cc96e41 hdr64/tail236 pack, 4/4 md5 MATCH), verify ELF diff vs r212b.elf confined to thunk obj, CLAIM+DONE in STATUS.md.
+LAWS: server edit ONLY in custom_imsi_thunk.c with backup; ZERO device contact; NEVER flash (Hermes-only); never stop to ask.

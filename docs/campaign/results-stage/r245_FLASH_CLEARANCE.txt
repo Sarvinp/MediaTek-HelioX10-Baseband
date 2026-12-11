@@ -1,0 +1,50 @@
+FLASH CLEARANCE — modem-ver-245 (phase-338-r245-walk387)
+=========================================================
+DELIVERABLE: r245.img  81c8ff834dadfe5ffd7f3787664b3ef5  (9001400 B)
+PAIRED DB:   BPLGUInfo...MP_V24.r245 = fb94cf1e6a8802ebad848dcab016ac2a (byte-identical copy)
+FLASH BY EXACT MD5, NOT BY FILENAME (modem-ver-245 root changed owners this sweep —
+the previous R2 build f9b8f03a was flashed 13:13 and adjudicated; do NOT reflash it).
+
+WHAT THIS BUILD IS
+r244 lineage (Gen_Data :387 nop @payload 0x476D00 = 00bf00bf, VERIFIED PRESENT all 3 layers)
++ walk-path tolerant cave: head 4B b.w @VA 0x1EB3B8 -> 24B cave @VA 0x73A002.
+  Walk rows with numData outside {1,2,3,4,5} skip the MIPI pack (r0=0 -> out+4=0xFFFF),
+  legal rows call the ORIGINAL bl Gen_Data @0x1EB3C0 (byte-intact).
+  This kills the walk-side :387 trip class at the caller — the trip observed live on the
+  R2 build (mml1_rf_mipi.c :387 para0=0/0/0, 4x per life, ~8s cadence, sweep2/3/4 captures).
+Diff vs r244: exactly 27 bytes per layer (head4 + cave24; 1 zero-byte coincidence), x3 layers.
+r244 Gen_Data nop + :384 sibling + argcopy nop + imm_bsi original bytes + V1 ring + hook +
+82/82 feeder transplant rows: ALL byte-identical to r244 (offline_check 68/0).
+
+HERMES FLASH PROTOCOL (standing laws, in order)
+1. FLASH-0644 LAW: after file-level flash, chmod 644 img+DB; mode readback = FIRST verdict gate.
+2. PAIR LAW: flash img + DB fb94cf1e together (rollback anchors below).
+3. emdlogger/AED DISARMED on first verdict boot.
+4. RESTART-BOOT LAW (amended 13:2x): from clean kernel state stop/start ccci_mdinit + start
+   ccci_fsd + setprop ril.active.md 5; after a type(5) EE the restart is kernel-SILENT —
+   COLD REBOOT required for verdict boots.
+5. ONSET LAW: no verdict before >=600s captures (dump to /sdcard file + pull — su -c dmesg
+   pipe truncates ~128KiB silently).
+
+EXPECTED SIGNATURE (PASS)
+- ZERO "mml1_rf_mipi.c :387" frames (walk-side class now skipped pre-call; Gen_Data nop armed).
+- ZERO "ephy_mipi_data.c :483/:486" frames (walk assert path untouched — their absence is
+  diagnostic, not required).
+- md_s progression past the r243/R2 loop and stable (md_s=4 held; md_s 2<->4 co-travel WITHOUT
+  assert frames is acceptable-ish but note it).
+- SIM state / AT answering per standing captures.
+
+STOP RULES (NO-GO -> rollback, do NOT iterate)
+- ANY other assert family fires (esp. wrevent_mipi.c :529 organic, cldmacore_ccci.c :422,
+  or any new file:line) => STOP, bank dmesg, revert to rollback anchor.
+- 0600 mode artifact => verdict VOID (FLASH-0644 violated).
+- img md5 mismatch on readback => reflash.
+- :387 STILL appears => withdraw this route entirely, no patch-on-top stacking; RCA first.
+
+ROLLBACK ANCHORS
+- r244: modem-ver-244/r244.img 4efb7e84faaa18252f9d9f247e1f1803 + DB fb94cf1e (current lineage)
+- r243: modem-ver-243/r243.img 64c6f18748d3df2d897ee705adf2c134 + DB fb94cf1e
+- r242: modem-ver-242/... 045b05e8 + fb94cf1e
+VERIFICATION: offline_check_phase338r245.py 68 PASS / 0 FAIL rc=0
+All gates G1-G6 + G-MAP green; every claim cites script+log in phase-338-r245-walk387/logs/.
+ZERO device contact by opencode throughout; phone untouched; Hermes flashes per standing law.

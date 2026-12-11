@@ -1,0 +1,15 @@
+[STEP] PC-side payload re-hash
+[OK] r247.img 3186e3c5b0767d9f2db19634aee850a6
+[OK] DB fb94cf1e6a8802ebad848dcab016ac2a
+[STEP] device guard: Android up
+[OK] Android up
+[STEP] stage payloads (native D:/ push paths - TOOLING LAW)
+[OK] staged + on-device md5 EXACT x2
+[STEP] CAPTURE PRE-STATE (rollback evidence: r246 812d740d + pair DB fb94cf1e)
+[OK] pre-state kept on /sdcard/hermes_r247 (pull skipped)
+[STEP] write r247 img (su dd, file-level) + FLASH-0644
+[OK] img readback EXACT 3186e3c5b0767d9f2db19634aee850a6 mode=-rw-r--r--
+[STEP] write PAIRED DB + FLASH-0644
+[OK] DB readback EXACT fb94cf1e6a8802ebad848dcab016ac2a mode=-rw-r--r--
+[STEP] sync + COLD reboot (verdict-boot law: setprop sys.powerctl reboot)
+[OK] writes verified x2 + 644/644 - COLD reboot into r247 verdict life

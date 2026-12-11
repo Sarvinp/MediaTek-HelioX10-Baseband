@@ -1,0 +1,97 @@
+{
+  "phase": "phase-306-r230-dclsim-guard-capture",
+  "folder": "D:/htc-modem/modem-ver-231",
+  "date": "2026-11-09",
+  "executor": "opencode (zai/glm-5.3-flash)",
+  "deliverable": {
+    "img": "r230.img",
+    "md5": "4f52f0ec9d2f9ca43b33bca343b90a16",
+    "size": 9001272,
+    "base": "r228.img 06997396b24e8e1f487491132718d51e (ON DEVICE; phone stays r228 + DB 1ca5dce3 - Hermes flashes after independent verification)",
+    "paired_db": "1ca5dce3 UNCHANGED (payload-only)",
+    "staged": false,
+    "on_device": false
+  },
+  "delta_class": {
+    "name": "DclSIM_Control guard-fail-join capture (phase-305 OPTION B accepted, build REQUIRED per dispatch)",
+    "windows": [
+      {
+        "role": "REDIRECT",
+        "va": "0x109F2C",
+        "img": "0x109F6C",
+        "len": 4,
+        "bytes": "99f130b4 = b.w 0x6A3790",
+        "displaced": "ldr r0,[pc,#0x4c] @0x109F2C (2B) + FIRST halfword of the split mov.w r2,#740 @0x109F2E -> displaced sequence 6B through the split-instruction end"
+      },
+      {
+        "role": "STUB",
+        "va": "0x6A3790",
+        "img": "0x6A37D0",
+        "len": 24,
+        "bytes": "2000 2900 4672 f4d9f95b 4802 f44f7239 f666b3c7 + literal 006cd1d5",
+        "layout": [
+          "0x6A3790 movs r0, r4 (2000) - code1 = handle (bogus pointer)",
+          "0x6A3792 movs r1, r5 (2900) - code2 = cmd -> names the closed-libsim wrapper (0=reset 0x4F1C40 / 1=cmd 0x4F1C88 / 3=card_info 0x4F1CA6 / 6=clk 0x4F1CC0 / 8=get_speed 0x4F1D24 / 9=query_9000 0x4F1DAC)",
+          "0x6A3794 mov r2, lr (4672) - datum 3 = wrapper caller return VA",
+          "0x6A3796 bl 0x37CA50 (f4d9f95b) - r226-PROVEN printable channel kal_fatal_error_handler_int; encoder self-check vs r226-proven bytes 4bf3fefe",
+          "0x6A379A ldr r0, [pc,#8] (4802) - displaced insn RE-ENCODED for the cave pc -> 0x6A37A4",
+          "0x6A379C mov.w r2, #740 (f44f7239) - displaced VERBATIM (pc-independent; original was split by the 4B redirect)",
+          "0x6A37A0 b.w 0x109F32 (f666b3c7) - UNTOUCHED join continuation (ldr r1 filename + blx 0x3FB458 veneer) -> dcl_sim.c:740 assert fires with EXACTLY the original state",
+          "0x6A37A4 literal 0x006CD1D5 - copy of pool word 0x109F7C; ORIGINAL pool word stays byte-identical"
+        ]
+      }
+    ],
+    "return_contract": "LITERAL b.w 0x109F2C would be an infinite stub<->join ping-pong (0x109F2C IS the redirect) and could never fire the assert; the continuation-return re-establishes r0/r2 in-stub and lets the untouched continuation re-establish r1/LR -> original assert state EXACT",
+    "nonreturn_law": "phase-303 DISASM-PROVEN: kal_fatal_error_handler_int NEVER RETURNS for any class -> per WDT cycle: capture prints -> fatal tail wedges -> WDT reset -> MD reboots -> guard re-fires -> DATUM RE-PRINTS PER CYCLE (the dispatch's stated observable); the dispatch parenthetical 'assert still fires (stub jumps back)' is by-design-correct dead-in-practice code (phase-302 STOP-LAW precedent: dispatch's OWN mandated first candidate; Hermes adjudicates pre-flash)",
+    "byte_diffs": 27,
+    "coincidences": 0,
+    "written_unchanged": 1,
+    "fit": "stub 24B inside custom_configmem [0x6A3790,+0x24) with 12B dead-slack tail [0x6A37A8,0x6A37B4) untouched; redirect 4B inside DclSIM_Control [0x109EFC,+0x8C); b.w ranges 0x599860 / 0x599872 << 16MB"
+  },
+  "cave_census": {
+    "law": "FRESH whole-image deadness census on the r228 base (r220/r222/r301 practice): zero incoming edges of every class + zero whole-image u32 literal words",
+    "method": "5-class Thumb edge decoder (BL/BLX/B.w/Bcc.w/Bcc/b, 767k edges) + capstone-AUTHORITATIVE CBZ/CBNZ (hand formula bug caught in-phase, census v2) + PT3 ARM B/BL + TBB/TBH proximity + whole-image u32 census (covers VA|1 pointer variants) + symtab ownership/overlap",
+    "old_window_consumed": "[0x30BEC,0x30C64) = r224 W2 + r226/228 W3; neighbor [0x30C64,0x30D10) LIVE UL1D_MIPI_MetaSetTpcCW (9 edges) -> fresh region REQUIRED",
+    "star_class_candidates": 2,
+    "rejected": "EPHY_ErrorCheck_TRx_Event_Type @0x1EC530 (3661119 wall-15 family member; its zero-edge status is a product of the wall-135 patch itself)",
+    "rejected_2": "DCM_EMI2AXI_DCM_OFF @0x104B34 head (words 0x00104B35 @img 0x78EE08/0x78F2B8 = live PT3 config-table pointers INTO the head; the exact-window law caught what the duplicate-VA attribution in the coarse scan hid)",
+    "chosen": "custom_configmem @0x6A3790 sz 0x24 - unique STAR candidate: zero edges (all classes), zero literal words (whole extent), prev fn ends bx lr, no TBB/TBH within 256B, no overlapping objects, clean Thumb body, extent == r219.elf bytes",
+    "tree_source": "custom/system/Template/custom_config.c:224 custom_configmem(...) - ZERO callers tree-wide (raw grep transcript logs/t1_server_custom_configmem_grep.out.txt) - statically consistent with the census"
+  },
+  "t1_decode": {
+    "join": "0x109F2C ldr r0,[pc,#0x4c] (1348) / 0x109F2E mov.w r2,#740 (4ff43972, SPLIT by the redirect) / 0x109F32 ldr r1,[pc,#0x4c] (1349, UNTOUCHED) / 0x109F34 blx 0x3FB458 (f1f290ea, UNTOUCHED)",
+    "guard": "cbnz r0 @0x109F04 -> print+-6; ldr r3/cmp.w 0x5A5A5A5A/bne @0x109F22 -> join (FAIL ROUTE 1); ldr r3,[r0,#0x18]/cmp.w 0xA5A5A5A5/beq @0x109F2A -> 0x109F38 pass, beq-not-taken FALLS THROUGH = FAIL ROUTE 2; join is fail-only",
+    "entry": "push {r4-r6,lr}; mov r4,r0; mov r5,r1; mov r6,r2 -> r4=handle r5=cmd LIVE at the join (dispatch premise VERIFIED on deployed bytes)",
+    "pools": "0x109F7C=0x006CD1D5 (displaced-ldr target; string @0x6CD1D4), 0x109F80=0x006D4E5E 'driver/devdrv/usim/src/dcl_sim.c', 0x109F84=0xF277CEC0 DclSIM_APITbl - ALL UNTOUCHED",
+    "inbound_edges": "exactly [Bcc @0x109F22 -> 0x109F2C] + the beq fall-through; whole-image u32 words into the window: 0"
+  },
+  "verify": {
+    "script": "verify_r230.py",
+    "law": "19-check law vs r228 base (r226/227/228 class)",
+    "result": "19/19 PASS rc=0",
+    "transcript": "logs/verify_r230.out.txt",
+    "objdump_authority": "logs/t3_objdump_r230_join_stub.out.txt (GNU arm-none-eabi-objdump on DEPLOYED bytes, self-cleaning /tmp scratch, server READ-ONLY) - guard untouched, b.w 0x6a3790, stub 7 insns + literal annotation (0x6a37a4), all lines match"
+  },
+  "keep_verbatim": [
+    "H1 trampoline 4ef7e2b4 + originals 002508ae (img [0x4E22B8,+8)) - UNTOUCHED",
+    "r224 W1 trampoline (img [0x789684,+8))",
+    "r224 W2 wrapper 52B (img [0x30C4C,+52))",
+    "r228 W3 28B (img [0x30C80,+28)) - KEEP this round + W3 dead tail 8B (img [0x30C9C,+8)) = 89b0b1f00fb376f2",
+    "r222 cave payload 32B (img [0x30C2C,+32))",
+    "vector word VA0x30 = 0x00030BED + sibling pool words",
+    "wall sites img [0x1EB424,+6) + [0x1EB464,+6) + [0x476CFE,+6) + [0x3057DA,+6) (18 wall bytes)",
+    "hdr64 + tail236",
+    "DclSIM_Control except the 4B redirect; pool words 0x109F7C/0x109F80/0x109F84; join continuation [0x109F32,+8); custom_configmem dead tail [0x6A37A8,0x6A37B4)"
+  ],
+  "expected_soak_read": {
+    "per_cycle": "type(6)-class capture frame: code1 = bogus handle + code2 = cmd; code2=8 CONFIRMS sim_initialization->sim_al_queryspeed->get_speed (primary suspect); code2 in {0,1,3,6,9} = NULL-ctx message-handler path; code1 small-VA = direct NULL+K sub-path; code1 BSS-ptr = ctx/record corruption; code1 0xF295B8xx = simResource record corrupted after a real open; r2 = wrapper caller return VA (third datum, not r226-calibrated)",
+    "not_expected": "type(5) dcl_sim.c:740 will NOT co-fire post-capture (phase-303 non-return law - sec.0 adjudication note)",
+    "stability": "WDT reset pairs ~300s cadence r228 parity; Android stable; ZERO 3661119 expected (r228 fix intact)",
+    "next": "Hermes adjudicates the next fix on the capture (re-offer option A queryspeed-skip @0x4E3EA4/0x4E3EAE->0x4E3F5E ONLY after the capture names the first corrupter)"
+  },
+  "laws": {
+    "device": "ZERO device contact - phone stays r228 06997396 + DB 1ca5dce3",
+    "server": "READ-ONLY (grep/sed + objdump self-cleaning /tmp scratch; no tree writes, no builds)",
+    "rollback": "r219b f85ff9a5 + DB 1ca5dce3; r226 de22ce71 /sdcard staging (one-swap fallback); r228 06997396 ON DEVICE"
+  }
+}

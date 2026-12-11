@@ -1,0 +1,58 @@
+{
+  "phase": "phase-301-r225-sim-entry-guard",
+  "date": "2026-11-08",
+  "executor": "opencode",
+  "deliverable": {
+    "img": "r225.img",
+    "md5": "863a83ce75bef9fef32a478014ca8a8e",
+    "size": 9001272,
+    "base": "modem-ver-224/r224.img",
+    "base_md5": "c396cd05f5e6d13c9d53e293a4c15c76 (ON DEVICE + /sdcard staging)",
+    "delta_class": "ONE: entry-guard on sim_read_service_table VA 0x4E2278 (sym 0x4E2279|1): 4B Thumb-2 b.w head trampoline -> 32B Thumb wrapper in freshly deadness-proven spare [VA 0x30C40,0x30C64)",
+    "diff_bytes": 34,
+    "windows": {
+      "H1_trampoline": {"va": "0x4E2278", "img": [0x4E22B8, 0x4E22BC], "bytes": "4ef7e2b4", "semantics": "b.w 0x30C40 (in range: VA delta 4,920,892 B = 4.69 MiB < +-16 MiB; declared window [+8): head+4..+8 originals 002508ae untouched)"},
+      "W3_wrapper": {"va": "0x30C40", "img": [0x30C80, 0x30CA0], "size": 32, "semantics": "push r4 / mrs r4,APSR / cmp.w r0,#0x1000 / bhs pass / mov r1,lr / bl kal_fatal(0x37CA50) code1=r0=this_sim(expect 0) code2=LR=caller return / pass: msr APSR_nzcvq,r4 / pop r4 / push {r4-r7,lr} / sub sp,#36 (displaced pair verbatim) / b.w 0x4E2280 (entry+8); r0-r3+flags+stack+LR preserved exactly on pass; 4B slack, no spill past 0x30C64"}
+    }
+  },
+  "t1_facts": {
+    "elf": "modem-ver-219/r219.elf",
+    "elf_md5": "27e6aa3a3618f75cf66c61eebd9a0e8e",
+    "displaced_pair": ["push {r4, r5, r6, r7, lr} @0x4E2278 (2B b5f0)", "sub sp, #36 @0x4E227A (2B b089)"],
+    "decoder_authority": "arm-none-eabi-objdump 2.38 via ssh stdin + self-cleaning /tmp scratch (no persistent server writes); local Strawberry objdump i386-only documented; capstone cross-check True",
+    "head_tail": "0x4E227C/7E originals (movs r5,#0 / add r6,sp,#32) never displaced, never executed",
+    "fall_in": "NONE (prior fn ends b.w 0x4e2090 @0x4E226E + nop + literal pool)",
+    "mid_entry_census": {"targets": ["0x4E227C", "0x4E227D", "0x4E227E", "0x4E227F"], "raw": 0, "real": 0, "patch_break_risk": "ZERO"},
+    "static_caller_census": {
+      "sites": [
+        {"site": "0x4E39AE", "fn": "sim_get_ps_info+0x9E", "insn": "bl #0x4e2278", "return_lr": "0x4E39B3 -> sim_get_ps_info+0xA2"},
+        {"site": "0x4E8DA6", "fn": "sat_procomm_refresh+0x37A", "insn": "bl #0x4e2278", "return_lr": "0x4E8DAB -> sat_procomm_refresh+0x37E"},
+        {"site": "0x4ECE7E", "fn": "sat_file_change_ind_handler+0x2A", "insn": "bl #0x4e2278", "return_lr": "0x4ECE83 -> sat_file_change_ind_handler+0x2E"}
+      ],
+      "correction": "phase-300 'zero static BL/BLX/B.W into 0x4E2278/79 whole-image' claim FALSIFIED by linear-reach-validated census (3 REAL bl edges); guard design unaffected (entry guard covers static AND indirect callers); recorded in REPORT"
+    },
+    "window_deadness": {"raw_candidates": 1, "real": 0, "validated_false": "b @0x30AD0 -> 0x30C4E is first halfword of pop.w {r0..r8,pc} tail-return (linear-reach capstone)", "literal_words_exec_space": 0, "whole_image_u32": 0},
+    "reachability": "b.w in VA range: offset -4,920,892 B = 4.69 MiB < +-16 MiB; dispatch quoted ~1.9MB, measured 4.69 MiB, conclusion identical; img-file delta 0x4B1638 irrelevant (VA-space law)",
+    "encoding_law": "probe_thumb_encodings.py round-trip caught 2 wrong hand encodings (cmp.w ThumbExpandImm ROR form F5B0 5F80 for 0x1000; msr APSR_nzcvq = F384 8800); all encodings capstone-agreed then objdump-confirmed on deployed bytes",
+    "img_packing_law": "PT0@0x40 + PT1@0x750738 + PT3@0x75073C; 4/4 unique signatures (anchors entry/0x70038F50/0x70042000/0x750000 - r224 W1 head excluded)",
+    "disjointness": "ALL True vs walls 135/15EPHY/387/529 + 0x2560FC site + vector pool + r222 cave payload 32B + r224 W1/W2 + live UL1D_MIPI_MetaBsiDebug 0x30D10",
+    "worked_example": {"site": "bl #0x4e2278 @0x4E39AE (sim_get_ps_info+0x9E)", "code2_decimal": 5126579, "decoded": "0x4E39B2 -> sim_get_ps_info+0xA2"}
+  },
+  "expected_soak_read": "NEW type(6) code1=0 (this_sim==NULL at entry) + code2 = Thumb VA -> symtab names the faulting caller (3 static candidates: sim_get_ps_info+0xA2 5126579 / sat_procomm_refresh+0x37E 0x4E8DAB / sat_file_change_ind_handler+0x2E 0x4ECE83, OR unknown indirect dispatch VA) -> r226 targeted fix evidence-based; OLD r224 fire (code1=21, code2=5120683=0x4E22AB) should VANISH once the entry guard fires first; BOTH appearing = this_sim!=NULL but still faults = adjudicate; other code1 = fault moved = adjudicate; zero type(6) = fault was soak-timing dependent (decisive)",
+  "residual_unknowns": {
+    "U-301-1": "which caller (3 static vs indirect dispatch) faults - soak code2 answers; all reads documented",
+    "U-301-2": "2 wrapper bytes coincidentally equal original dead bytes (img 0x30C8D=0x46, 0x30C93=0xF3) - bytes identical, semantics fully determined by wrapper encoding (objdump+capstone proven)",
+    "U-301-3": "kal_fatal never-return treated as soak-proven; if it ever returned the fallthrough = benign pass continuation (documented)"
+  },
+  "rollback": {"r219b": "f85ff9a545907e10f36040ca5f7a5d57", "db_paired": "1ca5dce3 (UNCHANGED, payload-only law)", "r222": "0bd92905fe4367bdf7c54f75fc0907f0", "r224_on_device": "c396cd05f5e6d13c9d53e293a4c15c76"},
+  "files": {
+    "make_r225.py": "see logs/00_md5s.txt",
+    "verify_r225.py": "14-check-class law ALL PASS rc=0 (19 checks: 0/0b/0c constants+packing+windows, md5, size, hdr, tail, diff law x2, vector, pool, trampoline, wrapper, displaced-pair, r222 cave x2, walls, whole-image+keeps, worked example)",
+    "offline_check_phase301.py": "one-shot transcript cited in STATUS after ALL writes",
+    "scripts/t1_decode_r225.py": "T1 decode + census (linear-reach-validated) + reachability + fit + disjointness + worked example",
+    "scripts/probe_thumb_encodings.py": "capstone round-trip encoding derivation",
+    "logs/t1_objdump_prologue.out.txt": "GNU objdump authority: prologue decode [0x4E2278,+16)",
+    "logs/t3_objdump_r225_tramp_wrapper.out.txt": "GNU objdump authority: DEPLOYED r225 trampoline + wrapper bytes"
+  },
+  "laws": "zero device contact; server READ-ONLY except two self-cleaning /tmp objdump scratch files (created+removed in-session, no tree writes); every claim cites real tool output"
+}

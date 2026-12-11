@@ -1,0 +1,72 @@
+{
+  "phase": "phase-304-r228-silent-graceful-return",
+  "folder": "D:/htc-modem/modem-ver-229",
+  "date": "2026-11-08",
+  "executor": "opencode (zai/glm-5.3-flash)",
+  "deliverable": {
+    "img": "r228.img",
+    "md5": "06997396b24e8e1f487491132718d51e",
+    "size": 9001272,
+    "base": "r226.img de22ce719f27b0006b120772c032757c (ON DEVICE + /sdcard/r226_staging.img; base is r226 NOT r227 - W3 stays the 34B-layout window, avoids the r227 zero-slack edge)",
+    "paired_db": "1ca5dce3 UNCHANGED (payload-only)",
+    "staged": false,
+    "on_device": false
+  },
+  "delta_class": {
+    "name": "W3 wrapper fire path -> SILENT GRACEFUL RETURN (Hermes OPTION A ACCEPTED)",
+    "window_va": "[0x30C40, 0x30C64) ceiling; WRITE = [0x30C40, 0x30C5C), 28B, 8B slack",
+    "window_img": "write [0x30C80, +28); dead tail [0x30C9C,+8) untouched r226 bytes",
+    "len": 28,
+    "fit": "28B ends VA 0x30C5C, never spills past 0x30C64 (live 0x30D10 untouched)",
+    "layout": [
+      "0x30C40 mrs r12, apsr (eff3008c) - r226-PROVEN MRS form, Rd nibble 4->C only; NOT r4: fire path keeps r4 intact, no push",
+      "0x30C44 cmp.w r0, #0x1000 (b0f5805f) - r226 bytes VERBATIM",
+      "0x30C48 bhs 0x30C50 normal (02d2, re-encoded)",
+      "0x30C4A movw r0, #0xa03 (40f60320) - SIM_NO_INSERTED = 2563, T1 banked sim_public_enum.h L457; movs cannot encode 2563 -> movw per in-image precedent 40f60333",
+      "0x30C4E bx lr (7047) - LR = task LR = caller return 0x4E39B3 INTACT: ZERO bl/blx bytes on the fire path, no push, no stack touch",
+      "0x30C50 msr apsr_nzcvq, r12 (8cf30088) - normal: flags restored, r226-PROVEN MSR form Rn nibble 4->C",
+      "0x30C54 push {r4-r7,lr}; sub sp,#36 (f0b589b0) - displaced pair VERBATIM (r219.elf originals)",
+      "0x30C58 b.w 0x4E2280 (b1f012b3) - original entry+8, re-encoded for shifted anchor"
+    ],
+    "fire_contract": "r0<-2563 SIM_NO_INSERTED (non-success); r12 clobbered = AAPCS caller-saved scratch; flags clobbered (AAPCS-legal across calls); r4-r7+SP+LR untouched; caller sim_get_ps_info branches on it as DATA (mov r7,r0 @0x4E39BC; normalize subs.w r7,#2560/it ne/movne r7,#1 @0x4E39E8) - disasm-proven return-safe, no assert/fatal",
+    "pass_contract": "r0-r3 + flags + stack + LR preserved exactly (same as the r225/226-proven pass path; strictly better than r226: r4 never touched)",
+    "byte_diffs": 26,
+    "coincidences": 0,
+    "h1_untouched": true,
+    "deadness": "whole-image u32 census into [0x30C40,+28): zero; incoming edges: phase-301 census zero, window unchanged since",
+    "keep_verbatim": ["r225 H1 4ef7e2b4 + 002508ae (UNTOUCHED this round)", "r224 W1 img[0x789684,+8)", "r224 W2 img[0x30C4C,+52)", "r222 cave payload img[0x30C2C,+32)", "vector word 0x00030BED", "18 wall bytes", "pool words", "header64 + tail236", "dead-window tail img[0x30C9C,+8) = r226 bytes 89b0b1f00fb376f2"]
+  },
+  "t1_banked": {
+    "note": "ALREADY BANKED this round (no new server work); cited from phase-303 real tool transcripts at modem-ver-228/logs/",
+    "enum_source": "sim_public_enum.h L452-480 typedef block; SIM_NO_INSERTED = 2563 = 0xA03 @L457 (rank 1)",
+    "decl_return_type": "sim_private_api.h L720: extern sim_cmd_result_enum sim_read_service_table(sim_context_struct *this_sim);",
+    "caller_treatment": "DISASM-PROVEN branch-not-fatal: mov r7,r0 @0x4E39BC + subs.w r7,#2560 / it ne / movne r7,#1 @0x4E39E8 -> 0/1 status word as DATA",
+    "terminal_chain": "kal_fatal NEVER returns for any class: 0x37CA50 pop+b.w 0x37E748 -> no epilogue -> bl 0x37E5F4 @0x37E84A -> b.n 0x37E622 self-loop (phase-303 disasm + r226 soak absent W2 secondary) - hence the bl is dropped and the report-once datums stand as r226-PROVEN FACTS (this_sim==NULL; caller = sim_get_ps_info ret 0x4E39B3)"
+  },
+  "verification": {
+    "make_r228": "rc=0 deterministic (md5 gates, packing law 4/4, r226-wrapper gate, deadness census 0, movw elf-precedent self-check, fire-path bl/blx byte scan, capstone + raw-field arithmetic, 26-diff enumeration)",
+    "verify_r228": "19/19 PASS rc=0 VERIFIED vs r226 base",
+    "objdump_authority": "logs/t3_objdump_r228_tramp_wrapper.out.txt (deployed bytes, GNU arm-none-eabi-objdump server scratch; all 11 lines match documented semantics incl. mrs ip/CPSR + bx lr + msr CPSR_f,ip)",
+    "offline_gate": "offline_check_phase304.py (transcript per CHECKER-LAW, excluded from self-citation)"
+  },
+  "expected_soak": {
+    "success_end_condition": "ZERO type(6) frames, ZERO reset-MD-after-WDT, MD reaches service and STAYS up; SIM READY + bars (dumpsys CSQ>0 / registration) + zero 3661119 over 10-min soak",
+    "fix_works_rca_upstream": "SIM NOT_READY with zero resets -> why the sim_context_g entry is NULL at this stage -> options card",
+    "guard_not_firing": "ONE type(6) + resets -> adjudicate fire-path reachability",
+    "zero_3661119": "expected throughout (r224-established)"
+  },
+  "rollback_anchors": {
+    "r219b": "f85ff9a545907e10f36040ca5f7a5d57 + DB 1ca5dce3",
+    "r220": "feebb97d",
+    "r222": "0bd92905fe4367bdf7c54f75fc0907f0",
+    "r224": "c396cd05f5e6d13c9d53e293a4c15c76",
+    "r225": "863a83ce75bef9fef32a478014ca8a8e",
+    "r226": "de22ce719f27b0006b120772c032757c ON DEVICE + /sdcard",
+    "r227": "eb938c7d4617c5e6b15377ccd7c87081 FILE ONLY (verified-but-withheld bank)"
+  },
+  "residual_unknowns": [
+    "U-304-1 soak outcome (END CONDITION vs upstream RCA vs fire-path reachability) - Hermes owns the read",
+    "U-304-2 upstream RCA: why the sim_context_g entry is NULL (closed libsim)",
+    "U-304-3 AP-kernel print-table derivation INFERRED (moot for the silent path: no report printed)"
+  ]
+}

@@ -1,0 +1,43 @@
+============================================================
+RECOVERY STATUS REPORT
+============================================================
+Start time: 2026-10-20 11:06:03
+
+--- Boot 1: waiting 10 minutes ---
+
+  Initial uptime: 1831s
+  Waiting 10 minutes...
+    100s: uptime=1931s (climbing=True)
+    200s: uptime=0s (climbing=False)
+    300s: uptime=0s (climbing=False)
+    400s: uptime=0s (climbing=False)
+    500s: uptime=0s (climbing=False)
+    600s: uptime=0s (climbing=False)
+
+  After 10 min:
+    mServiceState: ?
+    mSignalStrength: ?
+    Assert count: 0
+    Registered: False
+
+  Not registered after 10 min. Proceeding to reboot 1...
+
+  rebooting...
+  boot_completed=1 after ~600s
+
+--- After reboot 1: waiting 10 minutes ---
+    100s: uptime=0s
+    200s: uptime=0s
+    300s: uptime=0s
+    400s: uptime=0s
+    500s: uptime=0s
+    600s: uptime=0s
+
+  After reboot 1 + 10 min:
+    mServiceState: ?
+    mSignalStrength: ?
+    Assert count: 0
+
+  Not registered after reboot 1 + 10 min. Proceeding to reboot 2...
+
+  rebooting...
