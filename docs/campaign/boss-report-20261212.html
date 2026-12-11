@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTC One M9e — Self-built MOLY Modem · Daily Report · 2026-12-12</title>
+<style>
+:root { color-scheme: dark; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  background: #0b0f14; color: #d7e0ea; padding: 28px 18px; line-height: 1.5;
+}
+.wrap { max-width: 900px; margin: 0 auto; }
+h1 { font-size: 21px; color: #f0f6fc; letter-spacing: .2px; }
+h1 span { color: #4cc38a; }
+.sub { color: #8496a9; font-size: 13px; margin: 6px 0 22px; }
+.tag { display: inline-block; font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px;
+  padding: 3px 10px; border-radius: 99px; margin: 0 6px 6px 0; }
+.tag.ok    { background: #0d3320; color: #4cc38a; border: 1px solid #1f5c3d; }
+.tag.new   { background: #1a2740; color: #6cb2ff; border: 1px solid #2c4a77; }
+.tag.warn  { background: #40230d; color: #ffb454; border: 1px solid #77491f; }
+.stage { margin-bottom: 6px; }
+.blk { background: #111820; border: 1px solid #223140; border-radius: 10px;
+  padding: 14px 16px; margin-bottom: 8px; }
+.blk .num { font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; color: #6cb2ff; margin-bottom: 4px; }
+.blk .name { font-size: 15px; font-weight: 700; color: #f0f6fc; margin-bottom: 5px; }
+.blk .det { font-size: 12.5px; color: #9fb0c3; }
+.blk .det b { color: #d7e0ea; }
+.blk .det code { background: #0b0f14; border: 1px solid #223140; padding: 1px 5px; border-radius: 4px; font-size: 11.5px; color: #4cc38a; }
+.ok-blk  { border-color: #1f5c3d; background: #0e1a13; }
+.cur-blk { border-color: #77491f; background: #1a130b; }
+.next-blk{ border-color: #2c4a77; background: #101826; }
+.arrow { text-align: center; color: #37475a; font-size: 17px; margin: 2px 0 8px; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 4px; font-size: 12px; }
+th, td { text-align: left; padding: 7px 9px; border-bottom: 1px solid #1d2a38; }
+th { color: #6cb2ff; font-size: 10.5px; letter-spacing: .8px; text-transform: uppercase; }
+td code { color: #4cc38a; font-size: 11px; }
+.win { color: #4cc38a; font-weight: 700; }
+.flow { background:#0b0f14; border:1px solid #223140; border-radius:10px; padding:13px 16px; margin:8px 0;
+  font-family: 'Cascadia Code', 'Consolas', monospace; font-size: 11.5px; color:#9fb0c3; white-space: pre; overflow-x: auto; }
+.flow b { color: #ff7a66; }
+.flow i { color: #ffb454; font-style: normal; }
+.flow u { color: #6cb2ff; text-decoration: none; }
+.footer { color: #4a5a6a; font-size: 11px; margin-top: 22px; text-align: center; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>HTC One M9e · self-built MOLY modem → <span>live network stack</span></h1>
+  <div class="sub">Daily engineering report — Saturday 12 Dec 2026 · flashes #5–#7 of the ladder · all results verified on-device</div>
+  <div>
+    <span class="tag ok">SIGNATURE GATE — PASSED (permanent)</span>
+    <span class="tag ok">ASSERT FAMILY — ALL DEAD · 0 kal_asserts</span>
+    <span class="tag new">CRASH LOOP — FULLY DECODED</span>
+    <span class="tag warn">ROOT CAUSE — NARROWED TO SIM CLOCK/RX CONFIG</span>
+  </div>
+
+  <div class="stage">
+    <div class="blk ok-blk">
+      <div class="num">BLOCK 1 · TODAY'S WINS</div>
+      <div class="name">What was solved</div>
+      <table>
+        <tr><th>#</th><th>Wall (was killing the modem)</th><th>Fix flashed</th><th>Proof</th></tr>
+        <tr><td>1</td><td><code>nvram_io.c:1314</code> important-data read assert — LID 164 (MP33, IMPORTANT_L4): the record class has no AP-side files (stock never created them)</td><td>r8 — 10-byte nop at the single funnel site (one site kills the whole class)</td><td class="win">assert GONE</td></tr>
+        <tr><td>2</td><td><code>custom_nvram_extra.c:3384</code> — SML (SIM-ME-Lock) magic-check assert on the missing record</td><td>r9 — 10-byte nop; MOVW byte-law extended (h1=0xF640 for imm≥0x800)</td><td class="win"><b>0 kal_asserts — first boot ever</b></td></tr>
+        <tr><td>3</td><td>SML object stayed zeroed after the nop (data-integrity risk)</td><td>r10 — 8-byte patch: <code>sml_give</code> now loads the factory-default struct (valid magics, all-unlock states)</td><td class="win">object valid — data hardened</td></tr>
+        <tr><td>4</td><td>The remaining ~11.5 s crash loop — previously read as a "silent data abort"</td><td>Decoded via IDA + Hex-Rays (new IDA-MCP bridge capability)</td><td class="win">full chain identified — see Block 2</td></tr>
+        <tr><td>5</td><td>Theory test: was bad SML data the crash cause?</td><td>r10 vs r9 A/B — identical crash with valid vs zero data</td><td class="win">theory eliminated — the fault is config, not data</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="stage">
+    <div class="blk cur-blk">
+      <div class="num">BLOCK 2 · THE CRASH — DECODED (the block diagram)</div>
+      <div class="name">SIM "null-byte" fatal chain — resets the modem every ~11.5 s</div>
+      <div class="flow">
+ boot → SIM init → card inserted
+   │
+   ▼
+ <u>SIM_Rxhandler</u>  (0x10e284 · the SIM receive state machine)
+   ├─ reads first card byte → 0x3F/0x3B  → <u>ATR ACCEPTED — the card IS answering ✓</u>
+   │
+   ▼  State 1: drain the SIM HW FIFO
+ ┌──────────────────────────────────────────────────────────┐
+ │  RX FLOOD: more than 39 bytes keep arriving              │
+ │  (the MTK "null-byte issue": byte boundaries corrupted)  │
+ └──────────────────────────────────────────────────────────┘
+   │
+   ▼
+ <u>SIM_StartFaltalReport</u> (0x10a120)  — keepAtrFatal = TRUE
+   │      starts a 1-second GPT timer, callback = ↓
+   ▼
+ <i>SIM_fatalErrorReporter</i> (@0x10A19C — registered as "gptimer_func")
+   │
+   ▼
+ module fatal report →  exception type(6) "Fatal error (task)"
+                        offender: SIM · code 521
+   │
+   ▼
+ <b>MD RESET → loop</b>   (the ~11.5 s crash loop we chased all night)</div>
+      <div class="det" style="margin-top:8px">
+        <b>What this tells us:</b> the SIM card responds (valid ATR) but every byte after it arrives corrupted —
+        an RX clock/baud ("tide") problem in the SIM controller config, not a dead card and not bad NVRAM data.
+        This also explains the older R93–96 verdict ("card answers, modem reads garbage — CIMI fails"):
+        same root, now pinpointed. The driver code is byte-identical to the stock modem that works —
+        so the difference is the <b>clock/config environment</b> between the builds.
+      </div>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="stage">
+    <div class="blk next-blk">
+      <div class="num">BLOCK 3 · NEXT STEPS</div>
+      <div class="name">The path to SIM READY</div>
+      <table>
+        <tr><th>Step</th><th>Action</th><th>Expected outcome</th></tr>
+        <tr><td><b>1 — root</b></td><td>Hunt the SIM RX tide/clock config: the <code>SIM_SetRXTIDE(0xC)</code> path and the clock tree feeding the SIM controller — compare EVX01 vs stock init</td><td>Fix the byte corruption at its source — the SIM starts returning real data</td></tr>
+        <tr><td><b>2 — tolerance</b></td><td>One 4-byte nop: the <code>SIM_StartFaltalReport</code> call @0x10e380</td><td>The modem <b>stops resetting</b> — stage 4 (RILD/SIM state) becomes observable; diagnosis surface grows massively</td></tr>
+        <tr><td><b>3</b></td><td>Watch RILD → SIM state → registration with the loop dead</td><td>gsm.sim.state progression, operator 43211, bars</td></tr>
+        <tr><td><b>4</b></td><td>Then the RF/live-network questions (Band tables — mechanics already proven on stock)</td><td>CSQ &gt; 0, LTE, ccmni0 data</td></tr>
+      </table>
+      <div class="det" style="margin-top:6px">Step 2 is a 15-minute flash with a proven byte-law; step 1 is the deeper engineering. Both are queued for the next session.</div>
+    </div>
+  </div>
+
+  <div class="arrow">▼</div>
+
+  <div class="stage">
+    <div class="blk">
+      <div class="num">BLOCK 4 · THE REFERENCE IMAGE</div>
+      <div class="name">All six patch layers — one image</div>
+      <div class="det">
+        Every change from the whole campaign's current lineage lives in one cumulative image
+        (each flash built on the last live image):
+        <code>modem_1_lwg_n-EVX01-CUMULATIVE-REFERENCE.img</code><br><br>
+        <b>78 bytes</b> changed across <b>21 sites</b> vs the pristine self-built EVX01 base (9,011,856 B, envelope byte-identical):
+        <table>
+          <tr><th>Layer</th><th>Sites</th><th>Bytes</th><th>What it killed</th></tr>
+          <tr><td>ephy :85 nop</td><td>VA 0x0305d0</td><td>10</td><td>the ePHY RF-error assert loop</td></tr>
+          <tr><td>MIPI/wrevent sweep (r5–r7)</td><td>VA 0x1eb0c2 + 0x1ec4xx–0x1ec5xx (17 sites)</td><td>36</td><td>mipi387 · wrevent:529 · 15 EPHY thunks — the whole MIPI/ePHY family</td></tr>
+          <tr><td>r8</td><td>VA 0x4842b0</td><td>10</td><td>nvram_io:1314 (important-data read assert class)</td></tr>
+          <tr><td>r9</td><td>VA 0x6a4eba</td><td>10</td><td>SML:3384 magic assert</td></tr>
+          <tr><td>r10</td><td>VA 0x6a4e9e / 0x6a4eb8 / 0x6a4ebc</td><td>8</td><td>SML object = factory default (valid data)</td></tr>
+        </table>
+        <b>md5</b> <code>adaa4968ec0e212dac564efc58ebba6f</code> ·
+        <b>sha256</b> <code>d76e901f…a6ec10</code> ·
+        currently <b>flashed and verified live</b> on the device (TWRP in-place, sha256-exact).
+      </div>
+    </div>
+    <div class="blk">
+      <div class="num">BLOCK 5 · CAPABILITY &amp; ARTIFACTS</div>
+      <div class="det">
+        <b>New capability today:</b> IDA Pro + Hex-Rays now driven directly from the agent via the
+        ida-mcp bridge (databases open, IDAPython, decompilation, xrefs) — the whole fatal chain in
+        Block 2 was resolved this way. Saved as a reusable procedure.<br><br>
+        <b>Paper trail:</b> every rung reported to GitHub the same session it fell
+        (<code>Sarvinp/MediaTek-HelioX10-Baseband</code>, master + campaign-results at <code>b80848c</code>) —
+        reports EVX01-SWEEP-R7 / R8R9 / R10-CRASH-DECODE, the campaign ladder, and the byte-laws.
+        Rollback = the pinned stock trio (image + DB + boot).
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">HTC One M9e (himaruhl · MT6795) · MOLY LR9.W1423 self-build · 12 Dec 2026 · rollback = pinned stock trio</div>
+</div>
+</body>
+</html>
