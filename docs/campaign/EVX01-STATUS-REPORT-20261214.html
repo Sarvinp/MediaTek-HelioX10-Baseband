@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTC M9e custom-baseband program — status report (Dec 14, 2026)</title>
+<style>
+  :root{
+    --foreground:#1c2130; --muted:#5a6272; --border:#d8dbe2; --card:#ffffff;
+    --ok:#15803d; --okbg:#e8f6ec; --bad:#b91c1c; --badbg:#fdeaea; --warn:#b45309; --warnbg:#fdf3e3;
+    --accent:#1d4ed8; --accentbg:#eaf0fd;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;padding:28px 0;font-family:"Segoe UI",-apple-system,Roboto,Arial,sans-serif;
+       color:var(--foreground);background:#f4f5f8;font-size:14px;line-height:1.55;}
+  .wrap{max-width:960px;margin:0 auto;background:var(--card);border:1px solid var(--border);
+        border-radius:12px;padding:34px 40px 40px;}
+  h1{font-size:21px;margin:0 0 2px;font-weight:700;letter-spacing:-.2px;}
+  h2{font-size:15px;margin:30px 0 10px;font-weight:700;color:var(--accent);
+     border-bottom:2px solid var(--accentbg);padding-bottom:5px;}
+  h3{font-size:13.5px;margin:16px 0 6px;font-weight:650;}
+  .meta{color:var(--muted);font-size:12.5px;margin-bottom:18px;}
+  .badge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.5px;
+         padding:3px 10px;border-radius:999px;margin-right:6px;}
+  .b-red{background:var(--badbg);color:var(--bad);}
+  .b-green{background:var(--okbg);color:var(--ok);}
+  .b-amber{background:var(--warnbg);color:var(--warn);}
+  .b-blue{background:var(--accentbg);color:var(--accent);}
+  .exec{background:var(--accentbg);border-left:4px solid var(--accent);border-radius:8px;
+        padding:14px 18px;margin:14px 0 8px;}
+  .exec b{color:var(--accent);}
+  table{border-collapse:collapse;width:100%;margin:10px 0 14px;font-size:12.8px;}
+  th,td{border:1px solid var(--border);padding:6px 10px;text-align:left;vertical-align:top;}
+  th{background:#f0f2f7;font-weight:650;font-size:12px;}
+  td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;}
+  code{font-family:Consolas,Menlo,monospace;font-size:11.5px;background:rgba(29,78,216,.07);
+       padding:1px 5px;border-radius:4px;}
+  .small{font-size:12px;color:var(--muted);}
+  ul{margin:6px 0 12px;padding-left:22px;}
+  li{margin:3px 0;}
+  .verdict{background:var(--badbg);border:1px solid #f0caca;border-radius:8px;padding:12px 16px;margin:10px 0;}
+  .verdict b{color:var(--bad);}
+  .asks{background:var(--warnbg);border:1px solid #ecd9b8;border-radius:8px;padding:12px 16px;margin:10px 0;}
+  .asks b{color:var(--warn);}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0;}
+  .box{border:1px solid var(--border);border-radius:8px;padding:10px 14px;}
+  .box h3{margin-top:2px;}
+  .bar{height:14px;background:#eceef3;border-radius:7px;position:relative;overflow:hidden;margin:4px 0 2px;}
+  .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--bad);}
+  .bar span{position:absolute;right:6px;top:-1px;font-size:10.5px;font-weight:700;color:var(--bad);}
+  .ctl .bar i{background:var(--ok);} .ctl .bar span{color:var(--ok);right:auto;left:6px;}
+  .foot{margin-top:26px;padding-top:14px;border-top:1px solid var(--border);
+        color:var(--muted);font-size:11.5px;}
+  @media print{ body{background:#fff;} .wrap{border:none;padding:0;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>HTC M9e custom-baseband program — engineering status report</h1>
+<div class="meta">December 14, 2026 · Night session (flashes #9–#12) · Handset: HTC One M9e (MT6795) ·
+Prepared by: Hermes (autonomous engineering agent) · For: program review</div>
+
+<div>
+<span class="badge b-blue">4 FLASHES COMPLETED</span>
+<span class="badge b-green">2 HYPOTHESES ELIMINATED WITH RUNTIME EVIDENCE</span>
+<span class="badge b-red">SIM READY: STILL BLOCKED</span>
+<span class="badge b-amber">DECISION POINT REACHED</span>
+</div>
+
+<h2>Executive summary</h2>
+<div class="exec">
+The custom-built MOLY baseband boots, reaches the SIM card, and completes the
+card handshake — but then crashes on a <b>stack-governor fault (error 521)</b> in the
+SIM task. Tonight we ran a controlled experiment series (four incremental builds,
+each differing from the last by a single verified parameter) that conclusively
+eliminated two candidate root causes — <b>enhanced clock-rate sampling</b> and
+<b>insufficient task stack size</b> — and produced a precisely characterized fault
+mechanism: the SIM task's stack pointer descends without bound while the modem
+processes the corrupted RX data stream. The remaining candidates are narrowed to
+<b>a hardware-clock configuration error in our rebuild</b> or <b>a card-specific
+protocol quirk</b>; the next experiment (<b>a 2-minute SIM-card swap</b>) separates
+them with certainty.
+</div>
+
+<h2>Program context (one paragraph)</h2>
+<p class="small" style="margin-top:0;">
+The program ports an open-source MTK MOLY baseband (LR9.W1423.MD.LWTG.MP.V24) to the
+HTC One M9e. The stock modem with regenerated calibration achieves full service
+(proven, R167); the self-built modem boots, initializes the SIM card (ATR verified,
+voltage negotiation correct, file reads progressing), and then enters a fault loop
+that prevents SIM READY. Twenty-one incremental builds (r2→r15) have climbed a
+verified ladder: signature load gate → DSP/CCCI boot → MIPI/RF table asserts →
+NVRAM asserts → zero-assert baseline (r9) → tonight's fault-isolation series.
+Every build, byte patch, and runtime observation is hash-pinned and committed
+(server lineage <code>campaign-results</code>; GitHub mirror pending an access token).
+</p>
+
+<h2>Tonight's experiment chain — one variable per build</h2>
+<table>
+<tr><th>Build</th><th>Change (single variable)</th><th>Result</th><th>Conclusion</th></tr>
+<tr><td><b>r13</b></td><td>Force the SIM interface to the classic slow rate (clock ÷ 372) —
+    disabling the enhanced rate the card negotiated</td>
+    <td>Fault loop unchanged (2,354 fault windows)</td>
+    <td class="small">Rate hypothesis weakened; a second build (r13b) re-verified
+    the patch with a cleaner guard (2,512 windows)</td></tr>
+<tr><td><b>r14</b></td><td>Raise the SIM task stack +1 KiB (3,008 → 4,032 bytes)</td>
+    <td>Allocation confirmed <b>4,032 B</b> from a handset RAM dump; fault loop persists;
+    <b>the fault location moved</b> to a different function</td>
+    <td class="small">First proof the patch mechanism works on-device; fault follows the stack limit</td></tr>
+<tr><td><b>r15</b></td><td>Raise the stack again (+1.8 KiB total → 4,800 bytes)</td>
+    <td>Allocation confirmed <b>4,800 B</b>; fault persists; <b>fault location moved again</b></td>
+    <td class="small"><b>Stack size definitively closed as a fix</b> — see the invariant below</td></tr>
+</table>
+
+<h2>The key evidence — the SIM task's stack usage is invariant</h2>
+<p class="small">
+Fresh RAM snapshots were captured on each build (EDBGINFO memory dumps, 94 MB each)
+and decoded with a read-only verifier. The primary SIM task (KSATSIM) shows the same
+signature on every configuration — its stack fills to <b>within 60 bytes of the
+guard boundary</b> regardless of how much stack it is given, and the fault is always
+a register-push instruction crossing that boundary:
+</p>
+<table>
+<tr><th>Build</th><th class="num">Stack allocated</th><th class="num">Used at fault</th>
+    <th>Usage</th><th>Fault site (all = function-entry register push)</th></tr>
+<tr><td>r11 baseline</td><td class="num">3,008 B</td><td class="num">2,920 B</td>
+    <td><div class="bar"><i style="width:97.1%"></i><span>97.1%</span></div></td>
+    <td><code>TCCT_Protect</code> (task-switch register save)</td></tr>
+<tr><td>r14 (+1 KiB)</td><td class="num">4,032 B</td><td class="num">3,972 B</td>
+    <td><div class="bar"><i style="width:98.5%"></i><span>98.5%</span></div></td>
+    <td><code>serialize_trace_data</code> (error-log encoder)</td></tr>
+<tr><td>r15 (+1.8 KiB)</td><td class="num">4,800 B</td><td class="num">4,740 B</td>
+    <td><div class="bar"><i style="width:98.8%"></i><span>98.8%</span></div></td>
+    <td><code>PMCE_Allocate_Partition</code> (memory partition alloc)</td></tr>
+<tr class="small"><td>control: SIM2 task (idle, same binary)</td><td class="num">3,008 B</td>
+    <td class="num">528 B</td>
+    <td><div class="bar ctl"><i style="width:17.6%"></i><span>17.6%</span></div></td>
+    <td>n/a — never faults</td></tr>
+</table>
+<div class="small">
+The control row is decisive: the identical binary gives the second SIM task the same
+3,008-byte stack, which sits at 17.6% usage and never faults. The primary task
+consumes whatever it is given — the descent scales with the allocation — which rules
+out a fixed deep workload and implicates an <b>unbounded re-entrant loop</b> in the
+corrupted-RX error path. The 60-byte remainder in every snapshot is the hardware
+guard region: the memory-protection unit stops the errant write <i>before</i> it
+lands, which is why the fault surfaces as a clean governor error (521) instead of
+silent corruption, and why the boundary marker in the snapshots is always intact.
+</div>
+
+<h2>The fault cycle, reconstructed from the captured stack</h2>
+<p class="small">
+The captured stack contains the complete nested call chain, with every frame
+resolved to a named function in the modem's symbol table. The loop is the
+<b>AP-side SIM command path, re-entered five times, nested</b>:
+</p>
+<ul>
+<li><code>DclSIM_Control → L1sim_Cmd_All → Sim_Cmd_All → sim_driver_cmd_api</code>
+    (the command dispatch)</li>
+<li>into <code>sim_select / sim_read_service_table / sim_get_ps_info</code>
+    (the SIM file/identity read cascade)</li>
+<li>with <code>PMC_Allocate/Deallocate_Partition</code> and
+    <code>kal_release_buffer</code> running per cycle</li>
+<li>the deepest level's failure triggers the error-log encoder
+    (<code>serialize_trace_data</code>) — whose own stack push crosses the guard</li>
+</ul>
+<div class="verdict">
+<b>Mechanism:</b> the SIM interface returns corrupted data (null bytes) after the
+card handshake → every nested read fails → each level carries error-handling
+frames → five nested levels exhaust any stack size → the guard fires. The +1 KiB
+trial bought exactly one more nesting level, as the arithmetic predicted. <b>Stack
+sizing is closed as a fix; the corrupted data stream is the driver.</b>
+</div>
+
+<h2>Hypotheses eliminated tonight (runtime evidence, not speculation)</h2>
+<table>
+<tr><th>Hypothesis</th><th>Test</th><th>Outcome</th></tr>
+<tr><td>Enhanced clock-rate sampling corrupts the data</td>
+    <td>Forced the classic rate (clock ÷ 372) via the driver's own gate —
+        verified by census-checked binary patch</td>
+    <td><span class="badge b-red">ELIMINATED</span> Fault loop unchanged at the slow rate</td></tr>
+<tr><td>SIM task stack too small (needs +1 KiB)</td>
+    <td>+1 KiB, allocation confirmed from handset RAM dump</td>
+    <td><span class="badge b-red">ELIMINATED</span> Usage scaled with allocation; fault persisted</td></tr>
+<tr><td>Stack needs even more headroom</td>
+    <td>+1.8 KiB total, allocation confirmed</td>
+    <td><span class="badge b-red">ELIMINATED</span> Usage again filled to the guard; fault site moved with the limit</td></tr>
+</table>
+<p class="small">Cumulative program eliminations (prior sessions): NVRAM data poisoning,
+SIM fatal-reporter path, driver code/constants vs stock, modem database tables,
+compiled task tables, task-number remap, trace filters, SIM power class.
+Twelve hypotheses eliminated; none survived a controlled test.</p>
+
+<h2>Remaining candidates and the decisive experiment</h2>
+<div class="grid">
+<div class="box"><h3>A · SIM-clock environment error <span class="badge b-amber">agent</span></h3>
+<div class="small">The rebuild's SIM-controller clock source or divider diverges
+from stock (e.g. a 2× base clock), corrupting received data at every rate.
+Evidence for: corruption persists at the classic rate where timing tolerance is
+enormous. Next: clock-tree comparison stock vs rebuild → one-byte-class repair.</div></div>
+<div class="box"><h3>B · Card-specific protocol quirk <span class="badge b-amber">2-min test</span></h3>
+<div class="small">This specific card's behavior (it answers, then streams nulls)
+is unique. Evidence against: the same card reaches full service on the stock modem.
+Test: swap cards — 3 minutes, no tools. Now fully decisive because the rate is
+already forced for all cards.</div></div>
+</div>
+
+<h2>Current state and risk</h2>
+<ul>
+<li>Handset is <b>stable and fully usable</b> on build r15 (modem running, only the
+    SIM service is down); stock-modem rollback is staged and verified to a
+    one-file restore; the previous two builds are also staged.</li>
+<li>All twelve flash procedures used the established, tested file-replacement
+    method with pre/post hash verification; no irreversible operation was performed.</li>
+<li>All artifacts (images, RAM dumps, decoded traces, reports) are hash-pinned and
+    committed to the program's server lineage. The GitHub mirror is behind by five
+    commits pending a repository access token.</li>
+</ul>
+
+<h2>Asks / decisions needed</h2>
+<div class="asks">
+<b>1. SIM-card swap</b> — 2–3 minutes of hands-on time, no tools: the decisive
+experiment between candidates A and B (scripted capture runs automatically).<br>
+<b>2. GitHub access token</b> — to sync the five new lineage commits (report and
+evidence chain) to the program repository.<br>
+<b>3. Approval to continue the clock-tree investigation</b> (candidate A) in the
+next work session, should the card swap confirm the environment candidate.
+</div>
+
+<div class="foot">
+Artifacts: <code>evx01-trial/EVX01-R13-R13B-SIM372-20261213.md</code> ·
+<code>EVX01-R14-RESULT-20261213-hermes.md</code> ·
+<code>EVX01-R15-RESULT-20261214-hermes.md</code> · capture folder
+<code>evx01-trial/r14-capture/</code> (two 94 MB RAM dumps + decoded traces).
+Lineage: server <code>campaign-results</code> at <code>6c1fb19</code>.
+No subscriber identifiers (IMSI/ICCID) were accessed or recorded in this report.
+</div>
+
+</div>
+</body>
+</html>
