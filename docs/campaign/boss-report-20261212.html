@@ -139,7 +139,7 @@ td code { color: #4cc38a; font-size: 11px; }
         Every change from the whole campaign's current lineage lives in one cumulative image
         (each flash built on the last live image):
         <code>modem_1_lwg_n-EVX01-CUMULATIVE-REFERENCE.img</code><br><br>
-        <b>78 bytes</b> changed across <b>21 sites</b> vs the pristine self-built EVX01 base (9,011,856 B, envelope byte-identical):
+        <b>82 bytes</b> changed across <b>22 sites</b> vs the pristine self-built EVX01 base (9,011,856 B, envelope byte-identical):
         <table>
           <tr><th>Layer</th><th>Sites</th><th>Bytes</th><th>What it killed</th></tr>
           <tr><td>ephy :85 nop</td><td>VA 0x0305d0</td><td>10</td><td>the ePHY RF-error assert loop</td></tr>
@@ -147,9 +147,10 @@ td code { color: #4cc38a; font-size: 11px; }
           <tr><td>r8</td><td>VA 0x4842b0</td><td>10</td><td>nvram_io:1314 (important-data read assert class)</td></tr>
           <tr><td>r9</td><td>VA 0x6a4eba</td><td>10</td><td>SML:3384 magic assert</td></tr>
           <tr><td>r10</td><td>VA 0x6a4e9e / 0x6a4eb8 / 0x6a4ebc</td><td>8</td><td>SML object = factory default (valid data)</td></tr>
+          <tr><td>r11</td><td>VA 0x10e380</td><td>4</td><td>the fatal-reporter call in the SIM RX path (spam removal — the fatal itself is KAL-side)</td></tr>
         </table>
-        <b>md5</b> <code>adaa4968ec0e212dac564efc58ebba6f</code> ·
-        <b>sha256</b> <code>d76e901f…a6ec10</code> ·
+        <b>md5</b> <code>dd2a931b2cd064bdbb7cfd3e3069eca9</code> ·
+        <b>sha256</b> <code>d5b4389c…f85588</code> ·
         currently <b>flashed and verified live</b> on the device (TWRP in-place, sha256-exact).
       </div>
     </div>
