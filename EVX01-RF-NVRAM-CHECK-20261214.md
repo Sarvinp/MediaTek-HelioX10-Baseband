@@ -47,13 +47,36 @@ inside the flash #17 crash-loop window. The modem checkpointed records during th
 loop. MT0K_006 itself is fully populated (records 31-33/48 nonzero) and is NOT the
 source of the 0xF279A88C block (best cross-match only 121/432).
 
-## Answer to the open question
-The record was **not** zero in the NVRAM read data:
-- on-disk calibration records are populated;
-- the NVRAM-copied 9x48 table is present (matched, 314/432) in the flash #17 RAM;
-- the observed zero record lives in the runtime RX context block, whose zeros have a
-  counterpart in the #15 dump; the RX Event emptiness is the pre-SIM boot-phase effect.
-RAM-side runtime state — not the NVRAM source, not the copy path.
+## CORRECTION (supersedes the conclusion below) — dump base error
+The fixed EXTSRAM file offset 0x13B71FC is valid for the 94,226,959-byte dump family
+(r14/r15/#15) but NOT for the 92,842,262-byte #17 dump, whose region layout is
+shifted by **+0x130**. Proven empirically: four independent pointer slots holding
+0xF279A88C / 0xF2798EF0 sit exactly 0x130 apart between the two dumps
+(#17 @0x13DD708/0x13E2F50/0x13DD7BC/0x13E15EC vs #15 @0x13DD5D8/0x13E2E20/0x13DD68C/0x13E14BC).
+Verified bases: **#15 = 0x13B71FC, #17 = 0x13B732C** (the second AI's correction confirmed).
+The #17 dump also contains duplicated regions (the RX pointer values appear twice more at
+0x258FE.., 0x37D54..) — those copies are not independent evidence.
+
+### Corrected findings
+- RX Event @0xF2798EF0 (300 B): IDENTICAL in #15 and #17
+  (`010000000100010004010000020002000500010008020000`, nz=22/300). The earlier
+  "all-zero in #17" was the misaligned artifact.
+- RX Data @0xF279A88C (432 B): IDENTICAL in #15 and #17, recmap
+  [(0,24),(1,19),(2,14),(3,24),(4,0),(5,0),(6,0),(7,0),(8,0)], nz=81/432.
+- Source identification by exhaustive scan (321 CALIBRAT files, all offsets):
+  **EXACT 432/432-byte match = `CALIBRAT/EL52_001` at file offset 0**
+  (md5 `26a65219c27ea93405904715aa91ee1e`). Sibling records EL53/EL55/EL57/EL5A/EL5B_001
+  match 387/432 (same template, other bands); EL52_003 matches 403/432 @offset 240.
+- **EL52_001 record 4 (bytes 192..240) = all-zero on disk**, identical to RAM.
+
+### Corrected conclusion
+The block is a static loaded configuration, not runtime state (bit-identical between a
+booted run and a pre-SIM crash run). Record 4 is zero **in the NVRAM source file itself**;
+the RAM copy is faithful (432/432). No RAM-side zeroing occurred.
+Whether zero records 4..8 are a defect or the factory template norm needs a reference:
+the sibling-band files share the same shape, while the second AI's Band-1 event range
+(2..5) suggests an active slot should be populated. The data-level origin question is
+closed: **the zero comes from the calibration file**.
 
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
