@@ -79,34 +79,43 @@ the sibling-band files share the same shape, while the second AI's Band-1 event 
 closed: **the zero comes from the calibration file**.
 
 ## Execution-path check (the second AI's follow-up question)
-Question: did #15 execute the same Band-1 event path (range 2..5)?
+Question: did #15 execute the same Band-1 RX event (range 2..5)?
 
 Config level: the RX Event and RX Data blocks are bit-identical between #15 and #17
 (corrected bases) — same configuration loaded in both runs.
 
-Trace level (the decisive evidence):
+Trace level:
 | metric | #15 capture (r16d_a) | #17 capture (MDLog1_2026_1214_011058) |
 |---|---|---|
-| `[4G DNL]` calibration lines | **191** (incl. `Band = 1` i=21/22, `MMRF_TX_DNL[1,0]` values) | **0** |
+| `[NG DNL]` lines total | 314 | 0 |
+| `MMRF_TX_DNL[..]` / `gainrf_idx/gainvgarf` | present (TX DNL sweep) | 0 |
+| `Band=1 Start !` / `Band=1 End !` TX-DNL markers | 1 pair | 0 |
+| **MMRF_RX / RX_DNL / MIPI / rfc markers** | **0** | **0** |
 | "AudioTask Wait EL1 RF Init" | 491 (init completed) | 228 (init never completed) |
 | L1usim_Reset OK | 2 | 0 |
-| `[@DHL2ELT] Invalid database signature` | 3-4 (benign: custom build vs stock DB; #15 booted with it) | 6-7 (same class, NOT the crash cause) |
 
-Conclusion: **#15 did execute the Band-1 RF calibration path** (191 DNL lines covering
-Band 1); **#17 never completed RF init** (the scheduler never started; DNL never ran).
-Same config, different execution depth — consistent with #17 dying before L1 start.
+Interpretation (corrected per the ELF check by the second AI):
+- The `[4G DNL]`/`[NG DNL]` lines come from `ul1d_mmrf_rfc_get_dnl_offset` and
+  `ul1d_mmrf_rfc_get_tx_dnl` — i.e. the **TX DNL** stage. They prove #15 progressed
+  through the Band-1 **TX DNL** stage (the `Band=1 Start !`/`End !` markers frame the
+  sub-sweep). They are **not** evidence of the RX event execution.
+- **The RX event (range 2..5) execution in #15 = UNCONFIRMED**: no direct RX-side
+  marker exists anywhere in the #15 capture (MMRF_RX/RX_DNL/MIPI/rfc = zero hits).
+  The DNL count must not be substituted for it.
+- Per the second AI's dump analysis, #17's Band-1 RX/MIPI path **reached record 4
+  and asserted there** — so the two runs clearly differ in boot progress, but the
+  same-RX-event comparison remains open.
+- `[@DHL2ELT] Invalid database signature` appears in both runs (3-4 vs 6-7) and does
+  not by itself explain the different outcome.
 
-Bonus — the modem's own NVRAM file mapping observed in the trace
-(`[CCCI_FS CMPT_Read] filename: Z:\NVRAM\CALIBRAT\...`):
-- #17 trace contains `...CALIBRAT\EL52_001` twice (lines 35633/36095), inside the boot
-  sweep `EL45_002, EL46_002, EL52_001, EL53_001, EL54_001` — **the modem's own read of
-  the exact file our byte-match identified** — mapping LID 0x151 -> EL52_001 confirmed
-  by the modem's behaviour, not just the ELF table.
-- #15's capture starts post-boot (262 reads = runtime re-reads: EL08_000 x5, ER1A..ER1F,
-  HL1x, NVD_DATA MT2S/MT2T/MT2U); its boot-time EL52_001/EL31_000 reads happened before
-  the capture window. Capture-window difference, not an execution difference.
-- The EL31_000 read is not present in the #17 session either (it predates the session
-  start). Trace-based EL31 evidence would need a capture armed before the boot sweep.
+Mapping trace evidence (still valid):
+- #17 trace contains `[CCCI_FS CMPT_Read] ... CALIBRAT\EL52_001` twice (lines 35633/36095,
+  inside the boot sweep `EL45_002, EL46_002, EL52_001, EL53_001, EL54_001`) — direct
+  evidence of the file being opened by the modem; supports LID 0x151 -> EL52_001.
+- The EL31_000 read time and the #15 boot-time reads fall outside both capture windows;
+  unknown from these captures.
+- A healthy EL31_000/EL52_001 pair from the same RF variant remains the required
+  reference for the separate calibration-validity question.
 
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
