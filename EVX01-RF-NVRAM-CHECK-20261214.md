@@ -254,6 +254,61 @@ difference; the runtime activation is.
   EL31_000/EL52_001 reference pair (the identity + the hashes to be recorded when
   available).
 
+## Sixth round — selector-origin chain + pre-read conditions (the v3b-VA verified)
+
+### The selector chain (verified against the v3b IMG at its own VAs)
+All addresses below = the v3b payload VAs (the fresh-link placement; the ELF VAs
+differ — the earlier constant-shift assumption is invalid, the mapping is
+per-function).
+- `mipi_dram_data_composite`: **`movs r3,#1` @0x1EBDC2** → marshals the args →
+  **`str r3,[sp,#4]` @0x1EBDCE = the stack arg 6** → `bl 0x1EBA14`
+  (= the rx_con_table_post_process step). VERIFIED byte-exact in the v3b IMG.
+- The intermediary (the wrapper near 0x1EBA60): full arg-marshalling (the stack
+  slots 0/4/8/12/16/20/28), **`str r7,[sp,#12] @0x1EBA96 = the stack arg 8`** →
+  `bl 0x1EB29C` (= the evt_data_configure_process step, which reads its own
+  [sp+172] per the second AI's frame analysis). VERIFIED.
+- The chain search in r15/v3 by the instruction signature: NOT completed (the
+  Thumb halfword byte-order invalidated the first two signature attempts; the
+  corrected-order search is the remaining mechanical step).
+
+### The pre-read conditions (the v3b caller region 0x1EB360-0x1EB410)
+- The **type dispatch**: `cbnz r7,..; cmp r7,#1; cmp r7,#2` — r7 = the
+  Data_Seq_Type class; the cases 0/1/2 each select a different source table
+  (the literal pools @0x1EB52C/530/534) or fall to the default.
+- The **event-field-vs-selector match**: in the case 2 branch,
+  `ldr r0,=0x1EB534-target; ldrh r3,[r0]; cmp r3,#1; bne..` — **a halfword global
+  compared against 1**: this is the selector check the second AI described
+  (the mismatch branches away before any record read).
+- The exact jump @0x1EB3EE-0x1EB3F0 = just past this extract; the dispatch and
+  the selector-compare above are the conditions that guard the record walk.
+- For #15: the corresponding frame values are UNKNOWN — its dump is the 521
+  state (the SIM crash), this chain's transient frames are not present there,
+  and the trace has no RX-side markers. **Recorded: UNCONFIRMED.**
+
+### Assert-args interpretation corrected
+`mipi_combine_data` @0x1EB0B8 re-loads **r0 = ldrb [sp,#12]** and **r1 = ldrh
+[sp,#8]** from its caller's stack-passed data before the ErrorCheck call — these
+are the caller's marshalled values, NOT "the found type vs the expected 1" as
+first written. The reliable witnesses for the Data_Seq_Type=0 in #17 are the
+zeroed record 4 itself and the saved r5 pointing at its type field; the exact
+meaning of each stack slot needs the caller's frame layout (the remaining work).
+
+### Closing summary
+- **The last verified common point**: the selector chain (the movs-1 → the arg6 →
+  the rx_con_table post-process → the arg8 → the evt_data_configure_process)
+  verified byte-level in v3b; the same chain's code logic was shown identical
+  across all four builds in the previous round; the config pair identical in both
+  dumps.
+- **The first provable difference**: the activation — #17 walked with the selector
+  1 into range 2..5 and stopped at the zero-type record 4 (the r5 + the assert);
+  #15 has neither the walk trace nor the assert.
+- **The most precise data needed next**: the runtime value of the selector (and
+  the Band-1 row index) in the #15 run, obtainable either from the #15-side frame
+  at the chain entry (if a matching #15-era EE dump with this transient frame
+  existed — none does) or from instrumenting the chain entry (the next flash,
+  requiring its own approval). Secondary: the global targeted by the literal at
+  v3b 0x1EB534 (the selector-storage address).
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
