@@ -72,4 +72,47 @@ raw response payload of `b0 87 0 9` — which the current trace format does not
 carry (only the AP-layer prints downstream). An instrumented print (r16) on the
 RX-complete path dumping the first N response bytes would capture it directly.
 
+## 5-bis. The 1170/TOUT discovery — the exchange-interrupt divergence (same night, follow-up)
+
+The numbered prints are `DRV_ICC_print(sim_printEnum, …)`; the enum maps
+TRC45=1145 … TRC66=1166, TRC70=1170 (sim_drv_HW_def_MTK.h:481-575). Grep of all
+three traces: r15 and card2 emit ONLY 1007/1009/1012; **stock emits dozens of
+`[SIM_DRV] 1170 : 8, 3, <time>, 6, 0`** — `SIM_PRINT_L1SIM_CMD_TRC70` calls
+inside the SIM interrupt handler's status branches:
+
+- tag 0x7 = `SIM_STS_TXERR` (→ State = SIM_SERIOUSERR)
+- **tag 0x8 = `SIM_STS_TOUT` — stock fires it DOZENS of times during NORMAL
+  exchanges (State=3 SIM_PROCESSCMD, cmdState=6)** — the MTK driver uses the TOUT
+  interrupt as the end-of-response marker in T0.
+- EVX01 r15: **ZERO 1170 lines — the TOUT interrupt never fires during its
+  exchanges.** The same source tree (V24) contains the identical TRC70 calls
+  (mtk_0.c:2004-2358); the divergence is runtime, not code.
+
+Also found: the DMA/non-DMA dual path is config-gated by `SIM_ADDDMA` — which is
+UNDEFINED in the EVX01 build tree (no definition anywhere) → EVX01 compiles the
+non-DMA byte path, same as stock's observable behaviour. The config does not
+split the builds either.
+
+What remains after this: on EVX01, responses complete via the RXTIDE
+(expected-count) path (mtk_0.c:1929 `SIM_SetRXTIDE(recsize+2-recDataLen)`) while
+stock's exchanges cycle through TOUT completions. **Zero TOUT interrupts on EVX01
+means the controller's timeout mechanism never triggers there** — consistent
+with a controller timing/clock-programming divergence at runtime, and it makes
+the TOUT/BRR register values the next runtime capture target (they are plain
+MMIO registers of the SIM controller: SIM_TOUT/SIM_BRR).
+
+## 6. r16-diag design (build pending, flash deferred)
+
+Two candidate instruments, both source-level in the relink flow:
+
+1. **RX-complete print in SIM_CMD** (mtk_0.c): at the point the response is
+   validated, print `expected rcvSize, recDataLen, SW1, SW2, *Error,
+   SIM_Reg(SIM_TOUT/SIM_BRR/SIM_CTRL)` — metadata only, no payload bytes (no
+   IMSI risk; the raw-payload stage stays deferred to a dummy-USIM run).
+2. **Un-gate the existing TRC family:** if the non-appearance of TRC56/70 proves
+   filter-based, raise the trace level instead of editing code (no flash at all).
+
+Build + hash to be produced on the server relink flow; flash #15 deferred to
+separate approval per directive.
+
 Phone: r15 live, Enforcing, engines stopped, card #1 inserted, `NOT_READY`.
