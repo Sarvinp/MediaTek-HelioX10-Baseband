@@ -163,8 +163,11 @@ reference would still show what a complete pair looks like.
   Only EL31_000 precedes the DHL2ELT messages at 35817-35826; those messages are the
   benign Invalid-database-signature class, NOT the assert. The earlier "fatal burst"
   framing was wrong.
-- In `r16diag_f17_text.txt` the EL52_001 reads (35633/36095) likewise straddle the
-  Invalid-db bursts, not the RX assert (the #17 assert precedes that session's window).
+- **The same assert is inside the f17 capture** (fourth-round correction):
+  `r16diag_f17_text.txt` order = the EL52_001 read @35633 → **the EL1 assert @35837**
+  (the identical `ephy_rf_error_check.c 85 / Data_Seq_Type` line) → the EL52_001
+  re-read @36095. The earlier claim that the #17 assert precedes that session's
+  window was wrong.
 
 ### #17 direct cause (second AI's register-level analysis) + the #15 check
 - The #17 dump: the Band-1 event **activated**; the executor selector = 1 = the event
@@ -172,18 +175,18 @@ reference would still show what a complete pair looks like.
   **the saved r5 points exactly at the type field of record 4**. Direct cause of the
   #17 assert: walking an active range into a zero-type record
   (`Data_Seq_Type` mismatch at ephy_rf_error_check.c:85).
-- Pointer test across dumps: u32 `0xF279A950` (rec4 type field) appears **twice in #17**
-  (saved-frame slots @VA 0xF3945AA8 / 0xF4B8B002) and **zero times in #15**. This test is
-  asymmetric on its own (a saved r5 only exists inside a crash frame), so absence in #15
-  is not standalone proof.
-- The symmetric argument: the assert is deterministic given (config + walk); the config
-  blocks are bit-identical between #15 and #17; therefore **if #15 had walked range
-  2..5 it would have asserted at record 4 identically**. #15 did not assert there —
-  strong evidence the RX event was not activated in #15.
-- Formal state: the #15 capture contains no selector or RX-range values (no RX-side
-  markers at all), so per the agreed rule the same-event execution in #15 remains
-  **unconfirmed**, with the determinism argument above as the leading explanation for
-  the behavioural difference.
+- Pointer test across dumps: u32 `0xF279A950` (rec4 type field) appears at the file
+  offsets `0x258FDD4` and `0x37D532E` in #17 — **one unique saved-frame occurrence,
+  not two**: the 128-byte windows around both are identical and the separation
+  (0x124555A) equals the dump's duplicated-region spacing. Corrected from the earlier
+  "twice" wording. The pointer appears **zero times in #15**. This test is asymmetric
+  on its own (a saved r5 only exists inside a crash frame), so absence in #15 is not
+  standalone proof.
+- The determinism argument, downgraded per review: equality of the two snapshot blocks
+  does not determine #15's state at its own walk time. **"The event was not activated"
+  is a plausible explanation** (if the same check path had reached record 4 and read
+  Data_Seq_Type = 0 at that moment, #15 would have hit the identical assert; it did
+  not), but the same-event execution in #15 formally **remains unconfirmed**.
 
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
