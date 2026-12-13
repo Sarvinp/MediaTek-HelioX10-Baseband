@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVX01 Campaign — Session Ladder — 2026-12-14</title>
+<style>
+  :root{
+    --bg:#0d1117; --panel:#161b22; --line:#21262d; --txt:#e6edf3; --dim:#8b949e;
+    --gold:#e3b341; --green:#3fb950; --red:#f85149; --blue:#58a6ff; --purple:#bc8cff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--txt);font-family:'Segoe UI',Consolas,monospace;padding:28px 18px 60px}
+  .wrap{max-width:980px;margin:0 auto}
+  h1{font-size:21px;letter-spacing:.5px;border-bottom:2px solid var(--gold);padding-bottom:10px;margin-bottom:4px}
+  .sub{color:var(--dim);font-size:12px;margin-bottom:26px}
+  .phase{margin-bottom:8px}
+  .phase-title{display:flex;align-items:center;gap:10px;margin:22px 0 12px;font-size:14px;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+  .phase-title::after{content:"";flex:1;height:1px;background:var(--line)}
+  .step{position:relative;margin-left:14px;padding:12px 16px 12px 30px;border-left:2px solid var(--line);border-radius:0 8px 8px 0;background:var(--panel);margin-bottom:10px}
+  .step::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:var(--bg);border:2px solid var(--dim)}
+  .step.gold{border-left-color:var(--gold)}
+  .step.gold::before{background:var(--gold);border-color:var(--gold);box-shadow:0 0 10px var(--gold)}
+  .step.red::before{border-color:var(--red)}
+  .step.green::before{border-color:var(--green)}
+  .step.blue::before{border-color:var(--blue)}
+  .step h3{font-size:13.5px;margin-bottom:6px}
+  .step p{font-size:12px;color:var(--dim);line-height:1.55}
+  .step p b{color:var(--txt);font-weight:600}
+  code{background:#0d1117;border:1px solid var(--line);padding:1px 5px;border-radius:4px;font-size:11px;color:var(--blue)}
+  .badge{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.5px;padding:2px 8px;border-radius:10px;margin-right:6px;vertical-align:middle}
+  .b-gold{background:rgba(227,179,65,.15);color:var(--gold);border:1px solid rgba(227,179,65,.4)}
+  .b-green{background:rgba(63,185,80,.15);color:var(--green);border:1px solid rgba(63,185,80,.4)}
+  .b-red{background:rgba(248,81,73,.15);color:var(--red);border:1px solid rgba(248,81,73,.4)}
+  .b-blue{background:rgba(88,166,255,.15);color:var(--blue);border:1px solid rgba(88,166,255,.4)}
+  .b-dim{background:rgba(139,148,158,.12);color:var(--dim);border:1px solid rgba(139,148,158,.35)}
+  .golden{background:linear-gradient(135deg,rgba(227,179,65,.09),rgba(227,179,65,.03));border:1px solid rgba(227,179,65,.45);border-radius:10px;padding:16px 18px;margin:18px 0}
+  .golden h2{font-size:14px;color:var(--gold);margin-bottom:10px;letter-spacing:1px}
+  .golden li{font-size:12.5px;line-height:1.7;margin-left:20px;color:var(--txt)}
+  .golden li b{color:var(--gold)}
+  table{width:100%;border-collapse:collapse;font-size:11.5px;margin:10px 0}
+  th,td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+  th{color:var(--gold);background:rgba(227,179,65,.06)}
+  td{color:var(--dim)} td b{color:var(--txt)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .foot{margin-top:34px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--dim);line-height:1.8}
+  .foot b{color:var(--txt)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>EVX01 MODEM CAMPAIGN — SESSION LADDER</h1>
+<div class="sub">2026-12-14 &nbsp;•&nbsp; device FA5C1BJ00501 on stable r15 &nbsp;•&nbsp; offline analysis + 3 controlled flashes + full RF/NVRAM origin hunt &nbsp;•&nbsp; collaboration: lead AI + second AI</div>
+
+<div class="phase">
+<div class="phase-title">Phase A — SIM DIAG instrument: coverage gap found, flash #16 crashes</div>
+<div class="step blue">
+<h3><span class="badge b-blue">ANALYSIS</span> DIAG silence root-caused in source</h3>
+<p>r16-diag v3 emitted <b>zero DIAG lines</b> despite 86 SIM commands. Source audit found <b>two uncovered return paths</b> in <code>SIM_CMD</code>: line <code>3301</code> (inside <code>#ifdef NoT0CTRL</code>) and line <code>4069</code> (the <code>is_err</code> error exit). v3b built: DIAG added to both + <code>sim_last_int_g</code> recorded in HISR + <code>lint=</code> field.</p>
+</div>
+<div class="step red">
+<h3><span class="badge b-red">FLASH #16</span> v3b → pre-SIM crash loop discovered</h3>
+<p>Verified twice (md5 <code>521fdf23…</code>). Boot degraded: <b>~17-second EE session rotation</b>, ~90 sessions/20 min, zero reset-OK / CMD / DIAG lines. First time this campaign a build crashed <b>before</b> the SIM phase.</p>
+</div>
+<div class="step red">
+<h3><span class="badge b-red">FLASH #17</span> clean-config control build → same crash loop</h3>
+<p>v4-clean (md5 <code>b61abd67…</code>, no corrupt byte) also crash-looped (<code>md1:3/2/3 → 1/0/3</code>). Control isolates the cause: <b>v3b-only changes</b> (HISR store, @4069 dump, new global) — since v3 booted normally.</p>
+</div>
+<div class="step green">
+<h3><span class="badge b-green">RECOVERY</span> Phone restored to r15</h3>
+<p>r15 pushed and full-readback verified (md5 <code>b7c813b3…</code>). Boots <code>md1:4/3/3</code> — the known stable flood state. Device left in this state.</p>
+</div>
+</div>
+
+<div class="phase">
+<div class="phase-title">Phase B — syscomp forensics: why 4,800-byte parity cannot come from config</div>
+<div class="step gold">
+<h3><span class="badge b-gold">GOLDEN</span> Stack-size field mapped to binary region, not config</h3>
+<p>Link-map + payload-diff forensics: <code>trial.syscomp.obj</code> offset <code>0x185c</code> maps to payload <code>0x6D0551</code> (a second stack-field copy), while the r14/r15 img-byte field lives at payload <code>0x6D0491</code> — <b>inside the mtk_rel binary region</b> (<code>pcpc.obj</code> / <code>ul1_hs_plus</code>, verified in <code>trial.map</code>). Conclusion: <b>r15's 4,800-byte parity is unreachable via syscomp</b>; it exists only as an img-byte patch on the r15 layout.</p>
+</div>
+</div>
+
+<div class="phase">
+<div class="phase-title">Phase C — RF/NVRAM origin hunt (with second AI)</div>
+<div class="step gold">
+<h3><span class="badge b-gold">GOLDEN</span> Dump base corrected: #17 is shifted +0x130</h3>
+<p>Fixed-offset assumption (0x13B71FC) fails on the 92.8 MB #17 dump. Proven via <b>four independent pointer slots</b> (0xF279A88C / 0xF2798EF0) sitting exactly 0x130 apart between dumps. Verified bases: <b>#15 = 0x13B71FC, #17 = 0x13B732C</b>. The #17 dump also contains a duplicated region (>1 MB repeated) — duplicate copies excluded as evidence.</p>
+</div>
+<div class="step gold">
+<h3><span class="badge b-gold">GOLDEN</span> RX Data / RX Event blocks: static config, identical in #15 and #17</h3>
+<p>With corrected bases, both blocks are <b>bit-identical between the booted run and the crashed run</b> — they are loaded configuration, not runtime state. The earlier "zeroed in #17 RAM" observation was an artifact of the misaligned read.</p>
+</div>
+<div class="step gold">
+<h3><span class="badge b-gold">GOLDEN</span> Source files identified byte-exactly</h3>
+<p>Exhaustive scan of 321 CALIBRAT files: <b><code>EL52_001</code> matches the RAM RX Data block 432/432</b> (md5 <code>26a65219…</code>); <b><code>EL31_000</code>[0:300] matches the RAM RX Event block exactly</b>. Both LID mappings (0x151, 0x119) now source-verified — and confirmed independently by the modem's own trace (<code>CCCI_FS CMPT_Read …CALIBRAT\EL52_001</code> during the boot sweep).</p>
+</div>
+<div class="step gold">
+<h3><span class="badge b-gold">GOLDEN</span> The zeroed record 4 is IN the calibration file itself</h3>
+<p><code>EL52_001</code> record 4 (bytes 192..240) = <b>all-zero on disk</b>, bit-identical to RAM. Event entry in <code>EL31_000</code> decodes to <b>demanded range 2..5</b>; data file supplies only records 2–3 populated. <b>The pair is internally inconsistent — Band-1 RX calibration is partially missing at the source.</b> RAM copy is faithful; no RAM-side zeroing.</p>
+</div>
+</div>
+
+<div class="phase">
+<div class="phase-title">Phase D — assert chain decoded: the direct cause of the #17 crash</div>
+<div class="step gold">
+<h3><span class="badge b-gold">GOLDEN</span> Assert identified to source line and expression</h3>
+<p>Crash trace line 36223 (and f17 @35837):<br>
+<code>[1] Assert fail: modem/ephy/ephy_rf/ephy_rf_error_check.c 85 0x0 0x1 0x0 - EL1</code><br>
+<code>[1] Expression: Data_Seq_Type</code> — args (found=0, expected=1, 0).</p>
+</div>
+<div class="step gold">
+<h3><span class="badge b-gold">GOLDEN</span> Code path: SetCustomData → mipi_combine_data → ErrorCheck</h3>
+<p>Call chain decoded from the ELF: <code>DRV_DSP_Boot_Proc</code> → <code>EPHY_RF_SetCustomData</code> (@0x1E8E1C) → … → <code>mipi_combine_data</code> (@0x1EB05C): type switch <code>subs r0,#1; cmp r0,#4; bhi→assert</code> over types 1..5; default path calls <code>EPHY_ErrorCheck_Data_Seq_Type</code> (@0x1EC434 → kal_assert_fail, line 85). <b>A zero-type record lands directly in the assert.</b></p>
+</div>
+<div class="step gold">
+<h3><span class="badge b-gold">GOLDEN</span> Selector chain verified + code exonerated</h3>
+<p>Selector origin verified in the v3b IMG: <code>movs r3,#1</code> @0x1EBDC2 → stack arg6 @0x1EBDCE → rx_con_table post-process → arg8 @0x1EBA96 → evt_data_configure_process ([sp+172]). Pre-read guards decoded: type dispatch (r7 vs 0/1/2) + <b>selector halfword==1 compare</b> before any record read. <b>Aligned mnemonic comparison: the assert-path logic is identical in all four builds</b> (r15/v3/v3b/v4) — the per-build byte-hash differences are placement/literals only. <b>The code is not the difference; the runtime activation is.</b></p>
+</div>
+</div>
+
+<div class="phase">
+<div class="phase-title">Phase E — execution-path and register-level evidence</div>
+<div class="step blue">
+<h3><span class="badge b-blue">TRACE</span> Execution difference quantified</h3>
+<p>#15: <b>310 DNL lines</b> (191×4G + 119×3G; Band-1 TX DNL at lines 499/501), RF init completed, SIM reset OK. #17: <b>0 DNL, 228 "AudioTask Wait EL1 RF Init"</b> — RF never started. Invalid-database-signature fatals appear in BOTH runs (benign custom-build warning).</p>
+</div>
+<div class="step gold">
+<h3><span class="badge b-gold">GOLDEN</span> #17 direct cause proven at register level</h3>
+<p>#17 dump: Band-1 event <b>activated</b> (executor selector = 1 = event field), walk selected range 2..5, records 2/3 = type 2, records 4/5 = zero; <b>saved r5 points exactly at the type field of record 4</b>. Walking an active range into a zero-type record = the assert. This is the direct cause of the #17 failure.</p>
+</div>
+<div class="step">
+<h3><span class="badge b-dim">OPEN</span> Status of the same RX event in #15</h3>
+<p>The #15 capture contains no selector/RX-range values and no RX-side markers (MMRF_RX/RX_DNL/MIPI/rfc = 0 hits) — the same-event execution in #15 <b>remains formally unconfirmed</b>. "Event not activated in #15" is the leading (plausible) explanation: had the same check path reached record 4 and read Data_Seq_Type = 0, it would have hit the identical assert.</p>
+</div>
+</div>
+
+<div class="golden">
+<h2>◆ GOLDEN FINDINGS OF THE SESSION</h2>
+<ol>
+<li><b>Crash mechanism decoded to source line:</b> <code>ephy_rf_error_check.c:85 — Data_Seq_Type</code>; args (found=0, expected=1); reachable by a single switch statement in <code>mipi_combine_data</code> (type ∉ 1..5 → assert).</li>
+<li><b>The zero record originates in the calibration file:</b> <code>EL52_001</code> record 4 is zero on disk (bit-exact RAM match, 432/432); event table demands range 2..5 — <b>the calibration pair is internally inconsistent as stored</b>.</li>
+<li><b>Code exonerated:</b> aligned mnemonics identical across all four builds — the #16/#17 failure is a <b>runtime activation</b> difference, not a code regression.</li>
+<li><b>Selector chain fully decoded:</b> the constant 1 is manufactured in <code>mipi_dram_data_composite</code>, carried as arg6/arg8 through two post-process stages into the walk.</li>
+<li><b>Forensics discipline:</b> per-dump EXTSRAM bases proven (#17 = +0x130) via pointer-slot pairs; dump duplicate regions excluded from evidence.</li>
+<li><b>Stack-parity limits mapped:</b> the 4,800-byte SIM stack is a binary-region field (mtk_rel), unreachable from source/config — img-byte patching on r15 layout remains the only mechanism.</li>
+</ol>
+</div>
+
+<table>
+<tr><th>Metric</th><th>#15 (booted, SIM ran)</th><th>#17 (pre-SIM crash)</th></tr>
+<tr><td>4G/3G DNL calibration lines</td><td><b>191 / 119</b> (Band 1 covered)</td><td>0 / 0</td></tr>
+<tr><td>"Wait EL1 RF Init"</td><td>491 (init completed)</td><td>228 (never completed)</td></tr>
+<tr><td>L1usim_Reset OK</td><td>2</td><td>0</td></tr>
+<tr><td>RX Data block @0xF279A88C</td><td colspan="2" style="text-align:center">bit-identical (static config)</td></tr>
+<tr><td>RX Event block @0xF2798EF0</td><td colspan="2" style="text-align:center">bit-identical (static config)</td></tr>
+<tr><td>rec4-type pointer (0xF279A950)</td><td>0 occurrences</td><td>1 unique saved frame (r5)</td></tr>
+</table>
+
+<div class="foot">
+<b>Current state:</b> device on r15 (verified), SIM NOT_READY (known state); SELinux/engines hygiene pending next capture window; GitHub push still pending token.<br>
+<b>Open questions:</b> (1) why the event activated in #17 but not (visibly) in #15 — needs the selector's runtime value in a #15-equivalent run (frame not present in any existing dump; instrumenting the chain entry needs a new approved flash); (2) calibration validity verdict needs a healthy same-variant EL31_000/EL52_001 reference pair from a working device.<br>
+<b>Evidence chain (today):</b> commits 7827435 → 5c7eeb0 → 341ef66 → 0873c11 → 38771cf → 37f63c0 → a5a1016 on <code>campaign-results</code>. Key artifacts: EVX01-RF-NVRAM-CHECK-20261214.md, r16diag_source_v3b.diff, per-build IMG set, 2 EE dumps + 321 NVRAM calibration files pulled and hashed.<br>
+<b>Subscriber-identifier law:</b> no IMSI/ICCID/SIM payload content in this document or its attachments.
+</div>
+</div>
+</body>
+</html>
