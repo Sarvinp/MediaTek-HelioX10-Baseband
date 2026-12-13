@@ -1,0 +1,85 @@
+--- a/icc_switchControl_mtk_0.c
++++ b/icc_switchControl_mtk_0.c
+@@ -1690,6 +1690,8 @@
+ }
+ #endif   /*SIM_ADDDMA*/
+ 
++static kal_uint8 sim_rx_done_cause_g = 0; /* 1=TOUT completed, 2=count/RXTIDE completed, 0=neither seen */
++
+ static void SIM_Rxhandler(kal_uint16 sim_int, sim_HW_cb *hw_cb)
+ {
+    kal_uint16 TS;
+@@ -1905,6 +1907,7 @@
+          SimCard->recDataLen++;
+          if (SimCard->recsize == SimCard->recDataLen)
+          {
++            sim_rx_done_cause_g = 2; /* DIAG: count/RXTIDE completion */
+             SimCard->cmdState = SIM_WaitProcByte;
+          }
+          continue;
+@@ -2026,6 +2029,7 @@
+ 
+ 	if ( sim_int & SIM_STS_TOUT)
+ 	{
++	   sim_rx_done_cause_g = 1; /* DIAG: TOUT interrupt seen */
+ 	   DRV_ICC_print(SIM_PRINT_L1SIM_CMD_TRC70, 0x8, SimCard->State, drv_get_current_time(), SimCard->cmdState, hw_cb->simInterface);
+ 	   ////dbg_print("703SIM_STS_TOUT\r\n");
+ 	   if(SimCard->State == SIM_WAIT_FOR_ATR)
+@@ -3230,6 +3234,20 @@
+ 
+ 
+ 
++static void SIM_DIAG_DUMP(kal_uint16 expSize, Sim_Card *SimCard, kal_uint8 *Error, sim_HW_cb *hw_cb)
++{
++    /* metadata only: no response payload bytes are printed */
++    _wrap_sprintf(sim_dbg_str,
++        "[SIM_DRV]DIAG: exp=%d act=%d SW=%02x%02x err=%d tout=%x brr=%x cause=%d imask=%x\n\r",
++        expSize, SimCard->recDataLen, SimCard->SW1, SimCard->SW2,
++        *Error,
++        SIM_Reg(SIM0_BASE_ADDR_MTK + SIM_TOUT_MTK),
++        SIM_Reg(SIM0_BASE_ADDR_MTK + SIM_BRR_MTK),
++        sim_rx_done_cause_g,
++        SIM_Reg(SIM0_BASE_ADDR_MTK + SIM_IRQEN_MTK));
++    DRV_ICC_print_str(sim_dbg_str);
++}
++
+ static kal_uint16 SIM_CMD(kal_uint8  *txData,kal_uint16  txSize,kal_uint8  *result,kal_uint16  *rcvSize, kal_uint8 *Error, sim_HW_cb *hw_cb)
+ //kal_uint16 L1sim_Cmd(kal_uint8  *txData,kal_uint16  txSize,kal_uint8  expSize, kal_uint8  *result,kal_uint8  *rcvSize, kal_uint8 *Error)
+ {
+@@ -3254,15 +3272,18 @@
+ 
+ 	SimCard = GET_SIM_CB(hw_cb->simInterface);
+ 
++	sim_rx_done_cause_g = 0; /* DIAG: new exchange */
+ 
+ 	if(result == NULL && *rcvSize != 0)
+ 	{
+ 		*Error = KAL_TRUE;
++		SIM_DIAG_DUMP(expSize, SimCard, Error, hw_cb);
+ 	  	return 0;
+ 	}
+ 	if (SimCard->State != SIM_PROCESSCMD)
+ 	{
+ 	   *Error = KAL_TRUE;
++	   SIM_DIAG_DUMP(expSize, SimCard, Error, hw_cb);
+ 	   return 0;
+ 	}
+ 
+@@ -3315,7 +3336,8 @@
+ #if defined(SIM_DRV_IC_USB_DBG_2)
+         DRV_ICC_print(SIM_PRINT_L1SIM_CMD_TRC15, txSize,*rcvSize,index,drv_get_current_time(),0xaaab);
+ #endif
+-        return SW;
++        SIM_DIAG_DUMP(expSize, SimCard, Error, hw_cb);
++      return SW;
+     }
+ #endif	
+ 
+@@ -3988,6 +4010,7 @@
+             t1 = SIM_GetCurrentTime();
+             while((SIM_GetCurrentTime()-t1) < 25); // delay 750 clock cycles (750us) 			
+       }
++      SIM_DIAG_DUMP(expSize, SimCard, Error, hw_cb);
+       return SW;
+    }
+    else
