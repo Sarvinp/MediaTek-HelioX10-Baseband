@@ -309,6 +309,39 @@ meaning of each stack slot needs the caller's frame layout (the remaining work).
   requiring its own approval). Secondary: the global targeted by the literal at
   v3b 0x1EB534 (the selector-storage address).
 
+### Seventh round — chain verified in all builds + the pre-read condition map
+- **The selector=1 transfer chain verified in r15, v3 AND v3b** (the corrected-order
+  instruction signature, one hit per build): r15 @payload-VA 0x1EBCFA, v3 @0x1EBDB2,
+  v3b @0x1EBDC2. Both BL destinations resolve to the corresponding functions in every
+  build (the second AI's verification independently reproduced).
+- **The event-selector compare (v3b @0x1EB2E2..0x1EB2EC) decoded:**
+  `ldr r4,[sp,#160]` (the row pointer) → `ldrh r3,[r4,#6]` (the event field) →
+  `cmp r3,#0; beq 0x1EB4FE` (a zero event field skips the row) →
+  `ldr r5,[sp,#172]` (the selector) → `cmp r3,r5; bne 0x1EB4DC` (the mismatch skips).
+- **The literal @0x1EB534 = 0xF2780334 = `LTE_MIPI_BYPASS_FEATURE_ENABLE`**, used in the
+  mode-2 branch (`ldrh r3,[0xF2780334]; cmp r3,#1`) — i.e. that compare is the bypass
+  feature gate, not the selector (the earlier "selector halfword==1" wording corrected).
+- **The jump @0x1EB3EE-0x1EB3F0 decoded:** `ldr r1,[sp,#76]` (the row index) →
+  `add r3,sp,#120` (the row table) → `ldrh r4,[r3,#-28]` (the row's class field) →
+  `cmp r4,#0; beq 0x1EB4B0` — **a zero class field branches to the combine-default
+  path**, which hands the zero-type record to `mipi_combine_data` and reaches the
+  assert. The 0x1EB3C0/0x1EB3D0 blocks marshal the assert args for the sibling error
+  classes (lines 483/486).
+- **The #17 frame values recorded separately:** [sp+180] = 0 and [sp+172] = 1 (the
+  selector slot), per the second AI's frame analysis.
+- **The bypass gate is identical in both dumps:** `0xF2780334` = 1 in #15 and #17.
+
+### Distinguishing-power assessment
+The selector is a compile-time constant 1 (identical in all builds) and the bypass gate
+is 1 in both dumps — **no existing artifact can distinguish "a different row selected"
+from "the pre-read condition not passed" in #15**: the transient frames are absent from
+its dump, the trace has no RX markers, and every static input is identical. The
+distinguishing observation requires instrumenting the chain entry (a new flash,
+needing separate approval) or a healthy same-variant reference pair to reinterpret the
+assert as a data defect rather than an activation defect. Until then the same-event
+execution in #15 stays **UNCONFIRMED**, with "not activated" as the leading plausible
+explanation.
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
