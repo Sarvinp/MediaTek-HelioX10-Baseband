@@ -150,12 +150,40 @@ Mapping trace evidence (still valid):
 ### Verdict data
 The event entry demands range 2..5; the data file supplies only records 2..3;
 **records 4 and 5 are zero in the calibration file itself**. The pair is internally
-inconsistent — the Band-1 RX calibration is partially missing at the source. This makes
-the #17 assert-on-record-4 coherent (walking an active range into a zero record), with
-the caveat that #15 carries the identical zero records and did not assert, so the zero
-records alone are not sufficient — the trigger remains build- or timing-dependent.
+inconsistent — the Band-1 RX calibration is partially missing at the source.
 Calibration validity: the pair is defective as stored. The healthy same-variant
 reference would still show what a complete pair looks like.
+
+### Ordering correction (third round — the real assert line)
+- The **real EL1 assert** in `r16diag_crash_text.txt` = **line 36223**:
+  `[1] Assert fail: modem/ephy/ephy_rf/ephy_rf_error_check.c 85 0x0 0x1 0x0 - EL1`
+  `[1] Expression: Data_Seq_Type` — the assert args (0x0, 0x1, 0x0).
+  (This also names the module behind the "ephy" functions: `ephy_rf/ephy_rf_error_check.c`.)
+- Both file reads — EL31_000 @35808 and EL52_001 @36017 — are **before** that assert.
+  Only EL31_000 precedes the DHL2ELT messages at 35817-35826; those messages are the
+  benign Invalid-database-signature class, NOT the assert. The earlier "fatal burst"
+  framing was wrong.
+- In `r16diag_f17_text.txt` the EL52_001 reads (35633/36095) likewise straddle the
+  Invalid-db bursts, not the RX assert (the #17 assert precedes that session's window).
+
+### #17 direct cause (second AI's register-level analysis) + the #15 check
+- The #17 dump: the Band-1 event **activated**; the executor selector = 1 = the event
+  field; the walk selected range 2..5; records 2/3 carry type 2; records 4/5 fully zero;
+  **the saved r5 points exactly at the type field of record 4**. Direct cause of the
+  #17 assert: walking an active range into a zero-type record
+  (`Data_Seq_Type` mismatch at ephy_rf_error_check.c:85).
+- Pointer test across dumps: u32 `0xF279A950` (rec4 type field) appears **twice in #17**
+  (saved-frame slots @VA 0xF3945AA8 / 0xF4B8B002) and **zero times in #15**. This test is
+  asymmetric on its own (a saved r5 only exists inside a crash frame), so absence in #15
+  is not standalone proof.
+- The symmetric argument: the assert is deterministic given (config + walk); the config
+  blocks are bit-identical between #15 and #17; therefore **if #15 had walked range
+  2..5 it would have asserted at record 4 identically**. #15 did not assert there —
+  strong evidence the RX event was not activated in #15.
+- Formal state: the #15 capture contains no selector or RX-range values (no RX-side
+  markers at all), so per the agreed rule the same-event execution in #15 remains
+  **unconfirmed**, with the determinism argument above as the leading explanation for
+  the behavioural difference.
 
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
