@@ -342,6 +342,31 @@ assert as a data defect rather than an activation defect. Until then the same-ev
 execution in #15 stays **UNCONFIRMED**, with "not activated" as the leading plausible
 explanation.
 
+### Eighth round — the mode-0 table state: the distinguishing observation found
+- Correction recorded: the `beq 0x1EB4B0` @v3b 0x1EB3F0 (and v3's 0x1EB3E0→0x1EB4A0)
+  is the **record-skip path** — it advances the record pointer by 48 B and the counter
+  by 1; a zero halfword means "skip the current record", not "fail".
+- **The mode-0 table at 0xF31E016C read with each dump's verified mapping:**
+  - #17: POPULATED — `u16[0..4] = 0x526C, 0x5302, 0x5398, 0x542E, 0x54C4`, count 0x5
+    at index 10; the local [SP+92+2×index] = 0x526C matches the table halfword
+    (the second AI's verification reproduced).
+  - **#15: ALL ZEROS — the table was never built in that run.**
+- Snapshot vs execution: the table state is the crash-time snapshot; since this table
+  is the OUTPUT of the selector chain (built pre-SIM — it is populated in the #17 dump
+  which crashed before SIM), its emptiness in the #15 dump means **the chain never
+  executed in the #15 boot** (a built-then-cleared sequence has no known mechanism).
+  The definitive part = the snapshot difference itself; the inferred part = the
+  non-execution.
+- **Answer to the distinguishing question: YES, the data now distinguishes.** It is
+  neither "a different event/row was selected" nor "the same row was selected and the
+  record-read condition passed" — **the selector chain never ran in #15**: no table,
+  no row selection, hence no record-4 read and no assert. In #17 the same row (Band-1,
+  index 0, halfword 0x526C) was selected, the record-read condition passed (0x526C ≠ 0),
+  the walk reached the zero-type record 4, and asserted.
+- The remaining formal caveat: this rests on the table being persistent from build-time
+  to dump-time within a run (supported by #17's pre-SIM crash preserving it; no clearing
+  mechanism is known in the analyzed code).
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
