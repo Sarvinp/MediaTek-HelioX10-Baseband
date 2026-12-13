@@ -188,6 +188,72 @@ reference would still show what a complete pair looks like.
   Data_Seq_Type = 0 at that moment, #15 would have hit the identical assert; it did
   not), but the same-event execution in #15 formally **remains unconfirmed**.
 
+## Fifth round — code-path analysis (EPHY_RF_SetCustomData -> mipi_combine_data)
+
+### Structure (from the archived ELF, md5 a9912e68..., objdump symbols + disassembly)
+- `EPHY_RF_SetCustomData` @0x1E8E1C (0x540) — called from **DRV_DSP_Boot_Proc**
+  (@0x174F9A, the DSP boot path). Body = a table scan loop (the +26-B entries), a
+  24-B memcpy per match, then flag-ORR 0x1000 marks.
+- `mipi_combine_data` @0x1EB05C (0x74): entry `subs r0,#1; cmp r0,#4; bhi ->assert-path`;
+  a `tbb` switch over the record type 1..5 (five bit-packing combine forms);
+  the default path (@0x1EB0B8) loads the args and calls
+  **`EPHY_ErrorCheck_Data_Seq_Type` @0x1EC434** (bl @0x1EB0C2).
+- `EPHY_ErrorCheck_Data_Seq_Type`: pushes (r0, r1, r2), `adds r1,#1`, then
+  `__kal_assert_fail_ext_veneer` with the file string @0x6FC4AF, the expression string
+  @0x6FC4BD ("Data_Seq_Type"), line 85 (r2=0x55). The caller passes
+  (the found type, the expected = 1, 0) — **the trace args (0x0, 0x1, 0x0) = the found
+  record type 0 vs the expected 1**.
+- Other ErrorCheck_* siblings: SubFreq_Lower_Bound (:92), Upper_Bound (:99), Zero (:105).
+- `EPHY_RF_CheckRFMipiBypassDataTable` (the region near 0x1EC2A0) references the RAM
+  globals 0xF2780334 / 0xF2780630 / 0xF279A338 / 0xF2798C08 / 0xF27A5174 / 0xF27A890C.
+- mipi_combine_data callers: @0x1EB3B0, @0x1EB670, @0x1EB8E4 (the last inside
+  `mipi_imm_bsi_table_post_process.constprop.8` @0x1EB8B8).
+
+### Per-build byte hash of these ranges (the raw bytes = placement/literal noise)
+All seven ranges hash differently across r15/v3/v3b/v4 — but the aligned
+mnemonic comparison proves this is placement/literal-only:
+
+### Aligned mnemonic comparison (the decisive test)
+The per-build assert-call site found by the placement-independent signature
+(`9df80c00 bdf80810 2246`): r15 @payload-VA 0x1EB0B8 (= the ELF!), v3 @0x1EB170,
+v3b/v4 @0x1EB180. Slices re-aligned to each build's own entry (call VA - 0x5C,
+length 0x74) and disassembled:
+- r15: `subs r0,#1; push {r4,lr}; mov r4,r1; cmp r0,#4; bhi ->assert; tbb [pc,r0] ...`
+- v3: the IDENTICAL mnemonic sequence (only the branch target address differs).
+- v3b/v4: the IDENTICAL mnemonic sequence (the same placement, v3b=v4 as expected).
+**The assert-path code logic is identical in all four builds.** The per-build byte-hash
+differences are placement and literal-pool only. The code is NOT the behavioural
+difference; the runtime activation is.
+
+### Per-condition table (the directive's table)
+| condition | where (address) | value source | #17 evidence | #15 evidence |
+|---|---|---|---|---|
+| the event activation / the selector = 1 | the runtime caller of the walk chain (the SetCustomData/DRV_DSP_Boot_Proc context; the exact store site unknown) | runtime | selector = 1 (the dump, the second AI) | UNKNOWN (no marker in the capture; the r5 pointer absent — the asymmetric test) |
+| the range 2..5 | the EL31_000 Band-1 entry (the file bytes, the u16 group `2,2,5,1,0x208,0`) | static NVRAM config | confirmed (the walk selected it) | same config loaded (the bit-identical block) |
+| the record-4 type = 0 | EL52_001[192+4] (= the RAM 0xF279A950) | static NVRAM config | read as 0 -> the assert (the saved r5 -> 0xF279A950) | present as 0 in the RAM (bit-identical); not walked (no pointer trace) |
+| mipi_combine type switch | 0x1EB05C (+0xC4 in v3b/v4) | the code | the same logic | the same logic |
+| the ErrorCheck_Data_Seq_Type call | 0x1EB0B8 (+0xB4/+0xC8) | the code | reached | not reached |
+
+### Summary (the directive's closing format)
+- **The last verified common point**: the config pair (EL31_000 + the first 432 B of
+  EL52_001) bit-identical and present in both runs' RAM; the assert-path code logic
+  identical across all four builds; the combine mechanism (the type outside 1..5 ->
+  the ErrorCheck_Data_Seq_Type assert, the found 0 vs the expected 1) = the same code
+  everywhere.
+- **The first provable difference**: the #17 run ACTIVATED the Band-1 event (the
+  selector = 1, the walk into range 2..5, the stop at the zero-type record 4, the
+  saved r5); the #15 run shows no activation trace and no assert. The activation step
+  is the first runtime divergence — its code path is identical, so the difference is
+  in the runtime value of the selector, not the logic.
+- **The concrete next step**: identify the store site of the selector (the runtime
+  caller of the walk chain — the SetCustomData/DRV_DSP_Boot_Proc context) and obtain
+  its value in the #15 run (the dump address once the store site is known). That
+  single observation decides between "the event was not activated in #15" vs
+  "activated but the walk aborted earlier".
+- The calibration-validity question still requires the healthy same-variant
+  EL31_000/EL52_001 reference pair (the identity + the hashes to be recorded when
+  available).
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
