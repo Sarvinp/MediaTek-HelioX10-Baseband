@@ -101,18 +101,30 @@ with a controller timing/clock-programming divergence at runtime, and it makes
 the TOUT/BRR register values the next runtime capture target (they are plain
 MMIO registers of the SIM controller: SIM_TOUT/SIM_BRR).
 
-## 6. r16-diag design (build pending, flash deferred)
+## 7. v2 review fixes applied — FINAL build (2026-12-14, later)
 
-Two candidate instruments, both source-level in the relink flow:
+Codex review fixes, all applied and rebuilt:
 
-1. **RX-complete print in SIM_CMD** (mtk_0.c): at the point the response is
-   validated, print `expected rcvSize, recDataLen, SW1, SW2, *Error,
-   SIM_Reg(SIM_TOUT/SIM_BRR/SIM_CTRL)` — metadata only, no payload bytes (no
-   IMSI risk; the raw-payload stage stays deferred to a dummy-USIM run).
-2. **Un-gate the existing TRC family:** if the non-appearance of TRC56/70 proves
-   filter-based, raise the trace level instead of editing code (no flash at all).
+1. **`saw_tout` / `saw_rxtide` recorded separately** (two globals), and the REAL
+   exchange end path recorded separately (`end`: 1 = TOUT-interrupt end, 3 =
+   SW-success end — the SW-complete branch before `SIM_SetEvent_MTK(SIM_SUCCESS)`;
+   0 = other).
+2. **Independent print buffer** `sim_diag_buf_g[400]` — the DIAG line no longer
+   shares `sim_dbg_str` with the normal SIM trace.
+3. **Stack parity with r15 restored:** the trial.syscomp.obj stack stored value
+   patched 0x0FE0 (4,048) → 0x12E0 (4,832) → runtime allocation **4,800 = r15**;
+   verified single-anchor (`e0 0f` occurs exactly once) and confirmed in the link
+   (trial-vs-control = exactly 1 byte = this config byte).
 
-Build + hash to be produced on the server relink flow; flash #15 deferred to
-separate approval per directive.
+FINAL flashable IMG (`modem_1_lwg_n-EVX01-sweep-r16-diag.img`, 9,011,856 B):
+- md5 `5ab31b754d63c1d0d1eaa630995e7afe`
+- **sha256 `3a1582c681f061cb3e8c0ffbed4807105dd69dc4d77904bd3a8546afab52c75b`**
+- DIAG line format (metadata only, independent buffer):
+  `[SIM_DRV]DIAG: exp= act= SW= err= tout= brr= saw_tout= saw_rxtide= end= imask=`
+- payload integrity: padded-payload md5 `141ecdc3d917bc921806ba61b84eea91`
+  verified against the server-side value; the new DIAG format string confirmed
+  present in the payload.
 
-Phone: r15 live, Enforcing, engines stopped, card #1 inserted, `NOT_READY`.
+The earlier `93a384a5…` image = the superseded v1 build (single `cause` field,
+shared buffer, 4,032 stack) — withdrawn. Flash #15 remains deferred until this
+build's review is accepted.
