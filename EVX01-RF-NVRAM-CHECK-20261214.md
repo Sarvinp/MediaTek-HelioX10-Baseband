@@ -117,6 +117,46 @@ Mapping trace evidence (still valid):
 - A healthy EL31_000/EL52_001 pair from the same RF variant remains the required
   reference for the separate calibration-validity question.
 
+## Corrections (second review round) + complete-pair analysis
+
+### DNL accounting corrected
+- #15 DNL lines: **191 x `[4G DNL]` + 119 x `[3G DNL]` = 310** (the earlier 314
+  included 4 fragment shapes).
+- The 4G Band-1 evidence = lines 499/501 (`Band = 1, i=21/22` inside the
+  `MMRF_TX_DNL[1, 0][..]` block) — **4G TX DNL**.
+- The `Band=1 Start !` / `Band=1 End !` pair = lines 1261/1290 and belongs to
+  **3G DNL** (`[3G DNL] Band=1 Start !`), not 4G as first written.
+- These remain TX-stage evidence only; the RX event (2..5) execution in #15 stays
+  UNCONFIRMED. (A "#19" reference in one summary was a typo for #15; this document
+  never contained it.)
+
+### File-read ordering corrected (raw-text verified)
+- `r16diag_f17_text.txt` (#17): EL52_001 read at line 35633 (after the 35407-35415
+  fatal burst) and at 36095 (after the 35869-35877 burst).
+- `r16diag_crash_text.txt` (#16-era crash loop): **EL31_000 @35808 and EL52_001
+  @36017 before the fatal burst at 35817-35826; EL31_000 @36259 and EL52_001 @36468
+  after the burst at 36268** — the pair is re-read once per boot cycle in the loop.
+- These lines record the file opens, not the returned content.
+
+### Complete-pair analysis (this device = the same RF variant; no flash needed)
+- **EL31_000[0:300] == RAM RX Event block byte-exact** (like EL52_001 for RX Data) —
+  both mappings now source-verified. File sizes: EL31_000 = 302 B (300 + 2-B trailer),
+  EL52_001 = 2,402 B (2,400 + 2-B trailer) — consistent with the LID-table sizes.
+- The Band-1 event entry in EL31_000 decodes to the u16 group `2, 2, 5, 1, 0x208, 0`
+  — **the demanded range 2..5** (the second AI's reading).
+- EL52_001 record states: rec2 = POPULATED (14/48), rec3 = POPULATED (24/48),
+  **rec4 = ZERO, rec5 = ZERO** (recs 6..8 also zero).
+
+### Verdict data
+The event entry demands range 2..5; the data file supplies only records 2..3;
+**records 4 and 5 are zero in the calibration file itself**. The pair is internally
+inconsistent — the Band-1 RX calibration is partially missing at the source. This makes
+the #17 assert-on-record-4 coherent (walking an active range into a zero record), with
+the caveat that #15 carries the identical zero records and did not assert, so the zero
+records alone are not sufficient — the trigger remains build- or timing-dependent.
+Calibration validity: the pair is defective as stored. The healthy same-variant
+reference would still show what a complete pair looks like.
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
