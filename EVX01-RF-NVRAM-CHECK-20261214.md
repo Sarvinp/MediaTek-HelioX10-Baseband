@@ -404,6 +404,24 @@ explanation.
 - **`LTE_MIPI_ENABLE = 1` is recorded as the dump-time status of both runs** (identical
   bytes) — not a run differentiator.
 
+### Eleventh round — .bss placement correction: both runs registered
+- The second AI's +0x180 hint confirmed: **the #17 (v3b/v4 fresh-link) .bss is shifted
+  +0x180** vs the ELF symbol VAs. Corrected reads:
+  - #17 @0xF31A1264: EphyRFDramAddr = **0x00EA0200**; @0xF31C6D80: rfDramStartAddr =
+    **0x00EA0200** — both registered ✓.
+  - #15 @the ELF VAs (0xF31A10E4 / 0xF31C6C00): both = **0x00EA0200** — registered ✓
+    (the v3 build keeps the ELF .bss placement).
+  - The earlier "#17: rfDramStartAddr = 0" was the misaligned read; retracted.
+- **Resolution: the registration stage completed in BOTH runs** (each at its own .bss
+  placement, snapshot witnesses). Per the agreed rule, the snapshot evidence now
+  **justifies focusing the investigation on the `mipi_subfreq_pre_scan` entry/exit and
+  the mode-0 table persistence** — the divergence point stands: registration done,
+  table built in #17 / zero in #15.
+- A direct function-pointer identity check for f15_ref.bin (the chain-entry VAs per
+  placement) returned zero hits in both dumps — such pointers are not stored in RAM;
+  the f15_ref identity rests on provenance (the flash-#15 session) + the ELF-VA .bss
+  match (the v3 placement).
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
