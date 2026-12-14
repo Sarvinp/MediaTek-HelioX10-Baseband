@@ -422,6 +422,23 @@ explanation.
   the f15_ref identity rests on provenance (the flash-#15 session) + the ELF-VA .bss
   match (the v3 placement).
 
+### Twelfth round — contested evidence, recorded honestly
+- The second AI reports that in the v3 IMG the SetCustomData/setRFMipiDataTable write
+  destinations are the SHIFTED addresses (0xF31A1264 / 0xF31C6D80), same as v3b.
+- My attempt to locate the v3 SetCustomData by its r15 entry signature failed (zero
+  hits) — the fresh-link compilation uses a different instruction sequence, so I could
+  not independently read the v3 literals at +0xFC / +0x268 / +0x26C and the second
+  AI's write-destination claim is UNVERIFIED by me.
+- Meanwhile the f15 dump reads 0x00EA0200 at BOTH ELF-symbol VAs (the sane registration
+  values), which contradicts a shifted .bss in the v3 build.
+- The two readings cannot both describe the same layout; the resolution needs either
+  the second AI's v3 write-instruction dump (addresses + bytes) or the fresh-link map
+  file for the v3 build (not retained by me).
+- UNAFFECTED by this dispute: the mode-0 table at 0xF31E016C is all-zero in the #15
+  dump and populated in the #17 dump (each read with its own verified mapping), and
+  the assert-path logic is identical across builds. The same-event execution in #15
+  remains **UNCONFIRMED**.
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
