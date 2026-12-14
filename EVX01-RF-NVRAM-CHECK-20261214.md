@@ -386,6 +386,24 @@ explanation.
   "the composite/table-build stage did not run (or its output was not persisted),
   with an open upstream gate above `mipi_dram_data_composite`."
 
+### Tenth round — registration stage checked (the branch resolution)
+- The ELF symbols: `EphyRFDramAddr` @0xF31A10E4 (.bss), `rfDramStartAddr` @0xF31C6C00 (.bss).
+- **Read with the #15 dump's verified mapping: BOTH = 0x00EA0200** — the registration
+  stage (up to `rfDramStartAddr`) COMPLETED in the #15 run. Per the agreed branching,
+  priority moves to the `mipi_subfreq_pre_scan` entry/exit and the mode-0 table
+  persistence — and the persistence is already answered: the mode-0 table is zero in
+  the #15 snapshot while populated in #17.
+- **Convergent divergence point: between the rfDramStartAddr registration (completed,
+  snapshot witness 0x00EA0200) and the mode-0 table build (absent, snapshot witness
+  all-zero) — i.e. the `mipi_subfreq_pre_scan` stage.**
+- The #17-side .bss placement: the ELF-symbol VAs read shifted data in the #17 dump
+  (EphyRFDramAddr = 0x2AF40001, rfDramStartAddr = 0) — the fresh-link .bss moved; the
+  value 0x00EA0200 does appear in the #17 dump but not at the symbol VAs. The #17
+  registration is evidenced by the second AI's frame analysis; locating the #17 .bss
+  exactly is the remaining mechanical step for a symmetric cross-read.
+- **`LTE_MIPI_ENABLE = 1` is recorded as the dump-time status of both runs** (identical
+  bytes) — not a run differentiator.
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
