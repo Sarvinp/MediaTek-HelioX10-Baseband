@@ -439,6 +439,29 @@ explanation.
   the assert-path logic is identical across builds. The same-event execution in #15
   remains **UNCONFIRMED**.
 
+### Thirteenth round — MAJOR provenance correction (the second AI's IMG reading confirmed)
+- **All three IMG readings independently reproduced byte-exactly:** v3 @IMG 0x1E9010 =
+  0xF31A1264, @0x1EC258 = 0xF31C6D80, @0x1EC25C = 0xF31E016C. The signature search per
+  build: r15 @IMG 0x1E8E5C (the literal **0xF31A10E4**), v3 @0x1E8F14, v3b/v4 @0x1E8F24
+  (the literal **0xF31A1264**).
+- **Consequence: the v3 build (#15) writes the SHIFTED addresses** (0xF31A1264 /
+  0xF31C6D80 / 0xF31E016C) — the second AI was right; my "v3 keeps the ELF .bss
+  placement" is retracted.
+- **Consequence for f15_ref.bin:** its SetCustomData literal = 0xF31A10E4 = the
+  **r15 layout** → f15_ref is a dump of an r15-layout build, **not the v3 (#15) build**.
+  The session MDLog1_2026_1213_221958 therefore predates flash #15, and the trace
+  r16d_a.muxraw from that session is the **r15-build's trace**, not the v3's. All
+  statements in earlier rounds attributing 86 CMDs / the 521 / the DNL counts to
+  "#15" actually describe the **r15 build**; the v3 build's runtime state has never
+  been dumped.
+- Corrected registration picture: the **r15 build registered both variables**
+  (0x00EA0200 at the ELF VAs — the round-11 read was the r15 build, correctly
+  addressed); the **#17 build registered both** (0x00EA0200 at the +0x180 VAs). The
+  v3 build's registration = unmeasured.
+- The mode-0 table finding likewise re-attributed: **zero in the r15-build dump,
+  populated in the #17-build dump.** The assert/activation analysis of #17 is
+  unaffected. The same-event execution in the v3 (#15) build remains **UNMEASURED**.
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
