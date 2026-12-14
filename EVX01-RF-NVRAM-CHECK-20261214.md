@@ -462,6 +462,111 @@ explanation.
   populated in the #17-build dump.** The assert/activation analysis of #17 is
   unaffected. The same-event execution in the v3 (#15) build remains **UNMEASURED**.
 
+### Fourteenth round — the 3-hour offline mission (phases 1–5, read-only)
+
+**Phase 1 — file/run identity (COMPLETE).**
+Device dump inventory (all full-size EE dumps):
+| dump | size | session | build (ROM-verified) |
+|---|---|---|---|
+| MDLog1_2026_1213_211030/211300.bin | 94,226,959 | Dec 13 21:1x | r15-family |
+| MDLog1_2026_1213_221938.bin (= f15_ref) | 94,226,959 | Dec 13 22:21 | **r15** (the second AI's ROM match; all 7,669,528 ROM bytes = the r15 IMG) |
+| MDLog1_2026_1213_013124/013630.bin | 93.8 MB | Dec 13 01:3x | r14-era |
+| MDLog1_2026_1214_011203.bin (= f17_ee_big) | 92,842,262 | Dec 14 01:12 | **#17 (v4)** — the +0x130 mapping, the shifted .bss, the populated mode-0 table |
+| 011220/011237/011254/011405/011422/011641/011659/011756/011813/012054 | 92.5–94.2 MB | Dec 14 01:1x–01:22 | **#17-era** (the crash-loop sessions) |
+| MDLog1_2026_1214_024649.bin | 94,226,959 | Dec 14 02:48 | r15-family (the post-restore) |
+| The #16-era sessions (0039xx–0101xx) | only 8.7 MB partials | — | no full dump |
+**Result: NO artifact with the v3 (flash-#15, md5 5ab31b75…) ROM exists in the
+accessible set. The v3 build's runtime state = UNMEASURED — there is nothing to
+correct: no conclusion was ever drawn from a real v3 dump.**
+- **r16d_a.muxraw attribution: RESOLVED = the r15-build trace.** Its session
+  (MDLog1_2026_1213_221958) contains 221938.bin whose ROM = r15 (the verified
+  base 0x13B71FC, the literal 0xF31A10E4). One session = one build. The earlier
+  "r16d_a = the #15 capture" attribution is RETRACTED; the 86-CMD/521/DNL data =
+  the r15 build. The v3's DIAG silence = therefore never observed either (the
+  uncovered-returns analysis stands as the source-level explanation only).
+
+**Phase 2 — the RF path difference (the table; the witness types marked).**
+| item | r15 build | #17 build | witness type |
+|---|---|---|---|
+| LTE_MIPI_ENABLE @0xF278033A | 1 | 1 | snapshot, both |
+| EphyRFDramAddr | 0x00EA0200 @0xF31A10E4 | 0x00EA0200 @0xF31A1264 (+0x180 placement) | snapshot, both |
+| rfDramStartAddr | 0x00EA0200 @0xF31C6C00 | 0x00EA0200 @0xF31C6D80 | snapshot, both |
+| mode-0 table | POPULATED @0xF31DFFEC (300 B = identical to #17's) | POPULATED @0xF31E016C | snapshot, both |
+| selector | constant 1 in the code | constant 1 + [sp+172]=1 | code (both) + the #17 frame |
+| event range 2..5 | in EL31_000 (the identical config) | same + the walk executed | snapshot + the #17 frame |
+| the record-4 walk | no execution-moment witness | r5 → the rec4 type field; the assert | the #17 frame only |
+- The path addresses per build = matched via the placement-independent signatures;
+  the logic = identical (the round-5 mnemonics). **The v3 build = UNMEASURED (no dump).**
+
+**Phase 3 — the calibration pair (COMPLETE, the verdict = the data defect).**
+EL31_000 (300+2 B, the LID 0x119) and EL52_001 (2,400+2 B, the LID 0x151): the
+Band-1 event row demands 2..5; EL52_001 records 2–3 populated, **4–5 zero on disk**;
+the RAM copies faithful. The direct assert cause = clear (the walk into the zero-type
+record). What is still missing for the between-build explanation = the runtime
+selector/activation state of the r15 build (no artifact). A healthy same-variant
+reference pair is still required for the calibration-validity verdict — not present
+in the accessible files (this device = the same DB everywhere).
+
+**Phase 4 — the main SIM issue (the re-attribution).**
+The b0 87 00 09 divergence analysis (the first 42 APDUs identical; the divergence
+at the EF_IMSI read; r15 skipping b0 86/b0 92 and re-selecting) belongs to the
+**r15-build trace (r16d_a)** — now correctly attributed. The evidence distinguishes
+as far as: the response data after b0 87 00 09 = corrupted or invalid in a way that
+makes the driver skip b0 86/b0 92 and re-select — receive-corruption vs the driver's
+post-receive decision remains undistinguished without the response-byte metadata
+(the DIAG instrument never emitted; the raw-payload logging needs the dummy-USIM run
+per the campaign law). The DIAG silence cause = left open (the trace = not
+DIAG-attributable).
+
+**Phase 5 — the closing summary.**
+- **The last verified common point:** the calibration pair (EL31_000 + the first
+  432 B of EL52_001) bit-identical in both dumps; the mode-0 tables populated and
+  mutually identical (at each build's own placement); the registration completed in
+  both; the assert-path logic identical across all four builds.
+- **The first provable difference:** only the #17 run activated the Band-1 RX event
+  and walked range 2..5 into the zero-type record 4 (the r5 witness + the assert at
+  ephy_rf_error_check.c:85). The r15 build shows no walk witness; whether it
+  activated the event = UNCONFIRMED (no execution-moment artifact).
+- **The concrete next step:** obtain a runtime witness for the r15-build (or any
+  non-#17 build) at the walk-chain entry — either instrument the chain entry
+  (a new flash, needing the user's separate approval) or capture a full EE dump
+  during an RX-active window on a build whose ROM identity is registered first.
+  For the calibration verdict: pull the healthy same-variant pair from a working
+  device (the user action).
+
+### The appendix — the changed previous results (the provenance correction)
+1. "r16d_a = the #15 capture" → RETRACTED: it is the r15-build trace (the session's
+   ROM = r15-verified).
+2. "86 CMDs / the 521 / the DNL counts of #15" → re-attributed to the **r15 build**.
+3. "the #15 build registered at the ELF VAs" → re-attributed to the r15 build; the
+   #17 registered at +0x180.
+4. "the mode-0 table zero in #15" → re-attributed: zero was read at the #17's
+   address in the r15 dump; at the r15's own address (0xF31DFFEC) the table is
+   POPULATED. The table state is NOT a between-build difference.
+5. "the chain never executed in #15" → corrected to the snapshot-exact statement and
+   now superseded by the round-8-13 chain (the table built in both; the walk = the
+   open question).
+6. The DIAG silence = never observed on the v3 build (no v3 trace exists); it was
+   the r15 build's silence (no DIAG code at all). The source-level uncovered-returns
+   explanation for the v3 stands untested.
+7. The f15_ref.bin identity = the r15-build runtime reference (NOT the v3/#15
+   reference) — the name "f15_ref" is misleading; retained for continuity.
+
+### The key artifact hashes
+- f15_ref.bin (221938.bin): the r15-build runtime reference — the ROM = r15 (the
+  second AI's verification), the base = 0x13B71FC.
+- f17_ee_big.bin (011203.bin): the #17 runtime — the base = 0x13B732C (+0x130).
+- EL31_000: 302 B; EL52_001: 2,402 B, md5 `26a65219c27ea93405904715aa91ee1e`.
+- The v3 flash IMG: md5 `5ab31b754d63c1d0d1eaa630995e7afe` — no runtime dump matches
+  its ROM in the accessible set.
+
+### Decisions reserved for the user's return
+1. Approve/reject instrumenting the walk-chain entry (the flash) to obtain the
+   selector/row-index witnesses on a non-#17 build.
+2. Provide or arrange the healthy same-variant EL31_000/EL52_001 reference pair.
+3. The GitHub token for the pending push (the evidence chain 7827435…a5a1016 +
+   418a786/88c3ee1/e65fe65/4e7d396/4bf5759/f16abc1/9896c3f + this commit).
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
