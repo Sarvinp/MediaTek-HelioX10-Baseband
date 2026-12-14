@@ -367,6 +367,25 @@ explanation.
   to dump-time within a run (supported by #17's pre-SIM crash preserving it; no clearing
   mechanism is known in the analyzed code).
 
+### Ninth round — result corrected + the chain-entry gate checked
+- **Result framing corrected:** not "the chain never executed" but the evidence-exact
+  statement: **"the mode-0 table at 0xF31E016C is zero in the #15 snapshot."**
+- **`LTE_MIPI_ENABLE` @0xF278033A read with each dump's verified mapping:**
+  **= 1 in BOTH #15 and #17** (bytes identical: `1a00 0100 0100 0500`). This is the
+  gate checked before `mipi_subfreq_pre_scan` and `mipi_dram_data_composite`.
+- Consequence: the chain-entry gate was OPEN in both runs, the gate code and the
+  selector constant are identical, and the config is identical — yet the mode-0 table
+  is zero in #15 and populated in #17. **The remaining unknown has moved upstream of
+  `mipi_dram_data_composite`**: whichever caller/gate decides whether the composite
+  (and the table build) runs at all.
+- Witness-type disclosure: every #15-side datum here is a **snapshot** witness
+  (crash-time state). No execution-moment witness exists for #15 in this chain (no
+  frame, no trace marker). The #17-side r5/[sp+172] witnesses are execution-moment
+  (the assert frame).
+- Formal state of the same-event execution in #15: **UNCONFIRMED** — narrowed to
+  "the composite/table-build stage did not run (or its output was not persisted),
+  with an open upstream gate above `mipi_dram_data_composite`."
+
 ## Session events this thread (flashes #16/#17, DIAG absence)
 - r16-diag v3b (extra coverage: SIM_DIAG_DUMP on the two uncovered returns in SIM_CMD
   (@3301 `#ifdef NoT0CTRL` guard and @4069 `is_err` exit), `sim_last_int_g` recorded in
