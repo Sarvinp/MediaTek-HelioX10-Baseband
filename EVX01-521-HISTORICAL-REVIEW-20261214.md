@@ -55,10 +55,63 @@ usim_initialization, msg_send, KSATSIM, watermark, B0 87 — across the local re
   The only addition: the r11 history strengthens the W2 priority (the flood's
   per-exchange evidence is the r11 chain's missing link).
 
-## The unverified remainder
+## The second workspace: `D:\HTC-Modem\htc-modem\htc-modem` (the r24x-lineage campaign)
 
-- The flood→corruption link (the r11 chain's middle arrows) = correlated, not
-  byte-proven.
-- The watermark/ghost-frame hypothesis = unconfirmed.
-- The corruption's physical origin (the clock/baud vs another source) = open —
-  the same gap the Round-21 W1/W2 target.
+Searched with the same anchors (237 matches / 29 files). The decisive artifact:
+
+### `phase-344-simtask-fatal-rca/REPORT.md` (2026-11-10) — the DEEPER 521 RCA
+
+- **The full type(6)/521 frame decoded, byte-cited:** the `SYSTEM_FATAL_ERROR`
+  vector slot @0x517394 → `stack_system_error` @0x37C99D (the kernel); the kernel
+  raised **system_error = 3** (the tbb case-3); the graceful MD restart
+  (`ex_reboot`) was **DECLINED** (nonzero return, an HISR pending); the escalation
+  path named the current task "SIM" → `movw r0,#0x209` @0x37CA2E →
+  `fatal_error_handler(521, "SIM")` → the printed type(6) frame.
+- **code2 = 0x4DFFD9 = the PC at the raise = INSIDE
+  `usim_authenticate_req_handler`** (@0x4DFD89, the AUTH response-buffer parse,
+  reached AFTER the card-exist check returned the card-present path) — i.e. the
+  r246 life died **mid-USIM-AUTH processing**.
+- **The r246 life = the furthest SIM progress in the whole project history:** the
+  real card was read — the USIM type, the ICCID (redacted here per the campaign
+  law; see the source file for it), and the baseband capability property populated
+  for the first time ever — the fatal hit 0.03 s later.
+- **The tested fixes in that lineage:** the r244 :387-nop, the r245 :529-adjacent
+  walk, the r246 :529 return-0 retarget — all verified live; the assert family was
+  EXHAUSTED and silenced (zero :529/:387 frames all boot) — **and the life STILL
+  died on the kernel-class 521.** The tolerance patch-stack route was FORMALLY
+  declared DEAD (the dispatch's own STOP rule).
+- **The ranked root-cause line from that campaign:** R1 = **populate the zeroed CW
+  tables** (`LTE_MIPI_INITIAL_CW` @0xF279AED0 / `LTE_MIPI_SLEEP_CW` @0xF2794480 /
+  `LTE_MIPI_ASM_ISOLATION_DATA` @0xF27A8380 — the (w0=0, type=0) zero rows);
+  R2 = the MD EX-log capture (the discriminator); R3 = a contingent SIM/AUTH defect.
+- The residual unknowns banked there: U-344-1 (the exact raiser of system_error 3 —
+  the closed kernel segment), U-344-2 (whether the restart request was downstream
+  of the zero-CW RF state or independent).
+
+### The cross-campaign convergence
+
+- The 521's raise mechanism = the SAME in both workspaces (the kernel
+  `stack_system_error` → 521 "SIM"); the detection point VARIES by life (the AUTH
+  parse in r246; the PMCE allocation in the current r15) — consistent with the
+  ~247-validation-site class.
+- **The parallel campaign's R1 (the zeroed CW/MIPI table rows) and the current
+  campaign's EL52_001 records 4–5 zero / EL31_000 event-range inconsistency = the
+  SAME data-class root-cause family**, found independently by two campaigns on the
+  same device. The current campaign's reference-pair hunt (Round 15-17) is the
+  continuation of that line.
+- The parallel campaign's R2 (the EX-log capture to name the raiser) = the same
+  class of probe as the current Round 21's W2/W3 witnesses.
+
+## The corrected conclusions (final, both workspaces)
+
+1. **Was 521 solved? NO — in either workspace.** Four fix/patch families were
+   flashed across the two campaigns (the reporter-nop r11; the stack sizes
+   r13/r14/r15; the zero-CW tolerance stack r244/r245/r246) — none stopped the 521.
+2. **What the combined evidence establishes:** the raise mechanism (the kernel
+   guard, both campaigns), the trigger class (the SIM-task context corruption /
+   the system_error-3 escalation), and the deepest progress point (the r246
+   mid-AUTH with the card fully read). **The origin of the corruption/state that
+   trips the guard = the open root — with the zeroed MIPI/RF calibration data as
+   the leading, twice-found suspect (the parallel R1 + the current EL52_001).**
+3. **SIM READY:** never reached on any custom build in either campaign; only the
+   stock fingerprint reached READY.
