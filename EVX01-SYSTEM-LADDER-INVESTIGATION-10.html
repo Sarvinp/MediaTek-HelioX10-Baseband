@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>EVX01 System Ladder — Investigation 10/10</title>
+<style>
+:root{--g:#2e7d32;--r:#c62828;--a:#ef6c00;--b:#1565c0;--gy:#757575;--fg:#212121;--bd:#bdbdbd;--bg:#fafafa;--card:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:14px/1.45 system-ui,Segoe UI,sans-serif;color:var(--fg);background:var(--bg);padding:16px;max-width:1180px}
+h1{font-size:20px;margin-bottom:4px}h2{font-size:15px;margin:18px 0 8px}
+.sub{color:var(--gy);font-size:12px;margin-bottom:12px}
+.revbtn{display:inline-block;border:1px solid var(--bd);background:var(--card);border-radius:14px;padding:5px 11px;margin:2px;cursor:pointer;font-size:12px}
+.revbtn.on{background:#1565c0;color:#fff;border-color:#1565c0}
+table{border-collapse:collapse;width:100%;background:var(--card);font-size:12px}
+th,td{border:1px solid var(--bd);padding:4px 7px;text-align:left;vertical-align:top}
+th{background:#e8eaf0}
+.ladder{display:grid;grid-template-columns:190px repeat(2,1fr);gap:0;margin-top:8px}
+.layer{border:1px solid var(--bd);padding:6px 8px;font-size:12px;background:var(--card)}
+.layer.h{background:#eceff1;font-weight:600}
+.cell{border:1px solid var(--bd);padding:5px 7px;font-size:11px;min-height:34px}
+.sG{background:#c8e6c9}.sR{background:#ffcdd2}.sA{background:#ffe0b2}.sB{background:#bbdefb}.sY{background:#e0e0e0}
+.tag{font-size:9px;padding:1px 4px;border-radius:3px;color:#fff;vertical-align:1px}
+.tG{background:var(--g)}.tR{background:var(--r)}.tA{background:var(--a)}.tB{background:var(--b)}.tY{background:var(--gy)}
+details{margin:6px 0;background:var(--card);border:1px solid var(--bd);padding:6px 9px}
+summary{cursor:pointer;font-weight:600;font-size:12.5px}
+.legend{font-size:11px;margin:8px 0}.legend span{margin-right:14px}
+.timeline{border-left:3px solid var(--bd);margin:8px 0 8px 8px;padding-left:12px;font-size:12px}
+.tl{margin:4px 0}.tl b{font-size:11.5px}.tl .d{color:var(--gy);font-size:11px}
+.chk{list-style:none}.chk li{margin:3px 0;font-size:12.5px}
+.pri td{font-size:11.5px}
+@media print{body{padding:0}details{display:block}summary{display:none}.revbtn{display:none}}
+</style></head><body>
+<h1>EVX01 System Ladder — Investigation 10/10</h1>
+<div class="sub">HTC One M9e (himaruhl) · MT6795 · MOLY.LR9.W1423.MD.LWTG.MP · offline, self-contained · sanitized evidence only</div>
+
+<div id="revsel"></div>
+<div class="legend">
+<b>Legend:</b>
+<span class="tag tG">GREEN verified success</span>
+<span class="tag tR">RED observed failure</span>
+<span class="tag tA">AMBER unresolved</span>
+<span class="tag tB">BLUE investigation complete</span>
+<span class="tag tY">GRAY untested/unavailable</span>
+</div>
+
+<h2>Functional ladder — <span id="rvname">Stock #13</span></h2>
+<div class="ladder" id="ladder"></div>
+
+<h2>Historical timeline</h2>
+<div class="timeline" id="tl"></div>
+
+<h2>Configuration comparison (selected anchors)</h2>
+<details open><summary>EL31 / EL52 embedded versions + key objects</summary>
+<table><tr><th>Artifact</th><th>EL31</th><th>EL52</th><th>Version set</th><th>Band-1 short 288B×2</th><th>Notes</th></tr>
+<tr><td>Stock</td><td>000</td><td>003</td><td>its own mixed (36 vs r253)</td><td>absent</td><td>480B primary present</td></tr>
+<tr><td>r211a</td><td>000</td><td>001</td><td>= r253/EVX01/r15 (181/0)</td><td>present</td><td>the ePHY 105/135 era</td></tr>
+<tr><td>r240</td><td>003</td><td>003</td><td>+114 substitutions vs r253</td><td>present</td><td>the E1–E7 changes</td></tr>
+<tr><td>r253</td><td>000</td><td>001</td><td>= r211a</td><td>present</td><td>HIAU/HIMAR_UHL build; :135×3 persists</td></tr>
+<tr><td>EVX01 / r15</td><td>000</td><td>001</td><td>= r211a</td><td>present</td><td>LCSH6795_LWT_L/LWG; the 184-B helper</td></tr></table></details>
+<details><summary>The seven genuine RF content changes (the phase-324 E1–E7; non-curative)</summary>
+<table><tr><th>Object</th><th>Change class</th><th>Documented source</th></tr>
+<tr><td>Band5 TX DATA</td><td>13-row garbage → clean 9-row</td><td>the prehtc byte-copy</td></tr>
+<tr><td>Band5 TX EVENT</td><td>illegal rows → template+stop</td><td>the stock template</td></tr>
+<tr><td>Band17 RX DATA</td><td>NULL rows → 11-row body</td><td>the r179pre copy</td></tr>
+<tr><td>Band17 RX EVENT</td><td>ANT{8,11}→{8,9}+stop</td><td>the ANT trim</td></tr>
+<tr><td>Band3/5/8 RX EVENT</td><td>ANT{8,11}→{8,8}+stop</td><td>the only evidence-grounded trim</td></tr></table></details>
+
+<h2>Remaining investigation priorities</h2>
+<table class="pri"><tr><th>Rank</th><th>Question</th><th>Offline?</th><th>Owner needed?</th></tr>
+<tr><td>P0</td><td>Authenticated packaging / signing route</td><td>no</td><td>YES</td></tr>
+<tr><td>P0</td><td>Re-entry fix + device validation</td><td>build+flash auth</td><td>no</td></tr>
+<tr><td>P1</td><td>The #13 record-state prerequisite</td><td>partly (U-355-2 archive)</td><td>possibly</td></tr>
+<tr><td>P1</td><td>The December EL52 writer / full identity</td><td>partly</td><td>no</td></tr>
+<tr><td>P2</td><td>Profile-selection inconsistency (EVENT 0–8 vs 0–3)</td><td>yes</td><td>no</td></tr>
+<tr><td>P3</td><td>Speculative RF substitutions</td><td>—</td><td>rejected</td></tr></table>
+
+<h2>Release acceptance checklist</h2>
+<ul class="chk" id="chk"></ul>
+
+<script>
+const REV={
+"Stock #13":["The factory image + the paired DB; the campaign control. READY and registered.","green"],
+"Original EVX01":["The LCSH Dec-3 build; the first trial died at the ePHY check c:85 @ ~38.5 s, pre-SIM.","red"],
+"r234 / r236":["The HIAU Nov-9 builds (156-B vs 184-B helper). Soaked: the starved-context class; the ctx-gate unsatisfiable at boot (the class-3 residual).","red"],
+"r240 / r253":["The feeder-fix and AUTO_RECOVER-revert builds. r253 = STABLE-NO-REGRESS: the :135 feed persists, SIM NOT_READY.","red"],
+"r15":["The deployed research state. The 521 storm; the six-frame re-entry reconstruction (fill_ticks=55, fired=1).","red"]};
+const LAYERS=[
+["Android Telephony Framework",["G","R","R","R","R"],["The SIM state surfaced (RILD completes)"],["NOT_READY; RILD never completes"]],
+["Radio Interface Layer",["G","R","R","R","R"],["RILD up; registration reported"],["RILD never completes; restarts"]],
+["AP ↔ modem communication (CCCI)",["G","R","A","A","A"],["channel bring-up, ttyC2 alive"],["HS1/HS2 handshake-era issues (r24x)"]],
+["Modem initialization",["G","R","R","R","R"],["boot to main; task framework up"],["ePHY fatal pre-SIM; type-4/6 walls"]],
+["NVRAM / configuration loading",["G","R","R","R","A"],["its own records; READY path"],["fsd served the stale cache; the DB bypassed; the regen asserts"]],
+["RF / ePHY initialization",["G","R","R","R","R"],["the walk passes"],["the :135/:85 family; the feed invariance"]],
+["SIM initialization",["G","R","R","R","R"],["the stock chain completes"],["starved ctx (r234); the gate (r236); the re-entry (r15)"]],
+["SIM READY indication",["G","R","R","R","R"],["READY","never reached"]],
+["Network registration",["G","R","R","R","R"],["registered","never reached"]],
+["Cellular service validation",["G","R","R","R","R"],["service observed","no service"]];
+const CLS={G:"sG",R:"sR",A:"sA",B:"sB",Y:"sY"},TAG={G:["tG","✓ success"],R:["tR","✗ failure"],A:["tA","? unresolved"],B:["tB","■ investigated"],Y:["tY","· untested"]};
+const I={0:"stock",1:"evx",2:"r234",3:"r240",4:"r15"};
+let cur=0;
+function sel(i){cur=i;document.getElementById("rvname").textContent=Object.keys(REV)[i];
+document.querySelectorAll(".revbtn").forEach((b,j)=>b.classList.toggle("on",j===i));draw();}
+function draw(){let h='<div class="layer h">Layer</div><div class="layer h">'+Object.keys(REV)[cur]+' — '+REV[Object.keys(REV)[cur]][0]+'</div><div class="layer h">Evidence note</div>';
+for(const L of LAYERS){h+='<div class="layer">'+L[0]+'</div>';const st=L[1][cur];h+='<div class="cell '+CLS[st]+'"><span class="tag '+TAG[st][0]+'">'+TAG[st][1]+'</span></div>';
+const note=(L[2+ (cur===0?0:1)]||"") ;h+='<div class="cell">'+(cur===0?L[2]:L[3])+'</div>';}
+document.getElementById("ladder").innerHTML=h;}
+Object.keys(REV).forEach((k,i)=>{const b=document.createElement("span");b.className="revbtn";b.textContent=k;b.onclick=()=>sel(i);document.getElementById("revsel").appendChild(b);});
+document.getElementById("tl").innerHTML=[
+["2026-11-03","r211a/b flashed — the ePHY assert era begins (the RF failure predates the SIM defect)"],
+["2026-11-08","r219b: the type-4 structural wall; the last pre-source-build deployed line"],
+["2026-11-09 18:15","r234 built (the 156-B helper, the two-tick window)"],
+["2026-11-09 20:21","r236 built (the 184-B helper, r236_fired — the re-entry structure)"],
+["2026-11-09 21:0x","r240 (the E1–E7 feeder fix)"],
+["2026-11-10","r246: the first USIM-AUTH reach + the first 521; the tolerance route stopped"],
+["2026-11-10 20:06","r251 + the quarantine (.gone251); the EL-cache hit named"],
+["2026-11-11","the phase-356 stock regen (the regen asserts ≠ the #13 success); r253 STABLE-NO-REGRESS"],
+["2026-11-23","the HIAU rebuild (distinct identity)"],
+["2026-12-03 17:20","the EVX01 LCSH build"],
+["2026-12-11","the EVX01 first trial (the ePHY c:85) → the r15 era (the 521 storm)"],
+["2026-12-14/15","the December reconciliation: EL52 = the short pattern (26a65219); Investigations 1–10"]]
+.map(x=>'<div class="tl"><b>'+x[0]+'</b> — '+x[1]+'</div>').join("");
+document.getElementById("chk").innerHTML=[
+["R","Mandatory custom functionality present"],
+["R","Normal modem initialization"],
+["R","Legitimate SIM READY"],
+["R","Network registration"],
+["R","One approved service check"],
+["R","Zero fatal 521 events"],
+["R","Zero ePHY fatal events"],
+["R","Zero restarts over the matched stock window"],
+["R","All security/validation checks active"]]
+.map(x=>'<li><span class="tag '+ (x[0]==="R"?"tR":"tG") +'">'+(x[0]==="R"?"NOT MET":"MET")+'</span> '+x[1]+'</li>').join("");
+sel(0);
+</script></body></html>
