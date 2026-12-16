@@ -1,0 +1,73 @@
+{
+  "checkpoint": "EVX01-WEEKLY-CHECKPOINT-20261216",
+  "date": "2026-12-16",
+  "current_best_candidate": "RF-restoration",
+  "frozen_identities": {
+    "rfrestoration_elf_sha256": "5e508a644ee76299cc4221e437aa40f4738071060b616ca7e4fb23b6c5832ae1",
+    "rfrestoration_mdbin_sha256": "ebdef60b03a4321f0f79722041d89c392e49fdbb8e45e6d7b888d06726ab2ddf",
+    "rfrestoration_map_sha256": "73c2f2b6936ab54c64482af9e0c2c1171fd881c40c60c667b8d0c19db1fc0266",
+    "simrestoration_elf_sha256": "38e3325da5bc041016ec1a228820283dc329a4819492ec2cee708dada84061a2",
+    "urx01_elf_sha256": "a136a9f4d40f3c9160b6aed36f2704f6bcb96ee4c3d185676232bfe4fa561627",
+    "paired_db_sha256": "230ac89d1dd2fd951348b50fddb7fa27dcafa25b8084e9893fc49ed3dbd5932d",
+    "evidence_package_sha256": "4c293c0615bdf05a9e4e1d0d649a7bcf7c0b527db6e8dab3fa549b77d3ef0a1c"
+  },
+  "server_trees": {
+    "rfrestoration": "/root/moly-rfrestore-20261216",
+    "simrestoration": "/root/moly-simrestore-20261216",
+    "urx01_reference": "/root/moly-umts-rx-VQQrgpDE",
+    "v24_reference_local": "D:/HTC-Modem/htc-modem/htc-modem/MediaTek-HelioX10-Baseband/(FDD)MT6795.MOLY.LR9.W1423.MD.LWTG.MP.V24"
+  },
+  "source_changes_rfrestoration": [
+    "libephy.a replaced with V24 original (MD5 0d25ddb1c417e0731e25eb5f630a2be8)"
+  ],
+  "source_changes_simrestoration": [
+    "custom/driver/drv/misc_drv/_Default_BB/MT6795/custom_sim_driver.c: R73 hook block removed",
+    "custom/modem/common/ps/customer_at_command.c: L150-152 + L277-296 retention blocks removed",
+    "custom/modem/common/ps/custom_imsi_thunk.c excluded (renamed .excluded-simrestore)"
+  ],
+  "build_recipe": {
+    "command": "perl make.sh new",
+    "env": "PERL5LIB=.:<tree>/tools/perl",
+    "stale_object_hazard": "purge build/**/libcustom.a before rebuild",
+    "second_source_copy_hazard": "_Default_BB/MT6795/custom_sim_driver.c is the compiled one (not MT6795_HIAU/DEFAULT)"
+  },
+  "verified_corrections": [
+    "Two ePHY MIPI/TPC validators restored to original V24 bodies (heads 2de9f843/0b4630b5)",
+    "Experimental SIM-helper symbols fully absent",
+    "Ordinary SIM initialization chain linked",
+    "8 URX01 UMTS RX payloads preserved",
+    "link errors zero; MDBIN delta = 8 exec + 2 timestamp bytes"
+  ],
+  "unresolved_uncertainties": [
+    "Restored validators' behavior on the tree's MIPI data (may trip :85-class or pass) — device-gated",
+    "CGREG/CAPL custom-table interception — undetermined from static evidence",
+    "9 codec placeholder archives — voice-service risk class",
+    "LTE 12/13 active-row + 5 RAM destinations — untested compatibility",
+    "RF product-config documentation — owner"
+  ],
+  "external_dependencies": [
+    "Approved firmware signing route (platform owner) — THE release blocker",
+    "Product-config/schema documentation (owner)"
+  ],
+  "handset_state": {
+    "image": "r15 (b7c813b3864513b2e486a139a5665e82)",
+    "sim": "NOT_READY",
+    "boot": "md1:4/3/3",
+    "note": "research state; unchanged; no device operation performed"
+  },
+  "next_authorized_action": "Platform-owner signing-position request (the single yes/no); optionally the offline CGREG dispatch-order determination from the closed-lib disassembly",
+  "do_not_repeat": [
+    "The archive census (134 items — complete)",
+    "The placeholder/provenance audits (resolved)",
+    "Any build without new authorization",
+    "Any management report before the next cycle milestone"
+  ],
+  "device_qualification_prerequisites": {
+    "approved_authentication": false,
+    "supported_target_config_documented": false,
+    "original_validation_operational": true,
+    "artifact_identity_verified": true,
+    "rollback_procedure": "pinned (r15+stock+DB trio)",
+    "device_authorization": false
+  }
+}
