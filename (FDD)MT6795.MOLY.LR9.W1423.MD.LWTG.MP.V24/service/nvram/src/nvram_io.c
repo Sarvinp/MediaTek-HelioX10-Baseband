@@ -1208,7 +1208,38 @@ nvram_errno_enum nvram_read_data_item
 
 	        if (status != NVRAM_IO_ERRNO_OK)
 	        {
-	            EXT_ASSERT(KAL_FALSE, DISPLAY_ERROR(status), NVRAM_LOC_RESTORE_SUCCESS_READ_FAIL, ldi->LID);
+	        #ifdef __SIM_ME_LOCK__
+	            /* himaruhl r218: r217b verdict = type(4) data abort @0x70038F60 (INTSRAM_CODE
+	             * memset family) with IMPORTNT never materializing => write-back class abort,
+		     * and tree SML default structurally foreign to closed SMU (magic_head=0x0F0F0F00
+		     * filler, size 204). Keep reset MEMORY-ONLY: zero-fill caller buffer, NEVER
+		     * write CCCI-FS (closed sml_give rebuilds fresh context in RAM). */
+	            if (ldi->LID == NVRAM_EF_SML_LID)
+	            {
+	                /* himaruhl r219: fill caller buffer with the VALID tree default
+	                 * (NVRAM_SECUPACK_DEFAULT: 0xCC head + 0x26598088 tail @0xC8) instead of
+	                 * zeros - closed sml_give validates magic_head/tail on the in-memory
+	                 * context (r218 zero-fill verdict: same type(4) abort => invalid-context
+	                 * class). Still MEMORY-ONLY: no CCCI-FS write-back. */
+	                kal_uint32 sml_i;
+	                kal_uint8 *sml_p;
+	                const kal_uint8 *def_p = (const kal_uint8 *)ldi->default_value;
+	                for (sml_i = 0; sml_i < rec_amount; sml_i++)
+	                {
+	                    for (sml_p = buffer + (sml_i * ldi->size);
+	                         sml_p < buffer + ((sml_i + 1) * ldi->size);
+	                         sml_p++)
+	                    {
+	                        *sml_p = (def_p != 0) ? def_p[(kal_uint8 *)sml_p - buffer] : 0;
+	                    }
+	                }
+	                status = NVRAM_IO_ERRNO_INIT;
+	            }
+	            else
+	        #endif
+	            {
+	                EXT_ASSERT(KAL_FALSE, DISPLAY_ERROR(status), NVRAM_LOC_RESTORE_SUCCESS_READ_FAIL, ldi->LID);
+	            }
 	        }
         }	
 #endif

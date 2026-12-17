@@ -109,12 +109,12 @@ UMTS_MIPI_RX_EVENT_UMTSBandNone[UL1_MIPI_RX_EVENT_NUM] =
 
 UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand1[UL1_MIPI_RX_EVENT_NUM] = 
 {
-   { MIPI_ASM,  { 0    , 1    }, MIPI_TRX_ON,  260     },
-   { MIPI_PA,   { 2    , 3    }, MIPI_TRX_ON,  312     },
-   { MIPI_ANT,  { 4    , 7    }, MIPI_TRX_ON,  520     },
-   { MIPI_ASM,  { 8    , 9    }, MIPI_TRX_OFF, 130     },
-   { MIPI_PA,   { 10   , 11   }, MIPI_TRX_OFF, 520     },
-   { MIPI_ANT,  { 12   , 12   }, MIPI_TRX_OFF, 390     },
+   { MIPI_ASM, { 0, 1 }, MIPI_TRX_ON, 768 },
+   { MIPI_ANT, { 2, 5 }, MIPI_TRX_ON, 576 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
@@ -138,12 +138,12 @@ UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand1[UL1_MIPI_RX_EVENT_NUM] =
 
 UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand2[UL1_MIPI_RX_EVENT_NUM] = 
 {
-   { MIPI_ASM,  { 0    , 1    }, MIPI_TRX_ON,  260     },
-   { MIPI_PA,   { 2    , 3    }, MIPI_TRX_ON,  312     },
-   { MIPI_ANT,  { 4    , 7    }, MIPI_TRX_ON,  520     },
-   { MIPI_ASM,  { 8    , 9    }, MIPI_TRX_OFF, 130     },
-   { MIPI_PA,   { 10   , 11   }, MIPI_TRX_OFF, 520     },
-   { MIPI_ANT,  { 12   , 12   }, MIPI_TRX_OFF, 390     },
+   { MIPI_ASM, { 0, 1 }, MIPI_TRX_ON, 768 },
+   { MIPI_ANT, { 2, 5 }, MIPI_TRX_ON, 576 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
@@ -226,12 +226,12 @@ UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand4[UL1_MIPI_RX_EVENT_NUM] =
 
 UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand5[UL1_MIPI_RX_EVENT_NUM] = 
 {
-   { MIPI_ASM,  { 0    , 1    }, MIPI_TRX_ON,  260     },
-   { MIPI_PA,   { 2    , 3    }, MIPI_TRX_ON,  312     },
-   { MIPI_ANT,  { 4    , 7    }, MIPI_TRX_ON,  520     },
-   { MIPI_ASM,  { 8    , 9    }, MIPI_TRX_OFF, 130     },
-   { MIPI_PA,   { 10   , 11   }, MIPI_TRX_OFF, 520     },
-   { MIPI_ANT,  { 12   , 12   }, MIPI_TRX_OFF, 390     },
+   { MIPI_ASM, { 0, 1 }, MIPI_TRX_ON, 768 },
+   { MIPI_ANT, { 2, 5 }, MIPI_TRX_ON, 576 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
@@ -254,12 +254,12 @@ UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand5[UL1_MIPI_RX_EVENT_NUM] =
 
 UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand8[UL1_MIPI_RX_EVENT_NUM] = 
 {
-   { MIPI_ASM,  { 0    , 1    }, MIPI_TRX_ON,  260     },
-   { MIPI_PA,   { 2    , 3    }, MIPI_TRX_ON,  312     },
-   { MIPI_ANT,  { 4    , 7    }, MIPI_TRX_ON,  520     },
-   { MIPI_ASM,  { 8    , 9    }, MIPI_TRX_OFF, 130     },
-   { MIPI_PA,   { 10   , 11   }, MIPI_TRX_OFF, 520     },
-   { MIPI_ANT,  { 12   , 12   }, MIPI_TRX_OFF, 390     },
+   { MIPI_ASM, { 0, 1 }, MIPI_TRX_ON, 768 },
+   { MIPI_ANT, { 2, 5 }, MIPI_TRX_ON, 576 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
+   { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
@@ -280,10 +280,10 @@ UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand8[UL1_MIPI_RX_EVENT_NUM] =
    { MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
 };
 
-UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand6[] = {{0}};
-UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand9[] = {{0}};
-UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand11[] = {{0}};
-UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand19[] = {{0}};
+UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand6[] = { { MIPI_ASM, { 0, 1 }, MIPI_TRX_ON, 260 }, { MIPI_PA, { 2, 3 }, MIPI_TRX_ON, 312 }, { MIPI_ANT, { 4, 7 }, MIPI_TRX_ON, 520 }, { MIPI_ASM, { 8, 9 }, MIPI_TRX_OFF, 130 }, { MIPI_PA, { 10, 11 }, MIPI_TRX_OFF, 520 }, { MIPI_ANT, { 12, 12 }, MIPI_TRX_OFF, 390 }, { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 } };
+UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand9[] = { { MIPI_ASM, { 0, 1 }, MIPI_TRX_ON, 260 }, { MIPI_PA, { 2, 3 }, MIPI_TRX_ON, 312 }, { MIPI_ANT, { 4, 7 }, MIPI_TRX_ON, 520 }, { MIPI_ASM, { 8, 9 }, MIPI_TRX_OFF, 130 }, { MIPI_PA, { 10, 11 }, MIPI_TRX_OFF, 520 }, { MIPI_ANT, { 12, 12 }, MIPI_TRX_OFF, 390 }, { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 } };
+UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand11[] = { { MIPI_ASM, { 0, 1 }, MIPI_TRX_ON, 260 }, { MIPI_PA, { 2, 3 }, MIPI_TRX_ON, 312 }, { MIPI_ANT, { 4, 7 }, MIPI_TRX_ON, 520 }, { MIPI_ASM, { 8, 9 }, MIPI_TRX_OFF, 130 }, { MIPI_PA, { 10, 11 }, MIPI_TRX_OFF, 520 }, { MIPI_ANT, { 12, 12 }, MIPI_TRX_OFF, 390 }, { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 } };
+UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_RX_EVENT_UMTSBand19[] = { { MIPI_ASM, { 0, 1 }, MIPI_TRX_ON, 260 }, { MIPI_PA, { 2, 3 }, MIPI_TRX_ON, 312 }, { MIPI_ANT, { 4, 7 }, MIPI_TRX_ON, 520 }, { MIPI_ASM, { 8, 9 }, MIPI_TRX_OFF, 130 }, { MIPI_PA, { 10, 11 }, MIPI_TRX_OFF, 520 }, { MIPI_ANT, { 12, 12 }, MIPI_TRX_OFF, 390 }, { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 } };
 
 
 UL1_MIPI_EVENT_TABLE_T*  UMTS_MIPI_RX_EVENT_TABLE[] =
@@ -334,11 +334,11 @@ UL1_MIPI_DATA_SUBBAND_TABLE_T UMTS_MIPI_RX_DATA_UMTSBand1[UL1_MIPI_RX_DATA_NUM] 
 {
    //No.      elm type , port_sel      ,  data_seq  , user id,         { { sub 0 ,addr, data }},{ sub 1 ,addr, data }},{ sub 2 ,addr, data}}, { sub 3, addr, data  }}, { sub 4, addr data  } }},
    { /* 0  */ MIPI_ASM,  UL1_MIPI_PORT1,  REG_W     , MIPI_USID_ASM0, { { 21124 ,{0x1C, 0x38}}, { 21262 ,{0x1C, 0x38}}, { 21400 ,{0x1C, 0x38}}, { 21538  ,{0x1C, 0x38}}, { 21676 ,{0x1C, 0x38}}} },
-   { /* 1  */ MIPI_ASM,  UL1_MIPI_PORT1,  REG_W     , MIPI_USID_ASM0, { { 21124 ,{0x00, 0x0C}}, { 21262 ,{0x00, 0x0C}}, { 21400 ,{0x00, 0x0C}}, { 21538  ,{0x00, 0x0C}}, { 21676 ,{0x00, 0x0C}}} },
-   { /* 2  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0,{ { 21124 ,{0x0,  0x0}},  { 21262 ,{0x0,  0x0}},   { 21400 ,{0x0, 0x0}},   { 21538  ,{0x0, 0x0}},   { 21676 ,{0x0,  0x0}}} },
-   { /* 3  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0,{ { 21124 ,{0x0,  0x0}},  { 21262 ,{0x0,  0x0}},   { 21400 ,{0x0, 0x0}},   { 21538  ,{0x0, 0x0}},   { 21676 ,{0x0,  0x0}}} },
-   { /* 4  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0,{ { 21124 ,{0x0,  0x0}},  { 21262 ,{0x0,  0x0}},   { 21400 ,{0x0, 0x0}},   { 21538  ,{0x0, 0x0}},   { 21676 ,{0x0,  0x0}}} },
-   { /* 5  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0,{ { 21124 ,{0x0,  0x0}},  { 21262 ,{0x0,  0x0}},   { 21400 ,{0x0, 0x0}},   { 21538  ,{0x0, 0x0}},   { 21676 ,{0x0,  0x0}}} },
+   { /* 1 */ MIPI_ASM, UL1_MIPI_PORT1, REG_W, MIPI_USID_ASM0, { { 21124, { 0x00, 0x11 } }, { 21262, { 0x00, 0x11 } }, { 21400, { 0x00, 0x11 } }, { 21538, { 0x00, 0x11 } }, { 21676, { 0x00, 0x11 } } } },
+   { /* 2 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 21124, { 0x1C, 0x38 } }, { 21262, { 0x1C, 0x38 } }, { 21400, { 0x1C, 0x38 } }, { 21538, { 0x1C, 0x38 } }, { 21676, { 0x1C, 0x38 } } } },
+   { /* 3 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 21124, { 0x00, 0x00 } }, { 21262, { 0x00, 0x00 } }, { 21400, { 0x00, 0x00 } }, { 21538, { 0x00, 0x00 } }, { 21676, { 0x00, 0x00 } } } },
+   { /* 4 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 21124, { 0x01, 0x03 } }, { 21262, { 0x01, 0x03 } }, { 21400, { 0x01, 0x03 } }, { 21538, { 0x01, 0x03 } }, { 21676, { 0x01, 0x03 } } } },
+   { /* 5 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 21124, { 0x02, 0x00 } }, { 21262, { 0x02, 0x00 } }, { 21400, { 0x02, 0x00 } }, { 21538, { 0x02, 0x00 } }, { 21676, { 0x02, 0x00 } } } },
    { /* 6  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0,{ { 21124 ,{0x0,  0x0}},  { 21262 ,{0x0,  0x0}},   { 21400 ,{0x0, 0x0}},   { 21538  ,{0x0, 0x0}},   { 21676 ,{0x0,  0x0}}} },
    { /* 7  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0,{ { 21124 ,{0x0,  0x0}},  { 21262 ,{0x0,  0x0}},   { 21400 ,{0x0, 0x0}},   { 21538  ,{0x0, 0x0}},   { 21676 ,{0x0,  0x0}}} },
    { /* 8  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0,{ { 21124 ,{0x0,  0x0}},  { 21262 ,{0x0,  0x0}},   { 21400 ,{0x0, 0x0}},   { 21538  ,{0x0, 0x0}},   { 21676 ,{0x0,  0x0}}} },
@@ -368,11 +368,11 @@ UL1_MIPI_DATA_SUBBAND_TABLE_T UMTS_MIPI_RX_DATA_UMTSBand2[UL1_MIPI_RX_DATA_NUM] 
 {
    //No.      elm type , port_sel      ,  data_seq  , user id,         { { sub 0 ,addr, data }},{ sub 1 ,addr, data }},{ sub 2 ,addr, data}}, { sub 3, addr, data  }}, { sub 4, addr data  } }},
    { /* 0  */ MIPI_ASM,  UL1_MIPI_PORT1,  REG_W     , MIPI_USID_ASM0,  { { 19324 ,{0x1C, 0x38}}, { 19462 ,{0x1C, 0x38}}, { 19600 ,{0x1C, 0x38}}, { 19738  ,{0x1C, 0x38}}, { 19876 ,{0x1C, 0x38}}} },
-   { /* 1  */ MIPI_ASM,  UL1_MIPI_PORT1,  REG_W     , MIPI_USID_ASM0,  { { 19324 ,{0x00, 0x04}}, { 19462 ,{0x00, 0x04}}, { 19600 ,{0x00, 0x04}}, { 19738  ,{0x00, 0x04}}, { 19876 ,{0x00, 0x04}}} },
-   { /* 2  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 19324 ,{0x0, 0x0}},   { 19462 ,{0x0, 0x0}},   { 19600 ,{0x0, 0x0}},   { 19738  ,{0x0, 0x0}},   { 19876 ,{0x0,  0x0}} } },
-   { /* 3  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 19324 ,{0x0, 0x0}},   { 19462 ,{0x0, 0x0}},   { 19600 ,{0x0, 0x0}},   { 19738  ,{0x0, 0x0}},   { 19876 ,{0x0,  0x0}} } },
-   { /* 4  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 19324 ,{0x0, 0x0}},   { 19462 ,{0x0, 0x0}},   { 19600 ,{0x0, 0x0}},   { 19738  ,{0x0, 0x0}},   { 19876 ,{0x0,  0x0}} } },
-   { /* 5  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 19324 ,{0x0, 0x0}},   { 19462 ,{0x0, 0x0}},   { 19600 ,{0x0, 0x0}},   { 19738  ,{0x0, 0x0}},   { 19876 ,{0x0,  0x0}} } },
+   { /* 1 */ MIPI_ASM, UL1_MIPI_PORT1, REG_W, MIPI_USID_ASM0, { { 19324, { 0x00, 0x03 } }, { 19462, { 0x00, 0x03 } }, { 19600, { 0x00, 0x03 } }, { 19738, { 0x00, 0x03 } }, { 19876, { 0x00, 0x03 } } } },
+   { /* 2 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 19324, { 0x1C, 0x38 } }, { 19462, { 0x1C, 0x38 } }, { 19600, { 0x1C, 0x38 } }, { 19738, { 0x1C, 0x38 } }, { 19876, { 0x1C, 0x38 } } } },
+   { /* 3 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 19324, { 0x00, 0x00 } }, { 19462, { 0x00, 0x00 } }, { 19600, { 0x00, 0x00 } }, { 19738, { 0x00, 0x00 } }, { 19876, { 0x00, 0x00 } } } },
+   { /* 4 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 19324, { 0x01, 0x03 } }, { 19462, { 0x01, 0x03 } }, { 19600, { 0x01, 0x03 } }, { 19738, { 0x01, 0x03 } }, { 19876, { 0x01, 0x03 } } } },
+   { /* 5 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 19324, { 0x02, 0x00 } }, { 19462, { 0x02, 0x00 } }, { 19600, { 0x02, 0x00 } }, { 19738, { 0x02, 0x00 } }, { 19876, { 0x02, 0x00 } } } },
    { /* 6  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 19324 ,{0x0, 0x0}},   { 19462 ,{0x0, 0x0}},   { 19600 ,{0x0, 0x0}},   { 19738  ,{0x0, 0x0}},   { 19876 ,{0x0,  0x0}} } },
    { /* 7  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 19324 ,{0x0, 0x0}},   { 19462 ,{0x0, 0x0}},   { 19600 ,{0x0, 0x0}},   { 19738  ,{0x0, 0x0}},   { 19876 ,{0x0,  0x0}} } },
    { /* 8  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 19324 ,{0x0, 0x0}},   { 19462 ,{0x0, 0x0}},   { 19600 ,{0x0, 0x0}},   { 19738  ,{0x0, 0x0}},   { 19876 ,{0x0,  0x0}} } },
@@ -474,11 +474,11 @@ UL1_MIPI_DATA_SUBBAND_TABLE_T UMTS_MIPI_RX_DATA_UMTSBand5[UL1_MIPI_RX_DATA_NUM] 
 {
    //No.      elm type , port_sel      ,  data_seq  , user id,         { { sub 0 ,addr, data }},{ sub 1 ,addr, data }},{ sub 2 ,addr, data}}, { sub 3, addr, data  }}, { sub 4, addr data  } }},
    { /* 0  */ MIPI_ASM,  UL1_MIPI_PORT1,  REG_W     , MIPI_USID_ASM0,  { { 8714 ,{0x1C, 0x38}}, { 8764 ,{0x1C, 0x38}},   { 8815 ,{0x1C, 0x38}},  { 8865  ,{0x1C, 0x38}},   { 8916 ,{0x1C, 0x38}} }},
-   { /* 1  */ MIPI_ASM,  UL1_MIPI_PORT1,  REG_W     , MIPI_USID_ASM0,  { { 8714 ,{0x00, 0x0B}}, { 8764 ,{0x00, 0x0B}},   { 8815 ,{0x00, 0x0B}},  { 8865  ,{0x00, 0x0B}},   { 8916 ,{0x00, 0x0B}} }},
-   { /* 2  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 8714 ,{0x0, 0x0}},   { 8764 ,{0x0, 0x0}},     { 8815 ,{0x0, 0x0}},    { 8865  ,{0x0, 0x0}},     { 8916 ,{0x0,   0x0}} }},
-   { /* 3  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 8714 ,{0x0, 0x0}},   { 8764 ,{0x0, 0x0}},     { 8815 ,{0x0, 0x0}},    { 8865  ,{0x0, 0x0}},     { 8916 ,{0x0,   0x0}} }},
-   { /* 4  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 8714 ,{0x0, 0x0}},   { 8764 ,{0x0, 0x0}},     { 8815 ,{0x0, 0x0}},    { 8865  ,{0x0, 0x0}},     { 8916 ,{0x0,   0x0}} }},
-   { /* 5  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 8714 ,{0x0, 0x0}},   { 8764 ,{0x0, 0x0}},     { 8815 ,{0x0, 0x0}},    { 8865  ,{0x0, 0x0}},     { 8916 ,{0x0,   0x0}} }},
+   { /* 1 */ MIPI_ASM, UL1_MIPI_PORT1, REG_W, MIPI_USID_ASM0, { { 8714, { 0x00, 0x02 } }, { 8764, { 0x00, 0x02 } }, { 8815, { 0x00, 0x02 } }, { 8865, { 0x00, 0x02 } }, { 8916, { 0x00, 0x02 } } } },
+   { /* 2 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 8714, { 0x1C, 0x38 } }, { 8764, { 0x1C, 0x38 } }, { 8815, { 0x1C, 0x38 } }, { 8865, { 0x1C, 0x38 } }, { 8916, { 0x1C, 0x38 } } } },
+   { /* 3 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 8714, { 0x00, 0x00 } }, { 8764, { 0x00, 0x00 } }, { 8815, { 0x00, 0x00 } }, { 8865, { 0x00, 0x00 } }, { 8916, { 0x00, 0x00 } } } },
+   { /* 4 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 8714, { 0x01, 0x34 } }, { 8764, { 0x01, 0x34 } }, { 8815, { 0x01, 0x34 } }, { 8865, { 0x01, 0x34 } }, { 8916, { 0x01, 0x34 } } } },
+   { /* 5 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 8714, { 0x02, 0x3F } }, { 8764, { 0x02, 0x3F } }, { 8815, { 0x02, 0x3F } }, { 8865, { 0x02, 0x3F } }, { 8916, { 0x02, 0x3F } } } },
    { /* 6  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 8714 ,{0x0, 0x0}},   { 8764 ,{0x0, 0x0}},     { 8815 ,{0x0, 0x0}},    { 8865  ,{0x0, 0x0}},     { 8916 ,{0x0,   0x0}} }},
    { /* 7  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 8714 ,{0x0, 0x0}},   { 8764 ,{0x0, 0x0}},     { 8815 ,{0x0, 0x0}},    { 8865  ,{0x0, 0x0}},     { 8916 ,{0x0,   0x0}} }},
    { /* 8  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 8714 ,{0x0, 0x0}},   { 8764 ,{0x0, 0x0}},     { 8815 ,{0x0, 0x0}},    { 8865  ,{0x0, 0x0}},     { 8916 ,{0x0,   0x0}} }},
@@ -509,11 +509,11 @@ UL1_MIPI_DATA_SUBBAND_TABLE_T UMTS_MIPI_RX_DATA_UMTSBand8[UL1_MIPI_RX_DATA_NUM] 
 {
    //No.      elm type , port_sel      ,  data_seq  , user id,         { { sub 0 ,addr, data }},{ sub 1 ,addr, data }},{ sub 2 ,addr, data}}, { sub 3, addr, data  }}, { sub 4, addr data  } }},
    { /* 0  */ MIPI_ASM,  UL1_MIPI_PORT1,  REG_W     , MIPI_USID_ASM0,  { { 9274 ,{0x1C, 0x38}}, { 9349 ,{0x1C, 0x38}},   { 9425 ,{0x1C, 0x38}},  { 9500  ,{0x1C, 0x38}},   { 9576 ,{0x1C, 0x38}} }},
-   { /* 1  */ MIPI_ASM,  UL1_MIPI_PORT1,  REG_W     , MIPI_USID_ASM0,  { { 9274 ,{0x00, 0x03}}, { 9349 ,{0x00, 0x03}},   { 9425 ,{0x00, 0x03}},  { 9500  ,{0x00, 0x03}},   { 9576 ,{0x00, 0x03}} }},
-   { /* 2  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 9274 ,{0x0, 0x0}},   { 9349 ,{0x0, 0x0}},     { 9425 ,{0x0, 0x0}},    { 9500  ,{0x0, 0x0}},     { 9576 ,{0x0,   0x0}} }},
-   { /* 3  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 9274 ,{0x0, 0x0}},   { 9349 ,{0x0, 0x0}},     { 9425 ,{0x0, 0x0}},    { 9500  ,{0x0, 0x0}},     { 9576 ,{0x0,   0x0}} }},
-   { /* 4  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 9274 ,{0x0, 0x0}},   { 9349 ,{0x0, 0x0}},     { 9425 ,{0x0, 0x0}},    { 9500  ,{0x0, 0x0}},     { 9576 ,{0x0,   0x0}} }},
-   { /* 5  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 9274 ,{0x0, 0x0}},   { 9349 ,{0x0, 0x0}},     { 9425 ,{0x0, 0x0}},    { 9500  ,{0x0, 0x0}},     { 9576 ,{0x0,   0x0}} }},
+   { /* 1 */ MIPI_ASM, UL1_MIPI_PORT1, REG_W, MIPI_USID_ASM0, { { 9274, { 0x00, 0x06 } }, { 9349, { 0x00, 0x06 } }, { 9425, { 0x00, 0x06 } }, { 9500, { 0x00, 0x06 } }, { 9576, { 0x00, 0x06 } } } },
+   { /* 2 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 9274, { 0x1C, 0x38 } }, { 9349, { 0x1C, 0x38 } }, { 9425, { 0x1C, 0x38 } }, { 9500, { 0x1C, 0x38 } }, { 9576, { 0x1C, 0x38 } } } },
+   { /* 3 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 9274, { 0x00, 0x00 } }, { 9349, { 0x00, 0x00 } }, { 9425, { 0x00, 0x00 } }, { 9500, { 0x00, 0x00 } }, { 9576, { 0x00, 0x00 } } } },
+   { /* 4 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 9274, { 0x01, 0x4E } }, { 9349, { 0x01, 0x4E } }, { 9425, { 0x01, 0x4E } }, { 9500, { 0x01, 0x4E } }, { 9576, { 0x01, 0x4E } } } },
+   { /* 5 */ MIPI_ANT, UL1_MIPI_PORT1, REG_W, 0x07, { { 9274, { 0x02, 0x4F } }, { 9349, { 0x02, 0x4F } }, { 9425, { 0x02, 0x4F } }, { 9500, { 0x02, 0x4F } }, { 9576, { 0x02, 0x4F } } } },
    { /* 6  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 9274 ,{0x0, 0x0}},   { 9349 ,{0x0, 0x0}},     { 9425 ,{0x0, 0x0}},    { 9500  ,{0x0, 0x0}},     { 9576 ,{0x0,   0x0}} }},
    { /* 7  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 9274 ,{0x0, 0x0}},   { 9349 ,{0x0, 0x0}},     { 9425 ,{0x0, 0x0}},    { 9500  ,{0x0, 0x0}},     { 9576 ,{0x0,   0x0}} }},
    { /* 8  */ MIPI_NULL, MIPI_DATA_NULL,  SEQ_NULL  , MIPI_USID_INIT0, { { 9274 ,{0x0, 0x0}},   { 9349 ,{0x0, 0x0}},     { 9425 ,{0x0, 0x0}},    { 9500  ,{0x0, 0x0}},     { 9576 ,{0x0,   0x0}} }},
@@ -709,10 +709,10 @@ UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_TX_EVENT_UMTSBand8[UL1_MIPI_TX_EVENT_NUM] =
    { /* 15 */ MIPI_NULL, { 0    , 0    }, MIPI_EVENT_NULL, 0              },
 };
 
-UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_TX_EVENT_UMTSBand6[] = {{0}};
-UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_TX_EVENT_UMTSBand9[] = {{0}};
-UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_TX_EVENT_UMTSBand11[] = {{0}};
-UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_TX_EVENT_UMTSBand19[] = {{0}};
+UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_TX_EVENT_UMTSBand6[] = { { MIPI_PA, { 0, 0 }, MIPI_TRX_ON, 768 }, { MIPI_PA, { 1, 4 }, MIPI_TRX_OFF, 38 }, { MIPI_ASM, { 5, 6 }, MIPI_TRX_ON, 768 }, { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 } };
+UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_TX_EVENT_UMTSBand9[] = { { MIPI_PA, { 0, 0 }, MIPI_TRX_ON, 768 }, { MIPI_PA, { 1, 4 }, MIPI_TRX_OFF, 38 }, { MIPI_ASM, { 5, 6 }, MIPI_TRX_ON, 768 }, { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 } };
+UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_TX_EVENT_UMTSBand11[] = { { MIPI_PA, { 0, 0 }, MIPI_TRX_ON, 768 }, { MIPI_PA, { 1, 4 }, MIPI_TRX_OFF, 38 }, { MIPI_ASM, { 5, 6 }, MIPI_TRX_ON, 768 }, { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 } };
+UL1_MIPI_EVENT_TABLE_T UMTS_MIPI_TX_EVENT_UMTSBand19[] = { { MIPI_PA, { 0, 0 }, MIPI_TRX_ON, 768 }, { MIPI_PA, { 1, 4 }, MIPI_TRX_OFF, 38 }, { MIPI_ASM, { 5, 6 }, MIPI_TRX_ON, 768 }, { MIPI_NULL, { 0, 0 }, MIPI_EVENT_NULL, 0 } };
 
 UL1_MIPI_EVENT_TABLE_T*  UMTS_MIPI_TX_EVENT_TABLE[] =
 {

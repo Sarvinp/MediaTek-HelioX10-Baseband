@@ -144,7 +144,7 @@ UMTS_RF_MODULE = MT6795_UMTS_FDD_MT6169_CUSTOM
   #   Non-switchable
 
 # ------------------------------ Verno information
-VERNO = MOLY.LR9.W1423.MD.LWTG.MP.V24
+VERNO = MOLY.LR9.W1423.MD.LWTG.MP.URX01
 BUILD = BUILD_NO
 BRANCH = LR9.W1423.MD.LWTG.MP
 # ------------------------------ System configurations

@@ -147,9 +147,6 @@
  * Upper this line, this part is controlled by PVCS VM. DO NOT MODIFY!!
  *============================================================================
 *****************************************************************************/
-//#include "kal_release.h"/* R69: keep-alive ref so linker retains the CIMI thunk (patched-in call) */
-extern int htc_cimi_read_imsi_thunk(unsigned int, unsigned char*);
-volatile const unsigned int htc_keepalive_cimi_thunk = (unsigned int)htc_cimi_read_imsi_thunk;
 
 
 //#include "kal_non_specific_general_types.h"
@@ -274,26 +271,6 @@ custom_rsp_type_enum custom_test_func(custom_cmdLine *commandBuffer_p)
 {
     custom_cmd_mode_enum result;
     custom_rsp_type_enum ret_value  = CUSTOM_RSP_ERROR;
-    /* R69: anchor the CIMI thunk (patched-in caller; no static refs) */
-    {
-        extern int htc_cimi_read_imsi_thunk(unsigned int, unsigned char*);
-        extern void htc_imsi_try_fill(void);
-        static volatile const unsigned int keep = (unsigned int)htc_cimi_read_imsi_thunk;
-        extern void htc_read_sim_lrsp_impl(void *);
-        extern void htc_sim_read_cnf_capture(void *);
-        extern void htc_cnf_entry_stub(void);
-        static volatile const unsigned int keep2 = (unsigned int)htc_read_sim_lrsp_impl;
-        static volatile const unsigned int keep3 = (unsigned int)htc_sim_read_cnf_capture;
-        static volatile const unsigned int keep4 = (unsigned int)htc_cnf_entry_stub;
-        extern void htc_phb_entry_stub(void);
-        static volatile const unsigned int keep6 = (unsigned int)htc_phb_entry_stub;
-        extern void htc_phb_ptr_stub(void);
-        static volatile const unsigned int keep7 = (unsigned int)htc_phb_ptr_stub;
-        (void)keep7;
-        (void)keep6;
-        (void)keep3; (void)keep4;
-        (void)keep; (void)keep2;
-    }
 
     result = custom_find_cmd_mode(commandBuffer_p);		
     switch (result)

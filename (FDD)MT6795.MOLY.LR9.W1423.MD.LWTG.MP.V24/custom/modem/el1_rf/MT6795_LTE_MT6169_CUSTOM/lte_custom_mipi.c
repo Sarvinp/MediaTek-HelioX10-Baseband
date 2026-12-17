@@ -66,16 +66,16 @@
 LTE_MIPI_IMM_DATA_TABLE_T LTE_MIPI_INITIAL_CW[] =
 {
    // elm type   , port_sel      , data_seq ,    USID          , addr , data  , wait_time(us)
-   {LTE_MIPI_ASM , LTE_MIPI_PORT0, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = normal mode
-   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = normal mode
+   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }, // htc345 stock row: PORT1, PM_TRIG = normal mode
+   {LTE_MIPI_ANT , LTE_MIPI_PORT1, LTE_REG_W, 0x0007           , {0x1C, 0x38} , WAITUSCNT(0) }, // htc345 stock row: ANT elm, USID 7, PM_TRIG = normal mode
    {LTE_MIPI_END_PATTERN,0,0,0,{0,0},0},
 };
 
 LTE_MIPI_IMM_DATA_TABLE_T LTE_MIPI_SLEEP_CW[] =
 {
    // elm type   , port_sel      , data_seq ,    USID          , addr , data  , wait_time(us)
-   {LTE_MIPI_ASM , LTE_MIPI_PORT0, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = low power mode
-   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = low power mode
+   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }, // htc345 stock row: PORT1, PM_TRIG = low power mode
+   {LTE_MIPI_ANT , LTE_MIPI_PORT1, LTE_REG_W, 0x0007           , {0x1C, 0xB8} , WAITUSCNT(0) }, // htc345 stock row: ANT elm, USID 7, PM_TRIG = low power mode
    {LTE_MIPI_END_PATTERN,0,0,0,{0,0},0},
 };
 
@@ -87,6 +87,27 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_RX_EVENT[] =
    { /* 1 */ LTE_MIPI_ANT, { 2    , 5    }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
    { /* 2 */ LTE_MIPI_ASM, { 6    , 7    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(5) },
    { /* 3 */ LTE_MIPI_ANT, { 8    , 8    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(15) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_RX_EVENT[] =
@@ -95,22 +116,83 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_RX_EVENT[] =
    { /*  1 */ LTE_MIPI_ANT   , { 2   , 5    }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
    { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(5) },
    { /*  3 */ LTE_MIPI_ANT   , { 8   , 8    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(15) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_RX_EVENT[] =
-{
-   { /*  0 */ LTE_MIPI_PA    , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  1 */ LTE_MIPI_PA    , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
-   { /*  3 */ LTE_MIPI_ANT   , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+{   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
+   { /*  3 */ LTE_MIPI_ANT   , { 8   , 8    }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+   { /* 4  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band5_MIPI_RX_EVENT[] =
-{
-   { /*  0 */ LTE_MIPI_PA    , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  1 */ LTE_MIPI_PA    , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
-   { /*  3 */ LTE_MIPI_ANT   , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+{   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
+   { /*  3 */ LTE_MIPI_ANT   , { 8   , 8    }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+   { /* 4  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_RX_EVENT[] =
@@ -118,23 +200,87 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_RX_EVENT[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_RX_EVENT[] =
-{
-   { /*  0 */ LTE_MIPI_PA    , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  1 */ LTE_MIPI_PA    , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(11) },
-   { /*  3 */ LTE_MIPI_ANT   , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+{   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(11) },
+   { /*  3 */ LTE_MIPI_ANT   , { 8   , 8    }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+   { /* 4  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band17_MIPI_RX_EVENT[] =
-{
-   { /* 0 */ LTE_MIPI_PA     , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /* 1 */ LTE_MIPI_PA     , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /* 2 */ LTE_MIPI_ASM    , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
-   { /* 3 */ LTE_MIPI_ANT    , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+{   { /* 2 */ LTE_MIPI_ASM    , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
+   { /* 3 */ LTE_MIPI_ANT    , { 8   , 9    }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
 
+   { /* 4  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_RX_EVENT[] =
@@ -142,6 +288,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_RX_EVENT[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset    */
    /*                        { start, stop },                     ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_RX_EVENT[] =
@@ -150,6 +320,27 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_RX_EVENT[] =
    { /*  1 */ LTE_MIPI_ANT   , { 2   , 5    }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
    { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(5) },
    { /*  3 */ LTE_MIPI_ANT   , { 8   , 8    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(15) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_RX_EVENT[] =
@@ -157,6 +348,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_RX_EVENT[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_RX_EVENT[] =
@@ -164,6 +379,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_RX_EVENT[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 kal_uint32 LTE_MIPI_RX_EVENT_SIZE_TABLE[] =
 {
@@ -219,7 +458,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band1_MIPI_RX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 21100 /*100 kHz*/, 0x02, 0x00000000 }, { 21250 /*100 kHz*/, 0x02, 0x00000000 }, { 21400 /*100 kHz*/, 0x02, 0x00000000 }, { 21550 /*100 kHz*/, 0x02, 0x00000000 }, { 21700 /*100 kHz*/, 0x02, 0x00000000 } } },
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 21100 /*100 kHz*/, 0x00, 0x00000000 }, { 21250 /*100 kHz*/, 0x00, 0x00000000 }, { 21400 /*100 kHz*/, 0x00, 0x00000000 }, { 21550 /*100 kHz*/, 0x00, 0x00000000 }, { 21700 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 21100 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21250 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21400 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21550 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21700 /*100 kHz*/, 0x1C, 0x000000B8 } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 21100 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21250 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21400 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21550 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21700 /*100 kHz*/, 0x1C, 0x000000B8 } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 21100 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21250 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21400 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21550 /*100 kHz*/, 0x1C, 0x000000B8 }, { 21700 /*100 kHz*/, 0x1C, 0x000000B8 } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_RX_DATA[] =
@@ -232,7 +472,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_RX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18050 /*100 kHz*/, 0x02, 0x00000000 }, { 18238 /*100 kHz*/, 0x02, 0x00000000 }, { 18425 /*100 kHz*/, 0x02, 0x00000000 }, { 18612 /*100 kHz*/, 0x02, 0x00000000 }, { 18800 /*100 kHz*/, 0x02, 0x00000000 } } },
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 18050 /*100 kHz*/, 0x00, 0x00000000 }, { 18238 /*100 kHz*/, 0x00, 0x00000000 }, { 18425 /*100 kHz*/, 0x00, 0x00000000 }, { 18612 /*100 kHz*/, 0x00, 0x00000000 }, { 18800 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 18050 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18238 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18425 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18612 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18800 /*100 kHz*/, 0x1C, 0x000000B8 } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18050 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18238 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18425 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18612 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18800 /*100 kHz*/, 0x1C, 0x000000B8 } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18050 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18238 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18425 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18612 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18800 /*100 kHz*/, 0x1C, 0x000000B8 } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band5_MIPI_RX_DATA[] =
@@ -245,7 +486,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band5_MIPI_RX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 8690 /*100 kHz*/, 0x02, 0x0000003F }, { 8753 /*100 kHz*/, 0x02, 0x0000003F }, { 8816 /*100 kHz*/, 0x02, 0x0000003F }, { 8879 /*100 kHz*/, 0x02, 0x0000003F }, { 8940 /*100 kHz*/, 0x02, 0x0000003F } } },
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 8690 /*100 kHz*/, 0x00, 0x00000000 }, { 8753 /*100 kHz*/, 0x00, 0x00000000 }, { 8816 /*100 kHz*/, 0x00, 0x00000000 }, { 8879 /*100 kHz*/, 0x00, 0x00000000 }, { 8940 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 8690 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8753 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8816 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8879 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8940 /*100 kHz*/, 0x1C, 0x000000B8 } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 8690 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8753 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8816 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8879 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8940 /*100 kHz*/, 0x1C, 0x000000B8 } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 8690 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8753 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8816 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8879 /*100 kHz*/, 0x1C, 0x000000B8 }, { 8940 /*100 kHz*/, 0x1C, 0x000000B8 } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_RX_DATA[] =
@@ -258,7 +500,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_RX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 9250 /*100 kHz*/, 0x02, 0x0000004F }, { 9338 /*100 kHz*/, 0x02, 0x0000004F }, { 9426 /*100 kHz*/, 0x02, 0x0000004F }, { 9514 /*100 kHz*/, 0x02, 0x0000004F }, { 9600 /*100 kHz*/, 0x02, 0x0000004F } } },
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 9250 /*100 kHz*/, 0x00, 0x00000000 }, { 9338 /*100 kHz*/, 0x00, 0x00000000 }, { 9426 /*100 kHz*/, 0x00, 0x00000000 }, { 9514 /*100 kHz*/, 0x00, 0x00000000 }, { 9600 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 9250 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9338 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9426 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9514 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9600 /*100 kHz*/, 0x1C, 0x000000B8 } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 9250 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9338 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9426 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9514 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9600 /*100 kHz*/, 0x1C, 0x000000B8 } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 9250 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9338 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9426 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9514 /*100 kHz*/, 0x1C, 0x000000B8 }, { 9600 /*100 kHz*/, 0x1C, 0x000000B8 } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band7_MIPI_RX_DATA[] =
@@ -274,7 +517,14 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band17_MIPI_RX_DATA[] =
    { /* 1  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x00 , 0x01}, { 7370  /*100 kHz*/    ,0x00 , 0x01}, { 7400  /*100 kHz*/    ,0x00 , 0x01}, { 7430  /*100 kHz*/    ,0x00 , 0x01}, { 7460  /*100 kHz*/    ,0x00 , 0x01},} }, 
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x00 , 0x00}, { 7370  /*100 kHz*/    ,0x00 , 0x00}, { 7400  /*100 kHz*/    ,0x00 , 0x00}, { 7430  /*100 kHz*/    ,0x00 , 0x00}, { 7460  /*100 kHz*/    ,0x00 , 0x00},} }, 
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x1C , 0xB8}, { 7370  /*100 kHz*/    ,0x1C , 0xB8}, { 7400  /*100 kHz*/    ,0x1C , 0xB8}, { 7430  /*100 kHz*/    ,0x1C , 0xB8}, { 7460  /*100 kHz*/    ,0x1C , 0xB8},} }, 
-   { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} }, 
+   { /*  4 */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x1C , 0xB8}, { 7370  /*100 kHz*/    ,0x1C , 0xB8}, { 7400  /*100 kHz*/    ,0x1C , 0xB8}, { 7430  /*100 kHz*/    ,0x1C , 0xB8}, { 7460  /*100 kHz*/    ,0x1C , 0xB8},} },
+   { /*  5 */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x1C , 0xB8}, { 7370  /*100 kHz*/    ,0x1C , 0xB8}, { 7400  /*100 kHz*/    ,0x1C , 0xB8}, { 7430  /*100 kHz*/    ,0x1C , 0xB8}, { 7460  /*100 kHz*/    ,0x1C , 0xB8},} },
+   { /*  6 */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x1C , 0xB8}, { 7370  /*100 kHz*/    ,0x1C , 0xB8}, { 7400  /*100 kHz*/    ,0x1C , 0xB8}, { 7430  /*100 kHz*/    ,0x1C , 0xB8}, { 7460  /*100 kHz*/    ,0x1C , 0xB8},} },
+   { /*  7 */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x1C , 0xB8}, { 7370  /*100 kHz*/    ,0x1C , 0xB8}, { 7400  /*100 kHz*/    ,0x1C , 0xB8}, { 7430  /*100 kHz*/    ,0x1C , 0xB8}, { 7460  /*100 kHz*/    ,0x1C , 0xB8},} },
+   { /*  8 */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x1C , 0xB8}, { 7370  /*100 kHz*/    ,0x1C , 0xB8}, { 7400  /*100 kHz*/    ,0x1C , 0xB8}, { 7430  /*100 kHz*/    ,0x1C , 0xB8}, { 7460  /*100 kHz*/    ,0x1C , 0xB8},} },
+   { /* NULL->VALID */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x1C , 0xB8}, { 7370  /*100 kHz*/    ,0x1C , 0xB8}, { 7400  /*100 kHz*/    ,0x1C , 0xB8}, { 7430  /*100 kHz*/    ,0x1C , 0xB8}, { 7460  /*100 kHz*/    ,0x1C , 0xB8},} },
+   { LTE_MIPI_NULL, LTE_MIPI_PORT0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } },
+
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_RX_DATA[] =
@@ -293,7 +543,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band39_MIPI_RX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18800 /*100 kHz*/, 0x02, 0x00000014 }, { 18900 /*100 kHz*/, 0x02, 0x00000014 }, { 19000 /*100 kHz*/, 0x02, 0x00000014 }, { 19100 /*100 kHz*/, 0x02, 0x00000014 }, { 19200 /*100 kHz*/, 0x02, 0x00000014 } } },
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 18800 /*100 kHz*/, 0x00, 0x00000000 }, { 18900 /*100 kHz*/, 0x00, 0x00000000 }, { 19000 /*100 kHz*/, 0x00, 0x00000000 }, { 19100 /*100 kHz*/, 0x00, 0x00000000 }, { 19200 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 18800 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18900 /*100 kHz*/, 0x1C, 0x000000B8 }, { 19000 /*100 kHz*/, 0x1C, 0x000000B8 }, { 19100 /*100 kHz*/, 0x1C, 0x000000B8 }, { 19200 /*100 kHz*/, 0x1C, 0x000000B8 } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18800 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18900 /*100 kHz*/, 0x1C, 0x000000B8 }, { 19000 /*100 kHz*/, 0x1C, 0x000000B8 }, { 19100 /*100 kHz*/, 0x1C, 0x000000B8 }, { 19200 /*100 kHz*/, 0x1C, 0x000000B8 } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18800 /*100 kHz*/, 0x1C, 0x000000B8 }, { 18900 /*100 kHz*/, 0x1C, 0x000000B8 }, { 19000 /*100 kHz*/, 0x1C, 0x000000B8 }, { 19100 /*100 kHz*/, 0x1C, 0x000000B8 }, { 19200 /*100 kHz*/, 0x1C, 0x000000B8 } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_RX_DATA[] =
@@ -310,20 +561,20 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_RX_DATA[] =
 kal_uint32 LTE_MIPI_RX_DATA_SIZE_TABLE[] =
 {
       sizeof(LTE_BandNone_MIPI_RX_DATA),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR1 )),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR2 )),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR3 )),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR4 )),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR5 )),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR6 )),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR7 )),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR8 )),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR9 )),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR10)),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR11)),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR12)),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR13)),
-      sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR14)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR1)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR2)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR3)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR4)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR5)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR6)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR7)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR8)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR9)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR10)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR11)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR12)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR13)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_RX_DATA(BAND_INDICATOR14)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T*  LTE_MIPI_RX_DATA_TABLE[] =
@@ -350,96 +601,317 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_TX_EVENT[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0 */ LTE_MIPI_ASM, { 0    , 1    }, LTE_MIPI_TRX_ON   , US2OFFCNT(10) },
-   { /* 1 */ LTE_MIPI_PA , { 2    , 3    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
    { /* 2 */ LTE_MIPI_ANT, { 4    , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
    { /* 3 */ LTE_MIPI_ASM, { 8    , 9    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(5) },
-   { /* 4 */ LTE_MIPI_PA , { 10   , 11   }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
    { /* 5 */ LTE_MIPI_ANT, { 12   , 12   }, LTE_MIPI_TRX_OFF  , US2OFFCNT(15) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_TX_EVENT[] =
-{
-   { /*  0 */ LTE_MIPI_PA    , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  1 */ LTE_MIPI_PA    , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(11) },
+{   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(11) },
    { /*  3 */ LTE_MIPI_ANT   , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_TX_EVENT[] =
-{
-   { /*  0 */ LTE_MIPI_PA    , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  1 */ LTE_MIPI_PA    , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
+{   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
    { /*  3 */ LTE_MIPI_ANT   , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band5_MIPI_TX_EVENT[] =
 {
-   { /*  0 */ LTE_MIPI_ASM   , { 0   , 1    }, LTE_MIPI_TRX_ON   , US2OFFCNT(10) },
-   { /*  1 */ LTE_MIPI_PA    , { 2   , 3    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  2 */ LTE_MIPI_ANT   , { 4   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
-   { /*  3 */ LTE_MIPI_ASM   , { 8   , 9    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(5) },
-   { /*  4 */ LTE_MIPI_PA    , { 10  , 11   }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  5 */ LTE_MIPI_ANT   , { 12  , 12   }, LTE_MIPI_TRX_OFF  , US2OFFCNT(15) },
+   { /*  0 */ LTE_MIPI_PA   , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
+   { /*  1 */ LTE_MIPI_PA   , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
+   { /*  2 */ LTE_MIPI_ASM  , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(11) },
+   { /*  3 */ LTE_MIPI_NULL , { 0   , 0    }, LTE_MIPI_EVENT_NULL, 0            },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_TX_EVENT[] =
-{
-   { /*  0 */ LTE_MIPI_PA    , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  1 */ LTE_MIPI_PA    , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
+{   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
    { /*  3 */ LTE_MIPI_ANT   , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_TX_EVENT[] =
-{
-   { /*  0 */ LTE_MIPI_PA    , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  1 */ LTE_MIPI_PA    , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(11) },
+{   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(11) },
    { /*  3 */ LTE_MIPI_ANT   , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band17_MIPI_TX_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_TX_EVENT[] =
-{
-   { /*  0 */ LTE_MIPI_PA    , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  1 */ LTE_MIPI_PA    , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(11) },
+{   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(11) },
    { /*  3 */ LTE_MIPI_ANT   , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_TX_EVENT[] =
-{
-   { /*  0 */ LTE_MIPI_PA    , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  1 */ LTE_MIPI_PA    , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(10) },
+{   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(10) },
    { /*  3 */ LTE_MIPI_ANT   , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_TX_EVENT[] =
-{
-   { /*  0 */ LTE_MIPI_PA    , { 0   , 4    }, LTE_MIPI_TRX_ON   , US2OFFCNT(12) },
-   { /*  1 */ LTE_MIPI_PA    , { 5   , 5    }, LTE_MIPI_TRX_OFF  , US2OFFCNT(20) },
-   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
+{   { /*  2 */ LTE_MIPI_ASM   , { 6   , 7    }, LTE_MIPI_TRX_ON   , US2OFFCNT(6) },
    { /*  3 */ LTE_MIPI_ANT   , { 8   , 11   }, LTE_MIPI_TRX_ON   , US2OFFCNT(20) },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_TX_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 kal_uint32  LTE_MIPI_TX_EVENT_SIZE_TABLE[] =
 {
@@ -498,7 +970,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band1_MIPI_TX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 19200 /*100 kHz*/, 0x1C, 0x00000038 }, { 19350 /*100 kHz*/, 0x1C, 0x00000038 }, { 19500 /*100 kHz*/, 0x1C, 0x00000038 }, { 19650 /*100 kHz*/, 0x1C, 0x00000038 }, { 19800 /*100 kHz*/, 0x1C, 0x00000038 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 19200 /*100 kHz*/, 0x00, 0x00000000 }, { 19350 /*100 kHz*/, 0x00, 0x00000000 }, { 19500 /*100 kHz*/, 0x00, 0x00000000 }, { 19650 /*100 kHz*/, 0x00, 0x00000000 }, { 19800 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 19200 /*100 kHz*/, 0x01, 0x00000003 }, { 19350 /*100 kHz*/, 0x01, 0x00000003 }, { 19500 /*100 kHz*/, 0x01, 0x00000003 }, { 19650 /*100 kHz*/, 0x01, 0x00000003 }, { 19800 /*100 kHz*/, 0x01, 0x00000003 } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 19200 /*100 kHz*/, 0x02, 0x00000000 }, { 19350 /*100 kHz*/, 0x02, 0x00000000 }, { 19500 /*100 kHz*/, 0x02, 0x00000000 }, { 19650 /*100 kHz*/, 0x02, 0x00000000 }, { 19800 /*100 kHz*/, 0x02, 0x00000000 } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 19200 /*100 kHz*/, 0x02, 0x00000000 }, { 19350 /*100 kHz*/, 0x02, 0x00000000 }, { 19500 /*100 kHz*/, 0x02, 0x00000000 }, { 19650 /*100 kHz*/, 0x02, 0x00000000 }, { 19800 /*100 kHz*/, 0x02, 0x00000000 } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_TX_DATA[] =
@@ -514,24 +987,21 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_TX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 17100 /*100 kHz*/, 0x1C, 0x00000038 }, { 17287 /*100 kHz*/, 0x1C, 0x00000038 }, { 17475 /*100 kHz*/, 0x1C, 0x00000038 }, { 17662 /*100 kHz*/, 0x1C, 0x00000038 }, { 17850 /*100 kHz*/, 0x1C, 0x00000038 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 17100 /*100 kHz*/, 0x00, 0x00000000 }, { 17287 /*100 kHz*/, 0x00, 0x00000000 }, { 17475 /*100 kHz*/, 0x00, 0x00000000 }, { 17662 /*100 kHz*/, 0x00, 0x00000000 }, { 17850 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 17100 /*100 kHz*/, 0x01, 0x00000003 }, { 17287 /*100 kHz*/, 0x01, 0x00000003 }, { 17475 /*100 kHz*/, 0x01, 0x00000003 }, { 17662 /*100 kHz*/, 0x01, 0x00000003 }, { 17850 /*100 kHz*/, 0x01, 0x00000003 } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 17100 /*100 kHz*/, 0x02, 0x00000000 }, { 17287 /*100 kHz*/, 0x02, 0x00000000 }, { 17475 /*100 kHz*/, 0x02, 0x00000000 }, { 17662 /*100 kHz*/, 0x02, 0x00000000 }, { 17850 /*100 kHz*/, 0x02, 0x00000000 } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 17100 /*100 kHz*/, 0x02, 0x00000000 }, { 17287 /*100 kHz*/, 0x02, 0x00000000 }, { 17475 /*100 kHz*/, 0x02, 0x00000000 }, { 17662 /*100 kHz*/, 0x02, 0x00000000 }, { 17850 /*100 kHz*/, 0x02, 0x00000000 } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band5_MIPI_TX_DATA[] =
 {
-   { 18876, 63313, 18876, 0xF751, { { 3 /*100 kHz*/, 0x02, 0x000F0002 }, { 8240 /*100 kHz*/, 0x1C, 0x00000038 }, { 8303 /*100 kHz*/, 0x1C, 0x00000038 }, { 8366 /*100 kHz*/, 0x1C, 0x00000038 }, { 8429 /*100 kHz*/, 0x1C, 0x00000038 } } },
-   { 8490, 28, 56, 0x0000, { { 3 /*100 kHz*/, 0x02, 0x000F0002 }, { 8240 /*100 kHz*/, 0x00, 0x0000000C }, { 8303 /*100 kHz*/, 0x00, 0x0000000C }, { 8366 /*100 kHz*/, 0x00, 0x0000000C }, { 8429 /*100 kHz*/, 0x00, 0x0000000C } } },
-   { 8490, 0, 12, 0x0000, { { 3 /*100 kHz*/, 0x02, 0x000F0002 }, { 8240 /*100 kHz*/, 0x01, 0x0000000F }, { 8303 /*100 kHz*/, 0x01, 0x0000000F }, { 8366 /*100 kHz*/, 0x01, 0x0000000F }, { 8429 /*100 kHz*/, 0x01, 0x0000000F } } },
-   { 8490, 1, 15, 0x0000, { { 3 /*100 kHz*/, 0x02, 0x000F0002 }, { 8240 /*100 kHz*/, 0x02, 0x00000000 }, { 8303 /*100 kHz*/, 0x02, 0x00000000 }, { 8366 /*100 kHz*/, 0x02, 0x00000000 }, { 8429 /*100 kHz*/, 0x02, 0x00000000 } } },
-   { 8490, 2, 0, 0x0000, { { 3 /*100 kHz*/, 0x02, 0x000F0002 }, { 8240 /*100 kHz*/, 0x03, 0x00000000 }, { 8303 /*100 kHz*/, 0x03, 0x00000000 }, { 8366 /*100 kHz*/, 0x03, 0x00000000 }, { 8429 /*100 kHz*/, 0x03, 0x00000000 } } },
-   { 8490, 3, 0, 0x0000, { { 3 /*100 kHz*/, 0x02, 0x000F0002 }, { 8240 /*100 kHz*/, 0x01, 0x00000000 }, { 8303 /*100 kHz*/, 0x01, 0x00000000 }, { 8366 /*100 kHz*/, 0x01, 0x00000000 }, { 8429 /*100 kHz*/, 0x01, 0x00000000 } } },
-   { 8490, 1, 0, 0x0000, { { 1 /*100 kHz*/, 0x03, 0x000B0002 }, { 8240 /*100 kHz*/, 0x1C, 0x00000038 }, { 8303 /*100 kHz*/, 0x1C, 0x00000038 }, { 8366 /*100 kHz*/, 0x1C, 0x00000038 }, { 8429 /*100 kHz*/, 0x1C, 0x00000038 } } },
-   { 8490, 28, 56, 0x0000, { { 1 /*100 kHz*/, 0x03, 0x000B0002 }, { 8240 /*100 kHz*/, 0x00, 0x00000002 }, { 8303 /*100 kHz*/, 0x00, 0x00000002 }, { 8366 /*100 kHz*/, 0x00, 0x00000002 }, { 8429 /*100 kHz*/, 0x00, 0x00000002 } } },
-   { 8490, 0, 2, 0x0000, { { 2 /*100 kHz*/, 0x03, 0x00070002 }, { 8240 /*100 kHz*/, 0x1C, 0x00000038 }, { 8303 /*100 kHz*/, 0x1C, 0x00000038 }, { 8366 /*100 kHz*/, 0x1C, 0x00000038 }, { 8429 /*100 kHz*/, 0x1C, 0x00000038 } } },
-   { 8490, 28, 56, 0x0000, { { 2 /*100 kHz*/, 0x03, 0x00070002 }, { 8240 /*100 kHz*/, 0x00, 0x00000000 }, { 8303 /*100 kHz*/, 0x00, 0x00000000 }, { 8366 /*100 kHz*/, 0x00, 0x00000000 }, { 8429 /*100 kHz*/, 0x00, 0x00000000 } } },
-   { 8490, 0, 0, 0x0000, { { 2 /*100 kHz*/, 0x03, 0x00070002 }, { 8240 /*100 kHz*/, 0x01, 0x00000034 }, { 8303 /*100 kHz*/, 0x01, 0x00000034 }, { 8366 /*100 kHz*/, 0x01, 0x00000034 }, { 8429 /*100 kHz*/, 0x01, 0x00000034 } } },
-   { 8490, 1, 52, 0x0000, { { 2 /*100 kHz*/, 0x03, 0x00070002 }, { 8240 /*100 kHz*/, 0x02, 0x0000003F }, { 8303 /*100 kHz*/, 0x02, 0x0000003F }, { 8366 /*100 kHz*/, 0x02, 0x0000003F }, { 8429 /*100 kHz*/, 0x02, 0x0000003F } } },
-   { 8490, 2, 63, 0x0000, { { 0 /*100 kHz*/, 0x00, 0x00000000 }, { 0 /*100 kHz*/, 0x00, 0x00000000 }, { 0 /*100 kHz*/, 0x00, 0x00000000 }, { 0 /*100 kHz*/, 0x00, 0x00000000 }, { 0 /*100 kHz*/, 0x00, 0x00000000 } } }
+   { /* 0  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA0    ,{ { 8240 /*100 kHz*/    ,0x1C , 0x38}, { 8303 /*100 kHz*/    ,0x1C , 0x38}, { 8366 /*100 kHz*/    ,0x1C , 0x38}, { 8429 /*100 kHz*/    ,0x1C , 0x38}, { 8490 /*100 kHz*/    ,0x1C , 0x38},} }, // PA On PM_Trig: normal mode
+   { /* 1  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA0    ,{ { 8240 /*100 kHz*/    ,0x00 , 0x04}, { 8303 /*100 kHz*/    ,0x00 , 0x04}, { 8366 /*100 kHz*/    ,0x00 , 0x04}, { 8429 /*100 kHz*/    ,0x00 , 0x04}, { 8490 /*100 kHz*/    ,0x00 , 0x04},} }, // PA path sel
+   { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA0    ,{ { 8240 /*100 kHz*/    ,0x01 , 0x0F}, { 8303 /*100 kHz*/    ,0x01 , 0x0F}, { 8366 /*100 kHz*/    ,0x01 , 0x0F}, { 8429 /*100 kHz*/    ,0x01 , 0x0F}, { 8490 /*100 kHz*/    ,0x01 , 0x0F},} }, // PA enable
+   { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA0    ,{ { 8240 /*100 kHz*/    ,0x02 , 0x00}, { 8303 /*100 kHz*/    ,0x02 , 0x00}, { 8366 /*100 kHz*/    ,0x02 , 0x00}, { 8429 /*100 kHz*/    ,0x02 , 0x00}, { 8490 /*100 kHz*/    ,0x02 , 0x00},} }, // Iref
+   { /* 4  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA0    ,{ { 8240 /*100 kHz*/    ,0x03 , 0x00}, { 8303 /*100 kHz*/    ,0x03 , 0x00}, { 8366 /*100 kHz*/    ,0x03 , 0x00}, { 8429 /*100 kHz*/    ,0x03 , 0x00}, { 8490 /*100 kHz*/    ,0x03 , 0x00},} }, // Iref
+   { /* 5  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA0    ,{ { 8240 /*100 kHz*/    ,0x01 , 0x00}, { 8303 /*100 kHz*/    ,0x01 , 0x00}, { 8366 /*100 kHz*/    ,0x01 , 0x00}, { 8429 /*100 kHz*/    ,0x01 , 0x00}, { 8490 /*100 kHz*/    ,0x01 , 0x00},} }, // PA disable
+   { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 8240 /*100 kHz*/    ,0x1C , 0x38}, { 8303 /*100 kHz*/    ,0x1C , 0x38}, { 8366 /*100 kHz*/    ,0x1C , 0x38}, { 8429 /*100 kHz*/    ,0x1C , 0x38}, { 8490 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode
+   { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 8240 /*100 kHz*/    ,0x00 , 0x0B}, { 8303 /*100 kHz*/    ,0x00 , 0x0B}, { 8366 /*100 kHz*/    ,0x00 , 0x0B}, { 8429 /*100 kHz*/    ,0x00 , 0x0B}, { 8490 /*100 kHz*/    ,0x00 , 0x0B},} },
+   { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band7_MIPI_TX_DATA[] =
@@ -547,7 +1017,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band7_MIPI_TX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 25000 /*100 kHz*/, 0x1C, 0x00000038 }, { 25175 /*100 kHz*/, 0x1C, 0x00000038 }, { 25350 /*100 kHz*/, 0x1C, 0x00000038 }, { 25525 /*100 kHz*/, 0x1C, 0x00000038 }, { 25700 /*100 kHz*/, 0x1C, 0x00000038 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 25000 /*100 kHz*/, 0x00, 0x00000000 }, { 25175 /*100 kHz*/, 0x00, 0x00000000 }, { 25350 /*100 kHz*/, 0x00, 0x00000000 }, { 25525 /*100 kHz*/, 0x00, 0x00000000 }, { 25700 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 25000 /*100 kHz*/, 0x01, 0x00000073 }, { 25175 /*100 kHz*/, 0x01, 0x00000073 }, { 25350 /*100 kHz*/, 0x01, 0x00000073 }, { 25525 /*100 kHz*/, 0x01, 0x00000073 }, { 25700 /*100 kHz*/, 0x01, 0x00000073 } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 25000 /*100 kHz*/, 0x02, 0x0000005F }, { 25175 /*100 kHz*/, 0x02, 0x0000005F }, { 25350 /*100 kHz*/, 0x02, 0x0000005F }, { 25525 /*100 kHz*/, 0x02, 0x0000007F }, { 25700 /*100 kHz*/, 0x02, 0x0000007F } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 25000 /*100 kHz*/, 0x02, 0x0000005F }, { 25175 /*100 kHz*/, 0x02, 0x0000005F }, { 25350 /*100 kHz*/, 0x02, 0x0000005F }, { 25525 /*100 kHz*/, 0x02, 0x0000007F }, { 25700 /*100 kHz*/, 0x02, 0x0000007F } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_TX_DATA[] =
@@ -563,7 +1034,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_TX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 8800 /*100 kHz*/, 0x1C, 0x00000038 }, { 8888 /*100 kHz*/, 0x1C, 0x00000038 }, { 8976 /*100 kHz*/, 0x1C, 0x00000038 }, { 9064 /*100 kHz*/, 0x1C, 0x00000038 }, { 9150 /*100 kHz*/, 0x1C, 0x00000038 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 8800 /*100 kHz*/, 0x00, 0x00000000 }, { 8888 /*100 kHz*/, 0x00, 0x00000000 }, { 8976 /*100 kHz*/, 0x00, 0x00000000 }, { 9064 /*100 kHz*/, 0x00, 0x00000000 }, { 9150 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 8800 /*100 kHz*/, 0x01, 0x0000004E }, { 8888 /*100 kHz*/, 0x01, 0x0000004E }, { 8976 /*100 kHz*/, 0x01, 0x0000004E }, { 9064 /*100 kHz*/, 0x01, 0x0000004E }, { 9150 /*100 kHz*/, 0x01, 0x0000004E } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 8800 /*100 kHz*/, 0x02, 0x0000004F }, { 8888 /*100 kHz*/, 0x02, 0x0000004F }, { 8976 /*100 kHz*/, 0x02, 0x0000004F }, { 9064 /*100 kHz*/, 0x02, 0x0000004F }, { 9150 /*100 kHz*/, 0x02, 0x0000004F } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 8800 /*100 kHz*/, 0x02, 0x0000004F }, { 8888 /*100 kHz*/, 0x02, 0x0000004F }, { 8976 /*100 kHz*/, 0x02, 0x0000004F }, { 9064 /*100 kHz*/, 0x02, 0x0000004F }, { 9150 /*100 kHz*/, 0x02, 0x0000004F } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band17_MIPI_TX_DATA[] =
@@ -578,6 +1050,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band17_MIPI_TX_DATA[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7040 /*100 kHz*/    ,0x1C , 0x38}, { 7070 /*100 kHz*/    ,0x1C , 0x38}, { 7100 /*100 kHz*/    ,0x1C , 0x38}, { 7130 /*100 kHz*/    ,0x1C , 0x38}, { 7160 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode  
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7040 /*100 kHz*/    ,0x00 , 0x01}, { 7070 /*100 kHz*/    ,0x00 , 0x01}, { 7100 /*100 kHz*/    ,0x00 , 0x01}, { 7130 /*100 kHz*/    ,0x00 , 0x01}, { 7160 /*100 kHz*/    ,0x00 , 0x01},} },                              
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_TX_DATA[] =
@@ -594,7 +1067,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_TX_DATA[] =
    { LTE_MIPI_ASM, 3, 2, 0x000B, { { 25700 /*100 kHz*/, 0x1C, 0x000000B8 }, { 25825 /*100 kHz*/, 0x1C, 0x000000B8 }, { 25950 /*100 kHz*/, 0x1C, 0x000000B8 }, { 26075 /*100 kHz*/, 0x1C, 0x000000B8 }, { 26200 /*100 kHz*/, 0x1C, 0x000000B8 } } },
    { LTE_MIPI_PA, 2, 2, 0x000E, { { 25700 /*100 kHz*/, 0x02, 0x00000000 }, { 25825 /*100 kHz*/, 0x02, 0x00000000 }, { 25950 /*100 kHz*/, 0x02, 0x00000000 }, { 26075 /*100 kHz*/, 0x02, 0x00000000 }, { 26200 /*100 kHz*/, 0x02, 0x00000000 } } },
    { LTE_MIPI_PA, 2, 2, 0x000E, { { 25700 /*100 kHz*/, 0x1C, 0x000000B8 }, { 25825 /*100 kHz*/, 0x1C, 0x000000B8 }, { 25950 /*100 kHz*/, 0x1C, 0x000000B8 }, { 26075 /*100 kHz*/, 0x1C, 0x000000B8 }, { 26200 /*100 kHz*/, 0x1C, 0x000000B8 } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 25700 /*100 kHz*/, 0x1C, 0x000000B8 }, { 25825 /*100 kHz*/, 0x1C, 0x000000B8 }, { 25950 /*100 kHz*/, 0x1C, 0x000000B8 }, { 26075 /*100 kHz*/, 0x1C, 0x000000B8 }, { 26200 /*100 kHz*/, 0x1C, 0x000000B8 } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 25700 /*100 kHz*/, 0x1C, 0x000000B8 }, { 25825 /*100 kHz*/, 0x1C, 0x000000B8 }, { 25950 /*100 kHz*/, 0x1C, 0x000000B8 }, { 26075 /*100 kHz*/, 0x1C, 0x000000B8 }, { 26200 /*100 kHz*/, 0x1C, 0x000000B8 } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band39_MIPI_TX_DATA[] =
@@ -610,7 +1084,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band39_MIPI_TX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18800 /*100 kHz*/, 0x1C, 0x00000038 }, { 18900 /*100 kHz*/, 0x1C, 0x00000038 }, { 19000 /*100 kHz*/, 0x1C, 0x00000038 }, { 19100 /*100 kHz*/, 0x1C, 0x00000038 }, { 19200 /*100 kHz*/, 0x1C, 0x00000038 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18800 /*100 kHz*/, 0x00, 0x00000000 }, { 18900 /*100 kHz*/, 0x00, 0x00000000 }, { 19000 /*100 kHz*/, 0x00, 0x00000000 }, { 19100 /*100 kHz*/, 0x00, 0x00000000 }, { 19200 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18800 /*100 kHz*/, 0x01, 0x00000000 }, { 18900 /*100 kHz*/, 0x01, 0x00000000 }, { 19000 /*100 kHz*/, 0x01, 0x00000000 }, { 19100 /*100 kHz*/, 0x01, 0x00000000 }, { 19200 /*100 kHz*/, 0x01, 0x00000000 } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18800 /*100 kHz*/, 0x02, 0x00000014 }, { 18900 /*100 kHz*/, 0x02, 0x00000014 }, { 19000 /*100 kHz*/, 0x02, 0x00000014 }, { 19100 /*100 kHz*/, 0x02, 0x00000014 }, { 19200 /*100 kHz*/, 0x02, 0x00000014 } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 18800 /*100 kHz*/, 0x02, 0x00000014 }, { 18900 /*100 kHz*/, 0x02, 0x00000014 }, { 19000 /*100 kHz*/, 0x02, 0x00000014 }, { 19100 /*100 kHz*/, 0x02, 0x00000014 }, { 19200 /*100 kHz*/, 0x02, 0x00000014 } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_TX_DATA[] =
@@ -626,7 +1101,8 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_TX_DATA[] =
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 23000 /*100 kHz*/, 0x1C, 0x00000038 }, { 23250 /*100 kHz*/, 0x1C, 0x00000038 }, { 23500 /*100 kHz*/, 0x1C, 0x00000038 }, { 23750 /*100 kHz*/, 0x1C, 0x00000038 }, { 24000 /*100 kHz*/, 0x1C, 0x00000038 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 23000 /*100 kHz*/, 0x00, 0x00000000 }, { 23250 /*100 kHz*/, 0x00, 0x00000000 }, { 23500 /*100 kHz*/, 0x00, 0x00000000 }, { 23750 /*100 kHz*/, 0x00, 0x00000000 }, { 24000 /*100 kHz*/, 0x00, 0x00000000 } } },
    { LTE_MIPI_ANT, 3, 2, 0x0007, { { 23000 /*100 kHz*/, 0x01, 0x00000041 }, { 23250 /*100 kHz*/, 0x01, 0x00000041 }, { 23500 /*100 kHz*/, 0x01, 0x00000041 }, { 23750 /*100 kHz*/, 0x01, 0x0000004E }, { 24000 /*100 kHz*/, 0x01, 0x0000004E } } },
-   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 23000 /*100 kHz*/, 0x02, 0x0000001F }, { 23250 /*100 kHz*/, 0x02, 0x0000001F }, { 23500 /*100 kHz*/, 0x02, 0x0000001F }, { 23750 /*100 kHz*/, 0x02, 0x0000001F }, { 24000 /*100 kHz*/, 0x02, 0x0000001F } } }
+   { LTE_MIPI_ANT, 3, 2, 0x0007, { { 23000 /*100 kHz*/, 0x02, 0x0000001F }, { 23250 /*100 kHz*/, 0x02, 0x0000001F }, { 23500 /*100 kHz*/, 0x02, 0x0000001F }, { 23750 /*100 kHz*/, 0x02, 0x0000001F }, { 24000 /*100 kHz*/, 0x02, 0x0000001F } } },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_TX_DATA[] =
@@ -637,24 +1113,25 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_TX_DATA[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x01 , 0x00}, { 25445 /*100 kHz*/    ,0x01 , 0x00}, { 25930 /*100 kHz*/    ,0x01 , 0x00}, { 26415 /*100 kHz*/    ,0x01 , 0x00}, { 26900 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x00 , 0x00}, { 25445 /*100 kHz*/    ,0x00 , 0x00}, { 25930 /*100 kHz*/    ,0x00 , 0x00}, { 26415 /*100 kHz*/    ,0x00 , 0x00}, { 26900 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 kal_uint32  LTE_MIPI_TX_DATA_SIZE_TABLE[] =
 {
       sizeof(LTE_BandNone_MIPI_TX_DATA),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR1 )),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR2 )),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR3 )),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR4 )),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR5 )),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR6 )),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR7 )),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR8 )),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR9 )),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR10)),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR11)),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR12)),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR13)),
-      sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR14)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR1)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR2)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR3)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR4)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR5)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR6)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR7)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR8)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR9)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR10)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR11)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR12)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR13)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_TX_DATA(BAND_INDICATOR14)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T*  LTE_MIPI_TX_DATA_TABLE[] =
@@ -681,46 +1158,71 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_TPC_EVENT[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_TPC_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_TPC_EVENT[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band5_MIPI_TPC_EVENT[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_TPC_EVENT[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_TPC_EVENT[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 
@@ -728,40 +1230,60 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band17_MIPI_TPC_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_TPC_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_TPC_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_TPC_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_TPC_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 kal_uint32  LTE_MIPI_TPC_EVENT_SIZE_TABLE[] =
 {
@@ -2060,33 +2582,123 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_BYPASS_TX_EVENT[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_BYPASS_TX_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_BYPASS_TX_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_BYPASS_TX_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 kal_uint32  LTE_MIPI_BYPASS_TX_EVENT_SIZE_TABLE[] =
@@ -2123,6 +2735,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_BYPASS_TX_DATA[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25700 /*100 kHz*/    ,0x01 , 0x00}, { 25825 /*100 kHz*/    ,0x01 , 0x00}, { 25950 /*100 kHz*/    ,0x01 , 0x00}, { 26075 /*100 kHz*/    ,0x01 , 0x00}, { 26200 /*100 kHz*/    ,0x01, 0x00},} }, // Iref                
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25700 /*100 kHz*/    ,0x00 , 0x00}, { 25825 /*100 kHz*/    ,0x00 , 0x00}, { 25950 /*100 kHz*/    ,0x00 , 0x00}, { 26075 /*100 kHz*/    ,0x00 , 0x00}, { 26200 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 5  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_BYPASS_TX_DATA[] =
@@ -2133,6 +2746,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_BYPASS_TX_DATA[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 23000 /*100 kHz*/    ,0x01 , 0x00}, { 23250 /*100 kHz*/    ,0x01 , 0x00}, { 23500 /*100 kHz*/    ,0x01 , 0x00}, { 23750 /*100 kHz*/    ,0x01 , 0x00}, { 24000 /*100 kHz*/    ,0x01, 0x00},} }, // Iref                
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 23000 /*100 kHz*/    ,0x00 , 0x00}, { 23250 /*100 kHz*/    ,0x00 , 0x00}, { 23500 /*100 kHz*/    ,0x00 , 0x00}, { 23750 /*100 kHz*/    ,0x00 , 0x00}, { 24000 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 5  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_BYPASS_TX_DATA[] =
@@ -2143,16 +2757,17 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_BYPASS_TX_DATA[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x01 , 0x00}, { 25445 /*100 kHz*/    ,0x01 , 0x00}, { 25930 /*100 kHz*/    ,0x01 , 0x00}, { 26415 /*100 kHz*/    ,0x01 , 0x00}, { 26900 /*100 kHz*/    ,0x01, 0x00},} }, // Iref                
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x00 , 0x00}, { 25445 /*100 kHz*/    ,0x00 , 0x00}, { 25930 /*100 kHz*/    ,0x00 , 0x00}, { 26415 /*100 kHz*/    ,0x00 , 0x00}, { 26900 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 5  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 kal_uint32  LTE_MIPI_BYPASS_TX_DATA_SIZE_TABLE[] =
 {
       sizeof(LTE_BandNone_MIPI_BYPASS_TX_DATA),
-      sizeof(LTE_MIPI_BYPASS_TX_DATA(LTE_MIPI_BYPASS_BAND_INDICATOR1 )),
-      sizeof(LTE_MIPI_BYPASS_TX_DATA(LTE_MIPI_BYPASS_BAND_INDICATOR2 )),
-      sizeof(LTE_MIPI_BYPASS_TX_DATA(LTE_MIPI_BYPASS_BAND_INDICATOR3 )),
-      sizeof(LTE_MIPI_BYPASS_TX_DATA(LTE_MIPI_BYPASS_BAND_INDICATOR4 )),
-      sizeof(LTE_MIPI_BYPASS_TX_DATA(LTE_MIPI_BYPASS_BAND_INDICATOR5 )),
+      (sizeof(LTE_MIPI_BYPASS_TX_DATA(LTE_MIPI_BYPASS_BAND_INDICATOR1)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_BYPASS_TX_DATA(LTE_MIPI_BYPASS_BAND_INDICATOR2)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_BYPASS_TX_DATA(LTE_MIPI_BYPASS_BAND_INDICATOR3)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_BYPASS_TX_DATA(LTE_MIPI_BYPASS_BAND_INDICATOR4)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
+      (sizeof(LTE_MIPI_BYPASS_TX_DATA(LTE_MIPI_BYPASS_BAND_INDICATOR5)) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T*  LTE_MIPI_BYPASS_TX_DATA_TABLE[] =
@@ -2170,30 +2785,47 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_BYPASS_TPC_EVENT[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_BYPASS_TPC_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_BYPASS_TPC_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_BYPASS_TPC_EVENT[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 kal_uint32  LTE_MIPI_BYPASS_TPC_EVENT_SIZE_TABLE[] =
@@ -3371,16 +4003,16 @@ LTE_MIPI_EVENT_TABLE_T*  LTE_MIPI_RX_EVENT_TABLE_Set0[] =
 kal_uint32 LTE_MIPI_RX_DATA_SIZE_TABLE_Set0[] =
 {
       sizeof(LTE_BandNone_MIPI_RX_DATA), // LTE_BandNone, !!!DON'T MODIFY!!!  
-      sizeof(LTE_Band1_MIPI_RX_DATA),    // Band_ind=0                   
-      sizeof(LTE_Band3_MIPI_RX_DATA),    // Band_ind=1                   
-      sizeof(LTE_Band7_MIPI_RX_DATA),    // Band_ind=2                   
-      sizeof(LTE_Band17_MIPI_RX_DATA),    // Band_ind=3                  
-      sizeof(LTE_Band38_MIPI_RX_DATA),    // Band_ind=4                  
-      sizeof(LTE_Band39_MIPI_RX_DATA),   // Band_ind=5                   
-      sizeof(LTE_Band40_MIPI_RX_DATA),   // Band_ind=6                   
-      sizeof(LTE_Band41_MIPI_RX_DATA),   // Band_ind=7                   
-      sizeof(LTE_Band8_MIPI_RX_DATA),   // Band_ind=8                    
-      sizeof(LTE_Band5_MIPI_RX_DATA),   // Band_ind=9                      
+      (sizeof(LTE_Band1_MIPI_RX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),    // Band_ind=0                   
+      (sizeof(LTE_Band3_MIPI_RX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),    // Band_ind=1                   
+      (sizeof(LTE_Band7_MIPI_RX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),    // Band_ind=2                   
+      (sizeof(LTE_Band17_MIPI_RX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),    // Band_ind=3                  
+      (sizeof(LTE_Band38_MIPI_RX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),    // Band_ind=4                  
+      (sizeof(LTE_Band39_MIPI_RX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=5                   
+      (sizeof(LTE_Band40_MIPI_RX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=6                   
+      (sizeof(LTE_Band41_MIPI_RX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=7                   
+      (sizeof(LTE_Band8_MIPI_RX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=8                    
+      (sizeof(LTE_Band5_MIPI_RX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=9                      
       sizeof(LTE_BandNone_MIPI_RX_DATA), // Band_ind=10                       
       sizeof(LTE_BandNone_MIPI_RX_DATA), // Band_ind=11                       
       sizeof(LTE_BandNone_MIPI_RX_DATA), // Band_ind=12                       
@@ -3447,16 +4079,16 @@ LTE_MIPI_EVENT_TABLE_T*  LTE_MIPI_TX_EVENT_TABLE_Set0[] =
 kal_uint32  LTE_MIPI_TX_DATA_SIZE_TABLE_Set0[] =
 {
       sizeof(LTE_BandNone_MIPI_TX_DATA), // LTE_BandNone, !!!DON'T MODIFY!!! 
-      sizeof(LTE_Band1_MIPI_TX_DATA),    // Band_ind=0                       
-      sizeof(LTE_Band3_MIPI_TX_DATA),    // Band_ind=1                       
-      sizeof(LTE_Band7_MIPI_TX_DATA),    // Band_ind=2                       
-      sizeof(LTE_Band17_MIPI_TX_DATA),    // Band_ind=3                       
-      sizeof(LTE_Band38_MIPI_TX_DATA),    // Band_ind=4                       
-      sizeof(LTE_Band39_MIPI_TX_DATA),   // Band_ind=5                       
-      sizeof(LTE_Band40_MIPI_TX_DATA),   // Band_ind=6                       
-      sizeof(LTE_Band41_MIPI_TX_DATA),   // Band_ind=7                       
-      sizeof(LTE_Band8_MIPI_TX_DATA),   // Band_ind=8                       
-      sizeof(LTE_Band5_MIPI_TX_DATA),   // Band_ind=9                       
+      (sizeof(LTE_Band1_MIPI_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),    // Band_ind=0                       
+      (sizeof(LTE_Band3_MIPI_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),    // Band_ind=1                       
+      (sizeof(LTE_Band7_MIPI_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),    // Band_ind=2                       
+      (sizeof(LTE_Band17_MIPI_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),    // Band_ind=3                       
+      (sizeof(LTE_Band38_MIPI_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),    // Band_ind=4                       
+      (sizeof(LTE_Band39_MIPI_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=5                       
+      (sizeof(LTE_Band40_MIPI_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=6                       
+      (sizeof(LTE_Band41_MIPI_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=7                       
+      (sizeof(LTE_Band8_MIPI_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=8                       
+      (sizeof(LTE_Band5_MIPI_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=9                       
       sizeof(LTE_BandNone_MIPI_TX_DATA), // Band_ind=10                      
       sizeof(LTE_BandNone_MIPI_TX_DATA), // Band_ind=11                      
       sizeof(LTE_BandNone_MIPI_TX_DATA), // Band_ind=12                      
@@ -3600,9 +4232,9 @@ LTE_MIPI_EVENT_TABLE_T*  LTE_MIPI_BYPASS_TX_EVENT_TABLE_Set0[] =
 kal_uint32  LTE_MIPI_BYPASS_TX_DATA_SIZE_TABLE_Set0[] =
 {
       sizeof(LTE_BandNone_MIPI_BYPASS_TX_DATA),      // !!!DON'T MODIFY!!!      
-      sizeof(LTE_Band38_MIPI_BYPASS_TX_DATA),   // Band_ind=0              
-      sizeof(LTE_Band40_MIPI_BYPASS_TX_DATA),   // Band_ind=1              
-      sizeof(LTE_Band41_MIPI_BYPASS_TX_DATA),      // Band_ind=2              
+      (sizeof(LTE_Band38_MIPI_BYPASS_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=0              
+      (sizeof(LTE_Band40_MIPI_BYPASS_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),   // Band_ind=1              
+      (sizeof(LTE_Band41_MIPI_BYPASS_TX_DATA) - sizeof(LTE_MIPI_DATA_SUBBAND_TABLE_T)),      // Band_ind=2              
       sizeof(LTE_BandNone_MIPI_BYPASS_TX_DATA),      // Band_ind=3              
       sizeof(LTE_BandNone_MIPI_BYPASS_TX_DATA),      // Band_ind=4              
 };
@@ -3680,16 +4312,16 @@ LTE_MIPI_TPC_SECTION_TABLE_T*  LTE_MIPI_BYPASS_PA_TPC_SECTION_DATA_Set0[] =
 LTE_MIPI_IMM_DATA_TABLE_T LTE_MIPI_INITIAL_CW_Set1[] =
 {
    // elm type   , port_sel      , data_seq ,    USID          , addr , data  , wait_time(us)
-   {LTE_MIPI_ASM , LTE_MIPI_PORT0, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = normal mode
-   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = normal mode
+   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }, // htc345 stock row: PORT1, PM_TRIG = normal mode
+   {LTE_MIPI_ANT , LTE_MIPI_PORT1, LTE_REG_W, 0x0007           , {0x1C, 0x38} , WAITUSCNT(0) }, // htc345 stock row: ANT elm, USID 7, PM_TRIG = normal mode
    {LTE_MIPI_END_PATTERN,0,0,0,{0,0},0},
 };
 
 LTE_MIPI_IMM_DATA_TABLE_T LTE_MIPI_SLEEP_CW_Set1[] =
 {
    // elm type   , port_sel      , data_seq ,    USID          , addr , data  , wait_time(us)
-   {LTE_MIPI_ASM , LTE_MIPI_PORT0, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = low power mode
-   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = low power mode
+   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }, // htc345 stock row: PORT1, PM_TRIG = low power mode
+   {LTE_MIPI_ANT , LTE_MIPI_PORT1, LTE_REG_W, 0x0007           , {0x1C, 0xB8} , WAITUSCNT(0) }, // htc345 stock row: ANT elm, USID 7, PM_TRIG = low power mode
    {LTE_MIPI_END_PATTERN,0,0,0,{0,0},0},
 };
 
@@ -3698,6 +4330,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_RX_EVENT_Set1[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_RX_EVENT_Set1[] =
@@ -3707,6 +4363,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_RX_EVENT_Set1[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_RX_EVENT_Set1[] = 
@@ -3716,6 +4394,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_RX_EVENT_Set1[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band28_MIPI_RX_EVENT_Set1[] = 
@@ -3725,6 +4425,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band28_MIPI_RX_EVENT_Set1[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_RX_EVENT_Set1[] =
@@ -3732,6 +4454,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_RX_EVENT_Set1[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_RX_EVENT_Set1[] =
@@ -3741,6 +4487,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_RX_EVENT_Set1[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band17_MIPI_RX_EVENT_Set1[] =
@@ -3750,6 +4518,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band17_MIPI_RX_EVENT_Set1[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_RX_EVENT_Set1[] =
@@ -3757,6 +4547,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_RX_EVENT_Set1[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset    */
    /*                        { start, stop },                     ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_RX_EVENT_Set1[] =
@@ -3766,6 +4580,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_RX_EVENT_Set1[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_RX_EVENT_Set1[] =
@@ -3773,6 +4609,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_RX_EVENT_Set1[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_RX_EVENT_Set1[] =
@@ -3780,6 +4640,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_RX_EVENT_Set1[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 kal_uint32 LTE_MIPI_RX_EVENT_SIZE_TABLE_Set1[] =
 {
@@ -3833,6 +4717,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band1_MIPI_RX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 21100 /*100 kHz*/    ,0x00 , 0x00}, { 21250 /*100 kHz*/    ,0x00 , 0x00}, { 21400 /*100 kHz*/    ,0x00 , 0x00}, { 21550 /*100 kHz*/    ,0x00 , 0x00}, { 21700 /*100 kHz*/    ,0x00 , 0x00},} }, 
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 21100 /*100 kHz*/    ,0x1C , 0xB8}, { 21250 /*100 kHz*/    ,0x1C , 0xB8}, { 21400 /*100 kHz*/    ,0x1C , 0xB8}, { 21550 /*100 kHz*/    ,0x1C , 0xB8}, { 21700 /*100 kHz*/    ,0x1C , 0xB8},} }, 
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} }, 
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_RX_DATA_Set1[] = 
@@ -3843,6 +4728,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_RX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18050 /*100 kHz*/    ,0x00 , 0x00}, { 18238 /*100 kHz*/    ,0x00 , 0x00}, { 18425 /*100 kHz*/    ,0x00 , 0x00}, { 18612 /*100 kHz*/    ,0x00 , 0x00}, { 18800 /*100 kHz*/    ,0x00 , 0x00},} }, 
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18050 /*100 kHz*/    ,0x1C , 0xB8}, { 18238 /*100 kHz*/    ,0x1C , 0xB8}, { 18425 /*100 kHz*/    ,0x1C , 0xB8}, { 18612 /*100 kHz*/    ,0x1C , 0xB8}, { 18800 /*100 kHz*/    ,0x1C , 0xB8},} }, 
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} }, 
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band28_MIPI_RX_DATA_Set1[] =
@@ -3853,6 +4739,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band28_MIPI_RX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7580 /*100 kHz*/    ,0x00 , 0x00}, { 7700 /*100 kHz*/    ,0x00 , 0x00}, { 7805 /*100 kHz*/    ,0x00 , 0x00}, { 7920 /*100 kHz*/    ,0x00 , 0x00}, { 8030 /*100 kHz*/    ,0x00 , 0x00},} },
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7580 /*100 kHz*/    ,0x1C , 0xB8}, { 7700 /*100 kHz*/    ,0x1C , 0xB8}, { 7805 /*100 kHz*/    ,0x1C , 0xB8}, { 7920 /*100 kHz*/    ,0x1C , 0xB8}, { 8030 /*100 kHz*/    ,0x1C , 0xB8},} },
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_RX_DATA_Set1[] =
@@ -3863,6 +4750,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_RX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 9250 /*100 kHz*/    ,0x00 , 0x00}, { 9338 /*100 kHz*/    ,0x00 , 0x00}, { 9426 /*100 kHz*/    ,0x00 , 0x00}, { 9514 /*100 kHz*/    ,0x00 , 0x00}, { 9600 /*100 kHz*/    ,0x00 , 0x00},} },
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 9250 /*100 kHz*/    ,0x1C , 0xB8}, { 9338 /*100 kHz*/    ,0x1C , 0xB8}, { 9426 /*100 kHz*/    ,0x1C , 0xB8}, { 9514 /*100 kHz*/    ,0x1C , 0xB8}, { 9600 /*100 kHz*/    ,0x1C , 0xB8},} },
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band7_MIPI_RX_DATA_Set1[] =
@@ -3879,6 +4767,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band17_MIPI_RX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x00 , 0x00}, { 7370  /*100 kHz*/    ,0x00 , 0x00}, { 7400  /*100 kHz*/    ,0x00 , 0x00}, { 7430  /*100 kHz*/    ,0x00 , 0x00}, { 7460  /*100 kHz*/    ,0x00 , 0x00},} }, 
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7340  /*100 kHz*/    ,0x1C , 0xB8}, { 7370  /*100 kHz*/    ,0x1C , 0xB8}, { 7400  /*100 kHz*/    ,0x1C , 0xB8}, { 7430  /*100 kHz*/    ,0x1C , 0xB8}, { 7460  /*100 kHz*/    ,0x1C , 0xB8},} }, 
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} }, 
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_RX_DATA_Set1[] =
@@ -3895,6 +4784,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band39_MIPI_RX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18800 /*100 kHz*/    ,0x00 , 0x00}, { 18900 /*100 kHz*/    ,0x00 , 0x00}, { 19000 /*100 kHz*/    ,0x00 , 0x00}, { 19100 /*100 kHz*/    ,0x00 , 0x00}, { 19200 /*100 kHz*/    ,0x00 , 0x00},} }, 
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18800 /*100 kHz*/    ,0x1C , 0xB8}, { 18900 /*100 kHz*/    ,0x1C , 0xB8}, { 19000 /*100 kHz*/    ,0x1C , 0xB8}, { 19100 /*100 kHz*/    ,0x1C , 0xB8}, { 19200 /*100 kHz*/    ,0x1C , 0xB8},} }, 
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} }, 
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_RX_DATA_Set1[] =
@@ -3951,102 +4841,340 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_TX_EVENT_Set1[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_TX_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_TX_EVENT_Set1[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band28_MIPI_TX_EVENT_Set1[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_TX_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON1 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_TX_EVENT_Set1[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band17_MIPI_TX_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_TX_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_TX_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_TX_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_TX_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 kal_uint32  LTE_MIPI_TX_EVENT_SIZE_TABLE_Set1[] =
 {
@@ -4104,6 +5232,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band1_MIPI_TX_DATA_Set1[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 19200 /*100 kHz*/    ,0x1C , 0x38}, { 19350 /*100 kHz*/    ,0x1C , 0x38}, { 19500 /*100 kHz*/    ,0x1C , 0x38}, { 19650 /*100 kHz*/    ,0x1C , 0x38}, { 19800 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode  
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 19200 /*100 kHz*/    ,0x00 , 0x0C}, { 19350 /*100 kHz*/    ,0x00 , 0x0C}, { 19500 /*100 kHz*/    ,0x00 , 0x0C}, { 19650 /*100 kHz*/    ,0x00 , 0x0C}, { 19800 /*100 kHz*/    ,0x00 , 0x0C},} },                              
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_TX_DATA_Set1[] = 
@@ -4118,6 +5247,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_TX_DATA_Set1[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 17100 /*100 kHz*/    ,0x1C , 0x38}, { 17287 /*100 kHz*/    ,0x1C , 0x38}, { 17475 /*100 kHz*/    ,0x1C , 0x38}, { 17662 /*100 kHz*/    ,0x1C , 0x38}, { 17850 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode  
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 17100 /*100 kHz*/    ,0x00 , 0x02}, { 17287 /*100 kHz*/    ,0x00 , 0x02}, { 17475 /*100 kHz*/    ,0x00 , 0x02}, { 17662 /*100 kHz*/    ,0x00 , 0x02}, { 17850 /*100 kHz*/    ,0x00 , 0x02},} },                              
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band28_MIPI_TX_DATA_Set1[] =
@@ -4131,6 +5261,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band28_MIPI_TX_DATA_Set1[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7030 /*100 kHz*/    ,0x1C , 0x38}, { 7143 /*100 kHz*/    ,0x1C , 0x38}, { 7255 /*100 kHz*/    ,0x1C , 0x38}, { 7370 /*100 kHz*/    ,0x1C , 0x38}, { 7480 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7030 /*100 kHz*/    ,0x00 , 0x0B}, { 7143 /*100 kHz*/    ,0x00 , 0x0B}, { 7255 /*100 kHz*/    ,0x00 , 0x0B}, { 7370 /*100 kHz*/    ,0x00 , 0x0B}, { 7480 /*100 kHz*/    ,0x00 , 0x0B},} },
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band7_MIPI_TX_DATA_Set1[] =
@@ -4141,6 +5272,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band7_MIPI_TX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25000 /*100 kHz*/    ,0x01 , 0x00}, { 25175 /*100 kHz*/    ,0x01 , 0x00}, { 25350 /*100 kHz*/    ,0x01 , 0x00}, { 25525 /*100 kHz*/    ,0x01 , 0x00}, { 25700 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25000 /*100 kHz*/    ,0x00 , 0x00}, { 25175 /*100 kHz*/    ,0x00 , 0x00}, { 25350 /*100 kHz*/    ,0x00 , 0x00}, { 25525 /*100 kHz*/    ,0x00 , 0x00}, { 25700 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_TX_DATA_Set1[] =
@@ -4155,6 +5287,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_TX_DATA_Set1[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 8800 /*100 kHz*/    ,0x1C , 0x38}, { 8888 /*100 kHz*/    ,0x1C , 0x38}, { 8976 /*100 kHz*/    ,0x1C , 0x38}, { 9064 /*100 kHz*/    ,0x1C , 0x38}, { 9150 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 8800 /*100 kHz*/    ,0x00 , 0x03}, { 8888 /*100 kHz*/    ,0x00 , 0x03}, { 8976 /*100 kHz*/    ,0x00 , 0x03}, { 9064 /*100 kHz*/    ,0x00 , 0x03}, { 9150 /*100 kHz*/    ,0x00 , 0x03},} },
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band17_MIPI_TX_DATA_Set1[] =
@@ -4169,6 +5302,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band17_MIPI_TX_DATA_Set1[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7040 /*100 kHz*/    ,0x1C , 0x38}, { 7070 /*100 kHz*/    ,0x1C , 0x38}, { 7100 /*100 kHz*/    ,0x1C , 0x38}, { 7130 /*100 kHz*/    ,0x1C , 0x38}, { 7160 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode  
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7040 /*100 kHz*/    ,0x00 , 0x01}, { 7070 /*100 kHz*/    ,0x00 , 0x01}, { 7100 /*100 kHz*/    ,0x00 , 0x01}, { 7130 /*100 kHz*/    ,0x00 , 0x01}, { 7160 /*100 kHz*/    ,0x00 , 0x01},} },                              
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_TX_DATA_Set1[] =
@@ -4179,6 +5313,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_TX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25700 /*100 kHz*/    ,0x01 , 0x00}, { 25825 /*100 kHz*/    ,0x01 , 0x00}, { 25950 /*100 kHz*/    ,0x01 , 0x00}, { 26075 /*100 kHz*/    ,0x01 , 0x00}, { 26200 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25700 /*100 kHz*/    ,0x00 , 0x00}, { 25825 /*100 kHz*/    ,0x00 , 0x00}, { 25950 /*100 kHz*/    ,0x00 , 0x00}, { 26075 /*100 kHz*/    ,0x00 , 0x00}, { 26200 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band39_MIPI_TX_DATA_Set1[] =
@@ -4193,6 +5328,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band39_MIPI_TX_DATA_Set1[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18800 /*100 kHz*/    ,0x1C , 0x38}, { 18900 /*100 kHz*/    ,0x1C , 0x38}, { 19000 /*100 kHz*/    ,0x1C , 0x38}, { 19100 /*100 kHz*/    ,0x1C , 0x38}, { 19200 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode  
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18800 /*100 kHz*/    ,0x00 , 0x05}, { 18900 /*100 kHz*/    ,0x00 , 0x05}, { 19000 /*100 kHz*/    ,0x00 , 0x05}, { 19100 /*100 kHz*/    ,0x00 , 0x05}, { 19200 /*100 kHz*/    ,0x00 , 0x05},} },                              
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_TX_DATA_Set1[] =
@@ -4203,6 +5339,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_TX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 23000 /*100 kHz*/    ,0x01 , 0x00}, { 23250 /*100 kHz*/    ,0x01 , 0x00}, { 23500 /*100 kHz*/    ,0x01 , 0x00}, { 23750 /*100 kHz*/    ,0x01 , 0x00}, { 24000 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 23000 /*100 kHz*/    ,0x00 , 0x00}, { 23250 /*100 kHz*/    ,0x00 , 0x00}, { 23500 /*100 kHz*/    ,0x00 , 0x00}, { 23750 /*100 kHz*/    ,0x00 , 0x00}, { 24000 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_TX_DATA_Set1[] =
@@ -4213,6 +5350,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_TX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x01 , 0x00}, { 25445 /*100 kHz*/    ,0x01 , 0x00}, { 25930 /*100 kHz*/    ,0x01 , 0x00}, { 26415 /*100 kHz*/    ,0x01 , 0x00}, { 26900 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x00 , 0x00}, { 25445 /*100 kHz*/    ,0x00 , 0x00}, { 25930 /*100 kHz*/    ,0x00 , 0x00}, { 26415 /*100 kHz*/    ,0x00 , 0x00}, { 26900 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 kal_uint32  LTE_MIPI_TX_DATA_SIZE_TABLE_Set1[] =
 {
@@ -4257,46 +5395,71 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_TPC_EVENT_Set1[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_TPC_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_TPC_EVENT_Set1[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band28_MIPI_TPC_EVENT_Set1[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_TPC_EVENT_Set1[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_TPC_EVENT_Set1[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 
@@ -4304,40 +5467,60 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band17_MIPI_TPC_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_TPC_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_TPC_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_TPC_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_TPC_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 kal_uint32  LTE_MIPI_TPC_EVENT_SIZE_TABLE_Set1[] =
 {
@@ -5617,33 +6800,123 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_BYPASS_TX_EVENT_Set1[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_BYPASS_TX_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_BYPASS_TX_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_BYPASS_TX_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 kal_uint32  LTE_MIPI_BYPASS_TX_EVENT_SIZE_TABLE_Set1[] =
@@ -5680,6 +6953,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_BYPASS_TX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25700 /*100 kHz*/    ,0x01 , 0x00}, { 25825 /*100 kHz*/    ,0x01 , 0x00}, { 25950 /*100 kHz*/    ,0x01 , 0x00}, { 26075 /*100 kHz*/    ,0x01 , 0x00}, { 26200 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25700 /*100 kHz*/    ,0x00 , 0x00}, { 25825 /*100 kHz*/    ,0x00 , 0x00}, { 25950 /*100 kHz*/    ,0x00 , 0x00}, { 26075 /*100 kHz*/    ,0x00 , 0x00}, { 26200 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_BYPASS_TX_DATA_Set1[] =
@@ -5690,6 +6964,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_BYPASS_TX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 23000 /*100 kHz*/    ,0x01 , 0x00}, { 23250 /*100 kHz*/    ,0x01 , 0x00}, { 23500 /*100 kHz*/    ,0x01 , 0x00}, { 23750 /*100 kHz*/    ,0x01 , 0x00}, { 24000 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 23000 /*100 kHz*/    ,0x00 , 0x00}, { 23250 /*100 kHz*/    ,0x00 , 0x00}, { 23500 /*100 kHz*/    ,0x00 , 0x00}, { 23750 /*100 kHz*/    ,0x00 , 0x00}, { 24000 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_BYPASS_TX_DATA_Set1[] =
@@ -5700,6 +6975,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_BYPASS_TX_DATA_Set1[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x01 , 0x00}, { 25445 /*100 kHz*/    ,0x01 , 0x00}, { 25930 /*100 kHz*/    ,0x01 , 0x00}, { 26415 /*100 kHz*/    ,0x01 , 0x00}, { 26900 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x00 , 0x00}, { 25445 /*100 kHz*/    ,0x00 , 0x00}, { 25930 /*100 kHz*/    ,0x00 , 0x00}, { 26415 /*100 kHz*/    ,0x00 , 0x00}, { 26900 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 kal_uint32  LTE_MIPI_BYPASS_TX_DATA_SIZE_TABLE_Set1[] =
@@ -5727,30 +7003,47 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_BYPASS_TPC_EVENT_Set1[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_BYPASS_TPC_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_BYPASS_TPC_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_BYPASS_TPC_EVENT_Set1[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 kal_uint32  LTE_MIPI_BYPASS_TPC_EVENT_SIZE_TABLE_Set1[] =
@@ -6229,16 +7522,16 @@ LTE_MIPI_TPC_SECTION_TABLE_T*  LTE_MIPI_BYPASS_PA_TPC_SECTION_DATA_Set1[] =
 LTE_MIPI_IMM_DATA_TABLE_T LTE_MIPI_INITIAL_CW_Set2[] =
 {
    // elm type   , port_sel      , data_seq ,    USID          , addr , data  , wait_time(us)
-   {LTE_MIPI_ASM , LTE_MIPI_PORT0, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = normal mode
-   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = normal mode
+   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0x38} , WAITUSCNT(0) }, // htc345 stock row: PORT1, PM_TRIG = normal mode
+   {LTE_MIPI_ANT , LTE_MIPI_PORT1, LTE_REG_W, 0x0007           , {0x1C, 0x38} , WAITUSCNT(0) }, // htc345 stock row: ANT elm, USID 7, PM_TRIG = normal mode
    {LTE_MIPI_END_PATTERN,0,0,0,{0,0},0},
 };
 
 LTE_MIPI_IMM_DATA_TABLE_T LTE_MIPI_SLEEP_CW_Set2[] =
 {
    // elm type   , port_sel      , data_seq ,    USID          , addr , data  , wait_time(us)
-   {LTE_MIPI_ASM , LTE_MIPI_PORT0, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = low power mode
-   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }, // Broadcast ID, Standard MIPI, PM_TRIG = low power mode
+   {LTE_MIPI_ASM , LTE_MIPI_PORT1, LTE_REG_W, MIPI_USID_INIT0  , {0x1C, 0xB8} , WAITUSCNT(0) }, // htc345 stock row: PORT1, PM_TRIG = low power mode
+   {LTE_MIPI_ANT , LTE_MIPI_PORT1, LTE_REG_W, 0x0007           , {0x1C, 0xB8} , WAITUSCNT(0) }, // htc345 stock row: ANT elm, USID 7, PM_TRIG = low power mode
    {LTE_MIPI_END_PATTERN,0,0,0,{0,0},0},
 };
 
@@ -6247,6 +7540,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_RX_EVENT_Set2[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_RX_EVENT_Set2[] =
@@ -6256,6 +7573,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_RX_EVENT_Set2[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_RX_EVENT_Set2[] = 
@@ -6265,6 +7604,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_RX_EVENT_Set2[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_RX_EVENT_Set2[] =
@@ -6272,6 +7633,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_RX_EVENT_Set2[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_RX_EVENT_Set2[] =
@@ -6281,6 +7666,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_RX_EVENT_Set2[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band28_MIPI_RX_EVENT_Set2[] =
@@ -6290,6 +7697,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band28_MIPI_RX_EVENT_Set2[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_RX_EVENT_Set2[] =
@@ -6297,6 +7726,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_RX_EVENT_Set2[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset    */
    /*                        { start, stop },                     ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_RX_EVENT_Set2[] =
@@ -6306,6 +7759,28 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_RX_EVENT_Set2[] =
    { /* 0  */ LTE_MIPI_ASM , { 0    , 1    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_ASM_RX_ON0 },
    { /* 1  */ LTE_MIPI_ASM , { 2    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_ASM_RX_OFF0},
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_RX_EVENT_Set2[] =
@@ -6313,6 +7788,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_RX_EVENT_Set2[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_RX_EVENT_Set2[] =
@@ -6320,6 +7819,30 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_RX_EVENT_Set2[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 kal_uint32 LTE_MIPI_RX_EVENT_SIZE_TABLE_Set2[] =
 {
@@ -6373,6 +7896,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band1_MIPI_RX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 21100 /*100 kHz*/    ,0x00 , 0x00}, { 21250 /*100 kHz*/    ,0x00 , 0x00}, { 21400 /*100 kHz*/    ,0x00 , 0x00}, { 21550 /*100 kHz*/    ,0x00 , 0x00}, { 21700 /*100 kHz*/    ,0x00 , 0x00},} }, 
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 21100 /*100 kHz*/    ,0x1C , 0xB8}, { 21250 /*100 kHz*/    ,0x1C , 0xB8}, { 21400 /*100 kHz*/    ,0x1C , 0xB8}, { 21550 /*100 kHz*/    ,0x1C , 0xB8}, { 21700 /*100 kHz*/    ,0x1C , 0xB8},} }, 
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} }, 
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_RX_DATA_Set2[] = 
@@ -6383,6 +7907,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_RX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18050 /*100 kHz*/    ,0x00 , 0x00}, { 18238 /*100 kHz*/    ,0x00 , 0x00}, { 18425 /*100 kHz*/    ,0x00 , 0x00}, { 18612 /*100 kHz*/    ,0x00 , 0x00}, { 18800 /*100 kHz*/    ,0x00 , 0x00},} }, 
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18050 /*100 kHz*/    ,0x1C , 0xB8}, { 18238 /*100 kHz*/    ,0x1C , 0xB8}, { 18425 /*100 kHz*/    ,0x1C , 0xB8}, { 18612 /*100 kHz*/    ,0x1C , 0xB8}, { 18800 /*100 kHz*/    ,0x1C , 0xB8},} }, 
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} }, 
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_RX_DATA_Set2[] =
@@ -6393,6 +7918,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_RX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 9250 /*100 kHz*/    ,0x00 , 0x00}, { 9338 /*100 kHz*/    ,0x00 , 0x00}, { 9426 /*100 kHz*/    ,0x00 , 0x00}, { 9514 /*100 kHz*/    ,0x00 , 0x00}, { 9600 /*100 kHz*/    ,0x00 , 0x00},} },
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 9250 /*100 kHz*/    ,0x1C , 0xB8}, { 9338 /*100 kHz*/    ,0x1C , 0xB8}, { 9426 /*100 kHz*/    ,0x1C , 0xB8}, { 9514 /*100 kHz*/    ,0x1C , 0xB8}, { 9600 /*100 kHz*/    ,0x1C , 0xB8},} },
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band7_MIPI_RX_DATA_Set2[] =
@@ -6409,6 +7935,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band28_MIPI_RX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7580  /*100 kHz*/    ,0x00 , 0x00}, { 7700  /*100 kHz*/    ,0x00 , 0x00}, { 7805  /*100 kHz*/    ,0x00 , 0x00}, { 7920  /*100 kHz*/    ,0x00 , 0x00}, { 8030  /*100 kHz*/    ,0x00 , 0x00},} }, 
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7580  /*100 kHz*/    ,0x1C , 0xB8}, { 7700  /*100 kHz*/    ,0x1C , 0xB8}, { 7805  /*100 kHz*/    ,0x1C , 0xB8}, { 7920  /*100 kHz*/    ,0x1C , 0xB8}, { 8030  /*100 kHz*/    ,0x1C , 0xB8},} }, 
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} }, 
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_RX_DATA_Set2[] =
@@ -6425,6 +7952,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band39_MIPI_RX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18800 /*100 kHz*/    ,0x00 , 0x00}, { 18900 /*100 kHz*/    ,0x00 , 0x00}, { 19000 /*100 kHz*/    ,0x00 , 0x00}, { 19100 /*100 kHz*/    ,0x00 , 0x00}, { 19200 /*100 kHz*/    ,0x00 , 0x00},} }, 
    { /* 3  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18800 /*100 kHz*/    ,0x1C , 0xB8}, { 18900 /*100 kHz*/    ,0x1C , 0xB8}, { 19000 /*100 kHz*/    ,0x1C , 0xB8}, { 19100 /*100 kHz*/    ,0x1C , 0xB8}, { 19200 /*100 kHz*/    ,0x1C , 0xB8},} }, 
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} }, 
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_RX_DATA_Set2[] =
@@ -6481,92 +8009,309 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_TX_EVENT_Set2[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_TX_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_TX_EVENT_Set2[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_TX_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON1 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_TX_EVENT_Set2[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band28_MIPI_TX_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_FDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_FDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_TX_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_TX_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 4    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON0 },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 5    , 5    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0},//PA Off
    { /* 2  */ LTE_MIPI_ASM , { 6    , 7    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_ASM_TX_ON0},
    { /* 3  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_TX_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_TX_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 kal_uint32  LTE_MIPI_TX_EVENT_SIZE_TABLE_Set2[] =
 {
@@ -6624,6 +8369,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band1_MIPI_TX_DATA_Set2[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 19200 /*100 kHz*/    ,0x1C , 0x38}, { 19350 /*100 kHz*/    ,0x1C , 0x38}, { 19500 /*100 kHz*/    ,0x1C , 0x38}, { 19650 /*100 kHz*/    ,0x1C , 0x38}, { 19800 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode  
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 19200 /*100 kHz*/    ,0x00 , 0x0C}, { 19350 /*100 kHz*/    ,0x00 , 0x0C}, { 19500 /*100 kHz*/    ,0x00 , 0x0C}, { 19650 /*100 kHz*/    ,0x00 , 0x0C}, { 19800 /*100 kHz*/    ,0x00 , 0x0C},} },                              
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_TX_DATA_Set2[] = 
@@ -6638,6 +8384,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band3_MIPI_TX_DATA_Set2[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 17100 /*100 kHz*/    ,0x1C , 0x38}, { 17287 /*100 kHz*/    ,0x1C , 0x38}, { 17475 /*100 kHz*/    ,0x1C , 0x38}, { 17662 /*100 kHz*/    ,0x1C , 0x38}, { 17850 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode  
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 17100 /*100 kHz*/    ,0x00 , 0x02}, { 17287 /*100 kHz*/    ,0x00 , 0x02}, { 17475 /*100 kHz*/    ,0x00 , 0x02}, { 17662 /*100 kHz*/    ,0x00 , 0x02}, { 17850 /*100 kHz*/    ,0x00 , 0x02},} },                              
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 
@@ -6650,6 +8397,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band7_MIPI_TX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25000 /*100 kHz*/    ,0x01 , 0x00}, { 25175 /*100 kHz*/    ,0x01 , 0x00}, { 25350 /*100 kHz*/    ,0x01 , 0x00}, { 25525 /*100 kHz*/    ,0x01 , 0x00}, { 25700 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25000 /*100 kHz*/    ,0x00 , 0x00}, { 25175 /*100 kHz*/    ,0x00 , 0x00}, { 25350 /*100 kHz*/    ,0x00 , 0x00}, { 25525 /*100 kHz*/    ,0x00 , 0x00}, { 25700 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_TX_DATA_Set2[] =
@@ -6664,6 +8412,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band8_MIPI_TX_DATA_Set2[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 8800 /*100 kHz*/    ,0x1C , 0x38}, { 8888 /*100 kHz*/    ,0x1C , 0x38}, { 8976 /*100 kHz*/    ,0x1C , 0x38}, { 9064 /*100 kHz*/    ,0x1C , 0x38}, { 9150 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 8800 /*100 kHz*/    ,0x00 , 0x03}, { 8888 /*100 kHz*/    ,0x00 , 0x03}, { 8976 /*100 kHz*/    ,0x00 , 0x03}, { 9064 /*100 kHz*/    ,0x00 , 0x03}, { 9150 /*100 kHz*/    ,0x00 , 0x03},} },
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band28_MIPI_TX_DATA_Set2[] =
@@ -6678,6 +8427,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band28_MIPI_TX_DATA_Set2[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7030 /*100 kHz*/    ,0x1C , 0x38}, { 7143 /*100 kHz*/    ,0x1C , 0x38}, { 7255 /*100 kHz*/    ,0x1C , 0x38}, { 7370 /*100 kHz*/    ,0x1C , 0x38}, { 7480 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode  
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 7030 /*100 kHz*/    ,0x00 , 0x01}, { 7143 /*100 kHz*/    ,0x00 , 0x01}, { 7255 /*100 kHz*/    ,0x00 , 0x0B}, { 7370 /*100 kHz*/    ,0x00 , 0x0B}, { 7480 /*100 kHz*/    ,0x00 , 0x0B},} },                              
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_TX_DATA_Set2[] =
@@ -6688,6 +8438,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_TX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25700 /*100 kHz*/    ,0x01 , 0x00}, { 25825 /*100 kHz*/    ,0x01 , 0x00}, { 25950 /*100 kHz*/    ,0x01 , 0x00}, { 26075 /*100 kHz*/    ,0x01 , 0x00}, { 26200 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25700 /*100 kHz*/    ,0x00 , 0x00}, { 25825 /*100 kHz*/    ,0x00 , 0x00}, { 25950 /*100 kHz*/    ,0x00 , 0x00}, { 26075 /*100 kHz*/    ,0x00 , 0x00}, { 26200 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band39_MIPI_TX_DATA_Set2[] =
@@ -6702,6 +8453,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band39_MIPI_TX_DATA_Set2[] =
    { /* 6  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18800 /*100 kHz*/    ,0x1C , 0x38}, { 18900 /*100 kHz*/    ,0x1C , 0x38}, { 19000 /*100 kHz*/    ,0x1C , 0x38}, { 19100 /*100 kHz*/    ,0x1C , 0x38}, { 19200 /*100 kHz*/    ,0x1C , 0x38},} }, // ASM PM_Trig: normal mode  
    { /* 7  */ LTE_MIPI_ASM , LTE_MIPI_PORT1    , LTE_REG_W     , MIPI_USID_ASM0   ,{ { 18800 /*100 kHz*/    ,0x00 , 0x05}, { 18900 /*100 kHz*/    ,0x00 , 0x05}, { 19000 /*100 kHz*/    ,0x00 , 0x05}, { 19100 /*100 kHz*/    ,0x00 , 0x05}, { 19200 /*100 kHz*/    ,0x00 , 0x05},} },                              
    { /* 8  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   }, { 0    /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_TX_DATA_Set2[] =
@@ -6712,6 +8464,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_TX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 23000 /*100 kHz*/    ,0x01 , 0x00}, { 23250 /*100 kHz*/    ,0x01 , 0x00}, { 23500 /*100 kHz*/    ,0x01 , 0x00}, { 23750 /*100 kHz*/    ,0x01 , 0x00}, { 24000 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 23000 /*100 kHz*/    ,0x00 , 0x00}, { 23250 /*100 kHz*/    ,0x00 , 0x00}, { 23500 /*100 kHz*/    ,0x00 , 0x00}, { 23750 /*100 kHz*/    ,0x00 , 0x00}, { 24000 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_TX_DATA_Set2[] =
@@ -6722,6 +8475,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_TX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x01 , 0x00}, { 25445 /*100 kHz*/    ,0x01 , 0x00}, { 25930 /*100 kHz*/    ,0x01 , 0x00}, { 26415 /*100 kHz*/    ,0x01 , 0x00}, { 26900 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x00 , 0x00}, { 25445 /*100 kHz*/    ,0x00 , 0x00}, { 25930 /*100 kHz*/    ,0x00 , 0x00}, { 26415 /*100 kHz*/    ,0x00 , 0x00}, { 26900 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 kal_uint32  LTE_MIPI_TX_DATA_SIZE_TABLE_Set2[] =
 {
@@ -6766,38 +8520,59 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_TPC_EVENT_Set2[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band1_MIPI_TPC_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band3_MIPI_TPC_EVENT_Set2[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band7_MIPI_TPC_EVENT_Set2[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band8_MIPI_TPC_EVENT_Set2[] = 
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 
@@ -6805,40 +8580,60 @@ LTE_MIPI_EVENT_TABLE_T LTE_Band28_MIPI_TPC_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_TPC_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band39_MIPI_TPC_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TPC_SET   , US2OFFCNT(12)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_TPC_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_TPC_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 kal_uint32  LTE_MIPI_TPC_EVENT_SIZE_TABLE_Set2[] =
 {
@@ -8012,33 +9807,123 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_BYPASS_TX_EVENT_Set2[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_BYPASS_TX_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_BYPASS_TX_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_BYPASS_TX_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 2    }, LTE_MIPI_TRX_ON    , LTE_TDD_MIPI_PA_TX_ON1  },//PA On
-   { /* 1  */ LTE_MIPI_PA  , { 3    , 3    }, LTE_MIPI_TRX_OFF   , LTE_TDD_MIPI_PA_TX_OFF0 },//PA Off
    { /* 2  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 kal_uint32  LTE_MIPI_BYPASS_TX_EVENT_SIZE_TABLE_Set2[] =
 {
@@ -8074,6 +9959,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band38_MIPI_BYPASS_TX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25700 /*100 kHz*/    ,0x01 , 0x00}, { 25825 /*100 kHz*/    ,0x01 , 0x00}, { 25950 /*100 kHz*/    ,0x01 , 0x00}, { 26075 /*100 kHz*/    ,0x01 , 0x00}, { 26200 /*100 kHz*/    ,0x01, 0x00},} }, // Iref                
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 25700 /*100 kHz*/    ,0x00 , 0x00}, { 25825 /*100 kHz*/    ,0x00 , 0x00}, { 25950 /*100 kHz*/    ,0x00 , 0x00}, { 26075 /*100 kHz*/    ,0x00 , 0x00}, { 26200 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_BYPASS_TX_DATA_Set2[] =
@@ -8084,6 +9970,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band40_MIPI_BYPASS_TX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 23000 /*100 kHz*/    ,0x01 , 0x00}, { 23250 /*100 kHz*/    ,0x01 , 0x00}, { 23500 /*100 kHz*/    ,0x01 , 0x00}, { 23750 /*100 kHz*/    ,0x01 , 0x00}, { 24000 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 23000 /*100 kHz*/    ,0x00 , 0x00}, { 23250 /*100 kHz*/    ,0x00 , 0x00}, { 23500 /*100 kHz*/    ,0x00 , 0x00}, { 23750 /*100 kHz*/    ,0x00 , 0x00}, { 24000 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_BYPASS_TX_DATA_Set2[] =
@@ -8094,6 +9981,7 @@ LTE_MIPI_DATA_SUBBAND_TABLE_T LTE_Band41_MIPI_BYPASS_TX_DATA_Set2[] =
    { /* 2  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x01 , 0x00}, { 25445 /*100 kHz*/    ,0x01 , 0x00}, { 25930 /*100 kHz*/    ,0x01 , 0x00}, { 26415 /*100 kHz*/    ,0x01 , 0x00}, { 26900 /*100 kHz*/    ,0x01 , 0x00},} }, // PA enable                 
    { /* 3  */ LTE_MIPI_PA  , LTE_MIPI_PORT0    , LTE_REG_W     , MIPI_USID_PA1    ,{ { 24960 /*100 kHz*/    ,0x00 , 0x00}, { 25445 /*100 kHz*/    ,0x00 , 0x00}, { 25930 /*100 kHz*/    ,0x00 , 0x00}, { 26415 /*100 kHz*/    ,0x00 , 0x00}, { 26900 /*100 kHz*/    ,0x00 , 0x00},} }, // Iref                      
    { /* 4  */ LTE_MIPI_NULL, 0                 , 0             , 0                ,{ { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   }, { 0     /*100 kHz*/    ,0    , 0   },} },                              
+   { LTE_MIPI_NULL, 0, 0, 0, { { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 }, { 0, 0, 0 } } }, // S3 terminator (r211a): stops libephy mipi_subfreq_pre_scan at table end
 };
 
 kal_uint32  LTE_MIPI_BYPASS_TX_DATA_SIZE_TABLE_Set2[] =
@@ -8121,30 +10009,47 @@ LTE_MIPI_EVENT_TABLE_T LTE_BandNone_MIPI_BYPASS_TPC_EVENT_Set2[] =
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
    { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band38_MIPI_BYPASS_TPC_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band40_MIPI_BYPASS_TPC_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 LTE_MIPI_EVENT_TABLE_T LTE_Band41_MIPI_BYPASS_TPC_EVENT_Set2[] =
 {
    /* No.     elm type     , data idx       , evt_type           , evt_offset     */
    /*                        { start, stop },                      ( us )         */
-   { /* 0  */ LTE_MIPI_PA  , { 0    , 1    }, LTE_MIPI_TPC_SET   , US2OFFCNT(7)  },
+   { /* 0  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
    { /* 1  */ LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
+   { LTE_MIPI_NULL, { 0    , 0    }, LTE_MIPI_EVENT_NULL, 0              },
 };
 
 kal_uint32  LTE_MIPI_BYPASS_TPC_EVENT_SIZE_TABLE_Set2[] =

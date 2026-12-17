@@ -930,6 +930,82 @@ nvram_errno_enum nvram_validate_file(nvram_lid_enum LID, kal_wchar *path)
 
 /*****************************************************************************
  * FUNCTION
+ *  nvram_r211c_mipi_data_record_valid
+ * DESCRIPTION
+ *  S3 r211c: validate a 48-byte-row MIPI DATA record exactly as the ephy
+ *  mipi_subfreq_pre_scan walker consumes it: rows are walked while row[0]
+ *  (halfword at +0) is non-zero, and halfwords at +8/+16/+24/+32/+40 of
+ *  every non-terminator row must be non-zero.  A record with no terminator
+ *  row, or with any zero subfreq slot, drives the walker into
+ *  EPHY_ErrorCheck_SubFreq_Zero (ephy_rf_error_check.c line 105).
+ * RETURNS
+ *  KAL_TRUE if the record is walker-safe
+ *****************************************************************************/
+static kal_bool nvram_r211c_mipi_data_record_valid(const kal_uint8 *buf, kal_uint32 size)
+{
+    kal_uint32 off;
+    kal_int32  k;
+
+    if (buf == NULL || size == 0 || (size % 48) != 0)
+    {
+        return KAL_FALSE;
+    }
+    for (off = 0; off + 48 <= size; off += 48)
+    {
+        const kal_uint16 *row = (const kal_uint16 *)(buf + off);
+        if (row[0] == 0)
+        {
+            return KAL_TRUE;    /* proper terminator row */
+        }
+        for (k = 4; k <= 20; k += 4)    /* halfwords at +8,+16,+24,+32,+40 */
+        {
+            if (row[k] == 0)
+            {
+                return KAL_FALSE;
+            }
+        }
+    }
+    return KAL_FALSE;   /* no terminator within the record */
+}
+
+/*****************************************************************************
+ * FUNCTION
+ *  nvram_r211i_event_record_valid
+ * DESCRIPTION
+ *  S3 r211i: validate an EVENT-family record (12-byte rows: elm@0,
+ *  {start,stop}@2/4, evt_type@6, offset@8, pad@10). The runtime MIPI event
+ *  scheduler (mipi_sch_trx_subband_evt_data_configure_process) walks these
+ *  rows and accepts elm/evt_type values 1 (TRX_ON / ASM) and 2 (TRX_OFF /
+ *  ANT) only; PA (3) / TPC_SET (3) rows drive EPHY_ErrorCheck_TRx_Event_Type
+ *  (ephy_rf_error_check.c line 135). NULL (0) rows are skipped by the
+ *  scheduler's [row+6]==0 guard. All fields must stay within {0,1,2}.
+ * RETURNS
+ *  KAL_TRUE if every 12-byte row is scheduler-safe
+ *****************************************************************************/
+static kal_bool nvram_r211i_event_record_valid(const kal_uint8 *buf, kal_uint32 size)
+{
+    kal_uint32 off;
+
+    if (buf == NULL || size == 0 || (size % 12) != 0)
+    {
+        return KAL_FALSE;
+    }
+    for (off = 0; off + 12 <= size; off += 12)
+    {
+        kal_uint16 elm     = (kal_uint16)(buf[off]      | (buf[off + 1] << 8));
+        kal_uint16 evttype = (kal_uint16)(buf[off + 6]  | (buf[off + 7] << 8));
+        if ((elm > 2) || (evttype > 2))
+        {
+            return KAL_FALSE;
+        }
+    }
+    return KAL_TRUE;
+}
+
+extern void nvram_get_eL1_default_value_to_write(nvram_lid_core_enum lid, kal_uint8 *buffer, kal_uint16 buffer_size);
+
+/*****************************************************************************
+ * FUNCTION
  *  nvram_external_read_data
  * DESCRIPTION
  *  This function is used to get data items for external modules.
@@ -996,6 +1072,37 @@ kal_bool nvram_external_read_data(nvram_lid_enum LID, kal_uint16 rec_index, kal_
     }
     else
     {
+        /* S3 r211c: the by-band MIPI DATA records (EL52-EL5F RX_DATA,
+           EL5G-EL5T TX_DATA, EL5U-EL5W + EL6I/EL6J BYPASS_TX_DATA, i.e. LIDs
+           0x0151..0x0171) must not be handed to the ephy/ul1d consumers
+           blind: a stock-written or corrupt record that fails the 48-byte-row
+           size/terminator/slot validation drives mipi_subfreq_pre_scan into
+           the ephy_rf_error_check.c:105 SubFreq_Zero assert at boot.  When a
+           record fails validation, fall back to the nvram_el1def.c defaults
+           (same generator NVRAM init uses for regeneration) instead. */
+        if ((LID >= NVRAM_EF_EL1_MIPI_RX_DATA_1STBAND_LID) &&
+            (LID <= NVRAM_EF_EL1_MIPI_BYPASS_TX_DATA_5THBAND_LID) &&
+            (buffer_size == ldi->size) &&
+            (buffer_size <= 0xFFFF) &&
+            !nvram_r211c_mipi_data_record_valid(buffer, buffer_size))
+        {
+            nvram_get_eL1_default_value_to_write((nvram_lid_core_enum)LID, buffer, (kal_uint16)buffer_size);
+        }
+        /* S3 r211i: same belt+braces for the EVENT families (RX_EVENT
+           0x0119-0x0126, TX_EVENT 0x0127-0x0134, TPC_EVENT 0x0135-0x0142,
+           BYPASS_TX_EVENT 0x0173-0x0177, BYPASS_TPC_EVENT 0x0178-0x017C):
+           a record containing PA(3)/TPC_SET(3) rows drives the runtime MIPI
+           event scheduler into ephy_rf_error_check.c line 135. */
+        else if ((((LID >= NVRAM_EF_EL1_MIPI_RX_EVENT_1STBAND_LID) &&
+                   (LID <= NVRAM_EF_EL1_MIPI_TPC_EVENT_14THBAND_LID)) ||
+                  ((LID >= NVRAM_EF_EL1_MIPI_BYPASS_TX_EVENT_1STBAND_LID) &&
+                   (LID <= NVRAM_EF_EL1_MIPI_BYPASS_TPC_EVENT_5THBAND_LID))) &&
+                 (buffer_size == ldi->size) &&
+                 (buffer_size <= 0xFFFF) &&
+                 !nvram_r211i_event_record_valid(buffer, buffer_size))
+        {
+            nvram_get_eL1_default_value_to_write((nvram_lid_core_enum)LID, buffer, (kal_uint16)buffer_size);
+        }
         return KAL_TRUE;
     }
 

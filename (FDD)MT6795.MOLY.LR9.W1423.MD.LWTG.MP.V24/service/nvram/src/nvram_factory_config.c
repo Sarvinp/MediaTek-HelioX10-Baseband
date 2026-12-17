@@ -406,6 +406,11 @@ static kal_uint8 const NVRAM_EF_IMEI_DEFAULT[] = {0x53, 0x93,  0x91, 0x20, 0x65,
  *
  * The last LID in the MT reign now is MT1k
  */
+/* himaruhl r219v6: firmware-pass declaration (auto-gen sees it via nvram_editor path); */
+/* points LID164 at the tree's own valid sml_context_struct default in custom_nvram_sec.c */
+#ifdef __SIM_ME_LOCK__
+extern const nvram_sml_context_struct NVRAM_EF_SML_DEFAULT;
+#endif
 ltable_entry_struct logical_data_item_table_factory[] =
 {
 
@@ -2397,7 +2402,11 @@ ltable_entry_struct logical_data_item_table_factory[] =
         NVRAM_EF_SML_LID,
         NVRAM_EF_SML_TOTAL,
         NVRAM_EF_SML_SIZE,
-        NVRAM_SECUPACK(&NVRAM_EF_SML_DEFAULT),
+        #ifdef NVRAM_AUTO_GEN
+        "(kal_uint8 const *)&NVRAM_EF_SML_DEFAULT", (kal_uint8 const *)&NVRAM_EF_SML_DEFAULT, /* himaruhl r219v6: tree's OWN valid sml_context_struct default (head 204 / tail 0x26598088) */
+#else
+        (kal_uint8 const *)&NVRAM_EF_SML_DEFAULT, /* himaruhl r219v6 */
+#endif
     #ifdef __SMART_PHONE_MODEM__
         NVRAM_CATEGORY_SECUPACK | NVRAM_CATEGORY_IMPORTANT_L4,
     #elif defined(__CUSTOMER_TC01_DISK__) && !defined(WISDOM_MMI)
